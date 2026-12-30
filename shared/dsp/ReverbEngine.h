@@ -127,12 +127,20 @@ public:
     void setParameters (Type newType, float decaySeconds, float preDelayMs,
                         float size, float damping, float width)
     {
-        if (newType != type && ! switching)
+        if (newType != type)
         {
-            // Fade the old algorithm out, clear it, fade the new one in:
-            // switching a tail mid-flight is a click.
+            // Fade the old algorithm out, clear it, fade the new one in.
+            // A second click inside the 20 ms fade retargets `pendingType`:
+            // previously `! switching` dropped it and the UI said Spring
+            // while the engine settled on Plate. A/B and automation do this.
             pendingType = newType;
             switching = true;
+        }
+        else if (switching)
+        {
+            // Changed back to the type that is still playing: fade back in
+            // without clearing its tail.
+            switching = false;
         }
 
         const auto newRt60 = juce::jlimit (0.1f, 10.0f, decaySeconds);

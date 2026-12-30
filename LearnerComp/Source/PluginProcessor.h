@@ -105,20 +105,26 @@ private:
     std::atomic<std::atomic<float>*> checkOverrideTarget { nullptr };
     std::atomic<float> checkOverrideValue { 0.0f };
 
-    // Audio thread. One atomic pointer compare per parameter read.
-    //
-    // juce::StringRef, not const juce::String& - every call site passes a
-    // constexpr const char*, and binding that to a String reference builds
-    // a heap-allocated temporary per read, eight or nine times per block.
-    // StringRef wraps the literal without owning it, which is what
-    // getRawParameterValue takes anyway.
-    float valueOf (juce::StringRef parameterID) const noexcept
+    // Resolved once at construction: no parameter-map lookup on the audio thread.
+    struct CachedParams
     {
-        auto* raw = apvts.getRawParameterValue (parameterID);
+        std::atomic<float>* threshold = nullptr;
+        std::atomic<float>* ratio = nullptr;
+        std::atomic<float>* attack = nullptr;
+        std::atomic<float>* release = nullptr;
+        std::atomic<float>* knee = nullptr;
+        std::atomic<float>* makeup = nullptr;
+        std::atomic<float>* dryWet = nullptr;
+        std::atomic<float>* bypass = nullptr;
+        std::atomic<float>* scSource = nullptr;
+        std::atomic<float>* scHpf = nullptr;
+        std::atomic<float>* scListen = nullptr;
+    } params;
 
-        if (raw == nullptr)
-            return 0.0f;
-
+    // Audio thread. One atomic pointer compare and one load per read; an
+    // override value substitutes the raw parameter without moving its knob.
+    float valueOf (std::atomic<float>* raw) const noexcept
+    {
         return raw == checkOverrideTarget.load() ? checkOverrideValue.load() : raw->load();
     }
 
@@ -160,6 +166,9 @@ private:
         float next() noexcept;
     } kick;
     double currentSampleRate = 44100.0;
+    // Threshold, ratio and knee glide too: stepping them at block boundaries
+    // (with a fast attack) jumps gain reduction from one block to the next.
+    juce::SmoothedValue<float> thresholdDb { -12.0f }, ratioValue { 4.0f }, kneeDb { 0.0f };
     juce::SmoothedValue<float> makeupGain { 1.0f }, mixAmount { 1.0f }, activeAmount { 1.0f };
     std::atomic<WaveformDisplay*> waveformDisplay { nullptr };
     std::atomic<SpectrumAnalyzerComponent*> spectrumAnalyzer { nullptr };

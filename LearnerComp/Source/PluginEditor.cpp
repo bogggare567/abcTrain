@@ -100,7 +100,8 @@ void LearnerCompEditor::updateTransferCurve()
     // The knobs, never a check's hidden reference (that reaches only the
     // DSP, and the module panel covers this view while it plays).
     const auto value = [this] (const char* id) { return compProcessor.apvts.getRawParameterValue (id)->load(); };
-    transferCurve.setParameters (value ("threshold"), value ("ratio"), value ("knee"), value ("makeup"));
+    transferCurve.setParameters (value ("threshold"), value ("ratio"), value ("knee"), value ("makeup"),
+                                 value ("dryWet") / 100.0f);
 }
 
 LearnerCompEditor::~LearnerCompEditor()
@@ -126,10 +127,17 @@ void LearnerCompEditor::layoutAnalysis (juce::Rectangle<int> area)
 
 void LearnerCompEditor::layoutControls (juce::Rectangle<int> area)
 {
-    auto footer = area.removeFromBottom (controlsFooterHeight()).translated (-AbcTrainTheme::Spacing::medium, AbcTrainTheme::Spacing::medium);
-    presets.setBounds (footer.removeFromBottom (30));
-    footer.removeFromBottom (8);
-    sidechain.setBounds (footer.removeFromBottom (30).withWidth (juce::jmin (footer.getWidth(), sidechain.getPreferredWidth())));
+    using namespace AbcTrainTheme;
+
+    // The rows below the bordered panel share the knobs' left/right inset
+    // (area is already reduced by Spacing::medium) and sit clear of the panel's
+    // bottom hairline: 4 px below the box, 30 px row, 4 px gap, 30 px row.
+    auto footer = area.removeFromBottom (controlsFooterHeight());
+    footer.removeFromTop (Spacing::tight);
+    sidechain.setBounds (footer.removeFromTop (30).withWidth (juce::jmin (footer.getWidth(), sidechain.getPreferredWidth())));
+    footer.removeFromTop (Spacing::tight);
+    presets.setBounds (footer);
+
     area.removeFromBottom (2 * rowGap());
     knobs.setBounds (area.withTrimmedTop (rowGap()));
 }

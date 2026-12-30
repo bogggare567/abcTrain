@@ -3,6 +3,7 @@
 #include "../LearnerComp/Source/PluginProcessor.h"
 #include "../LearnerVerb/Source/PluginProcessor.h"
 #include "shared/learning/PracticeAudioSource.h"
+#include "shared/learning/ABCompare.h"
 #include "shared/dsp/HearingCompensation.h"
 #include "shared/audio/HearingProfile.h"
 #include "../Source/ProbeTone.h"
@@ -339,6 +340,424 @@ public:
             source.fillBlock (block);
             source.clearOverrideBuffer();
             expectEquals (source.getNumHeldOverrides(), 0);
+        }
+
+        // ---- Learning-state transitions: everything a module, preset or A/B click
+        // does before a block runs must not push work (or allocations) into the next
+        // processBlock, and deferred fades (bed crossfades, type fades, glide) must
+        // stay allocation-free inside processBlock. Counters are armed ONLY around
+        // processBlock; message-thread UI work happens before armed = true.
+
+        beginTest ("module, lesson, preset and A/B transitions around processBlock: no audio-thread allocations");
+        {
+            const double transRates[] = { 44100.0, 48000.0, 96000.0 };
+            const int transSizes[] = { 32, 64, 128, 512 };
+
+            auto counted = [] (juce::AudioProcessor& p, juce::AudioBuffer<float>& b, juce::MidiBuffer& midi, Report& rep)
+            {
+                RtAlloc::allocations = 0;
+                RtAlloc::frees = 0;
+                RtAlloc::armed = true;
+                p.processBlock (b, midi);
+                RtAlloc::armed = false;
+
+                rep.allocations += RtAlloc::allocations;
+                rep.frees += RtAlloc::frees;
+                for (int ch = 0; ch < b.getNumChannels(); ++ch)
+                    for (int i = 0; i < b.getNumSamples(); ++i)
+                    {
+                        const auto v = b.getSample (ch, i);
+                        if (! std::isfinite (v))
+                            rep.finite = false;
+                        else
+                            rep.peak = juce::jmax (rep.peak, std::abs (v));
+                    }
+            };
+
+            const auto fillNoise = [] (juce::AudioBuffer<float>& b, juce::Random& rng)
+            {
+                for (int ch = 0; ch < b.getNumChannels(); ++ch)
+                    for (int i = 0; i < b.getNumSamples(); ++i)
+                        b.setSample (ch, i, (rng.nextFloat() * 2.0f - 1.0f) * 0.25f);
+            };
+
+            for (auto rate : transRates)
+                for (auto size : transSizes)
+                {
+                    // Learner EQ: bands added/removed, type/slope switches, overrides and A/B slots.
+                    {
+                        LearnerEQProcessor eq;
+                        eq.setPlayConfigDetails (2, 2, rate, size);
+                        eq.prepareToPlay (rate, size);
+                        ABCompare ab (eq.apvts, { LearnerEQProcessor::bypassParamId });
+                        juce::AudioBuffer<float> buf (2, size);
+                        juce::MidiBuffer midi;
+                        juce::Random rng (42);
+                        Report rep;
+
+                        for (int warm = 0; warm < 6; ++warm)
+                        {
+                            fillNoise (buf, rng);
+                            eq.processBlock (buf, midi);
+                        }
+
+                        for (int it = 0; it < 60; ++it)
+                        {
+                            // Message-thread / host side, outside the counted region.
+                            if (it % 6 == 0)
+                                eq.addBand (200.0f + 50.0f * (float) it, 4.0f, EQCoefficients::BandType::bell);
+                            if (it % 6 == 3)
+                                eq.removeBand (it % LearnerEQProcessor::maxBands);
+
+                            setParam (eq.apvts, LearnerEQProcessor::freqParamId (it % 4), 100.0f + 500.0f * (it % 10));
+                            setParam (eq.apvts, LearnerEQProcessor::gainParamId (it % 4), -12.0f + (float) (it % 24));
+                            setParam (eq.apvts, LearnerEQProcessor::typeParamId (it % 4), (float) (it % 6));
+                            setParam (eq.apvts, LearnerEQProcessor::slopeParamId (it % 4), (float) (it % 4));
+                            setParam (eq.apvts, LearnerEQProcessor::bypassParamId, it % 9 == 4 ? 1.0f : 0.0f);
+
+                            if (it % 3 == 0)
+                                eq.setCheckOverride (LearnerEQProcessor::gainParamId (it % 3), 8.0f - (float) (it % 5));
+                            else if (it % 3 == 1)
+                                eq.clearCheckOverride();
+
+                            if (it % 4 == 0)
+                            {
+                                juce::AudioBuffer<float> bed (2, 1024);
+                                for (int i = 0; i < 1024; ++i)
+                                {
+                                    const auto s = 0.3f * std::sin (juce::MathConstants<float>::twoPi * 220.0f * (float) i / (float) rate);
+                                    bed.setSample (0, i, s);
+                                    bed.setSample (1, i, s);
+                                }
+                                eq.getPracticeSource().publishOverrideBuffer (std::move (bed));
+                            }
+                            else if (it % 4 == 2)
+                            {
+                                eq.getPracticeSource().clearOverrideBuffer();
+                            }
+
+                            if (it % 5 == 0)
+                            {
+                                setParam (eq.apvts, LearnerEQProcessor::freqParamId (0), 800.0f);
+                                ab.select (1 - ab.getActive());
+                            }
+
+                            fillNoise (buf, rng);
+                            counted (eq, buf, midi, rep);
+                        }
+
+                        eq.getPracticeSource().clearOverrideBuffer();
+                        check ("EQ transitions at " + juce::String (rate) + " Hz / " + juce::String (size), rep);
+                    }
+
+                    // Learner Comp: preset buttons, check overrides, sidechain mode changes and beds.
+                    {
+                        LearnerCompProcessor comp;
+                        comp.setPlayConfigDetails (2, 2, rate, size);
+                        comp.prepareToPlay (rate, size);
+                        ABCompare ab (comp.apvts, { LearnerCompProcessor::bypassParamId });
+                        juce::AudioBuffer<float> buf (2, size);
+                        juce::MidiBuffer midi;
+                        juce::Random rng (77);
+                        Report rep;
+
+                        for (int warm = 0; warm < 6; ++warm)
+                        {
+                            fillNoise (buf, rng);
+                            comp.processBlock (buf, midi);
+                        }
+
+                        for (int it = 0; it < 60; ++it)
+                        {
+                            if (it % 5 == 0)
+                                comp.applyPreset (it % 4);
+                            setParam (comp.apvts, LearnerCompProcessor::thresholdParamId, -50.0f + (float) (it % 40));
+                            setParam (comp.apvts, LearnerCompProcessor::ratioParamId, 1.0f + (float) (it % 18));
+                            setParam (comp.apvts, LearnerCompProcessor::scSourceParamId, (float) (it % 3));
+                            setParam (comp.apvts, LearnerCompProcessor::scHpfParamId, it % 2 == 0 ? 20.0f : 120.0f);
+                            setParam (comp.apvts, LearnerCompProcessor::scListenParamId, it % 11 == 0 ? 1.0f : 0.0f);
+                            setParam (comp.apvts, LearnerCompProcessor::bypassParamId, it % 8 == 0 ? 1.0f : 0.0f);
+
+                            if (it % 3 == 0)
+                                comp.setCheckOverride (LearnerCompProcessor::thresholdParamId, -30.0f + (float) (it % 12));
+                            else if (it % 3 == 1)
+                                comp.clearCheckOverride();
+
+                            if (it % 4 == 0)
+                            {
+                                juce::AudioBuffer<float> bed (2, 1024);
+                                for (int i = 0; i < 1024; ++i)
+                                {
+                                    const auto s = 0.4f * std::sin (juce::MathConstants<float>::twoPi * 110.0f * (float) i / (float) rate);
+                                    bed.setSample (0, i, s);
+                                    bed.setSample (1, i, s);
+                                }
+                                comp.getPracticeSource().publishOverrideBuffer (std::move (bed));
+                            }
+                            else if (it % 4 == 2)
+                            {
+                                comp.getPracticeSource().clearOverrideBuffer();
+                            }
+
+                            if (it % 5 == 2)
+                            {
+                                setParam (comp.apvts, LearnerCompProcessor::makeupParamId, (float) (it % 12));
+                                ab.select (1 - ab.getActive());
+                            }
+
+                            fillNoise (buf, rng);
+                            counted (comp, buf, midi, rep);
+                        }
+
+                        comp.getPracticeSource().clearOverrideBuffer();
+                        check ("Comp transitions at " + juce::String (rate) + " Hz / " + juce::String (size), rep);
+                    }
+
+                    // Learner Verb: routing Insert/Send, overrides, rapid type retargets, beds and A/B.
+                    {
+                        LearnerVerbProcessor verb;
+                        verb.setPlayConfigDetails (2, 2, rate, size);
+                        verb.prepareToPlay (rate, size);
+                        ABCompare ab (verb.apvts, { LearnerVerbProcessor::bypassParamId });
+                        juce::AudioBuffer<float> buf (2, size);
+                        juce::MidiBuffer midi;
+                        juce::Random rng (99);
+                        Report rep;
+
+                        for (int warm = 0; warm < 6; ++warm)
+                        {
+                            fillNoise (buf, rng);
+                            verb.processBlock (buf, midi);
+                        }
+
+                        for (int it = 0; it < 60; ++it)
+                        {
+                            // Type changes faster than the 20 ms crossfade, including
+                            // switches back to the still-playing type.
+                            const int typeStep = it % 6 < 2 ? 1 : (it % 6 < 4 ? 2 : 0);
+                            setParam (verb.apvts, LearnerVerbProcessor::typeParamId, (float) typeStep);
+                            setParam (verb.apvts, LearnerVerbProcessor::decayParamId, 0.5f + (float) (it % 50) * 0.1f);
+                            setParam (verb.apvts, LearnerVerbProcessor::routingParamId, (float) ((it / 4) % 2));
+                            setParam (verb.apvts, LearnerVerbProcessor::bypassParamId, it % 10 == 0 ? 1.0f : 0.0f);
+                            verb.setSimulatesSendBus ((it / 8) % 2 == 1);
+
+                            if (it % 3 == 0)
+                                verb.setCheckOverride (LearnerVerbProcessor::decayParamId, 0.8f + (float) (it % 20) * 0.1f);
+                            else if (it % 3 == 1)
+                                verb.clearCheckOverride();
+
+                            if (it % 4 == 0)
+                            {
+                                juce::AudioBuffer<float> bed (2, 1024);
+                                for (int i = 0; i < 1024; ++i)
+                                {
+                                    const auto s = 0.3f * std::sin (juce::MathConstants<float>::twoPi * 330.0f * (float) i / (float) rate);
+                                    bed.setSample (0, i, s);
+                                    bed.setSample (1, i, s);
+                                }
+                                verb.getPracticeSource().publishOverrideBuffer (std::move (bed));
+                            }
+                            else if (it % 4 == 2)
+                            {
+                                verb.getPracticeSource().clearOverrideBuffer();
+                            }
+
+                            if (it % 7 == 0)
+                            {
+                                setParam (verb.apvts, LearnerVerbProcessor::widthParamId, (float) (it % 100));
+                                ab.select (1 - ab.getActive());
+                            }
+
+                            fillNoise (buf, rng);
+                            counted (verb, buf, midi, rep);
+                        }
+
+                        verb.getPracticeSource().clearOverrideBuffer();
+                        check ("Verb transitions at " + juce::String (rate) + " Hz / " + juce::String (size), rep);
+                    }
+                }
+        }
+
+        beginTest ("type switches run to completion (fade-out, tank reset, new algorithm) with zero allocations");
+        {
+            // Existing type-switch checks ran only 24 blocks of 32 samples = 768
+            // samples, shorter than the 20 ms fade-out alone (882 samples at
+            // 44.1 kHz), so the switch completion and the new algorithm were
+            // never reached inside armed. Here each requested type is held long
+            // enough to finish both fades under armed on every block.
+            const double tsRates[] = { 44100.0, 48000.0, 96000.0 };
+            const int tsSizes[] = { 32, 64, 512 };
+
+            for (auto rate : tsRates)
+                for (auto size : tsSizes)
+                {
+                    LearnerVerbProcessor verb;
+                    verb.setPlayConfigDetails (2, 2, rate, size);
+                    verb.prepareToPlay (rate, size);
+                    juce::AudioBuffer<float> buf (2, size);
+                    juce::MidiBuffer midi;
+                    juce::Random rng (123);
+
+                    const int blocksPerSwitch = (int) std::ceil (0.07 * rate / (double) size) + 8;
+                    Report rep;
+
+                    for (int targetType = 0; targetType < 8; ++targetType)
+                    {
+                        setParam (verb.apvts, LearnerVerbProcessor::typeParamId, (float) (targetType % 4));
+                        for (int b = 0; b < blocksPerSwitch; ++b)
+                        {
+                            for (int ch = 0; ch < 2; ++ch)
+                                for (int i = 0; i < size; ++i)
+                                    buf.setSample (ch, i, (rng.nextFloat() * 2.0f - 1.0f) * 0.3f);
+
+                            RtAlloc::allocations = 0;
+                            RtAlloc::frees = 0;
+                            RtAlloc::armed = true;
+                            verb.processBlock (buf, midi);
+                            RtAlloc::armed = false;
+
+                            rep.allocations += RtAlloc::allocations;
+                            rep.frees += RtAlloc::frees;
+                            for (int ch = 0; ch < 2; ++ch)
+                                for (int i = 0; i < size; ++i)
+                                {
+                                    const auto v = buf.getSample (ch, i);
+                                    if (! std::isfinite (v))
+                                        rep.finite = false;
+                                    else
+                                        rep.peak = juce::jmax (rep.peak, std::abs (v));
+                                }
+                        }
+                    }
+
+                    check ("Verb completed type switches at " + juce::String (rate) + " Hz / " + juce::String (size), rep);
+                }
+        }
+
+        beginTest ("external sidechain input path allocates nothing inside processBlock");
+        {
+            LearnerCompProcessor comp;
+            auto layout = comp.getBusesLayout();
+            layout.inputBuses.getReference (1) = juce::AudioChannelSet::stereo();
+            comp.setBusesLayout (layout);
+            comp.setPlayConfigDetails (2, 2, 48000.0, 256);
+            // Re-apply sidechain-enabled layout after setPlayConfigDetails, as a host would.
+            layout = comp.getBusesLayout();
+            layout.inputBuses.getReference (1) = juce::AudioChannelSet::stereo();
+            comp.setBusesLayout (layout);
+            comp.prepareToPlay (48000.0, 256);
+
+            juce::AudioBuffer<float> buf (4, 256);
+            juce::MidiBuffer midi;
+            juce::Random rng (55);
+
+            for (int b = 0; b < 24; ++b)
+            {
+                setParam (comp.apvts, LearnerCompProcessor::scSourceParamId, b % 2 == 0 ? 1.0f : 0.0f);
+                setParam (comp.apvts, LearnerCompProcessor::scHpfParamId, b % 3 == 0 ? 20.0f : 200.0f);
+                setParam (comp.apvts, LearnerCompProcessor::scListenParamId, b % 5 == 0 ? 1.0f : 0.0f);
+                for (int ch = 0; ch < 4; ++ch)
+                    for (int i = 0; i < 256; ++i)
+                        buf.setSample (ch, i, (rng.nextFloat() * 2.0f - 1.0f) * 0.4f);
+
+                RtAlloc::allocations = 0;
+                RtAlloc::frees = 0;
+                RtAlloc::armed = true;
+                comp.processBlock (buf, midi);
+                RtAlloc::armed = false;
+
+                expectEquals (RtAlloc::allocations, 0);
+                expectEquals (RtAlloc::frees, 0);
+                for (int ch = 0; ch < 2; ++ch)
+                    for (int i = 0; i < 256; ++i)
+                        expect (std::isfinite (buf.getSample (ch, i)));
+            }
+        }
+
+        beginTest ("silence and near-full-scale inputs at 44.1/48/96 kHz, blocks 32..512: finite and no allocation");
+        {
+            const double quietRates[] = { 44100.0, 48000.0, 96000.0 };
+            const int quietSizes[] = { 32, 64, 128, 512 };
+
+            for (auto rate : quietRates)
+                for (auto size : quietSizes)
+                {
+                    LearnerEQProcessor eq;
+                    eq.setPlayConfigDetails (2, 2, rate, size);
+                    eq.prepareToPlay (rate, size);
+                    setParam (eq.apvts, LearnerEQProcessor::gainParamId (0), 12.0f);
+                    setParam (eq.apvts, LearnerEQProcessor::qParamId (0), 6.0f);
+
+                    LearnerCompProcessor comp;
+                    comp.setPlayConfigDetails (2, 2, rate, size);
+                    comp.prepareToPlay (rate, size);
+                    setParam (comp.apvts, LearnerCompProcessor::thresholdParamId, -48.0f);
+                    setParam (comp.apvts, LearnerCompProcessor::ratioParamId, 20.0f);
+                    setParam (comp.apvts, LearnerCompProcessor::attackParamId, 0.1f);
+
+                    LearnerVerbProcessor verb;
+                    verb.setPlayConfigDetails (2, 2, rate, size);
+                    verb.prepareToPlay (rate, size);
+                    setParam (verb.apvts, LearnerVerbProcessor::decayParamId, 6.0f);
+                    setParam (verb.apvts, LearnerVerbProcessor::dryWetParamId, 70.0f);
+
+                    juce::AudioProcessor* procs[] { &eq, &comp, &verb };
+                    juce::AudioBuffer<float> buf (2, size);
+                    juce::MidiBuffer midi;
+                    double phase = 0.0;
+
+                    for (auto* p : procs)
+                    {
+                        Report repSilence, repLoud;
+                        for (int pass = 0; pass < 12; ++pass)
+                        {
+                            buf.clear();
+                            RtAlloc::allocations = 0;
+                            RtAlloc::frees = 0;
+                            RtAlloc::armed = true;
+                            p->processBlock (buf, midi);
+                            RtAlloc::armed = false;
+                            repSilence.allocations += RtAlloc::allocations;
+                            repSilence.frees += RtAlloc::frees;
+                            for (int ch = 0; ch < 2; ++ch)
+                                for (int i = 0; i < size; ++i)
+                                    if (! std::isfinite (buf.getSample (ch, i)))
+                                        repSilence.finite = false;
+
+                            for (int ch = 0; ch < 2; ++ch)
+                                for (int i = 0; i < size; ++i)
+                                {
+                                    const auto v = 0.95f * std::sin ((float) ((phase + i) * 2.0 * juce::MathConstants<double>::pi * 997.0 / rate));
+                                    buf.setSample (ch, i, v);
+                                }
+                            phase += size;
+
+                            RtAlloc::allocations = 0;
+                            RtAlloc::frees = 0;
+                            RtAlloc::armed = true;
+                            p->processBlock (buf, midi);
+                            RtAlloc::armed = false;
+                            repLoud.allocations += RtAlloc::allocations;
+                            repLoud.frees += RtAlloc::frees;
+                            for (int ch = 0; ch < 2; ++ch)
+                                for (int i = 0; i < size; ++i)
+                                {
+                                    const auto v = buf.getSample (ch, i);
+                                    if (! std::isfinite (v))
+                                        repLoud.finite = false;
+                                    else
+                                        repLoud.peak = juce::jmax (repLoud.peak, std::abs (v));
+                                }
+                        }
+
+                        const auto tag = juce::String (rate) + " Hz / " + juce::String (size);
+                        check ("silence at " + tag, repSilence);
+                        expect (repLoud.allocations == 0 && repLoud.frees == 0 && repLoud.finite && repLoud.peak < 16.0f,
+                                "loud input at " + tag + ": alloc " + juce::String (repLoud.allocations)
+                                + " free " + juce::String (repLoud.frees) + " finite "
+                                + juce::String (repLoud.finite ? 1 : 0) + " peak " + juce::String (repLoud.peak));
+                    }
+                }
         }
     }
 };

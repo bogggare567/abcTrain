@@ -12,6 +12,17 @@ LearnerCompProcessor::LearnerCompProcessor()
                            .withInput ("Sidechain", juce::AudioChannelSet::stereo(), false)),
       apvts (*this, nullptr, "PARAMETERS", createParameterLayout())
 {
+    params.threshold = apvts.getRawParameterValue (thresholdParamId);
+    params.ratio     = apvts.getRawParameterValue (ratioParamId);
+    params.attack    = apvts.getRawParameterValue (attackParamId);
+    params.release   = apvts.getRawParameterValue (releaseParamId);
+    params.knee      = apvts.getRawParameterValue (kneeParamId);
+    params.makeup    = apvts.getRawParameterValue (makeupParamId);
+    params.dryWet    = apvts.getRawParameterValue (dryWetParamId);
+    params.bypass    = apvts.getRawParameterValue (bypassParamId);
+    params.scSource  = apvts.getRawParameterValue (scSourceParamId);
+    params.scHpf     = apvts.getRawParameterValue (scHpfParamId);
+    params.scListen  = apvts.getRawParameterValue (scListenParamId);
 }
 
 juce::AudioProcessorValueTreeState::ParameterLayout LearnerCompProcessor::createParameterLayout()
@@ -153,25 +164,32 @@ void LearnerCompProcessor::prepareToPlay (double sampleRate, int)
     keyFilter.frequency = -1.0f;
     keyFilter.reset();
     kick.prepare (sampleRate);
-    updateEngineParameters();
+
+    thresholdDb.reset (sampleRate, 0.02);
+    ratioValue.reset (sampleRate, 0.02);
+    kneeDb.reset (sampleRate, 0.02);
+    thresholdDb.setCurrentAndTargetValue (valueOf (params.threshold));
+    ratioValue.setCurrentAndTargetValue (valueOf (params.ratio));
+    kneeDb.setCurrentAndTargetValue (valueOf (params.knee));
 
     makeupGain.reset (sampleRate, 0.03);
     mixAmount.reset (sampleRate, 0.03);
     activeAmount.reset (sampleRate, 0.02);
-    makeupGain.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (valueOf (makeupParamId)));
-    mixAmount.setCurrentAndTargetValue (valueOf (dryWetParamId) / 100.0f);
-    activeAmount.setCurrentAndTargetValue (valueOf (bypassParamId) > 0.5f ? 0.0f : 1.0f);
+    makeupGain.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (valueOf (params.makeup)));
+    mixAmount.setCurrentAndTargetValue (valueOf (params.dryWet) / 100.0f);
+    activeAmount.setCurrentAndTargetValue (valueOf (params.bypass) > 0.5f ? 0.0f : 1.0f);
+    updateEngineParameters();
 }
 
 void LearnerCompProcessor::updateEngineParameters()
 {
     engine.setParameters (
-        valueOf (thresholdParamId),
-        valueOf (ratioParamId),
-        valueOf (attackParamId),
-        valueOf (releaseParamId),
-        valueOf (kneeParamId),
-        valueOf (makeupParamId));
+        thresholdDb.getCurrentValue(),
+        ratioValue.getCurrentValue(),
+        valueOf (params.attack),
+        valueOf (params.release),
+        kneeDb.getCurrentValue(),
+        0.0f);
 }
 
 void LearnerCompProcessor::setCheckOverride (const juce::String& parameterID, float value)
@@ -206,9 +224,9 @@ void LearnerCompProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce:
     const auto sideBuffer = getBusCount (true) > 1 && getBus (true, 1)->isEnabled()
                               ? getBusBuffer (buffer, true, 1) : juce::AudioBuffer<float>();
 
-    const auto source = (int) valueOf (scSourceParamId);
-    const auto hpf = valueOf (scHpfParamId);
-    const auto listen = valueOf (scListenParamId) > 0.5f;
+    const auto source = (int) valueOf (params.scSource);
+    const auto hpf = valueOf (params.scHpf);
+    const auto listen = valueOf (params.scListen) > 0.5f;
     const auto useHpf = hpf > scHpfOffHz + 0.5f;
     if (useHpf)
         keyFilter.setHighPass (hpf, currentSampleRate);
@@ -221,19 +239,27 @@ void LearnerCompProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce:
     auto* display = waveformDisplay.load();
     auto* analyzer = spectrumAnalyzer.load();
 
-    // Three things glide rather than step (ADR 037): makeup, the mix, and
-    // bypass itself. A makeup knob dragged or a bypass pressed used to jump
-    // the output level between one sample and the next, which is a click -
-    // and a click is exactly the thing a person learning to listen will
-    // notice first and trust least.
-    engine.setParameters (valueOf (thresholdParamId), valueOf (ratioParamId), valueOf (attackParamId),
-                          valueOf (releaseParamId), valueOf (kneeParamId), 0.0f);
-    makeupGain.setTargetValue (juce::Decibels::decibelsToGain (valueOf (makeupParamId)));
-    mixAmount.setTargetValue (juce::jlimit (0.0f, 1.0f, valueOf (dryWetParamId) / 100.0f));
-    activeAmount.setTargetValue (valueOf (bypassParamId) > 0.5f ? 0.0f : 1.0f);
+    // Makeup, mix and bypass glide (ADR 037); threshold, ratio and knee
+    // glide too (20 ms), so a dragged knob or host automation never steps
+    // gain reduction on a block boundary. Coefficients are recomputed every
+    // 32 samples from the glided values, never allocating.
+    const auto attackMs = valueOf (params.attack);
+    const auto releaseMs = valueOf (params.release);
+    thresholdDb.setTargetValue (valueOf (params.threshold));
+    ratioValue.setTargetValue (valueOf (params.ratio));
+    kneeDb.setTargetValue (valueOf (params.knee));
+    makeupGain.setTargetValue (juce::Decibels::decibelsToGain (valueOf (params.makeup)));
+    mixAmount.setTargetValue (juce::jlimit (0.0f, 1.0f, valueOf (params.dryWet) / 100.0f));
+    activeAmount.setTargetValue (valueOf (params.bypass) > 0.5f ? 0.0f : 1.0f);
 
     for (int i = 0; i < numSamples; ++i)
     {
+        const auto thr = thresholdDb.getNextValue();
+        const auto rat = ratioValue.getNextValue();
+        const auto kn = kneeDb.getNextValue();
+        if ((i & 31) == 0)
+            engine.setParameters (thr, rat, attackMs, releaseMs, kn, 0.0f);
+
         float detection = 0.0f;
         float monoInput = 0.0f;
         float keyMono = 0.0f;   // what Listen plays

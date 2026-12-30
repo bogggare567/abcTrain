@@ -821,6 +821,7 @@ target_sources(EarTrainerTests
         Source/LessonRunner.cpp
         Source/BattleShare.cpp
         tests/LearnerRedesignTest.cpp
+        tests/LearnerPluginOutputSimTest.cpp
 )
 
 # JUCE_USE_CURL is deliberately left at its default (0) here: this test

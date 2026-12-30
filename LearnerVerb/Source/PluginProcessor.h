@@ -103,20 +103,23 @@ private:
     std::atomic<std::atomic<float>*> checkOverrideTarget { nullptr };
     std::atomic<float> checkOverrideValue { 0.0f };
 
-    // Audio thread. One atomic pointer compare per parameter read.
-    //
-    // juce::StringRef, not const juce::String& - every call site passes a
-    // constexpr const char*, and binding that to a String reference builds
-    // a heap-allocated temporary per read, eight or nine times per block.
-    // StringRef wraps the literal without owning it, which is what
-    // getRawParameterValue takes anyway.
-    float valueOf (juce::StringRef parameterID) const noexcept
+    // Resolved once at construction: no parameter-map lookup on the audio thread.
+    struct CachedParams
     {
-        auto* raw = apvts.getRawParameterValue (parameterID);
+        std::atomic<float>* type = nullptr;
+        std::atomic<float>* decay = nullptr;
+        std::atomic<float>* preDelay = nullptr;
+        std::atomic<float>* size = nullptr;
+        std::atomic<float>* damping = nullptr;
+        std::atomic<float>* dryWet = nullptr;
+        std::atomic<float>* width = nullptr;
+        std::atomic<float>* bypass = nullptr;
+        std::atomic<float>* routing = nullptr;
+    } params;
 
-        if (raw == nullptr)
-            return 0.0f;
-
+    // Audio thread. One atomic pointer compare and one load per read.
+    float valueOf (std::atomic<float>* raw) const noexcept
+    {
         return raw == checkOverrideTarget.load() ? checkOverrideValue.load() : raw->load();
     }
 

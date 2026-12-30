@@ -12,9 +12,10 @@
 // pushes the music into the bend.
 //
 // Drawn from CompressorEngine::staticReductionDb, the formula the DSP
-// runs, so the bend on screen is the bend in the audio. Makeup lifts the
-// whole line and is drawn as that. This took the place of the live
-// spectrum, which in a compressor showed the source and not the process.
+// runs, with makeup and the same dry/wet linear blend processBlock applies
+// per sample, so the bend on screen is the bend in the audio. This took the
+// place of the live spectrum, which in a compressor showed the source and
+// not the process.
 class TransferCurveView : public juce::Component
 {
 public:
@@ -27,17 +28,39 @@ public:
     void setStrings (Strings s)           { text = std::move (s); repaint(); }
     void setAccentColour (juce::Colour c) { accent = c; repaint(); }
 
-    void setParameters (float thresholdDb, float ratio, float kneeDb, float makeupDb)
+    void setParameters (float thresholdDb, float ratio, float kneeDb, float makeupDb, float mixAmount = 1.0f)
     {
         if (juce::approximatelyEqual (thresholdDb, threshold) && juce::approximatelyEqual (ratio, this->ratio)
-            && juce::approximatelyEqual (kneeDb, knee) && juce::approximatelyEqual (makeupDb, makeup))
+            && juce::approximatelyEqual (kneeDb, knee) && juce::approximatelyEqual (makeupDb, makeup)
+            && juce::approximatelyEqual (mixAmount, mix))
             return;
 
         threshold = thresholdDb;
         this->ratio = ratio;
         knee = kneeDb;
         makeup = makeupDb;
+        mix = mixAmount;
         repaint();
+    }
+
+    // Steady-state level out for level in with makeup and the processor's
+    // linear dry/wet blend: mix * (dry * gain) + (1 - mix) * dry. Static and
+    // pure so a test can check it against processBlock without a GUI loop.
+    static float steadyStateOutputDb (float inDb, float thresholdDb, float ratio, float kneeDb,
+                                      float makeupDb, float mixAmount) noexcept
+    {
+        const auto reductionDb = CompressorEngine::staticReductionDb (inDb, thresholdDb, ratio, kneeDb);
+        const auto m = juce::jlimit (0.0f, 1.0f, mixAmount);
+
+        if (m >= 1.0f)
+            return inDb - reductionDb + makeupDb;
+
+        if (m <= 0.0f)
+            return inDb;
+
+        const auto wetGain = juce::Decibels::decibelsToGain (makeupDb - reductionDb);
+        const auto gainOut = m * wetGain + (1.0f - m);
+        return inDb + juce::Decibels::gainToDecibels (juce::jmax (1.0e-6f, gainOut), -100.0f);
     }
 
     // The input peak, in dB; below the floor the dot is hidden.
@@ -126,11 +149,11 @@ private:
 
     float outputFor (float in) const noexcept
     {
-        return in - CompressorEngine::staticReductionDb (in, threshold, ratio, knee) + makeup;
+        return steadyStateOutputDb (in, threshold, ratio, knee, makeup, mix);
     }
 
     Strings text;
     juce::Colour accent { juce::Colours::orange };
-    float threshold = -12.0f, ratio = 4.0f, knee = 0.0f, makeup = 0.0f;
+    float threshold = -12.0f, ratio = 4.0f, knee = 0.0f, makeup = 0.0f, mix = 1.0f;
     float inputDb = -100.0f;
 };

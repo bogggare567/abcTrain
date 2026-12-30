@@ -11,6 +11,15 @@ LearnerVerbProcessor::LearnerVerbProcessor()
                            .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       apvts (*this, nullptr, "PARAMETERS", createParameterLayout())
 {
+    params.type     = apvts.getRawParameterValue (typeParamId);
+    params.decay    = apvts.getRawParameterValue (decayParamId);
+    params.preDelay = apvts.getRawParameterValue (preDelayParamId);
+    params.size     = apvts.getRawParameterValue (sizeParamId);
+    params.damping  = apvts.getRawParameterValue (dampingParamId);
+    params.dryWet   = apvts.getRawParameterValue (dryWetParamId);
+    params.width    = apvts.getRawParameterValue (widthParamId);
+    params.bypass   = apvts.getRawParameterValue (bypassParamId);
+    params.routing  = apvts.getRawParameterValue (routingParamId);
 }
 
 juce::AudioProcessorValueTreeState::ParameterLayout LearnerVerbProcessor::createParameterLayout()
@@ -93,16 +102,16 @@ void LearnerVerbProcessor::prepareToPlay (double sampleRate, int samplesPerBlock
 
 void LearnerVerbProcessor::updateEngineParameters()
 {
-    const auto typeIndex = (int) valueOf (typeParamId);
+    const auto typeIndex = (int) valueOf (params.type);
     const auto type = static_cast<ReverbEngine::Type> (juce::jlimit (0, 3, typeIndex));
 
     engine.setParameters (
         type,
-        valueOf (decayParamId),
-        valueOf (preDelayParamId),
-        valueOf (sizeParamId) / 100.0f,
-        valueOf (dampingParamId) / 100.0f,
-        valueOf (widthParamId) / 100.0f);
+        valueOf (params.decay),
+        valueOf (params.preDelay),
+        valueOf (params.size) / 100.0f,
+        valueOf (params.damping) / 100.0f,
+        valueOf (params.width) / 100.0f);
 }
 
 void LearnerVerbProcessor::setCheckOverride (const juce::String& parameterID, float value)
@@ -118,12 +127,12 @@ void LearnerVerbProcessor::clearCheckOverride()
 
 std::pair<float, float> LearnerVerbProcessor::targetLevels() const noexcept
 {
-    if (valueOf (bypassParamId) > 0.5f)
+    if (valueOf (params.bypass) > 0.5f)
         return { 0.0f, 1.0f };
 
-    const auto mix = juce::jlimit (0.0f, 1.0f, valueOf (dryWetParamId) / 100.0f);
+    const auto mix = juce::jlimit (0.0f, 1.0f, valueOf (params.dryWet) / 100.0f);
 
-    if ((int) valueOf (routingParamId) == send)
+    if ((int) valueOf (params.routing) == send)
         return simulateSendBus.load() ? std::pair { mix, 1.0f } : std::pair { 1.0f, 0.0f };
 
     return { mix, 1.0f - mix };
