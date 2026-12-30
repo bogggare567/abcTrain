@@ -1,0 +1,211 @@
+name: Plugin VST3 build simulation (branch)
+
+# Exact branch name only, never feat/**: pushes to ci-results-* branches
+# must never re-trigger this workflow.
+on:
+  push:
+    branches:
+      - 'feat/plugins-trust-sim'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-vst3:
+    runs-on: macos-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Cache JUCE (FetchContent)
+        uses: actions/cache@v5
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-juce-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-juce-
+
+      - name: Configure and build Learner VST3 bundles
+        shell: bash
+        run: |
+          mkdir -p vst3-out
+          : > vst3-out/vst3-build.log
+          set +e
+          cmake -B build -DCMAKE_BUILD_TYPE=Release > vst3-out/vst3-build.log 2>&1
+          rc=$?
+          if [ "$rc" -eq 0 ]; then
+            cmake --build build --config Release --target LearnerEQ_VST3 LearnerComp_VST3 LearnerVerb_VST3 --parallel 2 >> vst3-out/vst3-build.log 2>&1
+            rc=$?
+          fi
+          set -e
+          echo "$rc" > vst3-out/vst3-build.exit
+          tail -n 60 vst3-out/vst3-build.log || true
+          exit 0
+
+      - name: Package VST3 bundles and write manifest
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p vst3-out/bundles
+          set +e
+          rc=$(cat vst3-out/vst3-build.exit 2>/dev/null | tr -d '[:space:]')
+          if [ -z "$rc" ]; then rc=1; fi
+
+          : > vst3-out/bundle-paths.txt
+          if [ "$rc" -eq 0 ]; then
+            find build -type d -name "*.vst3" | sort > vst3-out/found-vst3.txt
+            while IFS= read -r bundle; do
+              [ -d "$bundle" ] || continue
+              base=$(basename "$bundle" .vst3)
+              zipname=$(echo "$base" | tr ' ' '-')
+              zipname="${zipname}.vst3.zip"
+              if ditto -c -k --keepParent "$bundle" "vst3-out/bundles/$zipname" >> vst3-out/vst3-build.log 2>&1; then
+                echo "$bundle|$zipname" >> vst3-out/bundle-paths.txt
+              else
+                echo "ditto failed for $bundle" >> vst3-out/vst3-build.log
+              fi
+            done < vst3-out/found-vst3.txt
+          else
+            echo "VST3 build failed with exit $rc; skipping bundle packaging" > vst3-out/vst3-build.log.packnote
+            cat vst3-out/vst3-build.log.packnote >> vst3-out/vst3-build.log
+          fi
+
+          VERSION_STR=$(git describe --tags 2>/dev/null)
+          if [ -z "$VERSION_STR" ]; then VERSION_STR="unknown"; fi
+
+          python3 - "$rc" "$VERSION_STR" << 'PYEOF'
+import hashlib
+import json
+import os
+import sys
+
+build_rc = int(sys.argv[1])
+version_str = sys.argv[2]
+gh_sha = os.environ.get("GITHUB_SHA", "")
+
+versions = {}
+if os.path.isfile("versions.json"):
+    versions = json.load(open("versions.json", encoding="utf-8"))
+
+bundles = []
+for line in open("vst3-out/bundle-paths.txt", encoding="utf-8").read().splitlines():
+    if not line.strip() or "|" not in line:
+        continue
+    bundle_path, zipname = line.split("|", 1)
+    zpath = os.path.join("vst3-out", "bundles", zipname)
+    if not os.path.isfile(zpath):
+        continue
+    data = open(zpath, "rb").read()
+    contents_macos = []
+    import zipfile
+    with zipfile.ZipFile(zpath) as zf:
+        bad = zf.testzip()
+        names = zf.namelist()
+        macos_entries = [n for n in names if ".vst3/Contents/MacOS/" in n and not n.endswith("/")]
+    bundles.append({
+        "bundleName": os.path.basename(bundle_path),
+        "file": zipname,
+        "size": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "zipTestzipOk": bad is None,
+        "contentsMacOS": macos_entries,
+        "entries": len(names),
+    })
+
+ok = build_rc == 0 and len(bundles) == 3 and all(b["zipTestzipOk"] and len(b["contentsMacOS"]) >= 1 for b in bundles)
+manifest = {
+    "ok": ok,
+    "sha": gh_sha,
+    "version": version_str,
+    "partVersions": versions,
+    "buildExit": build_rc,
+    "count": len(bundles),
+    "bundles": bundles,
+}
+with open("vst3-out/manifest-vst3.json", "w", encoding="utf-8") as f:
+    json.dump(manifest, f, indent=2, ensure_ascii=False)
+
+with open("vst3-out/summary.txt", "w", encoding="utf-8") as f:
+    f.write(f"sha={gh_sha}\n")
+    f.write(f"version={version_str}\n")
+    f.write(f"vst3-build.exit={build_rc}\n")
+    f.write(f"bundles_count={len(bundles)}\n")
+    f.write(f"ok={str(ok).lower()}\n")
+    for b in bundles:
+        f.write(f"{b['file']} size={b['size']} sha256={b['sha256']}\n")
+PYEOF
+
+          cat vst3-out/summary.txt || true
+          exit 0
+
+      - name: Publish VST3 sim outputs to ci-results-abctrain-vst3
+        if: always()
+        shell: bash
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: http.https://github.com/.extraheader
+          GIT_CONFIG_VALUE_0: "AUTHORIZATION: bearer ${{ secrets.GITHUB_TOKEN }}"
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -u
+          fail_pub() {
+            echo "PUBLISH_TO_RESULTS_BRANCH_FAILED: $1"
+            exit 1
+          }
+          RESULTS_DIR=/tmp/ci-results-vst3-repo
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf "$RESULTS_DIR"
+
+          if git clone --depth 1 --branch ci-results-abctrain-vst3 "$REPO_URL" "$RESULTS_DIR"; then
+            cd "$RESULTS_DIR" || fail_pub "cd failed"
+            git checkout -B ci-results-abctrain-vst3 || fail_pub "checkout failed"
+          else
+            mkdir -p "$RESULTS_DIR"
+            cd "$RESULTS_DIR" || fail_pub "cd failed"
+            git init || fail_pub "git init failed"
+            git checkout -B ci-results-abctrain-vst3 || fail_pub "init checkout failed"
+            git remote add origin "$REPO_URL" || fail_pub "remote add failed"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
+
+          rm -rf latest
+          mkdir -p latest
+          if [ -d "$GITHUB_WORKSPACE/vst3-out" ]; then
+            cp -R "$GITHUB_WORKSPACE/vst3-out/." latest/ || fail_pub "copy failed"
+          fi
+
+          if [ ! -f latest/summary.txt ]; then
+            {
+              echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              echo "sha=${{ github.sha }}"
+              echo "run_id=${{ github.run_id }}"
+              echo "vst3-build.exit=$(cat latest/vst3-build.exit 2>/dev/null || echo 1)"
+            } > latest/summary.txt
+          fi
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A || fail_pub "git add failed"
+            git commit -m "ci: VST3 simulation bundles (run ${{ github.run_id }})" || fail_pub "git commit failed"
+            git push origin HEAD:ci-results-abctrain-vst3 || fail_pub "git push failed"
+          fi
+          echo "Published VST3 sim outputs to ci-results-abctrain-vst3/latest"
+          exit 0
+
+      - name: Fail if VST3 build failed
+        if: always()
+        shell: bash
+        run: |
+          rc=$(cat vst3-out/vst3-build.exit 2>/dev/null | tr -d '[:space:]' || true)
+          if [ -z "$rc" ]; then rc=1; fi
+          echo "vst3-build.exit=$rc"
+          exit "$rc"
