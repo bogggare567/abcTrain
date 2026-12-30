@@ -73,74 +73,74 @@ jobs:
               fi
             done < vst3-out/found-vst3.txt
           else
-            echo "VST3 build failed with exit $rc; skipping bundle packaging" > vst3-out/vst3-build.log.packnote
-            cat vst3-out/vst3-build.log.packnote >> vst3-out/vst3-build.log
+            echo "VST3 build failed with exit $rc; skipping bundle packaging" >> vst3-out/vst3-build.log
           fi
 
           VERSION_STR=$(git describe --tags 2>/dev/null)
           if [ -z "$VERSION_STR" ]; then VERSION_STR="unknown"; fi
+          export VST3_MANIFEST_VERSION="$VERSION_STR"
+          export VST3_MANIFEST_BUILD_RC="$rc"
 
-          python3 - "$rc" "$VERSION_STR" << 'PYEOF'
-import hashlib
-import json
-import os
-import sys
+          python3 - << 'PYEOF'
+          import hashlib
+          import json
+          import os
+          import zipfile
 
-build_rc = int(sys.argv[1])
-version_str = sys.argv[2]
-gh_sha = os.environ.get("GITHUB_SHA", "")
+          build_rc = int(os.environ["VST3_MANIFEST_BUILD_RC"])
+          version_str = os.environ.get("VST3_MANIFEST_VERSION", "unknown")
+          gh_sha = os.environ.get("GITHUB_SHA", "")
 
-versions = {}
-if os.path.isfile("versions.json"):
-    versions = json.load(open("versions.json", encoding="utf-8"))
+          versions = {}
+          if os.path.isfile("versions.json"):
+              versions = json.load(open("versions.json", encoding="utf-8"))
 
-bundles = []
-for line in open("vst3-out/bundle-paths.txt", encoding="utf-8").read().splitlines():
-    if not line.strip() or "|" not in line:
-        continue
-    bundle_path, zipname = line.split("|", 1)
-    zpath = os.path.join("vst3-out", "bundles", zipname)
-    if not os.path.isfile(zpath):
-        continue
-    data = open(zpath, "rb").read()
-    contents_macos = []
-    import zipfile
-    with zipfile.ZipFile(zpath) as zf:
-        bad = zf.testzip()
-        names = zf.namelist()
-        macos_entries = [n for n in names if ".vst3/Contents/MacOS/" in n and not n.endswith("/")]
-    bundles.append({
-        "bundleName": os.path.basename(bundle_path),
-        "file": zipname,
-        "size": len(data),
-        "sha256": hashlib.sha256(data).hexdigest(),
-        "zipTestzipOk": bad is None,
-        "contentsMacOS": macos_entries,
-        "entries": len(names),
-    })
+          bundles = []
+          for line in open("vst3-out/bundle-paths.txt", encoding="utf-8").read().splitlines():
+              if not line.strip() or "|" not in line:
+                  continue
+              bundle_path, zipname = line.split("|", 1)
+              zpath = os.path.join("vst3-out", "bundles", zipname)
+              if not os.path.isfile(zpath):
+                  continue
+              with open(zpath, "rb") as bf:
+                  data = bf.read()
+              with zipfile.ZipFile(zpath) as zf:
+                  bad = zf.testzip()
+                  names = zf.namelist()
+              macos_entries = [n for n in names if ".vst3/Contents/MacOS/" in n and not n.endswith("/")]
+              bundles.append({
+                  "bundleName": os.path.basename(bundle_path),
+                  "file": zipname,
+                  "size": len(data),
+                  "sha256": hashlib.sha256(data).hexdigest(),
+                  "zipTestzipOk": bad is None,
+                  "contentsMacOS": macos_entries,
+                  "entries": len(names),
+              })
 
-ok = build_rc == 0 and len(bundles) == 3 and all(b["zipTestzipOk"] and len(b["contentsMacOS"]) >= 1 for b in bundles)
-manifest = {
-    "ok": ok,
-    "sha": gh_sha,
-    "version": version_str,
-    "partVersions": versions,
-    "buildExit": build_rc,
-    "count": len(bundles),
-    "bundles": bundles,
-}
-with open("vst3-out/manifest-vst3.json", "w", encoding="utf-8") as f:
-    json.dump(manifest, f, indent=2, ensure_ascii=False)
+          ok = build_rc == 0 and len(bundles) == 3 and all(b["zipTestzipOk"] and len(b["contentsMacOS"]) >= 1 for b in bundles)
+          manifest = {
+              "ok": ok,
+              "sha": gh_sha,
+              "version": version_str,
+              "partVersions": versions,
+              "buildExit": build_rc,
+              "count": len(bundles),
+              "bundles": bundles,
+          }
+          with open("vst3-out/manifest-vst3.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, indent=2, ensure_ascii=False)
 
-with open("vst3-out/summary.txt", "w", encoding="utf-8") as f:
-    f.write(f"sha={gh_sha}\n")
-    f.write(f"version={version_str}\n")
-    f.write(f"vst3-build.exit={build_rc}\n")
-    f.write(f"bundles_count={len(bundles)}\n")
-    f.write(f"ok={str(ok).lower()}\n")
-    for b in bundles:
-        f.write(f"{b['file']} size={b['size']} sha256={b['sha256']}\n")
-PYEOF
+          with open("vst3-out/summary.txt", "w", encoding="utf-8") as f:
+              f.write(f"sha={gh_sha}\n")
+              f.write(f"version={version_str}\n")
+              f.write(f"vst3-build.exit={build_rc}\n")
+              f.write(f"bundles_count={len(bundles)}\n")
+              f.write(f"ok={str(ok).lower()}\n")
+              for b in bundles:
+                  f.write(f"{b['file']} size={b['size']} sha256={b['sha256']}\n")
+          PYEOF
 
           cat vst3-out/summary.txt || true
           exit 0
