@@ -1,7 +1,7 @@
 name: Plugin trust simulation (branch)
 
 # Scoped to the exact simulation branch name, never feat/**: pushing the
-# results branch ci-results-abctrain must never re-trigger this workflow.
+# results branches must never re-trigger this workflow.
 on:
   push:
     branches:
@@ -32,11 +32,27 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-juce-
 
-      - name: Configure
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
-
-      - name: Build simulation, render and layout targets
-        run: cmake --build build --config Release --target EarTrainerTests EditorSnapshots ClickMap --parallel 2
+      # Public GitHub API does not serve job logs without admin rights, so
+      # configure/build logs and exit codes must land in the results branch.
+      # This step exits 0 even on build failure so tests, renders and Publish
+      # still run and report what happened.
+      - name: Configure and build targets
+        shell: bash
+        run: |
+          mkdir -p sim-out
+          : > sim-out/build.log
+          set +e
+          cmake -B build -DCMAKE_BUILD_TYPE=Release >> sim-out/build.log 2>&1
+          rc=$?
+          echo "$rc" > sim-out/build-configure.exit
+          if [ "$rc" -eq 0 ]; then
+            cmake --build build --config Release --target EarTrainerTests EditorSnapshots ClickMap --parallel 2 >> sim-out/build.log 2>&1
+            rc=$?
+          fi
+          set -e
+          echo "$rc" > sim-out/build.exit
+          tail -n 60 sim-out/build.log || true
+          exit 0
 
       - name: Run EarTrainerTests
         shell: bash
@@ -44,13 +60,20 @@ jobs:
           mkdir -p sim-out
           TEST_BIN="./build/EarTrainerTests_artefacts/Release/EarTrainerTests"
           if [ ! -x "$TEST_BIN" ]; then
-            TEST_BIN=$(find build/EarTrainerTests_artefacts -type f -name EarTrainerTests -perm +111 | head -n 1)
+            TEST_BIN=$(find build/EarTrainerTests_artefacts -type f -name EarTrainerTests -perm +111 2>/dev/null | head -n 1)
           fi
-          set +e
-          "$TEST_BIN" > sim-out/tests-eartrainer.log 2>&1
-          echo $? > sim-out/tests-eartrainer.exit
-          set -e
+          if [ -z "$TEST_BIN" ] || [ ! -x "$TEST_BIN" ]; then
+            echo "binary not found: build failed, see build.log" > sim-out/tests-eartrainer.log
+            echo "1" > sim-out/tests-eartrainer.exit
+          else
+            set +e
+            "$TEST_BIN" > sim-out/tests-eartrainer.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > sim-out/tests-eartrainer.exit
+          fi
           tail -n 25 sim-out/tests-eartrainer.log || true
+          exit 0
 
       - name: Run ClickMap (EarTrainer + embedded Studio Learners, 5 sizes)
         shell: bash
@@ -58,13 +81,20 @@ jobs:
           mkdir -p sim-out/clickmap-png
           CLICK_BIN="./build/ClickMap_artefacts/Release/ClickMap"
           if [ ! -x "$CLICK_BIN" ]; then
-            CLICK_BIN=$(find build/ClickMap_artefacts -type f -name ClickMap -perm +111 | head -n 1)
+            CLICK_BIN=$(find build/ClickMap_artefacts -type f -name ClickMap -perm +111 2>/dev/null | head -n 1)
           fi
-          set +e
-          CLICKMAP_PNG=sim-out/clickmap-png "$CLICK_BIN" > sim-out/clickmap.log 2>&1
-          echo $? > sim-out/clickmap.exit
-          set -e
+          if [ -z "$CLICK_BIN" ] || [ ! -x "$CLICK_BIN" ]; then
+            echo "binary not found: build failed, see build.log" > sim-out/clickmap.log
+            echo "1" > sim-out/clickmap.exit
+          else
+            set +e
+            CLICKMAP_PNG=sim-out/clickmap-png "$CLICK_BIN" > sim-out/clickmap.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > sim-out/clickmap.exit
+          fi
           tail -n 20 sim-out/clickmap.log || true
+          exit 0
 
       # SNAP_ONLY=Learner matches only the 12 Learner plugin scenes (and their
       # companion windows). SNAP_DARK is read with std::getenv != nullptr in
@@ -80,9 +110,16 @@ jobs:
           mkdir -p sim-out
           SNAP_BIN="./build/EditorSnapshots_artefacts/Release/EditorSnapshots"
           if [ ! -x "$SNAP_BIN" ]; then
-            SNAP_BIN=$(find build/EditorSnapshots_artefacts -type f -name EditorSnapshots -perm +111 | head -n 1)
+            SNAP_BIN=$(find build/EditorSnapshots_artefacts -type f -name EditorSnapshots -perm +111 2>/dev/null | head -n 1)
           fi
           echo "SNAP_BIN=$SNAP_BIN" > sim-out/editor-snapshots-binary.txt
+
+          write_missing_snap() {
+            local tag="$1"
+            echo "binary not found: build failed, see build.log" > "sim-out/${tag}.log"
+            echo "1" > "sim-out/${tag}.exit"
+            echo "0" > "sim-out/audit-cuts-${tag}.exit"
+          }
 
           run_snap() {
             local tag="$1"
@@ -116,6 +153,14 @@ jobs:
           }
 
           set -e
+          if [ -z "$SNAP_BIN" ] || [ ! -x "$SNAP_BIN" ]; then
+            for tag in snap-ru-dark snap-ru-light snap-en-dark snap-en-light snap-de-dark snap-de-light \
+                       snap-ru-size820x600 snap-ru-size940x620 snap-de-size820x600 snap-en-dark-noaudit; do
+              write_missing_snap "$tag"
+            done
+            exit 0
+          fi
+
           run_snap snap-ru-dark             sim-out/snap-ru-dark           ru dark  ""         1
           run_snap snap-ru-light            sim-out/snap-ru-light          ru light ""         1
           run_snap snap-en-dark             sim-out/snap-en-dark           en dark  ""         1
@@ -126,6 +171,7 @@ jobs:
           run_snap snap-ru-size940x620      sim-out/snap-ru-size940x620    ru dark  "940x620"  1
           run_snap snap-de-size820x600      sim-out/snap-de-size820x600    de dark  "820x600"  1
           run_snap snap-en-dark-noaudit     sim-out/snap-en-dark-noaudit   en dark  ""         0
+          exit 0
 
       - name: Publish sim outputs to ci-results-abctrain
         if: always()
@@ -137,19 +183,23 @@ jobs:
           GIT_TERMINAL_PROMPT: '0'
         run: |
           set -u
+          fail_pub() {
+            echo "PUBLISH_TO_RESULTS_BRANCH_FAILED: $1"
+            exit 1
+          }
           RESULTS_DIR=/tmp/ci-results-repo
           REPO_URL="https://github.com/${GITHUB_REPOSITORY}.git"
           rm -rf "$RESULTS_DIR"
 
           if git clone --depth 1 --branch ci-results-abctrain "$REPO_URL" "$RESULTS_DIR"; then
-            cd "$RESULTS_DIR"
-            git checkout -B ci-results-abctrain
+            cd "$RESULTS_DIR" || fail_pub "cd failed"
+            git checkout -B ci-results-abctrain || fail_pub "checkout failed"
           else
             mkdir -p "$RESULTS_DIR"
-            cd "$RESULTS_DIR"
-            git init
-            git checkout -B ci-results-abctrain
-            git remote add origin "$REPO_URL"
+            cd "$RESULTS_DIR" || fail_pub "cd failed"
+            git init || fail_pub "git init failed"
+            git checkout -B ci-results-abctrain || fail_pub "init checkout failed"
+            git remote add origin "$REPO_URL" || fail_pub "remote add failed"
           fi
 
           git config user.name "github-actions[bot]"
@@ -158,7 +208,9 @@ jobs:
 
           rm -rf latest
           mkdir -p latest
-          cp -R "$GITHUB_WORKSPACE/sim-out/." latest/
+          if [ -d "$GITHUB_WORKSPACE/sim-out" ]; then
+            cp -R "$GITHUB_WORKSPACE/sim-out/." latest/ || fail_pub "copy failed"
+          fi
 
           {
             echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -169,21 +221,28 @@ jobs:
               [ -e "$f" ] || continue
               echo "$(basename "$f")=$(cat "$f" | tr -d '[:space:]')"
             done
-          } > latest/summary.txt
+          } > latest/summary.txt || fail_pub "summary write failed"
 
           if [ -n "$(git status --porcelain)" ]; then
-            git add -A
-            git commit -m "ci: plugin trust simulation results (run ${{ github.run_id }})"
-            git push origin HEAD:ci-results-abctrain
+            git add -A || fail_pub "git add failed"
+            git commit -m "ci: plugin trust simulation results (run ${{ github.run_id }})" || fail_pub "git commit failed"
+            git push origin HEAD:ci-results-abctrain || fail_pub "git push failed (check Workflow permissions = Read and write)"
           fi
+          echo "Published macOS sim outputs to ci-results-abctrain/latest"
+          exit 0
 
       - name: Summarize exits
         if: always()
         shell: bash
         run: |
           failed=0
-          for f in sim-out/*.exit; do
-            [ -e "$f" ] || continue
+          shopt -s nullglob
+          exits=(sim-out/*.exit)
+          if [ "${#exits[@]}" -eq 0 ]; then
+            echo "No sim-out/*.exit files found"
+            exit 1
+          fi
+          for f in "${exits[@]}"; do
             code=$(cat "$f" | tr -d '[:space:]')
             echo "$f -> $code"
             if [ "$code" != "0" ]; then
@@ -196,7 +255,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: read
+      contents: write
 
     steps:
       - name: Checkout
@@ -225,11 +284,23 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-juce-
 
-      - name: Configure
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
-
-      - name: Build EarTrainerTests (Linux)
-        run: cmake --build build --config Release --target EarTrainerTests --parallel 2
+      - name: Configure and build EarTrainerTests (Linux)
+        shell: bash
+        run: |
+          mkdir -p sim-out
+          : > sim-out/build-linux.log
+          set +e
+          cmake -B build -DCMAKE_BUILD_TYPE=Release >> sim-out/build-linux.log 2>&1
+          rc=$?
+          echo "$rc" > sim-out/build-linux-configure.exit
+          if [ "$rc" -eq 0 ]; then
+            cmake --build build --config Release --target EarTrainerTests --parallel 2 >> sim-out/build-linux.log 2>&1
+            rc=$?
+          fi
+          set -e
+          echo "$rc" > sim-out/build-linux.exit
+          tail -n 60 sim-out/build-linux.log || true
+          exit 0
 
       - name: Run EarTrainerTests (Linux)
         shell: bash
@@ -237,29 +308,100 @@ jobs:
           mkdir -p sim-out
           TEST_BIN="./build/EarTrainerTests_artefacts/Release/EarTrainerTests"
           if [ ! -x "$TEST_BIN" ]; then
-            TEST_BIN=$(find build/EarTrainerTests_artefacts -type f -name EarTrainerTests -perm +111 | head -n 1)
+            TEST_BIN=$(find build/EarTrainerTests_artefacts -type f -name EarTrainerTests -perm +111 2>/dev/null | head -n 1)
           fi
-          set +e
-          "$TEST_BIN" > sim-out/tests-eartrainer-linux.log 2>&1
-          echo $? > sim-out/tests-eartrainer-linux.exit
-          set -e
+          if [ -z "$TEST_BIN" ] || [ ! -x "$TEST_BIN" ]; then
+            echo "binary not found: build failed, see build-linux.log" > sim-out/tests-eartrainer-linux.log
+            echo "1" > sim-out/tests-eartrainer-linux.exit
+          else
+            set +e
+            "$TEST_BIN" > sim-out/tests-eartrainer-linux.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > sim-out/tests-eartrainer-linux.exit
+          fi
           tail -n 30 sim-out/tests-eartrainer-linux.log || true
+          exit 0
 
       - name: Upload Linux test log
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: linux-sim-test-log
           path: sim-out/
           if-no-files-found: warn
 
+      - name: Publish Linux sim outputs to ci-results-abctrain-linux
+        if: always()
+        shell: bash
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: http.https://github.com/.extraheader
+          GIT_CONFIG_VALUE_0: "AUTHORIZATION: bearer ${{ secrets.GITHUB_TOKEN }}"
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -u
+          fail_pub() {
+            echo "PUBLISH_TO_RESULTS_BRANCH_FAILED: $1"
+            exit 1
+          }
+          RESULTS_DIR=/tmp/ci-results-linux-repo
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf "$RESULTS_DIR"
+
+          if git clone --depth 1 --branch ci-results-abctrain-linux "$REPO_URL" "$RESULTS_DIR"; then
+            cd "$RESULTS_DIR" || fail_pub "cd failed"
+            git checkout -B ci-results-abctrain-linux || fail_pub "checkout failed"
+          else
+            mkdir -p "$RESULTS_DIR"
+            cd "$RESULTS_DIR" || fail_pub "cd failed"
+            git init || fail_pub "git init failed"
+            git checkout -B ci-results-abctrain-linux || fail_pub "init checkout failed"
+            git remote add origin "$REPO_URL" || fail_pub "remote add failed"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
+
+          rm -rf latest
+          mkdir -p latest
+          if [ -d "$GITHUB_WORKSPACE/sim-out" ]; then
+            cp -R "$GITHUB_WORKSPACE/sim-out/." latest/ || fail_pub "copy failed"
+          fi
+
+          {
+            echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "sha=${{ github.sha }}"
+            echo "ref=${{ github.ref_name }}"
+            echo "run_id=${{ github.run_id }}"
+            for f in latest/*.exit; do
+              [ -e "$f" ] || continue
+              echo "$(basename "$f")=$(cat "$f" | tr -d '[:space:]')"
+            done
+          } > latest/summary-linux.txt || fail_pub "summary write failed"
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A || fail_pub "git add failed"
+            git commit -m "ci: linux plugin trust simulation results (run ${{ github.run_id }})" || fail_pub "git commit failed"
+            git push origin HEAD:ci-results-abctrain-linux || fail_pub "git push failed (check Workflow permissions = Read and write)"
+          fi
+          echo "Published Linux sim outputs to ci-results-abctrain-linux/latest"
+          exit 0
+
       - name: Summarize Linux exits
         if: always()
         shell: bash
         run: |
           failed=0
-          for f in sim-out/*.exit; do
-            [ -e "$f" ] || continue
+          shopt -s nullglob
+          exits=(sim-out/*.exit)
+          if [ "${#exits[@]}" -eq 0 ]; then
+            echo "No sim-out/*.exit files found"
+            exit 1
+          fi
+          for f in "${exits[@]}"; do
             code=$(cat "$f" | tr -d '[:space:]')
             echo "$f -> $code"
             if [ "$code" != "0" ]; then
