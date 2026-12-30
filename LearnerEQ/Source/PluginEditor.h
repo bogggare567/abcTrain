@@ -72,7 +72,6 @@ private:
     LearnerEQProcessor& eqProcessor;
 
     SpectrumAnalyserComponent spectrum;
-    WaveformDisplay waveform;   // fed by the processor; not on screen in this layout
     LessonPanel lessonPanel;
 
     ChipRow instrumentChips;

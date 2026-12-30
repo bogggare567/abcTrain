@@ -82,7 +82,7 @@ public:
 
             g.setColour (theme.divider.withAlpha (0.6f));
             g.fillRect (x, bounds.getY() + 1.0f, 1.0f, bounds.getHeight() - 2.0f);
-            g.setColour (theme.textDim.withAlpha (0.8f));
+            g.setColour (theme.textDim);
             AbcTrainLookAndFeel::fitText (g, number (tick, 1) + " " + text.seconds, juce::Rectangle<float> (x + 3.0f, bounds.getBottom() - 18.0f, 48.0f, 14.0f),
                         juce::Justification::centredLeft, false);
         }

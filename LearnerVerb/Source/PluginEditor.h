@@ -29,7 +29,8 @@ public:
 private:
     int analysisContentHeight() const override { return 260; }
     int controlsContentHeight() const override { return knobRowHeight() + KnobRow::noteHeight + controlsFooterHeight() + 3 * rowGap(); }
-    int controlsFooterHeight() const override { return 30; }
+    // 4 px clear of the panel's bottom hairline, then the 30 px footer row.
+    int controlsFooterHeight() const override { return 30 + AbcTrainTheme::Spacing::tight; }
     void layoutToolbar (juce::Rectangle<int>) override;
     void layoutAnalysis (juce::Rectangle<int>) override;
     void layoutControls (juce::Rectangle<int>) override;
@@ -45,7 +46,6 @@ private:
 
     RoomView room;
     EchogramView echogram;
-    WaveformDisplay waveform;   // fed by the processor; not on screen in this layout
 
     ChipRow typeChips;
     int shownType = -1;

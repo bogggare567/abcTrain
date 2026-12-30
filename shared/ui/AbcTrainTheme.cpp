@@ -28,11 +28,12 @@ namespace AbcTrainTheme
             p.text       = juce::Colour (0xffe0e0e0);
             p.textDim    = juce::Colour (0xffb0b0bf);   // was a0a0b0: too faint for small text
             p.textBright = juce::Colour (0xfff2f2f7);
+            p.bandInk    = juce::Colour (0xff141418);
 
             p.accent     = juce::Colour (0xff5b9bd5);
             p.accentWarm = juce::Colour (0xffd98c5f);
             p.positive   = juce::Colour (0xff6fbf8b);
-            p.negative   = juce::Colour (0xffd9615f);
+            p.negative   = juce::Colour (0xffee6b68);   // was d9615f: 4.2:1 on panelBackground
 
             p.shadow          = juce::Colours::black;
             p.shadowStrength  = 1.0f;
@@ -72,16 +73,18 @@ namespace AbcTrainTheme
             // the dark mode's off-white text has, instead of maximum
             // contrast that reads as harsh on a warm ground.
             p.text       = juce::Colour (0xff33322f);
-            p.textDim    = juce::Colour (0xff5f5c56);   // was 6d6a64
+            p.textDim    = juce::Colour (0xff595650);   // was 5f5c56: >=4.5 on every surface, not just panels
             p.textBright = juce::Colour (0xff1b1a18);
+            p.bandInk    = juce::Colour (0xff141418);
 
             // Deeper and slightly desaturated versions of the dark accents.
             // The dark palette's #5b9bd5 on this background has far too
-            // little contrast to carry a 1px spectrum curve.
-            p.accent     = juce::Colour (0xff2f6fa8);
-            p.accentWarm = juce::Colour (0xffb26134);
-            p.positive   = juce::Colour (0xff3d8a5f);
-            p.negative   = juce::Colour (0xffb03c3a);
+            // little contrast to carry a 1px spectrum curve; each token also
+            // holds WCAG >=4.65:1 as text on all four plain surfaces.
+            p.accent     = juce::Colour (0xff296193);   // was 2f6fa8
+            p.accentWarm = juce::Colour (0xff8d4d29);   // was b26134
+            p.positive   = juce::Colour (0xff2f6949);   // was 3d8a5f
+            p.negative   = juce::Colour (0xffa53836);   // was b03c3a
 
             // Cool grey, not black, and weaker: on paper a shadow is
             // ambient occlusion. Black at dark-mode strength would look
@@ -141,7 +144,10 @@ namespace AbcTrainTheme
         }();
 
         if (activeMode == Mode::light)
-            return base.darker (0.35f).withMultipliedSaturation (0.9f);
+            // Deep enough that the family colour works as small text on the
+            // paper surfaces and under a pale label on a solid fill (>=4.65:1),
+            // not just as a curve stroke.
+            return base.darker (0.8f).withMultipliedSaturation (0.9f);
 
         return base;
     }

@@ -45,6 +45,7 @@ namespace AbcTrainTheme
         juce::Colour text;               // primary body text
         juce::Colour textDim;            // secondary/caption text
         juce::Colour textBright;         // headings, active values
+        juce::Colour bandInk;            // ink on fixed-hue bright fills (band dots): dark in both modes
 
         // Accents. `accent` is the calm structural colour (spectrum curve,
         // value arcs); `accentWarm` is the "you are touching this" colour.

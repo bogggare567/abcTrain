@@ -82,7 +82,7 @@ void SpectrumAnalyserComponent::paintOverlayCurves (juce::Graphics& g, juce::Rec
     if (overlayCaption.isNotEmpty())
     {
         const auto& theme = AbcTrainTheme::current();
-        g.setColour (theme.textDim.withAlpha (overlayProminent ? 0.9f : 0.75f));
+        g.setColour (theme.textDim);
         g.setFont (AbcTrainLookAndFeel::captionFont());
         AbcTrainLookAndFeel::fitText (g, overlayCaption,
                                       area.reduced (8.0f, 4.0f).removeFromTop (14.0f),
@@ -255,7 +255,7 @@ void SpectrumAnalyserComponent::paintZones (juce::Graphics& g, juce::Rectangle<f
 
         if (labelBox.getWidth() > 26.0f)
         {
-            g.setColour (underPointer ? theme.accent : theme.textDim.withAlpha (0.55f));
+            g.setColour (underPointer ? theme.textBright : theme.textDim);
             g.setFont (AbcTrainLookAndFeel::microFont());
             const auto name = (int) i < zoneNames.size() && zoneNames[(int) i].isNotEmpty() ? zoneNames[(int) i]
                                                                                           : juce::String (zone.name);
@@ -287,7 +287,9 @@ void SpectrumAnalyserComponent::paintCustomZones (juce::Graphics& g, juce::Recta
         g.setColour (zone.colour.withAlpha (underPointer ? 0.20f : 0.12f));
         g.fillRect (strip);
 
-        g.setColour (zone.colour);
+        // Text in the palette's body colour: coloured labels on a tinted
+        // strip fell to 1.5-3.5:1 in the light theme. The strip keeps the colour.
+        g.setColour (theme.text);
         g.setFont (AbcTrainLookAndFeel::microFont());
         AbcTrainLookAndFeel::fitText (g, AbcTrainLookAndFeel::toCaps (zone.name),
                     juce::Rectangle<float> (left, labelStrip.getY(), right - left, labelStrip.getHeight()),
@@ -334,7 +336,9 @@ void SpectrumAnalyserComponent::paintNodes (juce::Graphics& g, juce::Rectangle<f
         g.drawEllipse (x - radius, y - radius, radius * 2.0f, radius * 2.0f, isSelected ? 2.0f : 1.5f);
 
         // The band's number, so the dot and its chip below name each other.
-        g.setColour (theme.displayBackground);
+        // Band dot colours are fixed hexes in both themes, so their ink is too
+        // (displayBackground was pale paper in light mode: 1.6:1 on the dot).
+        g.setColour (theme.bandInk);
         g.setFont (AbcTrainLookAndFeel::microFont().withHeight (radius * 1.3f));
         AbcTrainLookAndFeel::fitText (g, juce::String (band.index + 1), juce::Rectangle<float> (x - radius, y - radius, radius * 2.0f, radius * 2.0f),
                     juce::Justification::centred, false);

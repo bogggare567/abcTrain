@@ -81,7 +81,9 @@ public:
 
             if (selected)
             {
-                g.setColour (accent.withAlpha (isEnabled() ? 0.85f : 0.35f));
+                // Solid accent when enabled, so labelColourOn's contrast is
+                // computed on the fill actually drawn underneath the label.
+                g.setColour (accent.withAlpha (isEnabled() ? 1.0f : 0.18f));
                 g.fillRect (r);
             }
             else if (hover)
@@ -90,7 +92,7 @@ public:
                 g.fillRect (r);
             }
 
-            const auto textColour = selected ? AbcTrainLookAndFeel::labelColourOn (accent)
+            const auto textColour = selected ? (isEnabled() ? AbcTrainLookAndFeel::labelColourOn (accent) : theme.text)
                                              : (isEnabled() ? theme.text : theme.textDim);
 
             // A label wider than its cell gives up its tracking, then its

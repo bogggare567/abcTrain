@@ -128,8 +128,6 @@ LearnerVerbEditor::LearnerVerbEditor (LearnerVerbProcessor& p)
     addAndMakeVisible (routing);
     addAndMakeVisible (routingCaption);
 
-    verbProcessor.setWaveformDisplay (&waveform);
-
     auto modules = ReverbModules::all();
     for (auto& w : ReverbModules::walkthroughs())
         modules.push_back (std::move (w));
@@ -186,12 +184,19 @@ void LearnerVerbEditor::layoutAnalysis (juce::Rectangle<int> area)
 
 void LearnerVerbEditor::layoutControls (juce::Rectangle<int> area)
 {
-    auto footer = area.removeFromBottom (controlsFooterHeight()).translated (-AbcTrainTheme::Spacing::medium, AbcTrainTheme::Spacing::medium);
-    // INSERT | SEND at the right end of the "Start from" row.
-    routing.setBounds (footer.removeFromRight (routing.getPreferredWidth()).translated (2 * AbcTrainTheme::Spacing::medium, 0));
-    routingCaption.setBounds (footer.removeFromRight (routingCaptionWidth() + AbcTrainTheme::Spacing::medium)
-                                    .translated (2 * AbcTrainTheme::Spacing::medium, 0));
+    using namespace AbcTrainTheme;
+
+    // Aligned with the knobs' left/right inset, clear of the panel border.
+    auto footer = area.removeFromBottom (controlsFooterHeight());
+    footer.removeFromTop (Spacing::tight);
+
+    // INSERT | SEND at the right end of the "Start from" row, its caption
+    // immediately beside it and clear of the presets row on the left.
+    routing.setBounds (footer.removeFromRight (routing.getPreferredWidth()));
+    footer.removeFromRight (Spacing::medium);
+    routingCaption.setBounds (footer.removeFromRight (routingCaptionWidth()));
     presets.setBounds (footer);
+
     area.removeFromBottom (2 * rowGap());
     knobs.setBounds (area.withTrimmedTop (rowGap()));
 }
@@ -263,7 +268,6 @@ void LearnerVerbEditor::themeChanged()
     typeChips.setAccent (accent);
     presets.setAccent (accent);
     routing.setAccent (accent);
-    waveform.setAccentColour (accent);
     knobs.refreshColours();
 }
 

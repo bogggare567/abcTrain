@@ -90,7 +90,9 @@ public:
     }
 
     static constexpr int labelHeight = 20;
-    static constexpr int noteHeight = 16;
+    // Two 12 px lines: one-line notes like "return level; the dry track is
+    // untouched" wrapped and were cut on nine of the twelve languages.
+    static constexpr int noteHeight = 26;
 
     // One short line under a knob's value saying what the number means in
     // the world - "room = 14 x 10 x 6 m" under Size. Setting any note gives
@@ -127,7 +129,7 @@ public:
                 g.setColour (theme.textDim);
                 g.setFont (AbcTrainLookAndFeel::captionFont().withHeight (12.0f));
                 AbcTrainLookAndFeel::fitLines (g, k->note, k->column.withTop (k->column.getBottom() - noteHeight),
-                                  juce::Justification::centred, 1, 0.85f);
+                                  juce::Justification::centred, 2, 0.85f);
             }
         }
     }

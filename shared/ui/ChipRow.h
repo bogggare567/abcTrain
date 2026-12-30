@@ -182,13 +182,15 @@ private:
         {
             const auto& theme = AbcTrainTheme::current();
             const auto on = owner.chosen == index;
-            const auto hover = isMouseOver (true);
+            const auto enabled = isEnabled();
+            const auto hover = enabled && isMouseOver (true);
             auto box = getLocalBounds().toFloat().reduced (0.5f);
 
             g.setColour (on ? owner.accent.withAlpha (0.2f)
                             : theme.widgetBackground.withAlpha (hover ? 0.9f : 0.55f));
             g.fillRect (box);
-            g.setColour (on ? owner.accent : theme.outline.withAlpha (hover ? 1.0f : 0.8f));
+            g.setColour (on ? owner.accent.withAlpha (enabled ? 1.0f : 0.4f)
+                            : theme.outline.withAlpha (hover ? 1.0f : 0.8f));
             g.drawRect (box, 1.0f);
 
             auto label = getLocalBounds();
@@ -207,28 +209,29 @@ private:
 
             if (owner.iconPainter != nullptr)
             {
-                owner.iconPainter (g, index, label.toFloat(), on ? theme.textBright : theme.text);
+                owner.iconPainter (g, index, label.toFloat(),
+                                   enabled ? (on ? theme.textBright : theme.text) : theme.textDim);
                 return;
             }
 
             AbcTrainLookAndFeel::drawTrackedText (g, AbcTrainLookAndFeel::toCaps (text), label.toFloat(),
                                                   AbcTrainLookAndFeel::microFont(),
-                                                  on ? theme.textBright : theme.text, 1.2f,
-                                                  juce::Justification::centred);
+                                                  enabled ? (on ? theme.textBright : theme.text) : theme.textDim,
+                                                  1.2f, juce::Justification::centred);
         }
 
         void mouseEnter (const juce::MouseEvent&) override
         {
             repaint();
 
-            if (owner.onHovered != nullptr)
+            if (owner.onHovered != nullptr && isEnabled())
                 owner.onHovered (index);
         }
         void mouseExit (const juce::MouseEvent&) override { repaint(); }
 
         void mouseUp (const juce::MouseEvent& e) override
         {
-            if (! getLocalBounds().contains (e.getPosition()))
+            if (! isEnabled() || ! getLocalBounds().contains (e.getPosition()))
                 return;
 
             owner.setChosen (index);

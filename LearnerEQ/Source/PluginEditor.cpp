@@ -325,7 +325,6 @@ LearnerEQEditor::LearnerEQEditor (LearnerEQProcessor& p)
     pushBandsToDisplay();
 
     eqProcessor.setSpectrumAnalyser (&spectrum);
-    eqProcessor.setWaveformDisplay (&waveform);
 
     // Every module and lesson is about band 1; the knobs under the panel
     // must be band 1's when it opens.
@@ -592,7 +591,6 @@ void LearnerEQEditor::themeChanged()
     }
 
     spectrum.setAccentColour (accent);
-    waveform.setAccentColour (accent);
     typeChips.setAccent (accent);
     instrumentChips.setAccent (accent);
     lessonPanel.setAccentColour (accent);

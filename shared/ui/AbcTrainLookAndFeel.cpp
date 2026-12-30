@@ -377,6 +377,24 @@ juce::Font AbcTrainLookAndFeel::getAlertWindowMessageFont()
 namespace
 {
     constexpr const char* primaryButtonProperty = "abcTrainPrimary";
+
+    double wcagLuminance (juce::Colour c)
+    {
+        const auto channel = [] (int v)
+        {
+            const auto x = (double) v / 255.0;
+            return x <= 0.04045 ? x / 12.92 : std::pow ((x + 0.055) / 1.055, 2.4);
+        };
+
+        return 0.2126 * channel (c.getRed()) + 0.7152 * channel (c.getGreen()) + 0.0722 * channel (c.getBlue());
+    }
+
+    double wcagContrast (juce::Colour a, juce::Colour b)
+    {
+        const auto la = wcagLuminance (a);
+        const auto lb = wcagLuminance (b);
+        return la >= lb ? (la + 0.05) / (lb + 0.05) : (lb + 0.05) / (la + 0.05);
+    }
 }
 
 // Whether a button's background colour is a *fill* or a wash.
@@ -411,13 +429,13 @@ juce::Colour AbcTrainLookAndFeel::labelColourOn (juce::Colour background)
         return t.text;
 
     const auto flat = t.panelBackground.overlaidWith (background);
-    const auto onDark  = t.textBright;
-    const auto onLight = t.windowBackground;
+    // Two fixed inks far apart in WCAG luminance, picked by the larger
+    // actual contrast ratio. Perceived-brightness distance picked a pale
+    // label on mid-red fills and a label that failed 4.5:1 on light accents.
+    const auto darkInk  = t.bandInk;
+    const auto lightInk = AbcTrainTheme::dark().textBright;
 
-    const auto b = flat.getPerceivedBrightness();
-
-    return std::abs (b - onLight.getPerceivedBrightness())
-             > std::abs (b - onDark.getPerceivedBrightness()) ? onLight : onDark;
+    return wcagContrast (darkInk, flat) >= wcagContrast (lightInk, flat) ? darkInk : lightInk;
 }
 
 void AbcTrainLookAndFeel::makePrimary (juce::Button& button, bool shouldBePrimary)
@@ -440,6 +458,16 @@ void AbcTrainLookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button&
 
     if (isPrimary (button))
     {
+        if (! button.isEnabled())
+        {
+            // A disabled primary goes back to a quiet hairline frame, so its
+            // label can sit in textDim at full contrast rather than on a fill.
+            const auto box = button.getLocalBounds().toFloat().reduced (0.5f);
+            g.setColour (t.outline);
+            g.drawRect (box, 1.0f);
+            return;
+        }
+
         // Flat, square and unshaded. Everything else on screen is a drawn
         // outline, so a filled rectangle is already the loudest thing
         // available - adding a gradient, a bevel and a shadow on top would
@@ -498,15 +526,15 @@ void AbcTrainLookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button&
     }
     else
     {
-        // Hover tints from the accent rather than lightening the surface:
-        // a frame that fills grey on hover looks like it is loading.
+        // Hover tints from this editor's family accent rather than the
+        // global blue, so Comp and Verb don't glow blue under the cursor.
         if (hover > 0.01f || press > 0.01f)
         {
-            g.setColour (t.accent.withAlpha (0.08f * hover + 0.06f * press));
+            g.setColour (primaryFill.withAlpha (0.08f * hover + 0.06f * press));
             g.fillRect (bounds);
         }
 
-        g.setColour (t.outline.interpolatedWith (t.accent, 0.45f * hover));
+        g.setColour (t.outline.interpolatedWith (primaryFill, 0.45f * hover));
         g.drawRect (bounds, 1.0f);
     }
 }
@@ -558,8 +586,7 @@ void AbcTrainLookAndFeel::drawToggleButton (juce::Graphics& g, juce::ToggleButto
     g.fillEllipse (knobBounds);
 
     const auto textArea = bounds.withTrimmedLeft (switchWidth + (float) Spacing::small);
-    g.setColour (button.findColour (juce::ToggleButton::textColourId)
-                       .withMultipliedAlpha (button.isEnabled() ? 1.0f : 0.5f));
+    g.setColour (button.isEnabled() ? button.findColour (juce::ToggleButton::textColourId) : t.textDim);
     // bodyFont, not a bare FontOptions (height): that was JUCE's default
     // sans - "Режим Pro" in Arial beside Barlow everywhere else - and it
     // ignored the text size setting.
@@ -804,8 +831,8 @@ void AbcTrainLookAndFeel::drawButtonText (juce::Graphics& g, juce::TextButton& b
         // Contrast cannot be fooled that way.
         const auto background = button.findColour (on ? juce::TextButton::buttonOnColourId
                                                       : juce::TextButton::buttonColourId);
-        const auto colour = labelColourOn (background)
-                                .withMultipliedAlpha (button.isEnabled() ? 1.0f : 0.5f);
+        const auto colour = button.isEnabled() ? labelColourOn (background)
+                                               : current().textDim;
 
         juce::ignoreUnused (shouldDrawButtonAsHighlighted, shouldDrawButtonAsDown);
 
@@ -820,7 +847,7 @@ void AbcTrainLookAndFeel::drawButtonText (juce::Graphics& g, juce::TextButton& b
     // untracked capitals in a solid block read as a warning sign.
     drawButtonLabel (g, toCaps (button.getButtonText()),
                      button.getLocalBounds().toFloat().reduced (4.0f, 0.0f),
-                     headingFont(), labelColourOn (primaryFill), 1.9f);
+                     headingFont(), button.isEnabled() ? labelColourOn (primaryFill) : current().textDim, 1.9f);
 }
 
 void AbcTrainLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height, bool isButtonDown,
