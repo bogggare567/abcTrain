@@ -1,0 +1,269 @@
+name: Plugin trust simulation (branch)
+
+# Scoped to the exact simulation branch name, never feat/**: pushing the
+# results branch ci-results-abctrain must never re-trigger this workflow.
+on:
+  push:
+    branches:
+      - 'feat/plugins-trust-sim'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-render:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Cache JUCE (FetchContent)
+        uses: actions/cache@v5
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-juce-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-juce-
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build simulation, render and layout targets
+        run: cmake --build build --config Release --target EarTrainerTests EditorSnapshots ClickMap --parallel 2
+
+      - name: Run EarTrainerTests
+        shell: bash
+        run: |
+          mkdir -p sim-out
+          TEST_BIN="./build/EarTrainerTests_artefacts/Release/EarTrainerTests"
+          if [ ! -x "$TEST_BIN" ]; then
+            TEST_BIN=$(find build/EarTrainerTests_artefacts -type f -name EarTrainerTests -perm +111 | head -n 1)
+          fi
+          set +e
+          "$TEST_BIN" > sim-out/tests-eartrainer.log 2>&1
+          echo $? > sim-out/tests-eartrainer.exit
+          set -e
+          tail -n 25 sim-out/tests-eartrainer.log || true
+
+      - name: Run ClickMap (EarTrainer + embedded Studio Learners, 5 sizes)
+        shell: bash
+        run: |
+          mkdir -p sim-out/clickmap-png
+          CLICK_BIN="./build/ClickMap_artefacts/Release/ClickMap"
+          if [ ! -x "$CLICK_BIN" ]; then
+            CLICK_BIN=$(find build/ClickMap_artefacts -type f -name ClickMap -perm +111 | head -n 1)
+          fi
+          set +e
+          CLICKMAP_PNG=sim-out/clickmap-png "$CLICK_BIN" > sim-out/clickmap.log 2>&1
+          echo $? > sim-out/clickmap.exit
+          set -e
+          tail -n 20 sim-out/clickmap.log || true
+
+      # SNAP_ONLY=Learner matches only the 12 Learner plugin scenes (and their
+      # companion windows). SNAP_DARK is read with std::getenv != nullptr in
+      # EditorSnapshots.cpp, so any value enables dark-only: light runs unset
+      # it in a subshell (rendering dark+light pairs into that folder).
+      # TEXT_AUDIT=1 records OVERFLOW CUT/SQUEEZED lines to stdout and does not
+      # change its exit code (only PNG write failures do). Each run's own exit
+      # goes to <tag>.exit; audit CUT count additionally writes
+      # audit-cuts-<tag>.exit so the final summary step fails on cut text too.
+      - name: Render plugin editors and run TEXT_AUDIT
+        shell: bash
+        run: |
+          mkdir -p sim-out
+          SNAP_BIN="./build/EditorSnapshots_artefacts/Release/EditorSnapshots"
+          if [ ! -x "$SNAP_BIN" ]; then
+            SNAP_BIN=$(find build/EditorSnapshots_artefacts -type f -name EditorSnapshots -perm +111 | head -n 1)
+          fi
+          echo "SNAP_BIN=$SNAP_BIN" > sim-out/editor-snapshots-binary.txt
+
+          run_snap() {
+            local tag="$1"
+            local dir="$2"
+            local lang="$3"
+            local dark_env="$4"
+            local size_env="$5"
+            local audit_env="$6"
+            set +e
+            (
+              if [ "$dark_env" = "dark" ]; then export SNAP_DARK=1; else unset SNAP_DARK; fi
+              if [ -n "$size_env" ]; then export SNAP_SIZE="$size_env"; else unset SNAP_SIZE; fi
+              if [ "$audit_env" = "1" ]; then export TEXT_AUDIT=1; else unset TEXT_AUDIT; fi
+              export SNAP_ONLY=Learner
+              "$SNAP_BIN" "$dir" "$lang"
+            ) > "sim-out/${tag}.log" 2>&1
+            local rc=$?
+            echo "$rc" > "sim-out/${tag}.exit"
+            local cuts=0
+            if [ "$audit_env" = "1" ]; then
+              cuts=$(grep -c $'^OVERFLOW\tCUT\t' "sim-out/${tag}.log" || true)
+              grep $'^OVERFLOW\tCUT\t' "sim-out/${tag}.log" > "sim-out/${tag}.cuts.log" || true
+              if [ "${cuts:-0}" -gt 0 ]; then
+                echo "1" > "sim-out/audit-cuts-${tag}.exit"
+              else
+                echo "0" > "sim-out/audit-cuts-${tag}.exit"
+              fi
+            fi
+            echo "${tag}: process exit=$rc, text CUT count=$cuts"
+            set -e
+          }
+
+          set -e
+          run_snap snap-ru-dark             sim-out/snap-ru-dark           ru dark  ""         1
+          run_snap snap-ru-light            sim-out/snap-ru-light          ru light ""         1
+          run_snap snap-en-dark             sim-out/snap-en-dark           en dark  ""         1
+          run_snap snap-en-light            sim-out/snap-en-light          en light ""         1
+          run_snap snap-de-dark             sim-out/snap-de-dark           de dark  ""         1
+          run_snap snap-de-light            sim-out/snap-de-light          de light ""         1
+          run_snap snap-ru-size820x600      sim-out/snap-ru-size820x600    ru dark  "820x600"  1
+          run_snap snap-ru-size940x620      sim-out/snap-ru-size940x620    ru dark  "940x620"  1
+          run_snap snap-de-size820x600      sim-out/snap-de-size820x600    de dark  "820x600"  1
+          run_snap snap-en-dark-noaudit     sim-out/snap-en-dark-noaudit   en dark  ""         0
+
+      - name: Publish sim outputs to ci-results-abctrain
+        if: always()
+        shell: bash
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: http.https://github.com/.extraheader
+          GIT_CONFIG_VALUE_0: "AUTHORIZATION: bearer ${{ secrets.GITHUB_TOKEN }}"
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -u
+          RESULTS_DIR=/tmp/ci-results-repo
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf "$RESULTS_DIR"
+
+          if git clone --depth 1 --branch ci-results-abctrain "$REPO_URL" "$RESULTS_DIR"; then
+            cd "$RESULTS_DIR"
+            git checkout -B ci-results-abctrain
+          else
+            mkdir -p "$RESULTS_DIR"
+            cd "$RESULTS_DIR"
+            git init
+            git checkout -B ci-results-abctrain
+            git remote add origin "$REPO_URL"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
+
+          rm -rf latest
+          mkdir -p latest
+          cp -R "$GITHUB_WORKSPACE/sim-out/." latest/
+
+          {
+            echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "sha=${{ github.sha }}"
+            echo "ref=${{ github.ref_name }}"
+            echo "run_id=${{ github.run_id }}"
+            for f in latest/*.exit; do
+              [ -e "$f" ] || continue
+              echo "$(basename "$f")=$(cat "$f" | tr -d '[:space:]')"
+            done
+          } > latest/summary.txt
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "ci: plugin trust simulation results (run ${{ github.run_id }})"
+            git push origin HEAD:ci-results-abctrain
+          fi
+
+      - name: Summarize exits
+        if: always()
+        shell: bash
+        run: |
+          failed=0
+          for f in sim-out/*.exit; do
+            [ -e "$f" ] || continue
+            code=$(cat "$f" | tr -d '[:space:]')
+            echo "$f -> $code"
+            if [ "$code" != "0" ]; then
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+  test-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libasound2-dev \
+            libjack-jackd2-dev \
+            libfreetype6-dev \
+            libfontconfig1-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
+            libxinerama-dev libxrandr-dev libxrender-dev \
+            libglu1-mesa-dev mesa-common-dev \
+            libcurl4-openssl-dev
+
+      - name: Cache JUCE (FetchContent)
+        uses: actions/cache@v5
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-juce-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-juce-
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build EarTrainerTests (Linux)
+        run: cmake --build build --config Release --target EarTrainerTests --parallel 2
+
+      - name: Run EarTrainerTests (Linux)
+        shell: bash
+        run: |
+          mkdir -p sim-out
+          TEST_BIN="./build/EarTrainerTests_artefacts/Release/EarTrainerTests"
+          if [ ! -x "$TEST_BIN" ]; then
+            TEST_BIN=$(find build/EarTrainerTests_artefacts -type f -name EarTrainerTests -perm +111 | head -n 1)
+          fi
+          set +e
+          "$TEST_BIN" > sim-out/tests-eartrainer-linux.log 2>&1
+          echo $? > sim-out/tests-eartrainer-linux.exit
+          set -e
+          tail -n 30 sim-out/tests-eartrainer-linux.log || true
+
+      - name: Upload Linux test log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: linux-sim-test-log
+          path: sim-out/
+          if-no-files-found: warn
+
+      - name: Summarize Linux exits
+        if: always()
+        shell: bash
+        run: |
+          failed=0
+          for f in sim-out/*.exit; do
+            [ -e "$f" ] || continue
+            code=$(cat "$f" | tr -d '[:space:]')
+            echo "$f -> $code"
+            if [ "$code" != "0" ]; then
+              failed=1
+            fi
+          done
+          exit "$failed"
