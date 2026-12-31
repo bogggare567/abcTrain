@@ -332,7 +332,8 @@ public:
         beginTest ("Comp transfer curve including Dry/Wet mix agrees with processBlock output peak");
         {
             expectWithinAbsoluteError (TransferCurveView::steadyStateOutputDb (-10.0f, -20.0f, 4.0f, 0.0f, 3.0f, 0.0f), -10.0f, 0.001f);
-            expectWithinAbsoluteError (TransferCurveView::steadyStateOutputDb (-10.0f, -20.0f, 4.0f, 0.0f, 3.0f, 1.0f), 3.0f, 0.01f);
+            expectWithinAbsoluteError (TransferCurveView::steadyStateOutputDb (-10.0f, -20.0f, 4.0f, 0.0f, 3.0f, 1.0f), -14.5f, 0.01f,
+                                       "wet out with in=-10, thr=-20, ratio=4, knee=0, makeup=3 should be -10 - 7.5 + 3 = -14.5 dB");
 
             const double sr = 48000.0;
             for (float mixPercent : { 100.0f, 50.0f })
@@ -621,18 +622,22 @@ public:
                 p.prepareToPlay (48000.0, 256);
 
                 // Set every parameter away from its default deterministically.
+                // Bool switches take legal host positions 0 or 1 (JUCE 8 AudioParameterBool::setValue
+                // stores an unsnapped float in memory, whereas APVTS persists switch positions 0/1;
+                // every processor reads these switches with > 0.5f).
                 int idx = 0;
                 for (auto* raw : apvts.processor.getParameters())
                 {
                     if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (raw))
                     {
-                        const auto norm = 0.13f + 0.011f * (float) (idx % 63);
+                        const auto norm = rp->isBoolean()
+                                            ? ((idx % 2 == 0) ? 0.0f : 1.0f)
+                                            : (0.13f + 0.011f * (float) (idx % 63));
                         rp->setValueNotifyingHost (juce::jlimit (0.0f, 1.0f, norm));
                         ++idx;
                     }
                 }
 
-                // Turn every bool/choice into valid normalised positions too (covered above).
                 std::vector<juce::RangedAudioParameter*> params;
                 std::vector<float> savedValues;
                 for (auto* raw : apvts.processor.getParameters())
@@ -652,17 +657,38 @@ public:
 
                 p.setStateInformation (stateA.getData(), (int) stateA.getSize());
                 float worstErr1 = 0.0f;
+                size_t worstIdx1 = 0;
                 for (size_t i = 0; i < params.size(); ++i)
-                    worstErr1 = juce::jmax (worstErr1, std::abs (params[i]->getValue() - savedValues[i]));
-                expect (worstErr1 < 1.0e-4f, name + ": round-trip parameter error " + juce::String (worstErr1));
+                {
+                    const auto err = std::abs (params[i]->getValue() - savedValues[i]);
+                    if (err > worstErr1)
+                    {
+                        worstErr1 = err;
+                        worstIdx1 = i;
+                    }
+                }
+                expect (worstErr1 < 1.0e-4f, name + ": round-trip parameter error " + juce::String (worstErr1)
+                                             + " at [" + params[worstIdx1]->getParameterID() + "] saved="
+                                             + juce::String (savedValues[worstIdx1], 6) + " got="
+                                             + juce::String (params[worstIdx1]->getValue(), 6));
 
                 // Second apply of the same chunk, as hosts do when restoring presets/sessions.
                 p.setStateInformation (stateA.getData(), (int) stateA.getSize());
                 float worstErr2 = 0.0f;
+                size_t worstIdx2 = 0;
                 for (size_t i = 0; i < params.size(); ++i)
-                    worstErr2 = juce::jmax (worstErr2, std::abs (params[i]->getValue() - savedValues[i]));
+                {
+                    const auto err = std::abs (params[i]->getValue() - savedValues[i]);
+                    if (err > worstErr2)
+                    {
+                        worstErr2 = err;
+                        worstIdx2 = i;
+                    }
+                }
                 expect (worstErr2 < 1.0e-4f, name + ": second setStateInformation moved parameters by "
-                                             + juce::String (worstErr2));
+                                             + juce::String (worstErr2) + " at [" + params[worstIdx2]->getParameterID()
+                                             + "] saved=" + juce::String (savedValues[worstIdx2], 6) + " got="
+                                             + juce::String (params[worstIdx2]->getValue(), 6));
 
                 juce::AudioBuffer<float> buf (2, 256);
                 juce::MidiBuffer midi;
