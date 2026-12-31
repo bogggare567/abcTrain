@@ -274,6 +274,7 @@ juce::Colour SpectrumAnalyserComponent::colourForBand (int index)
 
 void SpectrumAnalyserComponent::paintCustomZones (juce::Graphics& g, juce::Rectangle<float> bounds) const
 {
+    const auto& theme = AbcTrainTheme::current();
     const auto area = curveArea (bounds);
     const auto labelStrip = bounds.withBottom (area.getY());
 
