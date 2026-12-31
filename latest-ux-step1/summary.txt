@@ -1,7 +1,7 @@
-date=2026-12-31T05:11:11Z
-sha=dec3a717ef469087ebf52e8a9d0982ceef2b3d69
+date=2026-12-31T05:17:03Z
+sha=8bb2eb0c5d1facdfa2d55f7d0a8905092969fa86
 ref=feat/ux-step1-game-focus
-run_id=52906220656
+run_id=52906941840
 audit-cuts-snap-de-dark.exit=0
 audit-cuts-snap-de-light.exit=0
 audit-cuts-snap-de-size820x600.exit=0
