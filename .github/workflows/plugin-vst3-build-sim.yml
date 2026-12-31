@@ -35,16 +35,17 @@ jobs:
       - name: Configure and build Learner VST3 bundles
         shell: bash
         run: |
+          set +e
           mkdir -p vst3-out
           : > vst3-out/vst3-build.log
-          set +e
-          cmake -B build -DCMAKE_BUILD_TYPE=Release > vst3-out/vst3-build.log 2>&1
+          rc=1
+          cmake -B build -DCMAKE_BUILD_TYPE=Release >> vst3-out/vst3-build.log 2>&1
           rc=$?
+          echo "$rc" > vst3-out/vst3-build-configure.exit
           if [ "$rc" -eq 0 ]; then
             cmake --build build --config Release --target LearnerEQ_VST3 LearnerComp_VST3 LearnerVerb_VST3 --parallel 2 >> vst3-out/vst3-build.log 2>&1
             rc=$?
           fi
-          set -e
           echo "$rc" > vst3-out/vst3-build.exit
           tail -n 60 vst3-out/vst3-build.log || true
           exit 0
@@ -53,14 +54,15 @@ jobs:
         if: always()
         shell: bash
         run: |
-          mkdir -p vst3-out/bundles
           set +e
+          mkdir -p vst3-out/bundles
           rc=$(cat vst3-out/vst3-build.exit 2>/dev/null | tr -d '[:space:]')
           if [ -z "$rc" ]; then rc=1; fi
 
           : > vst3-out/bundle-paths.txt
           if [ "$rc" -eq 0 ]; then
-            find build -type d -name "*.vst3" | sort > vst3-out/found-vst3.txt
+            find build/LearnerEQ_artefacts build/LearnerComp_artefacts build/LearnerVerb_artefacts -type d -name "*.vst3" > vst3-out/found-vst3.raw 2>/dev/null || true
+            sort vst3-out/found-vst3.raw > vst3-out/found-vst3.txt 2>/dev/null || true
             while IFS= read -r bundle; do
               [ -d "$bundle" ] || continue
               base=$(basename "$bundle" .vst3)
@@ -156,7 +158,7 @@ jobs:
         run: |
           set -u
           fail_pub() {
-            echo "PUBLISH_TO_RESULTS_BRANCH_FAILED: $1"
+            echo "::error title=PublishFailed::PUBLISH_TO_RESULTS_BRANCH_FAILED: $1"
             exit 1
           }
           RESULTS_DIR=/tmp/ci-results-vst3-repo
@@ -205,7 +207,186 @@ jobs:
         if: always()
         shell: bash
         run: |
+          set +e
           rc=$(cat vst3-out/vst3-build.exit 2>/dev/null | tr -d '[:space:]' || true)
           if [ -z "$rc" ]; then rc=1; fi
           echo "vst3-build.exit=$rc"
           exit "$rc"
+
+      - name: Report sim failure summary as annotations
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+          SIM_OUT_DIR: vst3-out
+          SIM_MAIN_TEST_LOG: vst3-out/vst3-build.log
+        run: |
+          set +e
+          python3 - << 'PYEOF'
+          import glob
+          import os
+          import re
+          import sys
+
+          KEYWORDS = ("error:", "Error", "ERROR", "FAILED", "Failure", "failed", "fail", "FAIL",
+                      "assert", "Assertion", "ASSERT", "not found", "No rule", "Killed",
+                      "OVERFLOW", "CUT", "SQUEEZED", "SUMMARY", "tests passed")
+          SECRET_RE = re.compile(r"AUTHORIZATION|bearer|token|ghp_|ghs_|gho_|github_pat_|BEGIN|PRIVATE KEY", re.I)
+
+          def clean_one(line):
+              s = line.strip()
+              if not s:
+                  return None
+              s = re.sub(r"https://[^\s/@]+:[^\s/@]*@", "https://[redacted]@", s)
+              if SECRET_RE.search(s):
+                  return "[redacted]"
+              s = s.replace("/Users/runner/work", "$WORK").replace("/home/runner/work", "$WORK")
+              s = s.replace("\t", " ").replace("\r", " ").replace("\n", " ")
+              if len(s) > 220:
+                  s = s[:217] + "..."
+              return s
+
+          def dedup_redacted(items):
+              out = []
+              for it in items:
+                  if it is None:
+                      continue
+                  if it == "[redacted]" and out and out[-1] == "[redacted]":
+                      continue
+                  out.append(it)
+              return out
+
+          def read_lines(path):
+              try:
+                  size = os.path.getsize(path)
+                  with open(path, "rb") as f:
+                      if size > 4 * 1024 * 1024:
+                          f.seek(size - 4 * 1024 * 1024)
+                          data = f.read().decode("utf-8", errors="replace")
+                          return data.splitlines()[1:]
+                      data = f.read().decode("utf-8", errors="replace")
+                      return data.splitlines()
+              except Exception:
+                  return []
+
+          def escape_bounded(text, limit=1800):
+              raw = text.replace("\r\n", "\n").replace("\r", "\n")
+              parts = [p.strip() for p in raw.split("\n")]
+              joined = " || ".join(p for p in parts if p)
+              esc = joined.replace("%", "%25")
+              if len(esc) > limit:
+                  esc = esc[:limit]
+                  while esc.endswith("%") or esc.endswith("%2"):
+                      esc = esc[:-1]
+              return esc
+
+          def rank_exit(name):
+              if name in ("build.exit", "build-linux.exit", "vst3-build.exit",
+                          "build-configure.exit", "build-linux-configure.exit", "vst3-build-configure.exit"):
+                  return 0
+              if name.startswith("tests-eartrainer"):
+                  return 1
+              if name.startswith("vst3-build"):
+                  return 2
+              if name.startswith("clickmap"):
+                  return 3
+              if name.startswith("editor-snapshots"):
+                  return 4
+              if name.startswith("audit-cuts"):
+                  return 5
+              return 6
+
+          def failed_log_block(out_dir, name, code):
+              bname = name[:-5] if name.endswith(".exit") else name
+              if bname.startswith("audit-cuts-"):
+                  tag = bname[len("audit-cuts-"):]
+                  cuts_path = os.path.join(out_dir, tag + ".cuts.log")
+                  log_path = os.path.join(out_dir, tag + ".log")
+                  raw = [l for l in read_lines(cuts_path) if l.strip()]
+                  chosen = []
+                  from_cuts = bool(raw)
+                  if raw:
+                      chosen = dedup_redacted([clean_one(l) for l in raw[:60]])[:12]
+                  if not chosen:
+                      raw2 = [l for l in read_lines(log_path) if ("OVERFLOW" in l or "CUT" in l or "SQUEEZED" in l)]
+                      chosen = dedup_redacted([clean_one(l) for l in raw2[:60]])[:12]
+                  if not chosen:
+                      ne = [l for l in read_lines(log_path) if l.strip()]
+                      chosen = dedup_redacted([clean_one(l) for l in ne[-16:]])[-8:]
+                  label = (os.path.basename(cuts_path) if from_cuts else os.path.basename(log_path)) + " (CUT)"
+              else:
+                  log_path = os.path.join(out_dir, bname + ".log")
+                  lines = [l for l in read_lines(log_path) if l.strip()]
+                  matched = [l for l in lines if any(k in l for k in KEYWORDS)]
+                  chosen = []
+                  if matched:
+                      chosen = dedup_redacted([clean_one(l) for l in matched[:80]])[:12]
+                  if not chosen:
+                      chosen = dedup_redacted([clean_one(l) for l in lines[-16:]])[-8:]
+                  label = os.path.basename(log_path)
+              if not chosen:
+                  chosen = ["(log missing or empty)"]
+              return name + "=" + code + " (" + label + "):\n" + "\n".join(chosen)
+
+          try:
+              out_dir = (os.environ.get("SIM_OUT_DIR") or "sim-out").strip() or "sim-out"
+              job_status = (os.environ.get("JOB_STATUS") or "unknown").strip() or "unknown"
+              exit_names = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out_dir, "*.exit")))
+              exit_items = []
+              for n in exit_names:
+                  try:
+                      with open(os.path.join(out_dir, n), encoding="utf-8", errors="replace") as ef:
+                          raw_c = ef.read().strip()
+                  except Exception:
+                      raw_c = ""
+                  m = re.fullmatch(r"-?\d{1,9}", raw_c)
+                  c = raw_c if m else "non-numeric"
+                  is_zero = bool(m and int(raw_c) == 0)
+                  exit_items.append((n, c, is_zero))
+
+              exits_str = (" ".join(n + "=" + c for n, c, _ in exit_items) if exit_items
+                           else "(no .exit files found in " + out_dir + ")")
+
+              failed = [(n, c) for n, c, is_zero in exit_items if not is_zero]
+              failed.sort(key=lambda item: (rank_exit(item[0]), item[0]))
+
+              other_blocks = []
+              for n, c in failed[:3]:
+                  other_blocks.append(failed_log_block(out_dir, n, c))
+
+              main_log = (os.environ.get("SIM_MAIN_TEST_LOG") or "").strip()
+              if not main_log or not os.path.isfile(main_log):
+                  main_log = ""
+                  for cand in ("tests-eartrainer.log", "tests-eartrainer-linux.log", "vst3-build.log", "summary.txt"):
+                      p = os.path.join(out_dir, cand)
+                      if os.path.isfile(p):
+                          main_log = p
+                          break
+              if main_log:
+                  ne = [l for l in read_lines(main_log) if l.strip()]
+                  tail_clean = dedup_redacted([clean_one(l) for l in ne[-24:]])[-6:]
+                  if tail_clean:
+                      other_blocks.append("tail " + os.path.basename(main_log) + ":\n" + "\n".join(tail_clean))
+
+              summary = "exits: " + exits_str + " | job_status=" + job_status
+              if not failed:
+                  if job_status == "success" and exit_items:
+                      print("SimDiag: all " + str(len(exit_items)) + " exit codes are 0 and job status is success")
+                      sys.exit(0)
+                  if exit_items:
+                      summary += " | all recorded .exit codes are 0: publish/upload/summarize or a step without .exit failed (see PublishFailed annotation)"
+                  else:
+                      summary += " | no .exit files written: a run step aborted before writing exit codes"
+
+              if not failed and exit_items:
+                  blocks = [summary]
+              else:
+                  blocks = [summary] + other_blocks[:4]
+              for b in blocks[:5]:
+                  print("::error title=SimDiag::" + escape_bounded(b, 1800))
+          except Exception as exc:
+              safe = clean_one(type(exc).__name__) or "Error"
+              print("::error title=SimDiag::" + escape_bounded("SimDiag internal exception: " + safe, 300))
+          sys.exit(0)
+          PYEOF
+          exit 0
