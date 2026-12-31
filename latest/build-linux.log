@@ -1,0 +1,1767 @@
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /usr/bin/pkg-config (found version "2.5.1")
+-- Checking for module 'alsa'
+--   Found alsa, version 1.2.15.3
+-- Checking for modules 'freetype2;fontconfig'
+--   Found freetype2, version 26.5.20
+--   Found fontconfig, version 2.17.1
+-- Checking for module 'gl'
+--   Found gl, version 1.2
+-- Checking for module 'libcurl'
+--   Found libcurl, version 8.18.0
+-- Checking for modules 'webkit2gtk-4.0;gtk+-x11-3.0'
+--   Package 'webkit2gtk-4.0' not found
+--   Package 'gtk+-x11-3.0' not found
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- abcTrain version: v2.3.0-10-g4f7d8a0 (git describe: v2.3.0-10-g4f7d8a0)
+-- abcTrain packaging version: 2.3.0
+-- abcTrain release name: ''
+-- abcTrain parts: app 2.3.0, EQ 2.3.0, Comp 2.3.0, Verb 2.3.0, lessons 1.0.0
+-- Configuring done (88.7s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/runner/work/abcTrain/abcTrain/build
+[  0%] Generating juce_binarydata_BrandData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_BrandData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_BrandData/JuceLibraryCode/BrandBinaryData.h
+[  0%] Generating juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData.h
+[  0%] Building CXX object CMakeFiles/BrandData.dir/juce_binarydata_BrandData/JuceLibraryCode/BinaryData1.cpp.o
+[  0%] Building CXX object CMakeFiles/BrandData.dir/juce_binarydata_BrandData/JuceLibraryCode/BinaryData2.cpp.o
+[  0%] Linking CXX static library libBrandData.a
+[  0%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp.o
+[  0%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData2.cpp.o
+[  0%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData3.cpp.o
+[  0%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData4.cpp.o
+[  0%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData5.cpp.o
+[  0%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData6.cpp.o
+[  0%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData7.cpp.o
+[  0%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData8.cpp.o
+[  3%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData9.cpp.o
+[  3%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp.o
+[  3%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData11.cpp.o
+[  3%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp.o
+[  3%] Linking CXX static library libI18nData.a
+[  3%] Built target BrandData
+[  3%] Built target I18nData
+[  3%] Generating juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData39.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData40.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData41.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData42.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData43.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData44.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData45.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData46.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData47.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData48.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData49.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData50.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData51.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData52.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData53.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData54.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData55.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData56.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData57.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData58.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData59.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData60.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData61.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData62.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData63.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData64.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData65.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData66.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData67.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData68.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData69.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData70.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData71.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData72.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData73.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData74.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData75.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData76.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData77.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData78.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData79.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData80.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData81.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData82.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData83.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData84.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData85.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData86.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData87.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData88.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData89.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData90.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData91.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData92.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData93.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData94.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData95.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData96.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData97.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData98.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData99.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData100.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData101.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData102.cpp, juce_binarydata_SampleData/JuceLibraryCode/SampleBinaryData.h
+[  7%] Generating juce_binarydata_LessonData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_LessonData/JuceLibraryCode/LessonData.h
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData1.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData2.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData3.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData4.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData5.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData6.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData7.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData8.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData9.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData10.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData11.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData12.cpp.o
+[  7%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData13.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData14.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData15.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData16.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData17.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData18.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData19.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData20.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData21.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData22.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData23.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData24.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData25.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData26.cpp.o
+[ 11%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData27.cpp.o
+[ 14%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData28.cpp.o
+[ 14%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData29.cpp.o
+[ 14%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData30.cpp.o
+[ 14%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData31.cpp.o
+[ 14%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData32.cpp.o
+[ 14%] Linking CXX static library libLessonData.a
+[ 14%] Built target LessonData
+[ 14%] Generating juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/UiSoundData.h
+[ 14%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData1.cpp.o
+[ 14%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData2.cpp.o
+[ 14%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData3.cpp.o
+[ 14%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData4.cpp.o
+[ 14%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData5.cpp.o
+[ 14%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData6.cpp.o
+[ 14%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData7.cpp.o
+[ 14%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData8.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData9.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData10.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData11.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData12.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData13.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData14.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp.o
+[ 18%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp.o
+[ 22%] Linking CXX static library libUiSoundData.a
+[ 22%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp.o
+[ 22%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp.o
+[ 22%] Built target UiSoundData
+[ 22%] Generating juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_FontData/JuceLibraryCode/FontBinaryData.h
+[ 25%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp.o
+[ 25%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp.o
+[ 25%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp.o
+[ 25%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp.o
+[ 25%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp.o
+[ 25%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp.o
+[ 25%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp.o
+[ 25%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp.o
+[ 25%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp.o
+[ 25%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp.o
+[ 25%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp.o
+[ 25%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp.o
+[ 25%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp.o
+[ 25%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp.o
+[ 29%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp.o
+[ 29%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp.o
+[ 29%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp.o
+[ 29%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp.o
+[ 29%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp.o
+[ 29%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp.o
+[ 29%] Linking CXX static library libFontData.a
+[ 29%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp.o
+[ 29%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp.o
+[ 29%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp.o
+[ 29%] Built target FontData
+[ 29%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp.o
+[ 29%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp.o
+[ 29%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData22.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData23.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData24.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData25.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData26.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData27.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData28.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData29.cpp.o
+[ 33%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData30.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData31.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData32.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData33.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData34.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData35.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData36.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData37.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData38.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData39.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData40.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData41.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData42.cpp.o
+[ 37%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData43.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData44.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData45.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData46.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData47.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData48.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData49.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData50.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData51.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData52.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData53.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData54.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData55.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData56.cpp.o
+[ 40%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData57.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData58.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData59.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData60.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData61.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData62.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData63.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData64.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData65.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData66.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData67.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData68.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData69.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData70.cpp.o
+[ 44%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData71.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData72.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData73.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData74.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData75.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData76.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData77.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData78.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData79.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData80.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData81.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData82.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData83.cpp.o
+[ 48%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData84.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData85.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData86.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData87.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData88.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData89.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData90.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData91.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData92.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData93.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData94.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData95.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData96.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData97.cpp.o
+[ 51%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData98.cpp.o
+[ 55%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData99.cpp.o
+[ 55%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData100.cpp.o
+[ 55%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData101.cpp.o
+[ 55%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData102.cpp.o
+[ 55%] Linking CXX static library libSampleData.a
+[ 55%] Built target SampleData
+[ 55%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TestRunner.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/EQGameTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SeededRoundTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OnlineBattleTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/BattleTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/OnlineBattleTest.cpp: In member function ‘virtual void OnlineBattleTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/OnlineBattleTest.cpp:38:66: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   38 |             expect (s.history[1].voided && s.history[1].youError == 0.0f);
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/CompressionGameTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ReverbGameTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PanGameTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6,
+                 from /home/runner/work/abcTrain/abcTrain/tests/ReverbGameTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:7:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/DelayGameTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/DistortionGameTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/GainMatchTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/NoiseColourTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6,
+                 from /home/runner/work/abcTrain/abcTrain/tests/GainMatchTest.cpp:7:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:7:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/StereoWidthGameTest.cpp.o
+[ 59%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/DBGameTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/FrequencyRangeGameTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/GameManagerTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LocalisationManagerTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/VersionChannelTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ProgressManagerTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SessionManagerTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/AchievementsTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/AudioSliceAnalyzerTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/RealtimeSafetyTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PracticeAudioSourceTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/PracticeAudioSourceTest.cpp: In member function ‘virtual void PracticeAudioSourceTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/PracticeAudioSourceTest.cpp:99:33: warning: declaration of ‘source’ shadows a previous local [-Wshadow]
+   99 |             PracticeAudioSource source (library);
+      |                                 ^~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/PracticeAudioSourceTest.cpp:32:29: note: shadowed declaration is here
+   32 |         PracticeAudioSource source (library);
+      |                             ^~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/RealtimeSafetyTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/RealtimeSafetyTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/RealtimeSafetyTest.cpp:3:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/tests/RealtimeSafetyTest.cpp:4:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TrainingModuleTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LessonAudioBedTest.cpp.o
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ContinuousScaleTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/LessonAudioBedTest.cpp: In member function ‘virtual void LessonAudioBedTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/LessonAudioBedTest.cpp:122:86: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  122 |             expect (a.getNumSamples() != b.getNumSamples() || a.getSample (0, 22050) != b.getSample (0, 22050),
+      |                                                               ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+[ 62%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LearnerEQTest.cpp.o
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LearnerCompTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LearnerEQTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LearnerCompTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SidechainTest.cpp.o
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LearnerVerbTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/tests/SidechainTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/MicroLessonTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LearnerVerbTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:3:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/UpdateCheckerTest.cpp.o
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ReferenceAudioLibraryTest.cpp.o
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/InstrumentLabelTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp: In function ‘juce::File {anonymous}::writeWav(const juce::File&, const juce::AudioBuffer<float>&)’:
+/home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp:85:33: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+   85 |             wav.createWriterFor (stream.get(), rate, (unsigned int) audio.getNumChannels(), 16, {}, 0));
+      |             ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:127,
+                 from /home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp: In member function ‘virtual void InstrumentLabelTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp:141:31: warning: declaration of ‘name’ shadows a member of ‘InstrumentLabelTest’ [-Wshadow]
+  141 |             for (const auto& [name, instrument] : named)
+      |                               ^~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                  ^~~~
+/home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp:156:31: warning: declaration of ‘name’ shadows a member of ‘InstrumentLabelTest’ [-Wshadow]
+  156 |             for (const auto& [name, instrument] : cyrillic)
+      |                               ^~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                  ^~~~
+/home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp: In function ‘juce::File {anonymous}::writeTestWav(const juce::File&, double, int)’:
+/home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp:22:39: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+   22 |             wavFormat.createWriterFor (stream.get(), sampleRate, 1, 16, {}, 0));
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:127,
+                 from /home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp: In member function ‘virtual void ReferenceAudioLibraryTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp:103:30: warning: declaration of ‘category’ shadows a member of ‘ReferenceAudioLibraryTest’ [-Wshadow]
+  103 |             for (const auto& category : categories)
+      |                              ^~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:24: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                        ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp:304:24: warning: declaration of ‘category’ shadows a member of ‘ReferenceAudioLibraryTest’ [-Wshadow]
+  304 |             const auto category = root.getChildFile ("Loops");
+      |                        ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:24: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                        ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp:385:30: warning: declaration of ‘category’ shadows a member of ‘ReferenceAudioLibraryTest’ [-Wshadow]
+  385 |             for (const auto& category : library.getCategories())
+      |                              ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:24: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                        ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp: In static member function ‘static void ReferenceAudioLibraryTest::writeClickTrain(const juce::File&, double, double, double)’:
+/home/runner/work/abcTrain/abcTrain/tests/ReferenceAudioLibraryTest.cpp:464:52: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+  464 |             if (auto* writer = wav.createWriterFor (stream.get(), sampleRate, 2, 16, {}, 0))
+      |                                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LiveLinkTest.cpp.o
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/BotListenerTest.cpp.o
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ReverbCharacterTest.cpp.o
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/GoldenAudioTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/tests/ReverbCharacterTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/ReverbCharacterTest.cpp:3:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/CompressorCheckTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/tests/GoldenAudioTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/GoldenAudioTest.cpp:3:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/tests/GoldenAudioTest.cpp:4:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/GoldenAudioTest.cpp: In member function ‘void GoldenAudioTest::compare(const juce::String&, const juce::AudioBuffer<float>&, double)’:
+/home/runner/work/abcTrain/abcTrain/tests/GoldenAudioTest.cpp:113:39: warning: declaration of ‘name’ shadows a member of ‘GoldenAudioTest’ [-Wshadow]
+  113 |     void compare (const juce::String& name, const juce::AudioBuffer<float>& out, double fs)
+      |                   ~~~~~~~~~~~~~~~~~~~~^~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.h:66,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:66,
+                 from /home/runner/work/abcTrain/abcTrain/tests/GoldenAudioTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                  ^~~~
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LiveLink.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/GoldenAudioTest.cpp:125:83: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+  125 |             std::unique_ptr<juce::AudioFormatWriter> writer (flac.createWriterFor (stream.get(), fs, 2, 24, {}, 5));
+      |                                                              ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:127:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+[ 66%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LiveAccount.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/OnlineBattle.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LocalRoom.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/SeminarHost.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/SeminarArchive.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/InviteListComponent.cpp.o
+/home/runner/work/abcTrain/abcTrain/Source/SeminarHost.cpp: In member function ‘void SeminarHost::configure(const juce::String&, int, int, bool, std::vector<LocalRoom::Invitee>)’:
+/home/runner/work/abcTrain/abcTrain/Source/SeminarHost.cpp:13:50: warning: declaration of ‘title’ shadows a member of ‘SeminarHost’ [-Wshadow]
+   13 | void SeminarHost::configure (const juce::String& title, int mask, int rounds,
+      |                              ~~~~~~~~~~~~~~~~~~~~^~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/Source/SeminarHost.cpp:1:
+/home/runner/work/abcTrain/abcTrain/Source/SeminarHost.h:95:18: note: shadowed declaration is here
+   95 |     juce::String title;
+      |                  ^~~~~
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LocalRoomTest.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PluralTest.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TestSignalGeneratorTest.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SpectralContentTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/TestSignalGeneratorTest.cpp: In member function ‘virtual void TestSignalGeneratorTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/TestSignalGeneratorTest.cpp:37:20: warning: declaration of ‘category’ shadows a member of ‘TestSignalGeneratorTest’ [-Wshadow]
+   37 |         const auto category = root.getChildFile ("Clips");
+      |                    ^~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/tests/TestSignalGeneratorTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:24: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                        ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/TestSignalGeneratorTest.cpp: In static member function ‘static void TestSignalGeneratorTest::writeConstantWav(const juce::File&, double, int, float)’:
+/home/runner/work/abcTrain/abcTrain/tests/TestSignalGeneratorTest.cpp:138:52: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+  138 |             if (auto* writer = wav.createWriterFor (stream.get(), sampleRate, 1, 16, {}, 0))
+      |                                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:127,
+                 from /home/runner/work/abcTrain/abcTrain/tests/TestSignalGeneratorTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SharedEnginesTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/SpectralContentTest.cpp: In member function ‘void SpectralContentTest::printEveryBuiltIn(ReferenceAudioLibrary&)’:
+/home/runner/work/abcTrain/abcTrain/tests/SpectralContentTest.cpp:345:26: warning: declaration of ‘category’ shadows a member of ‘SpectralContentTest’ [-Wshadow]
+  345 |         for (const auto& category : library.getCategories())
+      |                          ^~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/tests/SpectralContentTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:24: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                        ^~~~~~~~
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/HintTest.cpp.o
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SkillBucketTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6,
+                 from /home/runner/work/abcTrain/abcTrain/tests/HintTest.cpp:8:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:7:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6,
+                 from /home/runner/work/abcTrain/abcTrain/tests/SkillBucketTest.cpp:9:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:7:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+[ 70%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/HearingGuardTest.cpp.o
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/HearingCalibrationTest.cpp.o
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LessonFormatTest.cpp.o
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/BattleShareTest.cpp.o
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/UiSoundsTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/UiSoundsTest.cpp: In static member function ‘static juce::MemoryBlock UiSoundsTest::wavOf(float)’:
+/home/runner/work/abcTrain/abcTrain/tests/UiSoundsTest.cpp:23:82: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+   23 |             std::unique_ptr<juce::AudioFormatWriter> writer (wav.createWriterFor (new juce::MemoryOutputStream (block, false), 44100.0, 1, 16, {}, 0));
+      |                                                              ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:127,
+                 from /home/runner/work/abcTrain/abcTrain/tests/UiSoundsTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/UiSoundsTest.cpp: In member function ‘virtual void UiSoundsTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/UiSoundsTest.cpp:85:86: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   85 |                 expect (fixed.lastShot().take == first.take && fixed.lastShot().gain == first.gain
+      |                                                                ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/UiSoundsTest.cpp:86:50: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   86 |                         && fixed.lastShot().rate == 1.0f);
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LoudnessMatchTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/../Source/LessonRunner.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LessonFormatTest.cpp:3:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LessonFormatTest.cpp:4:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LessonFormatTest.cpp:5:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LessonFormatTest.cpp:6:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/LessonFormatTest.cpp: In member function ‘virtual void LessonFormatTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/LessonFormatTest.cpp:152:26: warning: declaration of ‘runner’ shadows a member of ‘LessonFormatTest’ [-Wshadow]
+  152 |             LessonRunner runner;
+      |                          ^~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LessonFormatTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:368:21: note: shadowed declaration is here
+  368 |     UnitTestRunner* runner = nullptr;
+      |                     ^~~~~~
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OwnPluginRoundTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/LoudnessMatchTest.cpp: In member function ‘virtual void LoudnessMatchTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/LoudnessMatchTest.cpp:51:36: warning: declaration of ‘name’ shadows a member of ‘LoudnessMatchTest’ [-Wshadow]
+   51 |             for (const auto& [bed, name] : beds)
+      |                                    ^~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.h:66,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LoudnessMatchTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                  ^~~~
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OwnLessonTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/OwnPluginRoundTest.cpp: In member function ‘virtual void OwnPluginRoundTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/OwnPluginRoundTest.cpp:127:31: warning: declaration of ‘name’ shadows a member of ‘OwnPluginRoundTest’ [-Wshadow]
+  127 |             for (const auto& [name, key] : cases)
+      |                               ^~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/shared/learning/KnobGlossary.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/tests/OwnPluginRoundTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                  ^~~~
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PluginStateTest.cpp.o
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/OwnPlugins/OwnLesson.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/PluginStateTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/PluginStateTest.cpp:2:
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/tests/PluginStateTest.cpp:3:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/RoundOracleTest.cpp.o
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PackCatalogTest.cpp.o
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LiveMaterialTest.cpp.o
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LessonLibrary.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/LiveMaterialTest.cpp: In member function ‘virtual void LiveMaterialTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/LiveMaterialTest.cpp:16:19: warning: declaration of ‘name’ shadows a member of ‘LiveMaterialTest’ [-Wshadow]
+   16 |         for (auto name : { "vocal", "kick", "snare", "drums", "bass", "guitar", "mix" })
+      |                   ^~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.h:66,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LiveMaterialTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                  ^~~~
+[ 74%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LessonRunner.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/BattleShare.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LearnerRedesignTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/Source/LessonRunner.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/Source/LessonRunner.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/Source/LessonRunner.cpp:2:
+/home/runner/work/abcTrain/abcTrain/Source/../LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/Source/LessonRunner.cpp:3:
+/home/runner/work/abcTrain/abcTrain/Source/../LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/Source/../LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/Source/LessonRunner.cpp:4:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/Source/../LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LearnerPluginOutputSimTest.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LearnerRedesignTest.cpp:4:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LearnerRedesignTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LearnerRedesignTest.cpp:6:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LearnerRedesignTest.cpp:7:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LearnerRedesignTest.cpp:8:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/GameManager.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/Source/Games/ReverbGame.h:6,
+                 from /home/runner/work/abcTrain/abcTrain/Source/GameManager.cpp:4:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/Source/Games/ReverbGame.h:7:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LearnerPluginOutputSimTest.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LearnerPluginOutputSimTest.cpp:8:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LearnerPluginOutputSimTest.cpp:9:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/tests/LearnerPluginOutputSimTest.cpp:10:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LearnerPluginOutputSimTest.cpp:11:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/TransferCurveView.h: In member function ‘void TransferCurveView::setParameters(float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/TransferCurveView.h:31:50: warning: declaration of ‘ratio’ shadows a member of ‘TransferCurveView’ [-Wshadow]
+   31 |     void setParameters (float thresholdDb, float ratio, float kneeDb, float makeupDb, float mixAmount = 1.0f)
+      |                                            ~~~~~~^~~~~
+/home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/TransferCurveView.h:157:31: note: shadowed declaration is here
+  157 |     float threshold = -12.0f, ratio = 4.0f, knee = 0.0f, makeup = 0.0f, mix = 1.0f;
+      |                               ^~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/tests/LearnerPluginOutputSimTest.cpp:14:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/tests/LearnerPluginOutputSimTest.cpp: In lambda function:
+/home/runner/work/abcTrain/abcTrain/tests/LearnerPluginOutputSimTest.cpp:619:66: warning: declaration of ‘name’ shadows a member of ‘LearnerPluginOutputSimTest’ [-Wshadow]
+  619 |                                              const juce::String& name)
+      |                                              ~~~~~~~~~~~~~~~~~~~~^~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/juce_core.h:365,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.h:66,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:66:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
+  367 |     const String name, category;
+      |                  ^~~~
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/SessionManager.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/BotListener.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/PerceptualModel.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/ProgressManager.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Achievements.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/HearingGuard.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/AudiometryProcedure.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/EQGame.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/CompressionGame.cpp.o
+[ 77%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/ReverbGame.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/PanGame.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/Source/Games/ReverbGame.h:6,
+                 from /home/runner/work/abcTrain/abcTrain/Source/Games/ReverbGame.cpp:1:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/Source/Games/ReverbGame.h:7:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/DelayGame.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/DistortionGame.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/StereoWidthGame.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/DBGame.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/FrequencyRangeGame.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/ReferenceAudioLibrary.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/AudioSliceAnalyzer.cpp.o
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp: In function ‘bool {anonymous}::writeLoopFile(const juce::AudioBuffer<float>&, int, int, int, double, const juce::File&)’:
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:88:33: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+   88 |             wav.createWriterFor (stream.get(), sampleRate,
+      |             ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+   89 |                                   (unsigned int) audio.getNumChannels(), 16, {}, 0));
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:127,
+                 from /home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp: In member function ‘void ReferenceAudioLibrary::addBuiltInCategories()’:
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:295:35: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::clips’ [-Wmissing-field-initializers]
+  295 |             builtInCategories.add ({ categoryName, {} });
+      |             ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:295:35: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packId’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:295:35: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packVersion’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:295:35: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleEn’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:295:35: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleRu’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:295:35: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packPart’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:353:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::clips’ [-Wmissing-field-initializers]
+  353 |                 builtInCategories.add ({ categoryName, {} });
+      |                 ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:353:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packId’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:353:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packVersion’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:353:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleEn’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:353:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleRu’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:353:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packPart’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:396:43: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::clips’ [-Wmissing-field-initializers]
+  396 |                     builtInCategories.add ({ "Built-in Voice", {} });
+      |                     ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:396:43: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packId’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:396:43: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packVersion’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:396:43: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleEn’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:396:43: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleRu’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:396:43: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packPart’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:438:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::clips’ [-Wmissing-field-initializers]
+  438 |                 builtInCategories.add ({ categoryName, {} });
+      |                 ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:438:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packId’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:438:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packVersion’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:438:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleEn’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:438:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleRu’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:438:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packPart’ [-Wmissing-field-initializers]
+/home/runner/work/abcTrain/abcTrain/shared/audio/AudioSliceAnalyzer.cpp: In function ‘std::vector<AudioSliceAnalyzer::Slice> AudioSliceAnalyzer::analyse(const juce::AudioBuffer<float>&, double, const Options&)’:
+/home/runner/work/abcTrain/abcTrain/shared/audio/AudioSliceAnalyzer.cpp:572:24: warning: declaration of ‘sliceSamples’ shadows a previous local [-Wshadow]
+  572 |             const auto sliceSamples = clipSamples;
+      |                        ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/audio/AudioSliceAnalyzer.cpp:505:20: note: shadowed declaration is here
+  505 |         const auto sliceSamples = (int) (options.sliceSeconds * sampleRate);
+      |                    ^~~~~~~~~~~~
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/InstrumentLabel.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/LessonAudioBed.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/UiSounds.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/PackCatalog.cpp.o
+[ 81%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/HearingProfile.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/i18n/LocalisationManager.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AbcTrainTheme.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AbcTrainLookAndFeel.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AbcTrainFonts.cpp.o
+/home/runner/work/abcTrain/abcTrain/shared/ui/AbcTrainLookAndFeel.cpp:34:10: warning: ‘void {anonymous}::glowPath(juce::Graphics&, const juce::Path&, juce::Colour, float, float)’ defined but not used [-Wunused-function]
+   34 |     void glowPath (juce::Graphics& g, const juce::Path& path, juce::Colour colour,
+      |          ^~~~~~~~
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AppIcons.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/CompactSelector.cpp.o
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp: In function ‘float AppIcons::hoverSpinDegrees(Icon)’:
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘eq’ not handled in switch [-Wswitch-enum]
+  543 |         switch (icon)
+      |                ^
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘compression’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘delay’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘distortion’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘stereoWidth’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘gain’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘frequencyRange’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘learnerEQ’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘learnerComp’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘sound’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘download’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘sun’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘moon’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘home’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘scope’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘modules’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘help’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:543:16: warning: enumeration value ‘profile’ not handled in switch [-Wswitch-enum]
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp: At global scope:
+/home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp:47:20: warning: ‘juce::Path AppIcons::{anonymous}::reverbPath(float)’ defined but not used [-Wunused-function]
+   47 |         juce::Path reverbPath (float a)
+      |                    ^~~~~~~~~~
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/WidgetStateRegistry.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/GuideTooltip.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/TourOverlay.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/IdleScreensaver.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/QrCode.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/third_party/qrcodegen.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/analysis/SpectrumAnalyzer.cpp.o
+[ 85%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/analysis/WaveformDisplay.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/analysis/GainReductionMeter.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/analysis/Vectorscope.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/updates/UpdateChecker.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/updates/UpdatePrompt.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/updates/UpdateWindow.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/TrainingModule.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/ModuleProgress.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/ModuleScreenComponent.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/LearnerEditorBase.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14,
+                 from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp:1:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h: In function ‘juce::Rectangle<int> WindowFit::usableArea()’:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:59: warning: ‘const juce::Displays::Display* juce::Displays::getDisplayForPoint(juce::Point<int>, bool) const’ is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
+   24 |         const auto* display = displays.getDisplayForPoint (juce::Desktop::getMousePosition());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:208,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.h:68,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:65,
+                 from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:3:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:232:20: note: declared here
+  232 |     const Display* getDisplayForPoint (Point<int> point, bool isPhysical = false) const noexcept;
+      |                    ^~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp: In member function ‘void LearnerEditorBase::setCompanionOpen(bool)’:
+/home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp:258:61: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+  258 |                 bounds = bounds.constrainedWithin (display->userArea);
+      |                                                             ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp:258:61: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+  258 |                 bounds = bounds.constrainedWithin (display->userArea);
+      |                                                             ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp:258:61: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+  258 |                 bounds = bounds.constrainedWithin (display->userArea);
+      |                                                             ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/CompanionPanel.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/PracticeSourceSelector.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/LessonFile.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/KnobGlossary.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerEQ/Source/PluginProcessor.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerEQ/Source/PluginEditor.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:6,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.cpp:3:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h: In function ‘juce::Rectangle<int> WindowFit::usableArea()’:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:59: warning: ‘const juce::Displays::Display* juce::Displays::getDisplayForPoint(juce::Point<int>, bool) const’ is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
+   24 |         const auto* display = displays.getDisplayForPoint (juce::Desktop::getMousePosition());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:208,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.h:68,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:65:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:232:20: note: declared here
+  232 |     const Display* getDisplayForPoint (Point<int> point, bool isPhysical = false) const noexcept;
+      |                    ^~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:4:
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.h:45:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   45 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:6:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h: In function ‘juce::Rectangle<int> WindowFit::usableArea()’:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:59: warning: ‘const juce::Displays::Display* juce::Displays::getDisplayForPoint(juce::Point<int>, bool) const’ is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
+   24 |         const auto* display = displays.getDisplayForPoint (juce::Desktop::getMousePosition());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:208,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.h:68,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:65:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:232:20: note: declared here
+  232 |     const Display* getDisplayForPoint (Point<int> point, bool isPhysical = false) const noexcept;
+      |                    ^~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerEQ/Source/SpectrumAnalyser.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerComp/Source/PluginProcessor.cpp.o
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp: In member function ‘void SpectrumAnalyserComponent::setEQState(double, std::vector<Band>)’:
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp:12:52: warning: declaration of ‘sampleRate’ shadows a member of ‘SpectrumAnalyserComponent’ [-Wshadow]
+   12 | void SpectrumAnalyserComponent::setEQState (double sampleRate, std::vector<Band> activeBands)
+      |                                             ~~~~~~~^~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp:1:
+/home/runner/work/abcTrain/abcTrain/shared/analysis/SpectrumAnalyzer.h:130:12: note: shadowed declaration is here
+  130 |     double sampleRate = 44100.0;
+      |            ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp: In member function ‘virtual void SpectrumAnalyserComponent::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp:484:16: warning: declaration of ‘target’ shadows a member of ‘SpectrumAnalyserComponent’ [-Wshadow]
+  484 |     const auto target = bandAtPosition (event.position);
+      |                ^~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/analysis/SpectrumAnalyzer.h:121:43: note: shadowed declaration is here
+  121 |     std::array<float, (size_t) scopeSize> target {};
+      |                                           ^~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp:486:36: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  486 |     if (target < 0 || wheel.deltaY == 0.0f)
+      |                       ~~~~~~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp: In member function ‘virtual void SpectrumAnalyserComponent::mouseMagnify(const juce::MouseEvent&, float)’:
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp:505:16: warning: declaration of ‘target’ shadows a member of ‘SpectrumAnalyserComponent’ [-Wshadow]
+  505 |     const auto target = bandAtPosition (event.position);
+      |                ^~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/analysis/SpectrumAnalyzer.h:121:43: note: shadowed declaration is here
+  121 |     std::array<float, (size_t) scopeSize> target {};
+      |                                           ^~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp: In member function ‘void SpectrumAnalyserComponent::stepSlopeOrQ(int, int, bool)’:
+/home/runner/work/abcTrain/abcTrain/LearnerEQ/Source/SpectrumAnalyser.cpp:520:51: warning: declaration of ‘target’ shadows a member of ‘SpectrumAnalyserComponent’ [-Wshadow]
+  520 | void SpectrumAnalyserComponent::stepSlopeOrQ (int target, int direction, bool forceQ)
+      |                                               ~~~~^~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/analysis/SpectrumAnalyzer.h:121:43: note: shadowed declaration is here
+  121 |     std::array<float, (size_t) scopeSize> target {};
+      |                                           ^~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginEditor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.cpp:3:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h: In function ‘juce::Rectangle<int> WindowFit::usableArea()’:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:59: warning: ‘const juce::Displays::Display* juce::Displays::getDisplayForPoint(juce::Point<int>, bool) const’ is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
+   24 |         const auto* display = displays.getDisplayForPoint (juce::Desktop::getMousePosition());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:208,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.h:68,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:65:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:232:20: note: declared here
+  232 |     const Display* getDisplayForPoint (Point<int> point, bool isPhysical = false) const noexcept;
+      |                    ^~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerComp/Source/PluginEditor.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginEditor.h:8:
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/TransferCurveView.h: In member function ‘void TransferCurveView::setParameters(float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/TransferCurveView.h:31:50: warning: declaration of ‘ratio’ shadows a member of ‘TransferCurveView’ [-Wshadow]
+   31 |     void setParameters (float thresholdDb, float ratio, float kneeDb, float makeupDb, float mixAmount = 1.0f)
+      |                                            ~~~~~~^~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/TransferCurveView.h:157:31: note: shadowed declaration is here
+  157 |     float threshold = -12.0f, ratio = 4.0f, knee = 0.0f, makeup = 0.0f, mix = 1.0f;
+      |                               ^~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.cpp: In member function ‘juce::AudioProcessorValueTreeState::ParameterLayout LearnerCompProcessor::createParameterLayout()’:
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.cpp:30:62: warning: declaration of ‘params’ shadows a member of ‘LearnerCompProcessor’ [-Wshadow]
+   30 |     std::vector<std::unique_ptr<juce::RangedAudioParameter>> params;
+      |                                                              ^~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.h:122:7: note: shadowed declaration is here
+  122 |     } params;
+      |       ^~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.cpp: In member function ‘void LearnerCompProcessor::KeyFilter::setHighPass(float, double)’:
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.cpp:106:12: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  106 |     if (hz == frequency)
+      |         ~~~^~~~~~~~~~~~
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerVerb/Source/PluginProcessor.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginEditor.h:3,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginEditor.cpp:1:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginEditor.h:4:
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginProcessor.h:26:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   26 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginEditor.h:5:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h: In function ‘juce::Rectangle<int> WindowFit::usableArea()’:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:59: warning: ‘const juce::Displays::Display* juce::Displays::getDisplayForPoint(juce::Point<int>, bool) const’ is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
+   24 |         const auto* display = displays.getDisplayForPoint (juce::Desktop::getMousePosition());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:208,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.h:68,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:65:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:232:20: note: declared here
+  232 |     const Display* getDisplayForPoint (Point<int> point, bool isPhysical = false) const noexcept;
+      |                    ^~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerComp/Source/PluginEditor.h:8:
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/TransferCurveView.h: In member function ‘void TransferCurveView::setParameters(float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/TransferCurveView.h:31:50: warning: declaration of ‘ratio’ shadows a member of ‘TransferCurveView’ [-Wshadow]
+   31 |     void setParameters (float thresholdDb, float ratio, float kneeDb, float makeupDb, float mixAmount = 1.0f)
+      |                                            ~~~~~~^~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerComp/Source/TransferCurveView.h:157:31: note: shadowed declaration is here
+  157 |     float threshold = -12.0f, ratio = 4.0f, knee = 0.0f, makeup = 0.0f, mix = 1.0f;
+      |                               ^~~~~
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerVerb/Source/PluginEditor.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.cpp:1:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:3:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginEditor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.cpp:3:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h: In function ‘juce::Rectangle<int> WindowFit::usableArea()’:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:59: warning: ‘const juce::Displays::Display* juce::Displays::getDisplayForPoint(juce::Point<int>, bool) const’ is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
+   24 |         const auto* display = displays.getDisplayForPoint (juce::Desktop::getMousePosition());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:208,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.h:68,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:65:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:232:20: note: declared here
+  232 |     const Display* getDisplayForPoint (Point<int> point, bool isPhysical = false) const noexcept;
+      |                    ^~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/EchogramView.h:4,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginEditor.h:9:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.cpp: In member function ‘juce::AudioProcessorValueTreeState::ParameterLayout LearnerVerbProcessor::createParameterLayout()’:
+/home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.cpp:27:62: warning: declaration of ‘params’ shadows a member of ‘LearnerVerbProcessor’ [-Wshadow]
+   27 |     std::vector<std::unique_ptr<juce::RangedAudioParameter>> params;
+      |                                                              ^~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:118:7: note: shadowed declaration is here
+  118 |     } params;
+      |       ^~~~~~
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.cpp.o
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:5,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginEditor.h:4,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginEditor.cpp:1:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: shadowed declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::setParameters(Type, float, float, float, float, float)’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~~^~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginEditor.h:3:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:25:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   25 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+      |          ^~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginEditor.h:5:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h: In function ‘juce::Rectangle<int> WindowFit::usableArea()’:
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:59: warning: ‘const juce::Displays::Display* juce::Displays::getDisplayForPoint(juce::Point<int>, bool) const’ is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
+   24 |         const auto* display = displays.getDisplayForPoint (juce::Desktop::getMousePosition());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:208,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.h:68,
+                 from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:65:
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:232:20: note: declared here
+  232 |     const Display* getDisplayForPoint (Point<int> point, bool isPhysical = false) const noexcept;
+      |                    ^~~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: ‘juce::Displays::Display::userArea’ is deprecated: Use userBounds [-Wdeprecated-declarations]
+   38 |         return display->userArea.withTrimmedTop (36).reduced (12, 12);
+      |                         ^~~~~~~~
+/home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:58: note: declared here
+   74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
+      |                                                          ^~~~~~~~
+In file included from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/EchogramView.h:4,
+                 from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginEditor.h:9:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h: In member function ‘bool ReverbMeasure::Setting::operator==(const ReverbMeasure::Setting&) const’:
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~~^~~~~~~~~
+/home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~~^~~~~~~~~~~~
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 96%] Building C object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_events/juce_events.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_core/juce_core.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.cpp.o
+[100%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
+[100%] Linking CXX executable EarTrainerTests_artefacts/Release/EarTrainerTests
+[100%] Built target EarTrainerTests
