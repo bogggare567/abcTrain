@@ -3,6 +3,9 @@
 #include "shared/audio/ReferenceAudioLibrary.h"
 #include "shared/audio/AudioSliceAnalyzer.h"
 #include "shared/audio/InstrumentLabel.h"
+#include "shared/learning/PracticeSourceSelector.h"
+#include "shared/learning/PracticeAudioSource.h"
+#include "shared/i18n/LocalisationManager.h"
 #include "TestUtils.h"
 
 namespace
@@ -431,6 +434,80 @@ public:
 
             for (const auto* no : { "CC-BY-NC-4.0", "CC-BY-ND-4.0", "CC-BY-NC-SA-4.0", "Pixabay", "" })
                 expect (! ReferenceAudioLibrary::isAllowedLicense (no), no);
+        }
+
+        beginTest ("source chips localise built-in categories while keeping folder names and saved selection");
+        {
+            auto lmOptions = makeTempOptions ("chips_locale");
+            auto libOptions = makeTempOptions ("chips_lib");
+            auto selOptions = makeTempOptions ("chips_sel");
+            const auto userRoot = tempRoot.getChildFile ("source-chip-user-root");
+            const auto userFolder = userRoot.getChildFile ("Built-in Custom User");
+            userFolder.createDirectory();
+            writeTestWav (userFolder.getChildFile ("one.wav"), 44100.0, 2048);
+
+            {
+                juce::PropertiesFile lmProps (lmOptions);
+                lmProps.setValue ("language", "en");
+                LocalisationManager loc (lmProps);
+                loc.setLanguage ("ru");
+
+                juce::PropertiesFile libProps (libOptions);
+                ReferenceAudioLibrary library (libProps);
+                library.setRootFolder (userRoot);   // user subfolder after the 6 built-in categories
+
+                juce::PropertiesFile selProps (selOptions);
+                PracticeAudioSource source (library);
+                source.prepare (44100.0);
+
+                PracticeSourceSelector selector (library, source, selProps, [] { return 44100.0; });
+                selector.setCategoryLabelTranslator ([&loc] (const juce::String& key) { return loc.getText (key); });
+                selector.refresh();
+
+                expectEquals (PracticeSourceSelector::labelKeyForBuiltInCategory ("Built-in Percussive"), juce::String ("src.cat.percussive"));
+                expectEquals (PracticeSourceSelector::labelKeyForBuiltInCategory ("Built-in Loops"), juce::String ("src.cat.loops"));
+                expect (PracticeSourceSelector::labelKeyForBuiltInCategory ("Built-in Custom User").isEmpty());
+
+                auto labels = selector.getShortLabels();
+                expect (labels.contains ("Ударные") && labels.contains ("Тянущиеся") && labels.contains ("Петли")
+                        && labels.contains ("Голос") && labels.contains ("Барабаны") && labels.contains ("Инструменты"),
+                        "RU built-in chip labels incomplete: " + labels.joinIntoString (" | "));
+                expect (! labels.contains ("Percussive"), "English Percussive leaked into RU chips");
+
+                int percussiveIndex = -1;
+                const auto& cats = library.getCategories();
+                for (int i = 0; i < cats.size(); ++i)
+                    if (cats[i].name == "Built-in Percussive")
+                        percussiveIndex = i;
+                expect (percussiveIndex >= 0);
+
+                const auto chipIndexForPercussive = percussiveIndex + 1;   // 0 is the host chip
+                selector.choose (chipIndexForPercussive);
+                expectEquals (selProps.getValue (PracticeSourceSelector::selectedCategoryKey), juce::String ("Built-in Percussive"));
+
+                PracticeAudioSource secondSource (library);
+                secondSource.prepare (44100.0);
+                PracticeSourceSelector restored (library, secondSource, selProps, [] { return 44100.0; });
+                restored.setCategoryLabelTranslator ([&loc] (const juce::String& key) { return loc.getText (key); });
+                restored.refresh();
+                expectEquals (restored.getChosenIndex(), chipIndexForPercussive);
+
+                loc.setLanguage ("en");
+                restored.refresh();
+                expectEquals (restored.getChosenIndex(), chipIndexForPercussive, "language switch lost the saved category");
+                expectEquals (selProps.getValue (PracticeSourceSelector::selectedCategoryKey), juce::String ("Built-in Percussive"));
+                expect (restored.getShortLabels().contains ("Percussive"));
+                expectEquals (cats.getReference (percussiveIndex).name, juce::String ("Built-in Percussive"));
+
+                loc.setLanguage ("ru");
+                selector.refresh();
+                expect (selector.getShortLabels().contains ("Built-in Custom User"),
+                        "user folder label was cut or translated: " + selector.getShortLabels().joinIntoString (" | "));
+            }
+
+            lmOptions.getDefaultFile().deleteFile();
+            libOptions.getDefaultFile().deleteFile();
+            selOptions.getDefaultFile().deleteFile();
         }
     }
 

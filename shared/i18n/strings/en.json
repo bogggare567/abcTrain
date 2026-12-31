@@ -1713,5 +1713,11 @@
   "own.lessonSources": "Sources: {{s}}",
   "own.lessonFinished": "Lesson done. Your setting is back.",
   "own.lessonReach": "This plugin cannot reach every value of the step: the knob is at the nearest one.",
-  "phone.err.tooManyTries": "Too many wrong codes — wait a minute and try again."
+  "phone.err.tooManyTries": "Too many wrong codes — wait a minute and try again.",
+  "src.cat.percussive": "Percussive",
+  "src.cat.sustained": "Sustained",
+  "src.cat.loops": "Loops",
+  "src.cat.voice": "Voice",
+  "src.cat.drums": "Drums",
+  "src.cat.instruments": "Instruments"
 }

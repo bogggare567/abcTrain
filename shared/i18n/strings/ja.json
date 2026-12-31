@@ -1713,5 +1713,11 @@
   "own.lessonSources": "出典：{{s}}",
   "own.lessonFinished": "レッスン完了。設定は元に戻りました。",
   "own.lessonReach": "このプラグインではステップの値に届かないものがあります。ノブは最も近い値にあります。",
-  "phone.err.tooManyTries": "誤ったコードが多すぎます。1分待ってからもう一度お試しください。"
+  "phone.err.tooManyTries": "誤ったコードが多すぎます。1分待ってからもう一度お試しください。",
+  "src.cat.percussive": "打楽器",
+  "src.cat.sustained": "持続音",
+  "src.cat.loops": "ループ",
+  "src.cat.voice": "ボーカル",
+  "src.cat.drums": "ドラム",
+  "src.cat.instruments": "楽器"
 }

@@ -57,6 +57,7 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
     // underneath does the work and is what shows when there are too many
     // categories for a row.
     practiceSelector.onListChanged = [this] { refreshMaterialChips(); };
+    practiceSelector.setCategoryLabelTranslator ([this] (const juce::String& key) { return localisation.getText (key); });
     practiceSelector.setLabels (t ("lp.source", "source"), t ("lp.hostAudio", "Host audio"), t ("lp.host", "host"));
     addChildComponent (practiceSelector);
 

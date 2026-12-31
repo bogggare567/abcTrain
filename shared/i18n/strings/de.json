@@ -1713,5 +1713,11 @@
   "own.lessonSources": "Quellen: {{s}}",
   "own.lessonFinished": "Lektion abgeschlossen. Ihre Einstellung ist zurück.",
   "own.lessonReach": "Dieses Plugin erreicht nicht jeden Wert des Schritts: Der Regler steht auf dem nächstmöglichen.",
-  "phone.err.tooManyTries": "Zu viele falsche Codes – warten Sie eine Minute und versuchen Sie es erneut."
+  "phone.err.tooManyTries": "Zu viele falsche Codes – warten Sie eine Minute und versuchen Sie es erneut.",
+  "src.cat.percussive": "Perkussiv",
+  "src.cat.sustained": "Gehalten",
+  "src.cat.loops": "Loops",
+  "src.cat.voice": "Stimme",
+  "src.cat.drums": "Drums",
+  "src.cat.instruments": "Instrumente"
 }

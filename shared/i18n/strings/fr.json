@@ -1713,5 +1713,11 @@
   "own.lessonSources": "Sources : {{s}}",
   "own.lessonFinished": "Leçon terminée. Votre réglage est rétabli.",
   "own.lessonReach": "Ce plugin n'atteint pas toutes les valeurs de l'étape : le bouton est sur la plus proche.",
-  "phone.err.tooManyTries": "Trop de codes erronés — attendez une minute et réessayez."
+  "phone.err.tooManyTries": "Trop de codes erronés — attendez une minute et réessayez.",
+  "src.cat.percussive": "Percussions",
+  "src.cat.sustained": "Tenus",
+  "src.cat.loops": "Boucles",
+  "src.cat.voice": "Voix",
+  "src.cat.drums": "Batterie",
+  "src.cat.instruments": "Instruments"
 }

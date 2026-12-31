@@ -48,6 +48,18 @@ public:
         refresh();
     }
 
+    // Lookup from a locale key (src.cat.*) to a translated short label for
+    // the six built-in library categories. Used on refresh()/setLabels();
+    // only display strings change, never category names or saved values.
+    void setCategoryLabelTranslator (std::function<juce::String (const juce::String&)> translator)
+    {
+        labelTranslator = std::move (translator);
+    }
+
+    // Locale key for one of the six exact built-in category names in
+    // ReferenceAudioLibrary, or empty string for user folder / pack names.
+    static juce::String labelKeyForBuiltInCategory (const juce::String& categoryName);
+
     int getPreferredWidth() const { return selector.getPreferredWidth(); }
 
     // The same choices as short words, for a chip row: host first, then
@@ -79,6 +91,9 @@ private:
 
     CompactSelector selector;
     juce::StringArray shortLabels;
+    std::function<juce::String (const juce::String&)> labelTranslator;
+
+    juce::String shortLabelFor (const juce::String& categoryName) const;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (PracticeSourceSelector)
 };

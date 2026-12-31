@@ -169,7 +169,10 @@ private:
         // whole decay to work with.
         const auto ir = ReverbMeasure::impulseResponse (setting, sampleRate, juce::jmax (span, setting.decaySeconds * 1.6 + 0.3));
         measuredRt60 = ReverbMeasure::rt60 (ir, sampleRate);
-        onset = ReverbMeasure::onsetSeconds (ir, sampleRate);
+        // Marker and caption show the knob's pre-delay gap. onsetSeconds measures the
+        // -30 dB point under the IR's global peak, which lands a few ms into the tail's
+        // build-up (e.g. 25 ms for a 20 ms pre-delay) and contradicted the room view.
+        onset = shown.preDelayMs * 0.001;
 
         constexpr int numBins = 90;
         const auto perBin = juce::jmax (1, (int) (span * sampleRate / numBins));

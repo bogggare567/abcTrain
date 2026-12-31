@@ -1713,5 +1713,11 @@
   "own.lessonSources": "Fonti: {{s}}",
   "own.lessonFinished": "Lezione finita. La tua impostazione è tornata.",
   "own.lessonReach": "Questo plugin non raggiunge tutti i valori del passo: la manopola è sul più vicino.",
-  "phone.err.tooManyTries": "Troppi codici sbagliati: aspetta un minuto e riprova."
+  "phone.err.tooManyTries": "Troppi codici sbagliati: aspetta un minuto e riprova.",
+  "src.cat.percussive": "Percussivi",
+  "src.cat.sustained": "Sostenuti",
+  "src.cat.loops": "Loop",
+  "src.cat.voice": "Voce",
+  "src.cat.drums": "Batteria",
+  "src.cat.instruments": "Strumenti"
 }

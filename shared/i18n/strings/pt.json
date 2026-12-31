@@ -1713,5 +1713,11 @@
   "own.lessonSources": "Fontes: {{s}}",
   "own.lessonFinished": "Lição concluída. Sua configuração voltou.",
   "own.lessonReach": "Este plugin não alcança todos os valores do passo: o botão está no mais próximo.",
-  "phone.err.tooManyTries": "Códigos errados demais — espere um minuto e tente de novo."
+  "phone.err.tooManyTries": "Códigos errados demais — espere um minuto e tente de novo.",
+  "src.cat.percussive": "Percussivos",
+  "src.cat.sustained": "Sustentados",
+  "src.cat.loops": "Loops",
+  "src.cat.voice": "Voz",
+  "src.cat.drums": "Bateria",
+  "src.cat.instruments": "Instrumentos"
 }

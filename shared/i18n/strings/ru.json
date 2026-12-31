@@ -1713,5 +1713,11 @@
   "own.lessonSources": "Источники: {{s}}",
   "own.lessonFinished": "Урок пройден. Ваша настройка вернулась.",
   "own.lessonReach": "Этот плагин не достаёт до какого-то значения шага: ручка стоит на ближайшем.",
-  "phone.err.tooManyTries": "Слишком много неверных кодов — подождите минуту и попробуйте снова."
+  "phone.err.tooManyTries": "Слишком много неверных кодов — подождите минуту и попробуйте снова.",
+  "src.cat.percussive": "Ударные",
+  "src.cat.sustained": "Тянущиеся",
+  "src.cat.loops": "Петли",
+  "src.cat.voice": "Голос",
+  "src.cat.drums": "Барабаны",
+  "src.cat.instruments": "Инструменты"
 }

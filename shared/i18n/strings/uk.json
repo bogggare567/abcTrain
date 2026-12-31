@@ -1713,5 +1713,11 @@
   "own.lessonSources": "Джерела: {{s}}",
   "own.lessonFinished": "Урок пройдено. Ваше налаштування повернулося.",
   "own.lessonReach": "Цей плагін не дістає до якогось значення кроку: ручка стоїть на найближчому.",
-  "phone.err.tooManyTries": "Забагато неправильних кодів — зачекайте хвилину й спробуйте знову."
+  "phone.err.tooManyTries": "Забагато неправильних кодів — зачекайте хвилину й спробуйте знову.",
+  "src.cat.percussive": "Ударні",
+  "src.cat.sustained": "Тягнуті",
+  "src.cat.loops": "Петлі",
+  "src.cat.voice": "Голос",
+  "src.cat.drums": "Барабани",
+  "src.cat.instruments": "Інструменти"
 }

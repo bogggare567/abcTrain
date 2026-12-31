@@ -1,21 +1,35 @@
 #include "shared/learning/PracticeSourceSelector.h"
 
-namespace
+juce::String PracticeSourceSelector::labelKeyForBuiltInCategory (const juce::String& categoryName)
 {
-    // The indicator has room for a word, not a category name. "Built-in
-    // Percussive" becomes "Percussive" - the "Built-in" prefix is what
-    // every built-in category has in common, so it is the part that
-    // distinguishes nothing.
-    juce::String shortLabelFor (const juce::String& categoryName)
+    if (categoryName == "Built-in Percussive")   return "src.cat.percussive";
+    if (categoryName == "Built-in Sustained")    return "src.cat.sustained";
+    if (categoryName == "Built-in Loops")        return "src.cat.loops";
+    if (categoryName == "Built-in Voice")        return "src.cat.voice";
+    if (categoryName == "Built-in Drums")        return "src.cat.drums";
+    if (categoryName == "Built-in Instruments")  return "src.cat.instruments";
+    return {};
+}
+
+juce::String PracticeSourceSelector::shortLabelFor (const juce::String& categoryName) const
+{
+    const auto key = labelKeyForBuiltInCategory (categoryName);
+
+    if (key.isNotEmpty())
     {
-        auto trimmed = categoryName.trim();
+        if (labelTranslator != nullptr)
+        {
+            const auto translated = labelTranslator (key);
+            if (translated.isNotEmpty())
+                return translated;
+        }
 
-        if (trimmed.startsWithIgnoreCase ("Built-in "))
-            trimmed = trimmed.substring (9);
-
-        return trimmed.length() > 11 ? trimmed.substring (0, 10) + juce::String::charToString (0x2026)
-                                     : trimmed;
+        // Known built-in names start with "Built-in "; drop only that common prefix.
+        return categoryName.trim().substring (9);
     }
+
+    // User folders and packs keep their own name in full, without "..." cuts.
+    return categoryName.trim();
 }
 
 PracticeSourceSelector::PracticeSourceSelector (ReferenceAudioLibrary& libraryToUse,
@@ -45,9 +59,10 @@ void PracticeSourceSelector::refresh()
 
     for (int i = 0; i < categories.size(); ++i)
     {
-        selector.addItem (categories[i].name + " (" + juce::String (categories[i].files.size()) + ")",
-                          i + 2, shortLabelFor (categories[i].name));
-        shortLabels.add (shortLabelFor (categories[i].name));
+        const auto label = shortLabelFor (categories[i].name);
+        const auto menuName = labelKeyForBuiltInCategory (categories[i].name).isNotEmpty() ? label : categories[i].name;
+        selector.addItem (menuName + " (" + juce::String (categories[i].files.size()) + ")", i + 2, label);
+        shortLabels.add (label);
     }
 
     // Restore by *name*, not by index: the list is rebuilt from whatever

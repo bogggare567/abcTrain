@@ -1713,5 +1713,11 @@
   "own.lessonSources": "출처: {{s}}",
   "own.lessonFinished": "레슨 완료. 설정이 원래대로 돌아왔습니다.",
   "own.lessonReach": "이 플러그인은 이 단계의 일부 값에 닿지 못합니다. 노브는 가장 가까운 값에 있습니다.",
-  "phone.err.tooManyTries": "잘못된 코드가 너무 많습니다. 1분 후 다시 시도하세요."
+  "phone.err.tooManyTries": "잘못된 코드가 너무 많습니다. 1분 후 다시 시도하세요.",
+  "src.cat.percussive": "타악기",
+  "src.cat.sustained": "지속음",
+  "src.cat.loops": "루프",
+  "src.cat.voice": "보컬",
+  "src.cat.drums": "드럼",
+  "src.cat.instruments": "악기"
 }
