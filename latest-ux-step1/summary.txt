@@ -1,5 +1,5 @@
-sha=dec3a717ef469087ebf52e8a9d0982ceef2b3d69
-version=v2.3.0-12-gdec3a71
+sha=8bb2eb0c5d1facdfa2d55f7d0a8905092969fa86
+version=v2.3.0-13-g8bb2eb0
 vst3-build.exit=2
 bundles_count=0
 ok=false
