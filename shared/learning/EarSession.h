@@ -79,9 +79,9 @@ public:
             return false;
 
         target = TrainingModule::drawTarget (def->check, random);
-        level = progress.get (progressKey()).level;
+        levelValue = progress.get (progressKey()).level;
         answer = 0.0f;
-        levelBefore = level;
+        levelBeforeValue = levelValue;
         lastPassed = false;
         lastOutcome = ModuleProgress::Outcome {};
         lastOutcome.after = progress.get (progressKey());
@@ -95,7 +95,7 @@ public:
         if (def == nullptr)
             return false;
 
-        level = progress.get (progressKey()).level;
+        levelValue = progress.get (progressKey()).level;
         answer = 0.0f;
         lastOutcome.after = progress.get (progressKey());
         phase = Phase::tuning;
@@ -109,8 +109,8 @@ public:
             return false;
 
         answer = knobValue;
-        levelBefore = level;
-        lastPassed = TrainingModule::passesAtLevel (def->check, target, knobValue, level);
+        levelBeforeValue = levelValue;
+        lastPassed = TrainingModule::passesAtLevel (def->check, target, knobValue, levelValue);
         lastOutcome = progress.recordAttempt (progressKey(), lastPassed);
         phase = Phase::feedback;
         return true;
@@ -120,8 +120,8 @@ public:
     Phase currentPhase() const noexcept { return phase; }
     float targetValue() const noexcept { return target; }
     float answerValue() const noexcept { return answer; }
-    int level() const noexcept { return level; }
-    int levelBefore() const noexcept { return levelBefore; }
+    int level() const noexcept { return levelValue; }
+    int levelBefore() const noexcept { return levelBeforeValue; }
     bool lastPassedResult() const noexcept { return lastPassed; }
     const ModuleProgress::Outcome& outcome() const noexcept { return lastOutcome; }
 
@@ -131,8 +131,8 @@ private:
     Phase phase = Phase::tuning;
     float target = 0.0f;
     float answer = 0.0f;
-    int level = 1;
-    int levelBefore = 1;
+    int levelValue = 1;
+    int levelBeforeValue = 1;
     bool lastPassed = false;
     ModuleProgress::Outcome lastOutcome {};
     juce::Random random;
