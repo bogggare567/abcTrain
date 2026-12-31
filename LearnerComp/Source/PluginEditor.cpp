@@ -109,6 +109,17 @@ LearnerCompEditor::~LearnerCompEditor()
     compProcessor.setWaveformDisplay (nullptr);
 }
 
+void LearnerCompEditor::setInstrumentComponentsVisible (bool show)
+{
+    LearnerEditorBase::setInstrumentComponentsVisible (show);
+    transferCurve.setVisible (show);
+    waveform.setVisible (show);
+    gainReductionMeter.setVisible (show);
+    knobs.setVisible (show);
+    presets.setVisible (show);
+    sidechain.setVisible (show);
+}
+
 void LearnerCompEditor::layoutAnalysis (juce::Rectangle<int> area)
 {
     using namespace AbcTrainTheme;

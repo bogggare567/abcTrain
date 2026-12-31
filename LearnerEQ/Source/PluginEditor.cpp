@@ -392,6 +392,30 @@ juce::String LearnerEQEditor::typeName (EQCoefficients::BandType type) const
     return t (typeKey (type), EQCoefficients::nameForType (type));
 }
 
+void LearnerEQEditor::setInstrumentComponentsVisible (bool show)
+{
+    LearnerEditorBase::setInstrumentComponentsVisible (show);
+    spectrum.setVisible (show);
+    lessonPanel.setVisible (show && ! lessonInCompanion ());
+    instrumentChips.setVisible (show);
+    typeChips.setVisible (show);
+    addBandChip.setVisible (show);
+
+    for (auto& chip : bandChips)
+        chip.setVisible (show);
+
+    freqSlider.setVisible (show);
+    qSlider.setVisible (show);
+    gainSlider.setVisible (show);
+    slopeSlider.setVisible (false);
+
+    if (show)
+    {
+        pushSelectedBandToControls ();
+        refreshBandChips ();
+    }
+}
+
 void LearnerEQEditor::layoutToolbar (juce::Rectangle<int> area)
 {
     placeWithMaterial (instrumentChips, area);
@@ -454,6 +478,12 @@ bool LearnerEQEditor::selectedUsesSlope() const
 
 void LearnerEQEditor::paintOverChildren (juce::Graphics& g)
 {
+    if (isEarMode())
+    {
+        LearnerEditorBase::paintOverChildren (g);
+        return;
+    }
+
     const auto& theme = AbcTrainTheme::current();
     const juce::String captions[] { t ("eq.freq", "Frequency"),
                                     selectedUsesSlope() ? t ("eq.slope", "Slope") : t ("eq.gain", "Gain"),

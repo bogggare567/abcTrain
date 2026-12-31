@@ -1,5 +1,7 @@
 #include <juce_core/juce_core.h>
 #include "shared/learning/TrainingModule.h"
+#include "shared/learning/ModuleProgress.h"
+#include "shared/learning/EarSession.h"
 
 // The grading rules for a module's check, driven directly. Everything here
 // is pure, so none of the message-loop concerns in docs/testing-strategy.md
@@ -163,6 +165,112 @@ public:
 
             juce::Random a (77), b (77);
             expectEquals (drawTarget (check, a), drawTarget (check, b));
+        }
+
+        beginTest ("EarSession draws in-range targets, grades knob answers and keeps demo progress separate");
+        {
+            juce::PropertiesFile::Options options;
+            options.applicationName = "EarTrainerTests";
+            options.filenameSuffix = "settings";
+            options.folderName = "EarTrainerTests_EarSession_"
+                                 + juce::String (juce::Random::getSystemRandom ().nextInt (1000000));
+            options.getDefaultFile ().deleteFile ();
+
+            {
+                juce::PropertiesFile props (options);
+                ModuleProgress progress (props);
+
+                std::vector<Definition> defs;
+                {
+                    Definition d;
+                    d.id = "test.freq";
+                    d.check.parameterID = "freq";
+                    d.check.minTarget = 50.0f;
+                    d.check.maxTarget = 500.0f;
+                    d.check.drawLogarithmically = true;
+                    d.check.unit = Unit::octaves;
+                    d.check.toleranceAtTierOne = 0.5f;
+                    d.check.toleranceAtTopTier = 0.1f;
+                    defs.push_back (d);
+                }
+                {
+                    Definition choiceDef;
+                    choiceDef.id = "test.choice";
+                    choiceDef.check.parameterID = "type";
+                    choiceDef.check.unit = Unit::choice;
+                    defs.push_back (choiceDef);
+                }
+                {
+                    Definition walkDef;
+                    walkDef.id = "test.walk";
+                    walkDef.check.parameterID = "";
+                    defs.push_back (walkDef);
+                }
+
+                EarSession session;
+                session.setModules (defs);
+                expectEquals (session.numModules (), 1, "choice and checkless definitions must be filtered out");
+
+                EarSession sessionB;
+                sessionB.setModules (defs);
+                session.setSeed (42);
+                sessionB.setSeed (42);
+                session.beginQuestion (progress);
+                sessionB.beginQuestion (progress);
+                expectEquals (session.targetValue (), sessionB.targetValue (), "same seed draws the same hidden target");
+
+                const auto key = session.progressKey ();
+                expect (key.startsWith ("ear.") && key != "test.freq");
+                expectEquals (EarSession::progressKeyFor ("test.freq"), juce::String ("ear.test.freq"));
+
+                for (int i = 0; i < 200; ++i)
+                {
+                    session.beginQuestion (progress);
+                    expect (session.targetValue () >= 50.0f && session.targetValue () <= 500.0f);
+                }
+
+                const auto initialLevel = progress.get (key).level;
+                for (int pass = 0; pass < ModuleProgress::stepUpAfter; ++pass)
+                {
+                    session.beginQuestion (progress);
+                    session.retrySameTarget (progress);
+                    const auto beforeTarget = session.targetValue ();
+                    const bool ok = session.evaluate (progress, beforeTarget);
+                    expect (ok && session.lastPassedResult () && session.isFeedback ());
+                    expectEquals (session.targetValue (), beforeTarget);
+                }
+
+                const auto stateAfterStreak = progress.get (key);
+                expectEquals (stateAfterStreak.level, initialLevel + 1, "three passes in a row move one step harder");
+                expect (stateAfterStreak.bestLevel >= stateAfterStreak.level);
+                expectEquals (progress.get ("test.freq").attempts, 0, "raw demo module attempts must stay untouched");
+                expect (! progress.isDone ("test.freq"), "Ear attempt must not mark the demo module done");
+
+                session.beginQuestion (progress);
+                const auto t = session.targetValue ();
+                const auto lvl = session.level ();
+                float missAnswer = t;
+                for (int step = 0; step <= 100; ++step)
+                {
+                    const auto candidate = 50.0f + (450.0f * (float) step / 100.0f);
+                    if (! TrainingModule::passesAtLevel (session.current ()->check, t, candidate, lvl))
+                    {
+                        missAnswer = candidate;
+                        break;
+                    }
+                }
+
+                expect (! TrainingModule::passesAtLevel (session.current ()->check, t, missAnswer, lvl),
+                        "expected a findable out-of-band answer in the target span");
+                const auto bestBefore = progress.get (key).bestLevel;
+                session.retrySameTarget (progress);
+                expectEquals (session.targetValue (), t);
+                session.evaluate (progress, missAnswer);
+                expect (! session.lastPassedResult ());
+                expectEquals (progress.get (key).bestLevel, bestBefore, "bestLevel must not drop on a miss");
+            }
+
+            options.getDefaultFile ().deleteFile ();
         }
     }
 };

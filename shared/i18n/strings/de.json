@@ -1719,5 +1719,19 @@
   "src.cat.loops": "Loops",
   "src.cat.voice": "Stimme",
   "src.cat.drums": "Drums",
-  "src.cat.instruments": "Instrumente"
+  "src.cat.instruments": "Instrumente",
+  "ear.mode.ear": "Ohr",
+  "ear.mode.instrument": "Instrument",
+  "ear.questionTitle": "Triff das Ziel nach Gehör",
+  "ear.questionSub": "Höre die Referenz und stelle deinen Regler ein",
+  "ear.mySetting": "Mein Wert",
+  "ear.otherSound": "Neues Signal",
+  "ear.evaluate": "Einstellung prüfen",
+  "ear.hintTuning": "Vergleiche auf demselben Abschnitt und prüfe dann deine Einstellung.",
+  "ear.passedTitle": "Treffer — innerhalb der Toleranz",
+  "ear.missedTitle": "Noch daneben — hör den Unterschied",
+  "ear.answerLine": "Ziel: {{target}} · deine Antwort: {{mine}}",
+  "ear.hintGoLower": "Ziel ist kleiner — nach links drehen",
+  "ear.hintGoHigher": "Ziel ist größer — nach rechts drehen",
+  "ear.streakLine": "Serie {{streak}}/{{need}} · Stufe {{level}} · Rekord {{best}}"
 }

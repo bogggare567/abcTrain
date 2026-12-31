@@ -36,6 +36,7 @@ private:
     void layoutControls (juce::Rectangle<int>) override;
     void themeChanged() override;
     void tick() override;
+    void setInstrumentComponentsVisible (bool shouldShow) override;
     void syncType();
     void updateEchogram (bool immediately = false);
     void updateNotes();

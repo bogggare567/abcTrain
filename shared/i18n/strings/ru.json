@@ -1719,5 +1719,19 @@
   "src.cat.loops": "Петли",
   "src.cat.voice": "Голос",
   "src.cat.drums": "Барабаны",
-  "src.cat.instruments": "Инструменты"
+  "src.cat.instruments": "Инструменты",
+  "ear.mode.ear": "Ухо",
+  "ear.mode.instrument": "Инструмент",
+  "ear.questionTitle": "Повторите цель на слух",
+  "ear.questionSub": "Сравните «Эталон» и «Мой вариант» и подстройте ручку",
+  "ear.mySetting": "Мой вариант",
+  "ear.otherSound": "Другой звук",
+  "ear.evaluate": "Оценить подстройку",
+  "ear.hintTuning": "Слушайте на одной фразе. Когда совпадёт — нажмите «Оценить».",
+  "ear.passedTitle": "Точно — в пределах допуска",
+  "ear.missedTitle": "Пока мимо — услышьте разницу",
+  "ear.answerLine": "Цель: {{target}} · ваш ответ: {{mine}}",
+  "ear.hintGoLower": "Цель меньше: поверните ручку влево",
+  "ear.hintGoHigher": "Цель больше: поверните ручку вправо",
+  "ear.streakLine": "Серия {{streak}}/{{need}} · ступень {{level}} · рекорд {{best}}"
 }

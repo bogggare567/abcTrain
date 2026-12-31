@@ -1719,5 +1719,19 @@
   "src.cat.loops": "Петлі",
   "src.cat.voice": "Голос",
   "src.cat.drums": "Барабани",
-  "src.cat.instruments": "Інструменти"
+  "src.cat.instruments": "Інструменти",
+  "ear.mode.ear": "Вухо",
+  "ear.mode.instrument": "Інструмент",
+  "ear.questionTitle": "Повторіть ціль на слух",
+  "ear.questionSub": "Порівняйте зразок і свій варіант на ручці",
+  "ear.mySetting": "Мій варіант",
+  "ear.otherSound": "Інший звук",
+  "ear.evaluate": "Оцінити налаштування",
+  "ear.hintTuning": "Порівнюйте на тій самій фразі. Коли збіжиться — натисніть «Оцінити».",
+  "ear.passedTitle": "Точно — в межах допуску",
+  "ear.missedTitle": "Поки мимо — почуйте різницю",
+  "ear.answerLine": "Ціль: {{target}} · ваша відповідь: {{mine}}",
+  "ear.hintGoLower": "Ціль менша: поверніть вліво",
+  "ear.hintGoHigher": "Ціль більша: поверніть вправо",
+  "ear.streakLine": "Серія {{streak}}/{{need}} · ступінь {{level}} · рекорд {{best}}"
 }

@@ -1719,5 +1719,19 @@
   "src.cat.loops": "循环",
   "src.cat.voice": "人声",
   "src.cat.drums": "鼓组",
-  "src.cat.instruments": "乐器"
+  "src.cat.instruments": "乐器",
+  "ear.mode.ear": "听音",
+  "ear.mode.instrument": "乐器",
+  "ear.questionTitle": "凭听觉调出目标值",
+  "ear.questionSub": "听基准，再拧旋钮调到一致",
+  "ear.mySetting": "我的设置",
+  "ear.otherSound": "换段声音",
+  "ear.evaluate": "检查设置",
+  "ear.hintTuning": "在同一段声音里对比，觉得一致后点检查",
+  "ear.passedTitle": "答对了，在容差范围内",
+  "ear.missedTitle": "还差一点，听听差别",
+  "ear.answerLine": "目标 {{target}} · 你的答案 {{mine}}",
+  "ear.hintGoLower": "目标更小，向左拧旋钮",
+  "ear.hintGoHigher": "目标更大，向右拧旋钮",
+  "ear.streakLine": "连续 {{streak}}/{{need}} · 阶梯 {{level}} · 最高 {{best}}"
 }

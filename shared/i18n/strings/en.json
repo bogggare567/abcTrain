@@ -1719,5 +1719,19 @@
   "src.cat.loops": "Loops",
   "src.cat.voice": "Voice",
   "src.cat.drums": "Drums",
-  "src.cat.instruments": "Instruments"
+  "src.cat.instruments": "Instruments",
+  "ear.mode.ear": "Ear",
+  "ear.mode.instrument": "Instrument",
+  "ear.questionTitle": "Match the target by ear",
+  "ear.questionSub": "Listen to Reference, then compare with yours on the knob",
+  "ear.mySetting": "My setting",
+  "ear.otherSound": "New phrase",
+  "ear.evaluate": "Check my setting",
+  "ear.hintTuning": "Compare on the same phrase, then press Check when it matches.",
+  "ear.passedTitle": "Spot on — within tolerance",
+  "ear.missedTitle": "Not yet — hear the difference",
+  "ear.answerLine": "Target: {{target}} · your answer: {{mine}}",
+  "ear.hintGoLower": "Target is lower — turn left",
+  "ear.hintGoHigher": "Target is higher — turn right",
+  "ear.streakLine": "Streak {{streak}}/{{need}} · step {{level}} · best {{best}}"
 }

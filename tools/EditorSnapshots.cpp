@@ -173,7 +173,8 @@ namespace
                        liveNoInternet, liveNoLan, soundsLibrary, soundsSelect, soundsDelete, soundsTrack,
                        liveRoundOpen, liveRoundAnswer, soundsChecked,
                        hearingSetup, hearingTest, hearingResult, hearingOffer, eqHearing, studioEQHearing,
-                       lessons, lessonEq, lessonComp, profile, supportPage, startSheet, splash };
+                       lessons, lessonEq, lessonComp, profile, supportPage, startSheet, splash,
+                       earFeedback, earInstrument };
 
     // The hearing profiles file (ADR 051), fresh for every shot: the offer
     // before training already declined - so it does not appear on every
@@ -492,6 +493,12 @@ namespace
 
                 if (extra == Extra::moduleResult)
                     editor.openModuleResultForSnapshot (moduleIndex, true);
+
+                if (extra == Extra::earFeedback)
+                    editor.earFeedbackForSnapshot ();
+
+                if (extra == Extra::earInstrument)
+                    editor.setEarMode (false);
             }
 
             // "Adaptive" is a claim, and the only way to check a claim about
@@ -615,6 +622,12 @@ int main (int argc, char* argv[])
                                                                      -1, Extra::stretched);
     failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-Modules",
                                                                      -1, Extra::moduleShelf);
+    failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-Instrument",
+                                                                     -1, Extra::earInstrument);
+    failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-Instrument",
+                                                                     -1, Extra::earInstrument);
+    failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-Instrument",
+                                                                     -1, Extra::earInstrument);
     // The module shots answer a check, which writes a step to the practice
     // library's settings file - the player's own. Put it aside first.
     {
@@ -626,6 +639,9 @@ int main (int argc, char* argv[])
         {
             failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-Modules", -1, Extra::moduleShelf);
             failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-Modules", -1, Extra::moduleShelf);
+            failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarFeedback", -1, Extra::earFeedback);
+            failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-EarFeedback", -1, Extra::earFeedback);
+            failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-EarFeedback", -1, Extra::earFeedback);
 
             if (hadLibrary)
             {

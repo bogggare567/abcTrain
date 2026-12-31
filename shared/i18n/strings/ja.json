@@ -1719,5 +1719,19 @@
   "src.cat.loops": "ループ",
   "src.cat.voice": "ボーカル",
   "src.cat.drums": "ドラム",
-  "src.cat.instruments": "楽器"
+  "src.cat.instruments": "楽器",
+  "ear.mode.ear": "耳",
+  "ear.mode.instrument": "楽器",
+  "ear.questionTitle": "基準の音に合わせる",
+  "ear.questionSub": "基準を聴いて、つまみを合わせてみよう",
+  "ear.mySetting": "自分の音",
+  "ear.otherSound": "別のフレーズ",
+  "ear.evaluate": "判定する",
+  "ear.hintTuning": "同じフレーズで聴き比べ、合ったら「判定」を押そう",
+  "ear.passedTitle": "正解！誤差の範囲内です",
+  "ear.missedTitle": "もう一度！違いを聴こう",
+  "ear.answerLine": "目標 {{target}} · あなたの回答 {{mine}}",
+  "ear.hintGoLower": "もっと小さく（つまみを左へ）",
+  "ear.hintGoHigher": "もっと大きく（つまみを右へ）",
+  "ear.streakLine": "連続 {{streak}}/{{need}} · 段階 {{level}} · 最高 {{best}}"
 }

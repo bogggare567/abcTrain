@@ -10,6 +10,8 @@
 #include "shared/learning/ModuleScreenComponent.h"
 #include "shared/learning/CompanionPanel.h"
 #include "shared/learning/PracticeSourceSelector.h"
+#include "shared/learning/EarGameCardComponent.h"
+#include "shared/ui/SegmentedChoice.h"
 #include "shared/updates/UpdateWindow.h"
 #include "shared/ui/WindowFit.h"
 #include "shared/ui/ChipRow.h"
@@ -71,6 +73,11 @@ public:
     void setEmbedded (bool shouldBeEmbedded);
     bool isEmbedded() const noexcept { return embedded; }
 
+    // "Ear" exercise card mode vs the classic "Instrument" view of the processor.
+    // Inside Studio (embedded) the processor view stays primary.
+    void setEarMode (bool shouldUseEarMode);
+    bool isEarMode() const noexcept { return earMode && ! embedded; }
+
     // The teaching layer in a window of its own (CompanionPanel.h). The
     // modules button toggles it; it remembers whether it was open.
     void setCompanionOpen (bool shouldBeOpen);
@@ -92,9 +99,10 @@ public:
     CompanionPanel& openCompanionForSnapshot();
 
     // For tools/EditorSnapshots.
-    void openModuleShelfForSnapshot()                     { moduleScreen.openShelf(); moduleScreen.completeAnimation(); }
-    void openModuleCheckForSnapshot (int index)           { moduleScreen.openCheckForSnapshot (index); }
-    void openModuleResultForSnapshot (int index, bool ok) { moduleScreen.openResultForSnapshot (index, ok); }
+    void openModuleShelfForSnapshot()                     { setEarMode (false); moduleScreen.openShelf(); moduleScreen.completeAnimation(); }
+    void openModuleCheckForSnapshot (int index)           { setEarMode (false); moduleScreen.openCheckForSnapshot (index); }
+    void openModuleResultForSnapshot (int index, bool ok) { setEarMode (false); moduleScreen.openResultForSnapshot (index, ok); }
+    void earFeedbackForSnapshot()                         { setEarMode (true); earCard.setFixedSeed (42); earCard.answerForSnapshot (false, 42); }
 
 protected:
     // Called by the subclass at the end of its constructor, once its own
@@ -143,6 +151,10 @@ protected:
     // The palette changed (or the editor just opened): push the accent
     // into whatever draws itself.
     virtual void themeChanged() {}
+
+    // Shows/hides the subclass's instrument displays and knob rows when
+    // switching between Instrument and Ear modes. Visibility only, never DSP.
+    virtual void setInstrumentComponentsVisible (bool shouldShow);
 
     // 30 Hz, for meters and readouts.
     virtual void tick() {}
@@ -224,6 +236,15 @@ private:
     IconButton updateButton { AppIcons::Icon::download };
     IconButton themeButton { AppIcons::Icon::sun };
     PracticeSourceSelector practiceSelector;
+    SegmentedChoice modeSwitch;
+    CompactSelector skillSelector;
+    EarGameCardComponent earCard;
+    bool earMode = true;
+
+    void syncEarModeUi();
+    void rebuildSkillSelectorItems();
+    EarGameCardComponent::Strings earStrings() const;
+
     juce::HyperlinkButton soundkorbLink { "soundkorb.ru", juce::URL ("https://soundkorb.ru") };
     UpdateWindow updateWindow;
 

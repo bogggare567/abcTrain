@@ -1719,5 +1719,19 @@
   "src.cat.loops": "Loops",
   "src.cat.voice": "Voz",
   "src.cat.drums": "Bateria",
-  "src.cat.instruments": "Instrumentos"
+  "src.cat.instruments": "Instrumentos",
+  "ear.mode.ear": "Ouvido",
+  "ear.mode.instrument": "Instrumento",
+  "ear.questionTitle": "Repita o alvo de ouvido",
+  "ear.questionSub": "Ouve a referência e ajusta o botão",
+  "ear.mySetting": "Meu ajuste",
+  "ear.otherSound": "Outro som",
+  "ear.evaluate": "Avaliar ajuste",
+  "ear.hintTuning": "Compara na mesma frase e avalia quando soarem iguais.",
+  "ear.passedTitle": "Certo — dentro da tolerância",
+  "ear.missedTitle": "Ainda não — ouve a diferença",
+  "ear.answerLine": "Alvo: {{target}} · a tua resposta: {{mine}}",
+  "ear.hintGoLower": "Alvo menor: gira para a esquerda",
+  "ear.hintGoHigher": "Alvo maior: gira para a direita",
+  "ear.streakLine": "Série {{streak}}/{{need}} · nível {{level}} · recorde {{best}}"
 }

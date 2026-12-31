@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - 'feat/plugins-trust-sim'
+      - 'feat/ux-step1-game-focus'
   workflow_dispatch:
 
 permissions:
@@ -183,19 +184,19 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
 
-          rm -rf latest
-          mkdir -p latest
+          rm -rf latest-ux-step1
+          mkdir -p latest-ux-step1
           if [ -d "$GITHUB_WORKSPACE/vst3-out" ]; then
-            cp -R "$GITHUB_WORKSPACE/vst3-out/." latest/ || fail_pub "copy failed"
+            cp -R "$GITHUB_WORKSPACE/vst3-out/." latest-ux-step1/ || fail_pub "copy failed"
           fi
 
-          if [ ! -f latest/summary.txt ]; then
+          if [ ! -f latest-ux-step1/summary.txt ]; then
             {
               echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
               echo "sha=${{ github.sha }}"
               echo "run_id=${{ github.run_id }}"
-              echo "vst3-build.exit=$(cat latest/vst3-build.exit 2>/dev/null || echo 1)"
-            } > latest/summary.txt
+              echo "vst3-build.exit=$(cat latest-ux-step1/vst3-build.exit 2>/dev/null || echo 1)"
+            } > latest-ux-step1/summary.txt
           fi
 
           if [ -n "$(git status --porcelain)" ]; then
@@ -227,7 +228,7 @@ jobs:
             fi
             set -e
           fi
-          echo "Published VST3 sim outputs to ci-results-abctrain-vst3/latest"
+          echo "Published VST3 sim outputs to ci-results-abctrain-vst3/latest-ux-step1"
           exit 0
 
       - name: Fail if VST3 build failed

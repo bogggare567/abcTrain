@@ -172,6 +172,18 @@ void LearnerVerbEditor::layoutToolbar (juce::Rectangle<int> area)
     placeWithMaterial (typeChips, area);
 }
 
+void LearnerVerbEditor::setInstrumentComponentsVisible (bool show)
+{
+    LearnerEditorBase::setInstrumentComponentsVisible (show);
+    room.setVisible (show);
+    echogram.setVisible (show);
+    typeChips.setVisible (show);
+    knobs.setVisible (show);
+    presets.setVisible (show);
+    routing.setVisible (show);
+    routingCaption.setVisible (show);
+}
+
 void LearnerVerbEditor::layoutAnalysis (juce::Rectangle<int> area)
 {
     // The room on the left, what it does to one click on the right:

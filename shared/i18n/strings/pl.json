@@ -1719,5 +1719,19 @@
   "src.cat.loops": "Pętle",
   "src.cat.voice": "Głos",
   "src.cat.drums": "Bębny",
-  "src.cat.instruments": "Instrumenty"
+  "src.cat.instruments": "Instrumenty",
+  "ear.mode.ear": "Ucho",
+  "ear.mode.instrument": "Instrument",
+  "ear.questionTitle": "Odtwórz wzorzec na słuch",
+  "ear.questionSub": "Posłuchaj wzorca i ustaw pokrętło",
+  "ear.mySetting": "Mój wybór",
+  "ear.otherSound": "Inny dźwięk",
+  "ear.evaluate": "Sprawdź ustawienie",
+  "ear.hintTuning": "Porównuj na tej samej frazie i sprawdź, gdy zagra tak samo.",
+  "ear.passedTitle": "Celnie — w tolerancji",
+  "ear.missedTitle": "Jeszcze nie — posłuchaj różnicy",
+  "ear.answerLine": "Cel: {{target}} · twój wynik: {{mine}}",
+  "ear.hintGoLower": "Cel niżej: obróć w lewo",
+  "ear.hintGoHigher": "Cel wyżej: obróć w prawo",
+  "ear.streakLine": "Seria {{streak}}/{{need}} · poziom {{level}} · rekord {{best}}"
 }

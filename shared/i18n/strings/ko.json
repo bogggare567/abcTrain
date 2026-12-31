@@ -1719,5 +1719,19 @@
   "src.cat.loops": "루프",
   "src.cat.voice": "보컬",
   "src.cat.drums": "드럼",
-  "src.cat.instruments": "악기"
+  "src.cat.instruments": "악기",
+  "ear.mode.ear": "청음",
+  "ear.mode.instrument": "악기",
+  "ear.questionTitle": "기준 소리에 맞추기",
+  "ear.questionSub": "기준을 듣고 노브를 맞춰 보세요",
+  "ear.mySetting": "내 설정",
+  "ear.otherSound": "다른 소리",
+  "ear.evaluate": "확인하기",
+  "ear.hintTuning": "같은 구절에서 비교해 듣고, 같으면 확인을 누르세요",
+  "ear.passedTitle": "정답! 허용 오차 안이에요",
+  "ear.missedTitle": "아직 아니에요 — 차이를 들어 보세요",
+  "ear.answerLine": "목표 {{target}} · 내 답변 {{mine}}",
+  "ear.hintGoLower": "값을 낮추세요 — 노브를 왼쪽으로",
+  "ear.hintGoHigher": "값을 높이세요 — 노브를 오른쪽으로",
+  "ear.streakLine": "연속 {{streak}}/{{need}} · 단계 {{level}} · 최고 {{best}}"
 }

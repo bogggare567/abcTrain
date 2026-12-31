@@ -1719,5 +1719,19 @@
   "src.cat.loops": "Boucles",
   "src.cat.voice": "Voix",
   "src.cat.drums": "Batterie",
-  "src.cat.instruments": "Instruments"
+  "src.cat.instruments": "Instruments",
+  "ear.mode.ear": "Oreille",
+  "ear.mode.instrument": "Instrument",
+  "ear.questionTitle": "Retrouver la référence",
+  "ear.questionSub": "Écoute la référence et règle le bouton",
+  "ear.mySetting": "Mon réglage",
+  "ear.otherSound": "Autre son",
+  "ear.evaluate": "Évaluer le réglage",
+  "ear.hintTuning": "Compare sur la même phrase, puis évalue quand ça correspond.",
+  "ear.passedTitle": "Juste — dans la tolérance",
+  "ear.missedTitle": "Pas encore — écoute la différence",
+  "ear.answerLine": "Cible : {{target}} · ta réponse : {{mine}}",
+  "ear.hintGoLower": "Cible plus basse : tourne à gauche",
+  "ear.hintGoHigher": "Cible plus haute : tourne à droite",
+  "ear.streakLine": "Série {{streak}}/{{need}} · palier {{level}} · record {{best}}"
 }

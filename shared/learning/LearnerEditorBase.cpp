@@ -40,7 +40,9 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
                     services.setCheckOverride, services.clearCheckOverride),
       abCompare (services.apvts, { services.bypassParamId }),
       practiceSelector (services.practiceLibrary, services.practiceSource, services.libraryProperties,
-                        [this] { return processor.getSampleRate(); })
+                        [this] { return processor.getSampleRate(); }),
+      earCard (services.apvts, moduleProgress, services.practiceSource,
+               services.setCheckOverride, services.clearCheckOverride)
 {
     AbcTrainTheme::setMode (settingsFile.getValue (themeModeKey, "dark") == "light" ? AbcTrainTheme::Mode::light
                                                                                      : AbcTrainTheme::Mode::dark);
@@ -118,11 +120,37 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
     moduleScreen.prepare (processor.getSampleRate());
 
     companion.setStrings (companionStrings());
+
+    modeSwitch.setOptions ({ 0, 1 }, { t ("ear.mode.ear", "Ear"), t ("ear.mode.instrument", "Instrument") });
+    modeSwitch.setUppercase (false);
+    modeSwitch.setAccent (accent);
+    modeSwitch.setValue (0, juce::dontSendNotification);
+    modeSwitch.onChange = [this] (int value) { setEarMode (value == 0); };
+    addChildComponent (modeSwitch);
+
+    skillSelector.setCaption (t ("module.shelfTitle", "Modules"));
+    skillSelector.onChange = [this]
+    {
+        const auto id = skillSelector.getSelectedId();
+        if (id >= 100)
+        {
+            earCard.selectSkill (id - 100);
+            rebuildSkillSelectorItems();
+        }
+    };
+    addChildComponent (skillSelector);
+
+    earCard.translateText = [this] (const juce::String& key, const juce::String& fallback) { return t (key, fallback); };
+    earCard.setAccentColour (accent);
+    earCard.setBedSampleRate (processor.getSampleRate() > 1000.0 ? processor.getSampleRate() : 44100.0);
+
     openedAtMs = juce::Time::getMillisecondCounterHiRes();
 }
 
 LearnerEditorBase::~LearnerEditorBase()
 {
+    earCard.leaveAndCleanUp();
+
     // The window first: it shows the module screen and the lesson, which
     // are this editor's members.
     if (companionWindow != nullptr)
@@ -174,6 +202,9 @@ void LearnerEditorBase::lendToCompanion()
 
 juce::Component* LearnerEditorBase::lendModulesToHost()
 {
+    if (earMode)
+        setEarMode (false);
+
     if (companionOpen)
         setCompanionOpen (false);
 
@@ -220,6 +251,9 @@ void LearnerEditorBase::setCompanionOpen (bool shouldBeOpen)
 {
     if (shouldBeOpen == companionOpen)
         return;
+
+    if (shouldBeOpen && isEarMode())
+        setEarMode (false);
 
     companionOpen = shouldBeOpen;
 
@@ -288,6 +322,8 @@ void LearnerEditorBase::setCompanionOpen (bool shouldBeOpen)
 
 CompanionPanel& LearnerEditorBase::openCompanionForSnapshot()
 {
+    setEarMode (false);
+
     if (! companionOpen)
         setCompanionOpen (true);
 
@@ -383,6 +419,9 @@ void LearnerEditorBase::placeWithMaterial (ChipRow& own, juce::Rectangle<int> ar
 
 void LearnerEditorBase::setEmbedded (bool shouldBeEmbedded)
 {
+    if (shouldBeEmbedded && earMode)
+        setEarMode (false);
+
     embedded = shouldBeEmbedded;
 
     pluginIcon.setVisible (! embedded);
@@ -468,7 +507,13 @@ ModuleScreenComponent::Strings LearnerEditorBase::moduleStrings() const
 void LearnerEditorBase::finishSetup (std::vector<TrainingModule::Definition> modules, int width, int height)
 {
     setupFinished = true;
+    auto earModules = modules;
     moduleScreen.setModules (std::move (modules));
+    earCard.setModules (earModules);
+    earCard.setStrings (earStrings());
+    rebuildSkillSelectorItems();
+
+    addChildComponent (earCard);
 
     // After the subclass's own controls, so it floats above what it covers.
     addAndMakeVisible (guideTooltip);
@@ -492,20 +537,14 @@ void LearnerEditorBase::finishSetup (std::vector<TrainingModule::Definition> mod
     const auto fitted = WindowFit::fit (designSize, minimum);
     setSize (fitted.x, fitted.y);
 
+    earCard.prepareInitialQuestion();
+    syncEarModeUi();
+
     applyTheme();
     tick();
     startTimerHz (30);
 
-    // Open again if it was open when the plugin last closed.
-    if (! WindowFit::fittingDisabled() && settingsFile.getBoolValue ("companionOpen." + identity.title, false))
-    {
-        juce::Component::SafePointer<LearnerEditorBase> safeThis (this);
-        juce::MessageManager::callAsync ([safeThis]
-        {
-            if (safeThis != nullptr && safeThis->isShowing())
-                safeThis->setCompanionOpen (true);
-        });
-    }
+    // The companion window opens only on an explicit click, never by itself at launch.
 }
 
 void LearnerEditorBase::applyTheme()
@@ -517,6 +556,8 @@ void LearnerEditorBase::applyTheme()
     pluginIcon.setIconColour (accent);
     moduleScreen.setAccentColour (accent);
     materialChips.setAccent (accent);
+    modeSwitch.setAccent (accent);
+    earCard.setAccentColour (accent);
     companion.setAccent (accent);
 
     if (companionWindow != nullptr)
@@ -640,6 +681,7 @@ void LearnerEditorBase::paint (juce::Graphics& g)
     // No panel behind the analysis: the displays are their own wells, and
     // a box round boxes was what made the old layout read as forms. The
     // controls keep one hairline box, which is what groups the knobs.
+    if (! controlSection.isEmpty())
     {
         const auto box = controlSection.withTrimmedBottom (controlsFooterHeight() > 0
                                                                ? controlsFooterHeight() + AbcTrainTheme::Spacing::medium : 0)
@@ -696,7 +738,11 @@ void LearnerEditorBase::resized()
         square (modulesButton);
         square (themeButton);
         square (updateButton);
-        familyLimit = titleRow.getRight() - Spacing::small;
+        modeSwitch.setVisible (true);
+        const auto mw = juce::jlimit (170, 236, modeSwitch.getPreferredWidth());
+        const auto mx = (getWidth() - mw) / 2;
+        modeSwitch.setBounds (mx, titleRow.getY() + 3, mw, 30);
+        familyLimit = juce::jmin (titleRow.getRight() - Spacing::small, mx - Spacing::small);
 
         area.removeFromTop (Spacing::medium);
     }
@@ -714,6 +760,7 @@ void LearnerEditorBase::resized()
 
         if (embedded)
         {
+            modeSwitch.setVisible (false);
             const auto width = juce::jmax (96, (int) AbcTrainLookAndFeel::trackedTextWidth (
                                                    AbcTrainLookAndFeel::toCaps (lessonsButton.getButtonText()),
                                                    AbcTrainLookAndFeel::labelFont(), 1.2f) + 32);
@@ -721,7 +768,19 @@ void LearnerEditorBase::resized()
             toolbar.removeFromRight (Spacing::medium);
         }
 
-        layoutToolbar (toolbar);
+        if (isEarMode())
+        {
+            materialChips.setVisible (false);
+            practiceSelector.setVisible (false);
+            skillSelector.setVisible (true);
+            const auto sw = juce::jmin (toolbar.getWidth(), juce::jmax (170, skillSelector.getPreferredWidth()));
+            skillSelector.setBounds (toolbar.removeFromLeft (sw));
+        }
+        else
+        {
+            skillSelector.setVisible (false);
+            layoutToolbar (toolbar);
+        }
     }
 
     area.removeFromTop (Spacing::medium);
@@ -739,6 +798,24 @@ void LearnerEditorBase::resized()
     // "перекрывают обзор").
     // With the companion window open the guide is there, and the strip's
     // height goes back to the plugin.
+    if (isEarMode())
+    {
+        guideTooltip.setVisible (false);
+        guideTooltip.setBounds (0, 0, 0, 0);
+        analysisSection = area;
+        controlSection = juce::Rectangle<int> ();
+        setInstrumentComponentsVisible (false);
+        materialChips.setVisible (false);
+        practiceSelector.setVisible (false);
+        earCard.setVisible (true);
+        earCard.setBounds (area);
+        skillSelector.setSelectedId (100 + earCard.currentSkillIndex(), juce::dontSendNotification);
+        return;
+    }
+
+    earCard.setVisible (false);
+    skillSelector.setVisible (false);
+
     juce::Rectangle<int> guideStrip;
 
     if (! companionOpen)
@@ -763,6 +840,102 @@ void LearnerEditorBase::resized()
         moduleScreen.setBounds (analysisSection);
 
     guideTooltip.setBounds (guideStrip);
+}
+
+void LearnerEditorBase::setInstrumentComponentsVisible (bool shouldShow)
+{
+    materialChips.setVisible (shouldShow);
+    practiceSelector.setVisible (shouldShow);
+}
+
+EarGameCardComponent::Strings LearnerEditorBase::earStrings() const
+{
+    EarGameCardComponent::Strings s;
+    s.questionTitle = t ("ear.questionTitle", s.questionTitle);
+    s.questionSub = t ("ear.questionSub", s.questionSub);
+    s.mySetting = t ("ear.mySetting", s.mySetting);
+    s.otherSound = t ("ear.otherSound", s.otherSound);
+    s.evaluate = t ("ear.evaluate", s.evaluate);
+    s.hintTuning = t ("ear.hintTuning", s.hintTuning);
+    s.passedTitle = t ("ear.passedTitle", s.passedTitle);
+    s.missedTitle = t ("ear.missedTitle", s.missedTitle);
+    s.answerLine = t ("ear.answerLine", s.answerLine);
+    s.hintGoLower = t ("ear.hintGoLower", s.hintGoLower);
+    s.hintGoHigher = t ("ear.hintGoHigher", s.hintGoHigher);
+    s.streakLine = t ("ear.streakLine", s.streakLine);
+
+    s.reference = t ("module.reference", s.reference);
+    s.again = t ("module.again", s.again);
+    s.next = t ("module.next", s.next);
+    s.newRecord = t ("module.newRecord", s.newRecord);
+    s.turnKnob = t ("module.turnKnob", s.turnKnob);
+    s.levelLine = t ("module.levelLine", s.levelLine);
+    s.errorLine = t ("module.errorLine", s.errorLine);
+    s.unitOct = t ("unit.oct", s.unitOct);
+    s.unitKHz = t ("unit.kHz", s.unitKHz);
+    s.decimal = decimalPoint ();
+    return s;
+}
+
+void LearnerEditorBase::rebuildSkillSelectorItems()
+{
+    skillSelector.clearItems ();
+    skillSelector.setCaption (t ("module.shelfTitle", "Modules"));
+
+    for (int i = 0; i < earCard.numSkills (); ++i)
+    {
+        const auto label = earCard.skillLabelAt (i);
+        skillSelector.addItem (label, 100 + i, label);
+    }
+
+    skillSelector.setSelectedId (100 + earCard.currentSkillIndex (), juce::dontSendNotification);
+}
+
+void LearnerEditorBase::syncEarModeUi()
+{
+    const auto ear = isEarMode();
+    modeSwitch.setOptions ({ 0, 1 }, { t ("ear.mode.ear", "Ear"), t ("ear.mode.instrument", "Instrument") });
+    modeSwitch.setVisible (! embedded);
+    modeSwitch.setValue (ear ? 0 : 1, juce::dontSendNotification);
+    skillSelector.setVisible (ear);
+    earCard.setVisible (ear);
+
+    if (! ear && ! companionOpen)
+        guideTooltip.setVisible (true);
+
+    setInstrumentComponentsVisible (! ear);
+    rebuildSkillSelectorItems ();
+    earCard.setStrings (earStrings ());
+    earCard.setAccentColour (accent);
+}
+
+void LearnerEditorBase::setEarMode (bool shouldUseEarMode)
+{
+    const auto target = shouldUseEarMode && ! embedded;
+
+    if (target && companionOpen)
+        setCompanionOpen (false);
+
+    earMode = target;
+
+    if (isEarMode())
+    {
+        if (moduleScreen.isVisible ())
+        {
+            moduleScreen.openShelf ();
+            moduleScreen.setVisible (false);
+        }
+
+        earCard.prepareInitialQuestion ();
+    }
+    else
+    {
+        earCard.leaveAndCleanUp ();
+    }
+
+    syncEarModeUi ();
+    resized ();
+    repaint ();
 }
 
 void LearnerEditorBase::timerCallback()

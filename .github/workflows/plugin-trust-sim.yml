@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - 'feat/plugins-trust-sim'
+      - 'feat/ux-step1-game-focus'
   workflow_dispatch:
 
 permissions:
@@ -217,10 +218,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
 
-          rm -rf latest
-          mkdir -p latest
+          rm -rf latest-ux-step1
+          mkdir -p latest-ux-step1
           if [ -d "$GITHUB_WORKSPACE/sim-out" ]; then
-            cp -R "$GITHUB_WORKSPACE/sim-out/." latest/ || fail_pub "copy failed"
+            cp -R "$GITHUB_WORKSPACE/sim-out/." latest-ux-step1/ || fail_pub "copy failed"
           fi
 
           {
@@ -228,11 +229,11 @@ jobs:
             echo "sha=${{ github.sha }}"
             echo "ref=${{ github.ref_name }}"
             echo "run_id=${{ github.run_id }}"
-            for f in latest/*.exit; do
+            for f in latest-ux-step1/*.exit; do
               [ -e "$f" ] || continue
               echo "$(basename "$f")=$(cat "$f" | tr -d '[:space:]')"
             done
-          } > latest/summary.txt || fail_pub "summary write failed"
+          } > latest-ux-step1/summary.txt || fail_pub "summary write failed"
 
           if [ -n "$(git status --porcelain)" ]; then
             git add -A || fail_pub "git add failed"
@@ -263,7 +264,7 @@ jobs:
             fi
             set -e
           fi
-          echo "Published macOS sim outputs to ci-results-abctrain/latest"
+          echo "Published macOS sim outputs to ci-results-abctrain/latest-ux-step1"
           exit 0
 
       - name: Summarize exits
@@ -580,10 +581,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
 
-          rm -rf latest
-          mkdir -p latest
+          rm -rf latest-ux-step1
+          mkdir -p latest-ux-step1
           if [ -d "$GITHUB_WORKSPACE/sim-out" ]; then
-            cp -R "$GITHUB_WORKSPACE/sim-out/." latest/ || fail_pub "copy failed"
+            cp -R "$GITHUB_WORKSPACE/sim-out/." latest-ux-step1/ || fail_pub "copy failed"
           fi
 
           {
@@ -591,11 +592,11 @@ jobs:
             echo "sha=${{ github.sha }}"
             echo "ref=${{ github.ref_name }}"
             echo "run_id=${{ github.run_id }}"
-            for f in latest/*.exit; do
+            for f in latest-ux-step1/*.exit; do
               [ -e "$f" ] || continue
               echo "$(basename "$f")=$(cat "$f" | tr -d '[:space:]')"
             done
-          } > latest/summary-linux.txt || fail_pub "summary write failed"
+          } > latest-ux-step1/summary-linux.txt || fail_pub "summary write failed"
 
           if [ -n "$(git status --porcelain)" ]; then
             git add -A || fail_pub "git add failed"
@@ -626,7 +627,7 @@ jobs:
             fi
             set -e
           fi
-          echo "Published Linux sim outputs to ci-results-abctrain-linux/latest"
+          echo "Published Linux sim outputs to ci-results-abctrain-linux/latest-ux-step1"
           exit 0
 
       - name: Summarize Linux exits
