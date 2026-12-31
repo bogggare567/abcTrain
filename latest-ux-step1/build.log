@@ -1,0 +1,424 @@
+-- The C compiler identification is AppleClang 21.0.0.21000101
+-- The CXX compiler identification is AppleClang 21.0.0.21000101
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- abcTrain version: v2.3.0-12-gdec3a71 (git describe: v2.3.0-12-gdec3a71)
+-- abcTrain packaging version: 2.3.0
+-- abcTrain release name: ''
+-- abcTrain parts: app 2.3.0, EQ 2.3.0, Comp 2.3.0, Verb 2.3.0, lessons 1.0.0
+-- Configuring done (75.8s)
+-- Generating done (0.4s)
+-- Build files have been written to: /Users/runner/work/abcTrain/abcTrain/build
+[  0%] Generating juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData.h
+[  0%] Generating juce_binarydata_BrandData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_BrandData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_BrandData/JuceLibraryCode/BrandBinaryData.h
+[  0%] Building CXX object CMakeFiles/BrandData.dir/juce_binarydata_BrandData/JuceLibraryCode/BinaryData1.cpp.o
+[  0%] Building CXX object CMakeFiles/BrandData.dir/juce_binarydata_BrandData/JuceLibraryCode/BinaryData2.cpp.o
+[  0%] Linking CXX static library libBrandData.a
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData2.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData3.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData4.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData5.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData6.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData7.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData8.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData9.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData11.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp.o
+[  4%] Linking CXX static library libI18nData.a
+[  4%] Built target BrandData
+[  4%] Generating juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData39.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData40.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData41.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData42.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData43.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData44.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData45.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData46.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData47.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData48.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData49.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData50.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData51.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData52.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData53.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData54.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData55.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData56.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData57.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData58.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData59.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData60.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData61.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData62.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData63.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData64.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData65.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData66.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData67.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData68.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData69.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData70.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData71.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData72.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData73.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData74.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData75.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData76.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData77.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData78.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData79.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData80.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData81.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData82.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData83.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData84.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData85.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData86.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData87.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData88.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData89.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData90.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData91.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData92.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData93.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData94.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData95.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData96.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData97.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData98.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData99.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData100.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData101.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData102.cpp, juce_binarydata_SampleData/JuceLibraryCode/SampleBinaryData.h
+[  4%] Built target I18nData
+[  4%] Generating juce_binarydata_LessonData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_LessonData/JuceLibraryCode/LessonData.h
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData1.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData2.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData3.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData4.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData5.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData6.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData7.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData8.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData9.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData10.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData11.cpp.o
+[  4%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData12.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData13.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData14.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData15.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData16.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData17.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData18.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData19.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData20.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData21.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData22.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData23.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData24.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData25.cpp.o
+[  8%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData26.cpp.o
+[ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData27.cpp.o
+[ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData28.cpp.o
+[ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData29.cpp.o
+[ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData30.cpp.o
+[ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData31.cpp.o
+[ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData32.cpp.o
+[ 13%] Linking CXX static library libLessonData.a
+[ 13%] Built target LessonData
+[ 13%] Generating juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/UiSoundData.h
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp.o
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp.o
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp.o
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp.o
+[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData1.cpp.o
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp.o
+[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData2.cpp.o
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp.o
+[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData3.cpp.o
+[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData4.cpp.o
+[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData5.cpp.o
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp.o
+[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData6.cpp.o
+[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData7.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData8.cpp.o
+[ 17%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData9.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData10.cpp.o
+[ 17%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData11.cpp.o
+[ 17%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData12.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData13.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData14.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp.o
+[ 17%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp.o
+[ 21%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp.o
+[ 21%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp.o
+[ 21%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp.o
+[ 26%] Linking CXX static library libUiSoundData.a
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp.o
+[ 26%] Built target UiSoundData
+[ 26%] Generating juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_FontData/JuceLibraryCode/FontBinaryData.h
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp.o
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp.o
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp.o
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp.o
+[ 30%] Linking CXX static library libFontData.a
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp.o
+[ 30%] Built target FontData
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp.o
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData22.cpp.o
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData23.cpp.o
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData24.cpp.o
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData25.cpp.o
+[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData26.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData27.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData28.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData29.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData30.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData31.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData32.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData33.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData34.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData35.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData36.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData37.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData38.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData39.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData40.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData41.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData42.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData43.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData44.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData45.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData46.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData47.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData48.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData49.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData50.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData51.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData52.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData53.cpp.o
+[ 39%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData54.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData55.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData56.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData57.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData58.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData59.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData60.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData61.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData62.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData63.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData64.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData65.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData66.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData67.cpp.o
+[ 43%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData68.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData69.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData70.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData71.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData72.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData73.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData74.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData75.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData76.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData77.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData78.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData79.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData80.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData81.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData82.cpp.o
+[ 47%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData83.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData84.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData85.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData86.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData87.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData88.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData89.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData90.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData91.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData92.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData93.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData94.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData95.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData96.cpp.o
+[ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData97.cpp.o
+[ 56%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData98.cpp.o
+[ 56%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData99.cpp.o
+[ 56%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData100.cpp.o
+[ 56%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData101.cpp.o
+[ 56%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData102.cpp.o
+[ 56%] Linking CXX static library libSampleData.a
+[ 56%] Built target SampleData
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/EQGameTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TestRunner.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SeededRoundTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OnlineBattleTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/BattleTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/CompressionGameTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ReverbGameTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PanGameTest.cpp.o
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/ReverbGameTest.cpp:2:
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6:
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: previous declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~ ^  ~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~ ^  ~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~ ^  ~~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~ ^  ~~~~~~~~~~~
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/ReverbGameTest.cpp:2:
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:7:
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~ ^  ~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~ ^  ~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~ ^  ~~~~~~~~~
+9 warnings generated.
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/DelayGameTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/DistortionGameTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/GainMatchTest.cpp.o
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/NoiseColourTest.cpp.o
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/GainMatchTest.cpp:7:
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6:
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: previous declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~ ^  ~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~ ^  ~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~ ^  ~~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~ ^  ~~~~~~~~~~~
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/GainMatchTest.cpp:7:
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:7:
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~ ^  ~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~ ^  ~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~ ^  ~~~~~~~~~
+9 warnings generated.
+[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/StereoWidthGameTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/DBGameTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/GameManagerTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/FrequencyRangeGameTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LocalisationManagerTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/VersionChannelTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ProgressManagerTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SessionManagerTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/AchievementsTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/AudioSliceAnalyzerTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/RealtimeSafetyTest.cpp.o
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PracticeAudioSourceTest.cpp.o
+/Users/runner/work/abcTrain/abcTrain/tests/PracticeAudioSourceTest.cpp:99:33: warning: declaration shadows a local variable [-Wshadow]
+   99 |             PracticeAudioSource source (library);
+      |                                 ^
+/Users/runner/work/abcTrain/abcTrain/tests/PracticeAudioSourceTest.cpp:32:29: note: previous declaration is here
+   32 |         PracticeAudioSource source (library);
+      |                             ^
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/RealtimeSafetyTest.cpp:4:
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:5:
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:639:11: note: previous declaration is here
+  639 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:42: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~ ^  ~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:157:61: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  157 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~ ^  ~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:27: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~ ^  ~~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:158:56: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  158 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~ ^  ~~~~~~~~~~~
+1 warning generated.
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TrainingModuleTest.cpp.o
+5 warnings generated.
+[ 60%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LessonAudioBedTest.cpp.o
+In file included from /Users/runner/work/abcTrain/abcTrain/tests/TrainingModuleTest.cpp:4:
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:134:9: error: duplicate member 'level'
+  134 |     int level = 1;
+      |         ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:123:9: note: previous declaration is here
+  123 |     int level() const noexcept { return level; }
+      |         ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:135:9: error: duplicate member 'levelBefore'
+  135 |     int levelBefore = 1;
+      |         ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:124:9: note: previous declaration is here
+  124 |     int levelBefore() const noexcept { return levelBefore; }
+      |         ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:82:9: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+   82 |         level = progress.get (progressKey()).level;
+      |         ^~~~~
+      |              ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:82:15: error: expression is not assignable
+   82 |         level = progress.get (progressKey()).level;
+      |         ~~~~~ ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:84:9: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+   84 |         levelBefore = level;
+      |         ^~~~~~~~~~~
+      |                    ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:84:23: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+   84 |         levelBefore = level;
+      |                       ^~~~~
+      |                            ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:84:21: error: expression is not assignable
+   84 |         levelBefore = level;
+      |         ~~~~~~~~~~~ ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:98:9: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+   98 |         level = progress.get (progressKey()).level;
+      |         ^~~~~
+      |              ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:98:15: error: expression is not assignable
+   98 |         level = progress.get (progressKey()).level;
+      |         ~~~~~ ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:112:9: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+  112 |         levelBefore = level;
+      |         ^~~~~~~~~~~
+      |                    ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:112:23: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+  112 |         levelBefore = level;
+      |                       ^~~~~
+      |                            ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:112:21: error: expression is not assignable
+  112 |         levelBefore = level;
+      |         ~~~~~~~~~~~ ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:113:84: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+  113 |         lastPassed = TrainingModule::passesAtLevel (def->check, target, knobValue, level);
+      |                                                                                    ^~~~~
+      |                                                                                         ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:123:41: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+  123 |     int level() const noexcept { return level; }
+      |                                         ^~~~~
+      |                                              ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:124:47: error: reference to non-static member function must be called; did you mean to call it with no arguments?
+  124 |     int levelBefore() const noexcept { return levelBefore; }
+      |                                               ^~~~~~~~~~~
+      |                                                          ()
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:134:9: warning: private field 'level' is not used [-Wunused-private-field]
+  134 |     int level = 1;
+      |         ^
+/Users/runner/work/abcTrain/abcTrain/shared/learning/EarSession.h:135:9: warning: private field 'levelBefore' is not used [-Wunused-private-field]
+  135 |     int levelBefore = 1;
+      |         ^
+2 warnings and 15 errors generated.
+make[3]: *** [CMakeFiles/EarTrainerTests.dir/tests/TrainingModuleTest.cpp.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+/Users/runner/work/abcTrain/abcTrain/tests/LessonAudioBedTest.cpp:122:86: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  122 |             expect (a.getNumSamples() != b.getNumSamples() || a.getSample (0, 22050) != b.getSample (0, 22050),
+      |                                                               ~~~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+make[2]: *** [CMakeFiles/EarTrainerTests.dir/all] Error 2
+make[1]: *** [CMakeFiles/EarTrainerTests.dir/rule] Error 2
+make: *** [EarTrainerTests] Error 2
