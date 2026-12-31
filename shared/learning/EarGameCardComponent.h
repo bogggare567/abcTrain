@@ -315,8 +315,8 @@ public:
         {
             const auto span = juce::jmax (0.001f, check.maxTarget - check.minTarget);
             const auto bandWidth = juce::jmax (band.getLength(), span * 0.04f);
-            const auto lowerCandidate = band.getLowerBound() - 0.35f * bandWidth;
-            chosen = lowerCandidate >= check.minTarget ? lowerCandidate : band.getUpperBound() + 0.35f * bandWidth;
+            const auto lowerCandidate = band.getStart() - 0.35f * bandWidth;
+            chosen = lowerCandidate >= check.minTarget ? lowerCandidate : band.getEnd() + 0.35f * bandWidth;
         }
 
         chosen = juce::jlimit (check.minTarget, check.maxTarget, chosen);
@@ -460,7 +460,7 @@ public:
 
         auto actionRow = inner.removeFromBottom (compact ? 40 : 50);
         inner.removeFromBottom (compact ? 10 : 12);
-        const auto hintBand = inner.removeFromBottom (compact ? 40 : 46);
+        auto hintBand = inner.removeFromBottom (compact ? 40 : 46);
         feedbackLine1Rect = hintBand.removeFromTop (hintBand.getHeight() / 2);
         feedbackLine2Rect = hintBand;
         feedbackFlashRect = feedbackLine1Rect.getUnion (feedbackLine2Rect).expanded (4, 2);
