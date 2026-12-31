@@ -1,4 +1,4 @@
-Random seed: 0x259b54e
+Random seed: 0x275561c
 -----------------------------------------------------------------
 Starting tests in: Learner plugin output simulation / EQ processBlock gain and cascade response match the drawn magnitude curve...
 Completed tests in Learner plugin output simulation / EQ processBlock gain and cascade response match the drawn magnitude curve
@@ -327,7 +327,7 @@ Starting tests in: Shared engines (ADR 040) / boosts first: no cuts on the first
 Completed tests in Shared engines (ADR 040) / boosts first: no cuts on the first three steps
 -----------------------------------------------------------------
 Starting tests in: Shared engines (ADR 040) / a weak range is asked about more often...
-Low-mids share: uniform 0.129, weighted 0.476
+Low-mids share: uniform 0.137, weighted 0.492
 Completed tests in Shared engines (ADR 040) / a weak range is asked about more often
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Nothing measured excludes nothing...
@@ -346,7 +346,7 @@ Starting tests in: SpectralContent / The verdict does not depend on the sample r
 Completed tests in SpectralContent / The verdict does not depend on the sample rate
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Analysing a long clip is cheap enough for the message thread...
-20 s at 48 kHz analysed in 16.5 ms
+20 s at 48 kHz analysed in 16.3 ms
 Completed tests in SpectralContent / Analysing a long clip is cheap enough for the message thread
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / One sound, one profile...
@@ -440,7 +440,7 @@ Starting tests in: CompressorCheck / attack and release are the times on the kno
 Completed tests in CompressorCheck / attack and release are the times on the knobs (63 % of the step, in dB)
 -----------------------------------------------------------------
 Starting tests in: CompressorCheck / cost per sample (the review's question): report, and a generous ceiling...
-computeGain: 23.4 ns per sample = 0.112 % of one core at 48 kHz (sink 1.03902e+06)
+computeGain: 23.3 ns per sample = 0.112 % of one core at 48 kHz (sink 1.03902e+06)
 Completed tests in CompressorCheck / cost per sample (the review's question): report, and a generous ceiling
 -----------------------------------------------------------------
 Starting tests in: GoldenAudio / Learner EQ: a bell at 1 kHz +6 dB and a 24 dB/oct high-pass at 80 Hz, at 48 and 96 kHz...
@@ -560,6 +560,9 @@ Completed tests in ReferenceAudioLibrary / the exercise-sound preference persist
 -----------------------------------------------------------------
 Starting tests in: ReferenceAudioLibrary / licences: CC0 / BY / BY-SA / permission in, NC and ND out...
 Completed tests in ReferenceAudioLibrary / licences: CC0 / BY / BY-SA / permission in, NC and ND out
+-----------------------------------------------------------------
+Starting tests in: ReferenceAudioLibrary / source chips localise built-in categories while keeping folder names and saved selection...
+Completed tests in ReferenceAudioLibrary / source chips localise built-in categories while keeping folder names and saved selection
 -----------------------------------------------------------------
 Starting tests in: UpdateChecker / isNewerVersion recognises a newer patch/minor/major release...
 Completed tests in UpdateChecker / isNewerVersion recognises a newer patch/minor/major release
