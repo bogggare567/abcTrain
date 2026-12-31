@@ -1,0 +1,7 @@
+date=2026-12-31T05:10:39Z
+sha=dec3a717ef469087ebf52e8a9d0982ceef2b3d69
+ref=feat/ux-step1-game-focus
+run_id=52906220656
+build-linux-configure.exit=0
+build-linux.exit=2
+tests-eartrainer-linux.exit=1
