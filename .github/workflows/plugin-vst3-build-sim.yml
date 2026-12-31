@@ -151,12 +151,15 @@ jobs:
         if: always()
         shell: bash
         env:
-          GIT_CONFIG_COUNT: 1
-          GIT_CONFIG_KEY_0: http.https://github.com/.extraheader
-          GIT_CONFIG_VALUE_0: "AUTHORIZATION: bearer ${{ secrets.GITHUB_TOKEN }}"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GIT_TERMINAL_PROMPT: '0'
         run: |
           set -u
+          AUTH_B64=$(printf 'x-access-token:%s' "${GH_TOKEN:-}" | base64 | tr -d '\n')
+          export GIT_CONFIG_COUNT='1'
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
+          export GIT_TERMINAL_PROMPT='0'
           fail_pub() {
             echo "::error title=PublishFailed::PUBLISH_TO_RESULTS_BRANCH_FAILED: $1"
             exit 1
@@ -198,7 +201,31 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git add -A || fail_pub "git add failed"
             git commit -m "ci: VST3 simulation bundles (run ${{ github.run_id }})" || fail_pub "git commit failed"
-            git push origin HEAD:ci-results-abctrain-vst3 || fail_pub "git push failed"
+            set +e
+            git push origin HEAD:ci-results-abctrain-vst3 > /tmp/push-out.txt 2>&1
+            push_rc=$?
+            set -u
+            if [ "$push_rc" -ne 0 ]; then
+              python3 - "$push_rc" << 'PYEOF'
+          import os, re, sys
+          rc = sys.argv[1]
+          tok = os.environ.get("GH_TOKEN", "")
+          try:
+              s = open("/tmp/push-out.txt", encoding="utf-8", errors="replace").read()
+          except Exception:
+              s = ""
+          if tok:
+              s = s.replace(tok, "***")
+          s = re.sub(r"(?i)(basic|bearer)\s+\S+", r"\1 ***", s)
+          s = re.sub(r"https://[^/\s:@]+:[^/\s@]+@", "https://***:***@", s)
+          s = re.sub(r"(?i)authorization:[^\n\r]*", "authorization: ***", s)
+          s = s.replace("%", "%25").replace("\r", " ").replace("\n", " | ")
+          print(f"::error title=PushErr::git push rc={rc}: {s[:350]}")
+          sys.exit(0)
+          PYEOF
+              fail_pub "git push failed (rc=$push_rc)"
+            fi
+            set -e
           fi
           echo "Published VST3 sim outputs to ci-results-abctrain-vst3/latest"
           exit 0
