@@ -2,10 +2,13 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "shared/learning/PracticeAudioSource.h"
+#include "shared/learning/PracticeParameterOverrides.h"
 #include <juce_dsp/juce_dsp.h>
 #include "shared/dsp/EQCoefficients.h"
 #include <array>
 #include <atomic>
+#include <utility>
+#include <vector>
 
 class SpectrumAnalyserComponent;
 class WaveformDisplay;
@@ -96,6 +99,39 @@ public:
 
     void clearCheckOverride() { checkOverrideTarget.store (nullptr); }
 
+    // Non-parametric temporary parameter layer for "Ear" training (message thread).
+    // Never written into APVTS or getStateInformation. Priority: checkOverride ->
+    // practice parameter layer -> APVTS.
+    void setPracticeParameterOverrides (const std::vector<std::pair<juce::String, float>>& list)
+    {
+        PracticeOverrideLayer::Entry entries[PracticeOverrideLayer::maxOverrides];
+        int n = 0;
+        for (const auto& item : list)
+        {
+            if (n >= PracticeOverrideLayer::maxOverrides)
+                break;
+            if (auto* raw = apvts.getRawParameterValue (item.first))
+            {
+                entries[n].param = raw;
+                entries[n].value = item.second;
+                ++n;
+            }
+        }
+        practiceOverridesLayer.publish (entries, n);
+    }
+
+    void clearPracticeParameterOverrides() noexcept { practiceOverridesLayer.clear(); }
+    int activePracticeOverrideCount() const noexcept { return practiceOverridesLayer.activeCount(); }
+
+    // What read/valueOf feeds the DSP for this parameter right now.
+    // Message-thread inspection helper (resolves the parameter ID here only).
+    float effectiveDspParameterValue (const juce::String& parameterID) const noexcept
+    {
+        if (auto* raw = apvts.getRawParameterValue (parameterID))
+            return read (raw);
+        return 0.0f;
+    }
+
     // Practice audio: the shared reference library, played through this
     // plugin so it is not silent outside a DAW. Off by default - see
     // shared/learning/PracticeAudioSource.h.
@@ -167,10 +203,15 @@ private:
     // The module check's hidden reference (see LearnerCompProcessor).
     std::atomic<std::atomic<float>*> checkOverrideTarget { nullptr };
     std::atomic<float> checkOverrideValue { 0.0f };
+    PracticeOverrideLayer practiceOverridesLayer;
 
     float read (std::atomic<float>* p) const noexcept
     {
-        return p == checkOverrideTarget.load() ? checkOverrideValue.load() : p->load();
+        if (p == nullptr)
+            return 0.0f;
+        if (p == checkOverrideTarget.load (std::memory_order_acquire))
+            return checkOverrideValue.load (std::memory_order_acquire);
+        return practiceOverridesLayer.valueFor (p);
     }
     void cacheParameterPointers();
     double sampleRate = 44100.0;

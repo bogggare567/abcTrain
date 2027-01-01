@@ -1770,5 +1770,11 @@
   "ear.bed.vocal": "Wokal",
   "ear.ladder.streak": "Seria {{s}} z {{n}}",
   "ear.ladder.step": "Poziom {{n}} z {{max}}",
-  "ear.ladder.best": "Rekord {{b}}"
+  "ear.ladder.best": "Rekord {{b}}",
+  "module.passErrorLine": "W tolerancji: odchylenie {{err}} (próg {{tol}})",
+  "module.levelLineNow": "Krok {{n}} · teraz {{tol}}",
+  "mod.verb.preDelayVocal.name": "Pre-delay na wokalu",
+  "mod.verb.preDelayVocal.why": "Pauza przed salą: głos jest przed nią czy w niej?",
+  "ear.q.preDelayVoiceHint": "Słuchaj przerw między frazami — tam słychać brzeg sali",
+  "ear.q.preDelayTsNote": "8,5 % (Martellotta, 2010) to JND czasu środka energii sali T_S, a nie pokrętła Pre-delay. Tolerancje to wyjściowa kalibracja do badania pilotażowego."
 }

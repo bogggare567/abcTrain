@@ -13,7 +13,9 @@ namespace
         return { p.apvts, LearnerVerbProcessor::bypassParamId, p.getSharedProperties(),
                  p.getPracticeLibrary(), p.getPracticeSource(),
                  [&p] (const juce::String& id, float v) { p.setCheckOverride (id, v); },
-                 [&p] { p.clearCheckOverride(); } };
+                 [&p] { p.clearCheckOverride(); },
+                 [&p] (const std::vector<std::pair<juce::String, float>>& list) { p.setPracticeParameterOverrides (list); },
+                 [&p] { p.clearPracticeParameterOverrides(); } };
     }
 
     juce::StringArray presetNames (const LocalisationManager& loc)

@@ -1770,5 +1770,11 @@
   "ear.bed.vocal": "ボーカル",
   "ear.ladder.streak": "連続 {{s}} / {{n}}",
   "ear.ladder.step": "ステップ {{n}} / {{max}}",
-  "ear.ladder.best": "最高 {{b}}"
+  "ear.ladder.best": "最高 {{b}}",
+  "module.passErrorLine": "許容範囲内：ずれ {{err}}（許容幅 {{tol}}）",
+  "module.levelLineNow": "段階 {{n}} · 現在 {{tol}}",
+  "mod.verb.preDelayVocal.name": "ボーカルのプリディレイ",
+  "mod.verb.preDelayVocal.why": "残響前の間：声は前に出ているか、中にいるか。",
+  "ear.q.preDelayVoiceHint": "フレーズ間の無音に耳を寄せると、部屋の輪郭が聴こえます",
+  "ear.q.preDelayTsNote": "8.5%（Martellotta, 2010）は室のエネルギー重心時刻 T_S の弁別閾で、この Pre-delay つまみの JND ではありません。許容幅はパイロット用の初期設定です。"
 }

@@ -1770,5 +1770,11 @@
   "ear.bed.vocal": "보컬",
   "ear.ladder.streak": "연속 {{s}} / {{n}}",
   "ear.ladder.step": "단계 {{n}} / {{max}}",
-  "ear.ladder.best": "최고 {{b}}"
+  "ear.ladder.best": "최고 {{b}}",
+  "module.passErrorLine": "허용 오차 범위 안: {{err}} (허용 범위 {{tol}})",
+  "module.levelLineNow": "단계 {{n}} · 현재 {{tol}}",
+  "mod.verb.preDelayVocal.name": "보컬 프리딜레이",
+  "mod.verb.preDelayVocal.why": "잔향 전 간격: 목소리가 앞에 있나요, 속에 있나요?",
+  "ear.q.preDelayVoiceHint": "구절 사이의 쉼을 들어 보세요 — 공간의 경계가 들립니다",
+  "ear.q.preDelayTsNote": "8.5%(Martellotta, 2010)는 공간 에너지 중심 시간 T_S의 식별 한계이며 이 Pre-delay 노브의 JND가 아닙니다. 허용 오차는 파일럿용 초기 설정값입니다."
 }

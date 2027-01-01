@@ -1770,5 +1770,11 @@
   "ear.bed.vocal": "人声",
   "ear.ladder.streak": "连对 {{s}} / {{n}}",
   "ear.ladder.step": "第 {{n}} 步 / 共 {{max}} 步",
-  "ear.ladder.best": "纪录 {{b}}"
+  "ear.ladder.best": "纪录 {{b}}",
+  "module.passErrorLine": "在容差范围内：偏差 {{err}}（容差 {{tol}}）",
+  "module.levelLineNow": "第 {{n}} 步 · 现在 {{tol}}",
+  "mod.verb.preDelayVocal.name": "人声预延迟",
+  "mod.verb.preDelayVocal.why": "混响前的间隙：人声在前面，还是裹在房间里面？",
+  "ear.q.preDelayVoiceHint": "听乐句之间的停顿——那里能听出房间的边界",
+  "ear.q.preDelayTsNote": "8.5%（Martellotta, 2010）是厅堂能量重心时间 T_S 的差别阈，而非此 Pre-delay 旋钮的 JND。当前容差为试点起始校准值。"
 }

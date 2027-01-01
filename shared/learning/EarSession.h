@@ -317,6 +317,21 @@ namespace EarSound
         return { userKnobValue, targetValue };
     }
 
+    // In feedback the ladder already displays out.after.level; if grading moved
+    // the step (up on 3rd pass, down on miss), the pill explicitly says "now
+    // {{tol}}" for that new level while line 1 states "band was {{tol}}" of the
+    // level that actually graded the answer (session.level()). When level did
+    // not change, both pill and line 1 show the exact same band number.
+    inline bool pillShowsNewBand (bool isFeedback, int sessionLevel, int progressLevel) noexcept
+    {
+        return isFeedback && sessionLevel != progressLevel;
+    }
+
+    inline bool line1UsesPassKey (bool isFeedback, bool passed) noexcept
+    {
+        return isFeedback && passed;
+    }
+
     inline bool dotLit (Source s) noexcept
     {
         return s != Source::none;

@@ -1770,5 +1770,11 @@
   "ear.bed.vocal": "Vocal",
   "ear.ladder.streak": "Streak {{s}} of {{n}}",
   "ear.ladder.step": "Step {{n}} of {{max}}",
-  "ear.ladder.best": "Best {{b}}"
+  "ear.ladder.best": "Best {{b}}",
+  "module.passErrorLine": "Within tolerance: {{err}} (band {{tol}})",
+  "module.levelLineNow": "Step {{n}} · now {{tol}}",
+  "mod.verb.preDelayVocal.name": "Pre-delay on vocals",
+  "mod.verb.preDelayVocal.why": "Gap before the reverb: is the voice in front of the room, or inside it?",
+  "ear.q.preDelayVoiceHint": "Listen to the gap after each phrase ends",
+  "ear.q.preDelayTsNote": "The 8.5% figure (Martellotta, 2010) is a JND of room energy center time T_S, not of this Pre-delay knob. Tolerances are a starting calibration for pilot testing."
 }

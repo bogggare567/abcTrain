@@ -75,7 +75,8 @@ public:
     // the atomic.
     void publishOverrideBuffer (juce::AudioBuffer<float>&& buffer)
     {
-        auto* owned = ownedOverrides.add (new juce::AudioBuffer<float> (std::move (buffer)));
+        const auto generation = ++nextGeneration;
+        auto* owned = ownedOverrides.add (new PublishedBed (std::move (buffer), generation));
         override.store (owned);
         reclaimRetiredOverrides();
     }
@@ -109,22 +110,23 @@ public:
         // announced here, and a pointer is only used once it is confirmed
         // to still be the published one (hazard-pointer protocol; bounded
         // - a second change inside this window just means one more pass).
-        const juce::AudioBuffer<float>* overrideClip = nullptr;
+        const PublishedBed* overrideBed = nullptr;
 
         for (int attempt = 0; attempt < 4; ++attempt)
         {
-            overrideClip = override.load();
-            hazard.store (overrideClip);
+            overrideBed = override.load();
+            hazard.store (overrideBed);
 
-            if (override.load() == overrideClip)
+            if (override.load() == overrideBed)
                 break;
         }
 
-        if (override.load() != overrideClip)
+        if (override.load() != overrideBed)
         {
-            overrideClip = nullptr;   // still changing: play the library this block
+            overrideBed = nullptr;   // still changing: play the library this block
             hazard.store (nullptr);
         }
+        const auto* overrideClip = overrideBed != nullptr ? &overrideBed->samples : nullptr;
         const auto* clip = overrideClip != nullptr ? overrideClip : library.getActiveBuffer();
 
         const auto wantsAudio = (enabled.load() || overrideClip != nullptr)
@@ -153,6 +155,23 @@ public:
 
         auto gain = currentGain;
         auto position = readPosition;
+
+        // A newly published buffer carries its generation inside the SAME
+        // published pointer (atomic under the hazard protocol): start a new
+        // phrase at its beginning (attack), while keeping phase continuous
+        // when only the parameter override changes on the same buffer.
+        if (overrideBed != nullptr)
+        {
+            if (overrideBed->generation != audioGeneration)
+            {
+                position = 0.0;
+                audioGeneration = overrideBed->generation;
+            }
+        }
+        else
+        {
+            audioGeneration = 0;
+        }
 
         for (int sample = 0; sample < numSamples; ++sample)
         {
@@ -187,19 +206,29 @@ public:
     }
 
 private:
+    struct PublishedBed
+    {
+        PublishedBed (juce::AudioBuffer<float>&& b, unsigned g) : samples (std::move (b)), generation (g) {}
+
+        juce::AudioBuffer<float> samples;
+        unsigned generation = 0;
+    };
+
     ReferenceAudioLibrary& library;
 
     double sampleRate = 44100.0;
     double readPosition = 0.0;
     float currentGain = 0.0f;
+    unsigned nextGeneration = 0;       // message thread only
+    unsigned audioGeneration = 0;      // audio thread only (fillBlock)
 
     std::atomic<bool> enabled { false };
-    std::atomic<const juce::AudioBuffer<float>*> override { nullptr };
+    std::atomic<const PublishedBed*> override { nullptr };
 
-    // Owned here so they outlive every editor. Never emptied while this
-    // object is alive - see publishOverrideBuffer.
-    juce::OwnedArray<juce::AudioBuffer<float>> ownedOverrides;
-    std::atomic<const juce::AudioBuffer<float>*> hazard { nullptr };
+    // Owned here so they outlive every editor. Freed only when neither
+    // published nor announced in the audio thread's hazard slot.
+    juce::OwnedArray<PublishedBed> ownedOverrides;
+    std::atomic<const PublishedBed*> hazard { nullptr };
 
     // Message thread: free every bed that is neither published nor in use.
     void reclaimRetiredOverrides() noexcept

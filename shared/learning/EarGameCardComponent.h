@@ -3,6 +3,7 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "shared/learning/EarSession.h"
+#include "shared/learning/EarPracticeCore.h"
 #include "shared/learning/TrainingModule.h"
 #include "shared/learning/PracticeAudioSource.h"
 #include "shared/ui/AbcTrainFonts.h"
@@ -41,6 +42,8 @@ public:
         juce::String newRecord = "New record";
         juce::String levelLine = "Step {{n}} · within {{tol}}";
         juce::String errorLine = "Off by {{err}}. The band was {{tol}}.";
+        juce::String passErrorLine = "Within tolerance: {{err}} (band {{tol}})";
+        juce::String levelLineNow = "Step {{n}} · now {{tol}}";
         juce::String unitOct = "oct";
         juce::String unitKHz = "kHz";
         juce::String decimal = ".";
@@ -90,13 +93,13 @@ public:
         otherSoundButton.onClick = [this] { playAnotherPhrase(); };
         actionAButton.onClick = [this] { retryQuestion(); };
         actionBButton.onClick = [this] { primaryAction(); };
+        rebuildPracticeHooks();
     }
 
     ~EarGameCardComponent() override
     {
         stopTimer();
         leaveAndCleanUp();
-        tuneAttachment.reset();
     }
 
     void setStrings (Strings newStrings)
@@ -123,6 +126,22 @@ public:
         bedSampleRate = newRate > 1000.0 ? newRate : 44100.0;
     }
 
+    void setPracticeFamily (EarPracticeFamily family) noexcept { practiceFamily = family; }
+
+    void setPracticeParamCallbacks (std::function<void (const std::vector<std::pair<juce::String, float>>&)> setFn,
+                                    std::function<void()> clearFn)
+    {
+        setPracticeParamsFn = std::move (setFn);
+        clearPracticeParamsFn = std::move (clearFn);
+        rebuildPracticeHooks();
+    }
+
+    // Message thread (editor 30 Hz timer): re-render bed at live host SR if changed.
+    void syncHostSampleRateIfNeeded()
+    {
+        earcore::syncHostSampleRate (refs(), apvts.processor.getSampleRate(), bedSampleRate, practiceHooks);
+    }
+
     void setFixedSeed (int seed)
     {
         session.setSeed (seed);
@@ -131,10 +150,15 @@ public:
 
     void setModules (const std::vector<TrainingModule::Definition>& definitions)
     {
-        leaveAndCleanUp();
+        earcore::leaveAndCleanUp (refs(), practiceHooks);
         cachedReviewIdx = -2;
         session.setModules (definitions);
+        practiceBaseApplied = false;
+        bedBufferLive = false;
+        const auto* def = session.current();
+        sessionKnobValue = def != nullptr ? EarSession::neutralValueFor (def->check) : 0.0f;
         bindKnobToCurrentModule();
+        sessionKnobValue = (float) tuneSlider.getValue();
         refreshCachedTexts();
         refreshButtons();
         resized();
@@ -148,11 +172,11 @@ public:
     EarSound::Source currentAuditionSource() const noexcept { return soundState.source; }
     bool statusDotLit() const noexcept { return EarSound::dotLit (soundState.source); }
     bool soundLoopPlaying() const noexcept { return bedBufferLive; }
+    bool practiceBaseIsActive() const noexcept { return practiceBaseApplied; }
 
     float currentKnobParameterValue() const
     {
-        const auto* check = currentCheck();
-        return check != nullptr ? rawParamValue (check->parameterID) : 0.0f;
+        return sessionKnobValue;
     }
 
     juce::String skillLabelAt (int index) const
@@ -185,15 +209,10 @@ public:
 
     void prepareInitialQuestion()
     {
-        leaveAndCleanUp();
-        session.beginQuestion (progress);
-        bedSeed = 100 + (++bedCounter * 37) % 9000;
-        userTouchedKnob = false;
         bindKnobToCurrentModule();
-        refreshCachedTexts();
-        refreshButtons();
-        resized();
-        repaint();
+        earcore::prepareInitialQuestion (refs(), progress, practiceHooks);
+        bindKnobToCurrentModule();
+        finishRoundViewUpdate();
     }
 
     void selectSkill (int index)
@@ -201,15 +220,9 @@ public:
         if (index < 0 || index >= session.numModules() || index == session.moduleIndex())
             return;
 
-        leaveAndCleanUp();
-        session.selectModule (index, progress);
-        bedSeed = 100 + (++bedCounter * 37) % 9000;
-        userTouchedKnob = false;
+        earcore::selectSkill (refs(), index, progress, practiceHooks);
         bindKnobToCurrentModule();
-        refreshCachedTexts();
-        refreshButtons();
-        resized();
-        repaint();
+        finishRoundViewUpdate();
     }
 
     void leaveAndCleanUp()
@@ -217,92 +230,45 @@ public:
         cachedReviewIdx = -2;
         stopTimer();
         flashAmount = 0.0f;
-
-        if (clearOverride != nullptr)
-            clearOverride();
-
-        practiceSource.clearOverrideBuffer();
-        bedBufferLive = false;
-        restoreParameters();
-
-        soundState.resetStopped();
-        demoApplied = false;
-        userTouchedKnob = false;
+        earcore::leaveAndCleanUp (refs(), practiceHooks);
         refreshCachedTexts();
         refreshButtons();
+        repaint();
     }
 
     void submitCurrentAnswer()
     {
-        const auto* def = session.current();
-        if (def == nullptr || session.isFeedback())
+        if (session.current() == nullptr || session.isFeedback())
             return;
 
-        ensureParametersSaved();
-        const auto knobBefore = currentKnobParameterValue();
-
-        if (! demoApplied)
-        {
-            applyBaseDemoStep();
-            setParamValue (def->check.parameterID, knobBefore);
-            demoApplied = true;
-        }
-
-        const auto answerNow = rawParamValue (def->check.parameterID);
-        session.evaluate (progress, answerNow);
-
-        const auto plan = EarSound::planSubmit (answerNow, session.targetValue());
-        setParamValue (def->check.parameterID, plan.knobValueAfter);
-
-        applyAuditionSource (EarSound::Source::referenceTarget);
-
+        earcore::submitCurrentAnswer (refs(), progress, bedSampleRate, practiceFamily, practiceHooks);
         flashAmount = 1.0f;
         startTimerHz (60);
-        refreshCachedTexts();
-        refreshButtons();
-        resized();
-        repaint();
+        finishRoundViewUpdate();
     }
 
     void advanceToNextRound()
     {
-        const auto* def = session.current();
-        if (def == nullptr)
+        if (session.current() == nullptr)
             return;
 
         cachedReviewIdx = -2;
-        session.beginQuestion (progress);
-        bedSeed = 100 + (++bedCounter * 53) % 9000;
-        userTouchedKnob = false;
-
-        applyAuditionSource (EarSound::Source::knobNow);
-        setParamValue (def->check.parameterID, EarSession::neutralValueFor (def->check));
-
         flashAmount = 0.0f;
         stopTimer();
-        refreshCachedTexts();
-        refreshButtons();
-        resized();
-        repaint();
+        earcore::advanceToNextRound (refs(), progress, bedSampleRate, practiceFamily, practiceHooks);
+        finishRoundViewUpdate();
     }
 
     void retryQuestion()
     {
-        const auto* def = session.current();
-        if (def == nullptr)
+        if (session.current() == nullptr)
             return;
 
         cachedReviewIdx = -2;
-        session.retrySameTarget (progress);
-        setParamValue (def->check.parameterID, EarSession::neutralValueFor (def->check));
-        applyAuditionSource (EarSound::Source::knobNow);
-
         flashAmount = 0.0f;
         stopTimer();
-        refreshCachedTexts();
-        refreshButtons();
-        resized();
-        repaint();
+        earcore::retryQuestion (refs(), progress, bedSampleRate, practiceFamily, practiceHooks);
+        finishRoundViewUpdate();
     }
 
     void primaryAction()
@@ -318,34 +284,12 @@ public:
         if (session.current() == nullptr)
             return;
 
-        setFixedSeed (seed);
-        session.beginQuestion (progress);
+        cachedReviewIdx = -2;
+        flashAmount = 0.0f;
+        stopTimer();
         bindKnobToCurrentModule();
-        prepareRoundForImmediatePlay();
-
-        const auto& check = session.current()->check;
-        const auto target = session.targetValue();
-        const auto level = session.level();
-        const auto band = TrainingModule::acceptRange (check, target, level);
-        float chosen = target;
-
-        if (! pass)
-        {
-            const auto span = juce::jmax (0.001f, check.maxTarget - check.minTarget);
-            const auto bandWidth = juce::jmax (band.getLength(), span * 0.04f);
-            const auto lowerCandidate = band.getStart() - 0.35f * bandWidth;
-            chosen = lowerCandidate >= check.minTarget ? lowerCandidate : band.getEnd() + 0.35f * bandWidth;
-        }
-        else
-        {
-            const auto inside = target + 0.45f * (band.getEnd() - target);
-            if (TrainingModule::passesAtLevel (check, target, inside, level))
-                chosen = inside;
-        }
-
-        chosen = juce::jlimit (check.minTarget, check.maxTarget, chosen);
-        setParamValue (check.parameterID, chosen);
-        submitCurrentAnswer();
+        earcore::answerForSnapshot (refs(), pass, seed, progress, bedSampleRate, practiceFamily, practiceHooks);
+        finishRoundViewUpdate();
     }
 
     void paint (juce::Graphics& g) override
@@ -829,18 +773,32 @@ private:
         return sign + number (mag, mag < 10.0f ? 1 : 0) + unitSuffix (check);
     }
 
+    juce::String formatErrorMagnitude (const TrainingModule::Check& check, float target, float answer, int level) const
+    {
+        const auto r = TrainingModule::readout (check, target, answer, level);
+        const auto mag = std::abs (r.signedError);
+
+        if (r.percent) return number (mag, 0) + "%";
+        if (r.octaves) return number (mag, 2) + " " + strings.unitOct;
+        return number (mag, mag < 10.0f ? 1 : 0) + unitSuffix (check);
+    }
+
     juce::String buildPassLine2 (const ModuleProgress::Outcome& out) const
     {
-        if (out.newBest)
-            return strings.newRecord + " · " + formatValue (session.targetValue());
-
         if (out.steppedUp)
         {
-            const auto base = tr ("module.steppedUp", juce::String());
+            auto base = tr ("module.steppedUp", juce::String());
             if (base.isNotEmpty())
-                return base.replace ("{{from}}", juce::String (session.levelBefore()))
-                           .replace ("{{to}}", juce::String (out.after.level));
+            {
+                base = base.replace ("{{from}}", juce::String (session.levelBefore()))
+                           .replace ("{{to}}", juce::String (out.after.level))
+                           .trimCharactersAtEnd (juce::String (".") + juce::String::charToString (0x3002));
+                return out.newBest ? base + " · " + strings.newRecord : base;
+            }
         }
+
+        if (out.newBest)
+            return strings.newRecord + " · " + formatValue (session.targetValue());
 
         const auto remain = juce::jmax (1, ModuleProgress::stepUpAfter - out.after.stepRun);
         const auto toNext = tr ("module.toNextStep", juce::String());
@@ -871,21 +829,31 @@ private:
 
         if (check != nullptr)
         {
+            const bool showNewBand = EarSound::pillShowsNewBand (session.isFeedback(), session.level(),
+                                                                 cachedProgressState.level);
             const auto lvl = session.isFeedback() ? cachedProgressState.level : session.level();
-            cachedPill = strings.levelLine.replace ("{{n}}", juce::String (lvl))
-                                          .replace ("{{tol}}", formatTolerance (*check, lvl));
+            cachedPill = (showNewBand ? strings.levelLineNow : strings.levelLine)
+                             .replace ("{{n}}", juce::String (lvl))
+                             .replace ("{{tol}}", formatTolerance (*check, lvl));
 
             if (session.isFeedback())
             {
                 cachedSub = strings.answerLine.replace ("{{target}}", formatValue (session.targetValue()))
                                               .replace ("{{mine}}", formatValue (session.answerValue()));
-                cachedLine1 = strings.errorLine.replace ("{{err}}", formatError (*check, session.targetValue(),
-                                                                                 session.answerValue(), session.level()))
-                                               .replace ("{{tol}}", formatTolerance (*check, session.level()));
+
+                if (EarSound::line1UsesPassKey (true, session.lastPassedResult()))
+                    cachedLine1 = strings.passErrorLine.replace ("{{err}}", formatErrorMagnitude (*check, session.targetValue(),
+                                                                                                 session.answerValue(), session.level()))
+                                                       .replace ("{{tol}}", formatTolerance (*check, session.level()));
+                else
+                    cachedLine1 = strings.errorLine.replace ("{{err}}", formatError (*check, session.targetValue(),
+                                                                                     session.answerValue(), session.level()))
+                                                   .replace ("{{tol}}", formatTolerance (*check, session.level()));
             }
             else
             {
-                cachedSub = strings.questionSub;
+                cachedSub = def->id == "verb.preDelayVocal" ? tr ("ear.q.preDelayVoiceHint", strings.questionSub)
+                                                           : strings.questionSub;
                 cachedLine1 = strings.hintTuning;
             }
 
@@ -906,8 +874,10 @@ private:
         }
 
         const auto st = cachedProgressState;
-        cachedStreakLabel = strings.streakBlock.replace ("{{s}}", juce::String (st.stepRun))
-                                               .replace ("{{n}}", juce::String (ModuleProgress::stepUpAfter));
+        cachedStreakLabel = st.level >= ModuleProgress::maxLevel
+                                ? tr ("ear.map.topShort", juce::String ("Top step"))
+                                : strings.streakBlock.replace ("{{s}}", juce::String (st.stepRun))
+                                                     .replace ("{{n}}", juce::String (ModuleProgress::stepUpAfter));
         cachedStepLabel = strings.stepBlock.replace ("{{n}}", juce::String (st.level))
                                            .replace ("{{max}}", juce::String (ModuleProgress::maxLevel));
         cachedBestLabel = strings.bestBlock.replace ("{{b}}", juce::String (st.bestLevel));
@@ -1038,13 +1008,14 @@ private:
 
         const float dotRadius = streakDotsRect.getHeight() >= 13 ? 5.5f : 4.8f;
         const float dotSpacing = dotRadius * 2.0f + 8.0f;
+        const int litDots = st.level >= ModuleProgress::maxLevel ? ModuleProgress::stepUpAfter : st.stepRun;
         for (int i = 0; i < ModuleProgress::stepUpAfter; ++i)
         {
             const float cx = (float) streakDotsRect.getX() + dotRadius + (float) i * dotSpacing;
             const float cy = (float) streakDotsRect.getCentreY();
             const auto dotR = juce::Rectangle<float> (dotRadius * 2.0f, dotRadius * 2.0f).withCentre ({ cx, cy });
 
-            if (i < st.stepRun)
+            if (i < litDots)
             {
                 g.setColour (cardAccent);
                 g.fillEllipse (dotR);
@@ -1053,8 +1024,8 @@ private:
             {
                 g.setColour (theme.displayBackground);
                 g.fillEllipse (dotR);
-                g.setColour (i == st.stepRun ? cardAccent : theme.outline);
-                g.drawEllipse (dotR.reduced (0.6f), i == st.stepRun ? 1.5f : 1.0f);
+                g.setColour (i == litDots ? cardAccent : theme.outline);
+                g.drawEllipse (dotR.reduced (0.6f), i == litDots ? 1.5f : 1.0f);
             }
         }
 
@@ -1127,17 +1098,48 @@ private:
         tuneSlider.setColour (juce::Slider::thumbColourId, cardAccent);
     }
 
-    float rawParamValue (const juce::String& id) const
+    earcore::StateRefs refs() noexcept
     {
-        if (auto* raw = apvts.getRawParameterValue (id))
-            return raw->load();
-        return 0.0f;
+        return { session, soundState, sessionKnobValue, practiceBaseApplied, bedBufferLive,
+                 lastRenderedBedSampleRate, bedSeed, bedCounter };
     }
 
-    void setParamValue (const juce::String& id, float value)
+    void rebuildPracticeHooks()
     {
-        if (auto* parameter = apvts.getParameter (id))
-            parameter->setValueNotifyingHost (parameter->convertTo0to1 (value));
+        practiceHooks.setPracticeParams = [this] (const std::vector<std::pair<juce::String, float>>& list)
+        {
+            if (setPracticeParamsFn != nullptr)
+                setPracticeParamsFn (list);
+        };
+        practiceHooks.clearPracticeParams = [this]
+        {
+            if (clearPracticeParamsFn != nullptr)
+                clearPracticeParamsFn();
+        };
+        practiceHooks.setCheckOverride = [this] (const juce::String& id, float v)
+        {
+            if (setOverride != nullptr)
+                setOverride (id, v);
+        };
+        practiceHooks.clearCheckOverride = [this]
+        {
+            if (clearOverride != nullptr)
+                clearOverride();
+        };
+        practiceHooks.publishBed = [this] (TrainingModule::Bed bed, double sr, int seed)
+        {
+            practiceSource.publishOverrideBuffer (LessonAudioBed::render (bed, sr, seed));
+        };
+        practiceHooks.clearBed = [this]
+        {
+            practiceSource.clearOverrideBuffer();
+        };
+        practiceHooks.liveSampleRate = [this] { return apvts.processor.getSampleRate(); };
+        practiceHooks.setWidgetKnobSilently = [this] (float v) -> float
+        {
+            tuneSlider.setValue ((double) v, juce::dontSendNotification);
+            return (float) tuneSlider.getValue();
+        };
     }
 
     void bindKnobToCurrentModule()
@@ -1147,51 +1149,67 @@ private:
             return;
 
         const auto paramId = def->check.parameterID;
-        if (paramId != boundParamId || tuneAttachment == nullptr)
-        {
-            tuneAttachment.reset();
-            tuneSlider.onDragStart = nullptr;
-            tuneSlider.onValueChange = nullptr;
-            boundParamId = paramId;
+        boundParamId = paramId;
 
-            if (auto* ranged = dynamic_cast<juce::RangedAudioParameter*> (apvts.getParameter (paramId)))
-            {
-                const auto& range = ranged->getNormalisableRange();
-                tuneSlider.setRange ((double) range.start, (double) range.end,
-                                     range.interval > 0.0f ? (double) range.interval : 0.0);
-            }
-
-            tuneAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (apvts, paramId,
-                                                                                                    tuneSlider);
-        }
+        if (auto* ranged = dynamic_cast<juce::RangedAudioParameter*> (apvts.getParameter (paramId)))
+            tuneSlider.setNormalisableRange (ranged->getNormalisableRange());
 
         tuneSlider.textFromValueFunction = [this] (double v) { return formatValue ((float) v); };
         tuneSlider.valueFromTextFunction = [] (const juce::String& text)
         {
             return text.replace (",", ".").retainCharacters ("-0123456789.").getDoubleValue();
         };
+        tuneSlider.setDoubleClickReturnValue (true, (double) EarSession::neutralValueFor (def->check));
         tuneSlider.onDragStart = [this] { onKnobDragStart(); };
         tuneSlider.onValueChange = [this] { onKnobValueChanged(); };
+        tuneSlider.setValue ((double) sessionKnobValue, juce::dontSendNotification);
+        sessionKnobValue = (float) tuneSlider.getValue();
+        tuneSlider.setTooltip (def->id == "verb.preDelayVocal" ? tr ("ear.q.preDelayTsNote", juce::String())
+                                                              : juce::String());
         tuneSlider.updateText();
         refreshSliderColours();
     }
 
+    void syncSliderFromKnob()
+    {
+        tuneSlider.setValue ((double) sessionKnobValue, juce::dontSendNotification);
+        tuneSlider.updateText();
+    }
+
+    void finishRoundViewUpdate()
+    {
+        syncSliderFromKnob();
+        sessionKnobValue = (float) tuneSlider.getValue();
+        const auto* def = session.current();
+        if (def != nullptr && setOverride != nullptr
+            && (soundState.source == EarSound::Source::knobNow || soundState.source == EarSound::Source::phrase))
+            setOverride (def->check.parameterID, sessionKnobValue);
+        refreshCachedTexts();
+        refreshButtons();
+        resized();
+        repaint();
+    }
+
     void onKnobDragStart()
     {
-        userTouchedKnob = true;
-        ensureParametersSaved();
-        applyAuditionSource (EarSound::Source::knobNow);
+        earcore::knobDragStart (refs(), bedSampleRate, practiceFamily, practiceHooks);
+        refreshCachedTexts();
+        refreshButtons();
+        repaint();
     }
 
     void onKnobValueChanged()
     {
-        cachedBigValue = formatValue (currentKnobParameterValue());
+        earcore::knobValueChanged (refs(), (float) tuneSlider.getValue(), bedSampleRate, practiceFamily, practiceHooks);
+        cachedStatus = tr (EarSound::statusKey (soundState.source), strings.mySetting);
+        refreshButtons();
+
+        cachedBigValue = formatValue (sessionKnobValue);
         repaint (bigValueRect.expanded (3, 2));
 
         if (session.isFeedback())
         {
-            const auto nowKnob = currentKnobParameterValue();
-            if (std::abs (nowKnob - lastHintKnobValue) > 1.0e-4f)
+            if (std::abs (sessionKnobValue - lastHintKnobValue) > 1.0e-4f)
             {
                 refreshTurnLineCache();
                 repaint (hintPanelRect);
@@ -1204,127 +1222,9 @@ private:
 
     void applyAuditionSource (EarSound::Source next)
     {
-        const auto action = soundState.apply (next);
-        executeAuditionAction (action);
+        earcore::applyAuditionSource (refs(), next, bedSampleRate, practiceFamily, practiceHooks);
         refreshCachedTexts();
         refreshButtons();
-    }
-
-    void executeAuditionAction (const EarSound::Action& action)
-    {
-        const auto* def = session.current();
-        if (def == nullptr)
-            return;
-
-        if (action.stopBed)
-        {
-            if (clearOverride != nullptr)
-                clearOverride();
-            practiceSource.clearOverrideBuffer();
-            bedBufferLive = false;
-            soundState.bedPlaying = false;
-            return;
-        }
-
-        if (action.ensureBed)
-            ensureInteractiveRound();
-
-        if (action.publishNewPhrase)
-        {
-            bedSeed = 100 + (++bedCounter * 29) % 90000;
-            publishBed (bedSeed);
-        }
-
-        if (action.clearParamOverride)
-        {
-            if (clearOverride != nullptr)
-                clearOverride();
-        }
-        else if (action.overrideToTarget)
-        {
-            if (setOverride != nullptr)
-                setOverride (def->check.parameterID, session.targetValue());
-        }
-        else if (action.overrideToAnswer)
-        {
-            if (setOverride != nullptr)
-                setOverride (def->check.parameterID, session.answerValue());
-        }
-    }
-
-    void saveParameters()
-    {
-        savedParameters.clear();
-        for (auto* parameter : apvts.processor.getParameters())
-            if (auto* withID = dynamic_cast<juce::AudioProcessorParameterWithID*> (parameter))
-                savedParameters.push_back ({ withID->paramID, rawParamValue (withID->paramID) });
-    }
-
-    void ensureParametersSaved()
-    {
-        if (! sessionParamsSaved)
-        {
-            saveParameters();
-            sessionParamsSaved = true;
-        }
-    }
-
-    void restoreParameters()
-    {
-        for (const auto& saved : savedParameters)
-            setParamValue (saved.first, saved.second);
-        savedParameters.clear();
-        sessionParamsSaved = false;
-    }
-
-    void applyBaseDemoStep()
-    {
-        const auto* def = session.current();
-        if (def == nullptr || def->demoSteps.empty())
-            return;
-
-        for (const auto& target : def->demoSteps[0].targetParameters)
-            setParamValue (target.first, target.second);
-    }
-
-    void publishBed (int seed)
-    {
-        const auto* def = session.current();
-        if (def == nullptr)
-            return;
-
-        practiceSource.publishOverrideBuffer (
-            LessonAudioBed::render (def->check.bed, bedSampleRate, seed));
-        bedBufferLive = true;
-        soundState.bedPlaying = true;
-    }
-
-    void ensureInteractiveRound()
-    {
-        ensureParametersSaved();
-
-        if (! demoApplied)
-        {
-            applyBaseDemoStep();
-            demoApplied = true;
-            if (! userTouchedKnob)
-                if (const auto* check = currentCheck())
-                    setParamValue (check->parameterID, EarSession::neutralValueFor (*check));
-        }
-
-        if (! bedBufferLive)
-            publishBed (bedSeed);
-    }
-
-    void prepareRoundForImmediatePlay()
-    {
-        ensureParametersSaved();
-        applyBaseDemoStep();
-        demoApplied = true;
-        setParamValue (session.current()->check.parameterID,
-                       EarSession::neutralValueFor (session.current()->check));
-        publishBed (bedSeed);
-        userTouchedKnob = false;
     }
 
     void auditionReference()
@@ -1359,12 +1259,23 @@ private:
     PracticeAudioSource& practiceSource;
     std::function<void (const juce::String&, float)> setOverride;
     std::function<void()> clearOverride;
+    std::function<void (const std::vector<std::pair<juce::String, float>>&)> setPracticeParamsFn;
+    std::function<void()> clearPracticeParamsFn;
+    earcore::SoundHooks practiceHooks;
 
     EarSession session;
     EarSound::State soundState;
+    float sessionKnobValue = 0.0f;           // RAM knob value - never APVTS
+    bool practiceBaseApplied = false;        // base lives only in processor practiceOverridesLayer
+    bool bedBufferLive = false;
+    double lastRenderedBedSampleRate = 0.0;
+    double bedSampleRate = 44100.0;
+    int bedSeed = 1234;
+    int bedCounter = 0;
+    EarPracticeFamily practiceFamily = EarPracticeFamily::eq;
+
     Strings strings;
     juce::Colour cardAccent { juce::Colours::steelblue };
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> tuneAttachment;
     juce::String boundParamId;
 
     CardButton listenRefButton, listenMineButton, otherSoundButton, actionAButton, actionBButton;
@@ -1383,14 +1294,6 @@ private:
     ModuleProgress::State cachedProgressState {};
     float lastHintKnobValue = -1.0e9f;
 
-    std::vector<std::pair<juce::String, float>> savedParameters;
-    bool sessionParamsSaved = false;
-    bool demoApplied = false;
-    bool bedBufferLive = false;
-    bool userTouchedKnob = false;
-    double bedSampleRate = 44100.0;
-    int bedSeed = 1234;
-    int bedCounter = 0;
     float flashAmount = 0.0f;
     mutable int cachedReviewIdx = -2;
 

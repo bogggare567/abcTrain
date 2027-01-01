@@ -19,6 +19,8 @@
 #include "shared/i18n/LocalisationManager.h"
 #include <functional>
 #include <memory>
+#include <utility>
+#include <vector>
 
 // Everything the three Learner plugins have in common, once (ADR 037).
 //
@@ -49,6 +51,8 @@ public:
         PracticeAudioSource& practiceSource;
         std::function<void (const juce::String&, float)> setCheckOverride;
         std::function<void()> clearCheckOverride;
+        std::function<void (const std::vector<std::pair<juce::String, float>>&)> setPracticeParams;
+        std::function<void()> clearPracticeParams;
     };
 
     struct Identity
@@ -66,6 +70,7 @@ public:
     void paint (juce::Graphics&) override;
     void paintOverChildren (juce::Graphics&) override;
     void resized() override;
+    void visibilityChanged() override;
 
     // Inside the app's Studio (ADR 041) the app already says which plugin
     // this is, owns the theme and the update check, and has its own footer:
@@ -108,6 +113,9 @@ public:
     void earPassForSnapshot();
     void earStreakForSnapshot();
     void earRecordForSnapshot();
+    void preDelayVocalQuestionForSnapshot();
+    void preDelayVocalPassForSnapshot();
+    void preDelayVocalMissForSnapshot();
 
     bool lastPaintHadFullTitle() const noexcept { return ! titleShortenedInLastPaint; }
     bool earListenButtonsFitForAudit() const { return earCard.listenButtonsFitForAudit(); }

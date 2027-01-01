@@ -1770,5 +1770,11 @@
   "ear.bed.vocal": "Voz",
   "ear.ladder.streak": "Racha de {{s}} de {{n}}",
   "ear.ladder.step": "Paso {{n}} de {{max}}",
-  "ear.ladder.best": "Récord {{b}}"
+  "ear.ladder.best": "Récord {{b}}",
+  "module.passErrorLine": "Dentro de la tolerancia: {{err}} (margen {{tol}})",
+  "module.levelLineNow": "Paso {{n}} · ahora {{tol}}",
+  "mod.verb.preDelayVocal.name": "Pre-delay en la voz",
+  "mod.verb.preDelayVocal.why": "Pausa antes de la sala: ¿la voz va delante o dentro?",
+  "ear.q.preDelayVoiceHint": "Escucha las pausas entre frases: ahí se oye el borde de la sala",
+  "ear.q.preDelayTsNote": "El 8,5 % (Martellotta, 2010) es la JND del centro temporal de energía T_S de la sala, no de este control Pre-delay. Las tolerancias son una calibración inicial para el piloto."
 }

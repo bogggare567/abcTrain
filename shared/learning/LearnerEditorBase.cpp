@@ -157,6 +157,10 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
     earCard.translateText = [this] (const juce::String& key, const juce::String& fallback) { return t (key, fallback); };
     earCard.setAccentColour (accent);
     earCard.setBedSampleRate (processor.getSampleRate() > 1000.0 ? processor.getSampleRate() : 44100.0);
+    earCard.setPracticeParamCallbacks (services.setPracticeParams, services.clearPracticeParams);
+    earCard.setPracticeFamily (identity.family == AbcTrainTheme::Family::frequency   ? EarPracticeFamily::eq
+                               : identity.family == AbcTrainTheme::Family::dynamics ? EarPracticeFamily::comp
+                                                                                   : EarPracticeFamily::verb);
 
     earMapButton.setComponentID ("ear-open-map");
     earMapButton.fontHeight = 14.0f;
@@ -179,6 +183,18 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
     addChildComponent (earMap);
 
     openedAtMs = juce::Time::getMillisecondCounterHiRes();
+}
+
+void LearnerEditorBase::visibilityChanged()
+{
+    juce::AudioProcessorEditor::visibilityChanged();
+
+    // Host closed/hid the whole plugin window without destroying the editor:
+    // stop the training loop and remove temporary overrides immediately.
+    // Opening the lesson map only hides earCard (this editor stays visible),
+    // so it does NOT call this and keeps the round intact.
+    if (! isShowing())
+        earCard.leaveAndCleanUp();
 }
 
 LearnerEditorBase::~LearnerEditorBase()
@@ -953,6 +969,8 @@ EarGameCardComponent::Strings LearnerEditorBase::earStrings() const
     s.newRecord = t ("module.newRecord", s.newRecord);
     s.levelLine = t ("module.levelLine", s.levelLine);
     s.errorLine = t ("module.errorLine", s.errorLine);
+    s.passErrorLine = t ("module.passErrorLine", s.passErrorLine);
+    s.levelLineNow = t ("module.levelLineNow", s.levelLineNow);
     s.unitOct = t ("unit.oct", s.unitOct);
     s.unitKHz = t ("unit.kHz", s.unitKHz);
     s.decimal = decimalPoint ();
@@ -1123,6 +1141,42 @@ void LearnerEditorBase::earRecordForSnapshot()
     earCard.answerForSnapshot (true, 99);
 }
 
+static int indexOfEarSkill (const EarSession& session, const char* moduleId)
+{
+    for (int i = 0; i < session.numModules(); ++i)
+        if (auto* d = session.moduleAt (i); d != nullptr && d->id == moduleId)
+            return i;
+    return -1;
+}
+
+void LearnerEditorBase::preDelayVocalQuestionForSnapshot()
+{
+    setEarMode (true);
+    const int idx = indexOfEarSkill (earCard.sessionState(), "verb.preDelayVocal");
+    if (idx >= 0)
+        earCard.selectSkill (idx);
+    earCard.setFixedSeed (42);
+    earCard.prepareInitialQuestion();
+}
+
+void LearnerEditorBase::preDelayVocalPassForSnapshot()
+{
+    setEarMode (true);
+    const int idx = indexOfEarSkill (earCard.sessionState(), "verb.preDelayVocal");
+    if (idx >= 0)
+        earCard.selectSkill (idx);
+    earCard.answerForSnapshot (true, 77);
+}
+
+void LearnerEditorBase::preDelayVocalMissForSnapshot()
+{
+    setEarMode (true);
+    const int idx = indexOfEarSkill (earCard.sessionState(), "verb.preDelayVocal");
+    if (idx >= 0)
+        earCard.selectSkill (idx);
+    earCard.answerForSnapshot (false, 99);
+}
+
 void LearnerEditorBase::timerCallback()
 {
     const auto bypassed = services.apvts.getRawParameterValue (services.bypassParamId)->load() > 0.5f;
@@ -1148,5 +1202,6 @@ void LearnerEditorBase::timerCallback()
     if (++tickCount % 15 == 0)
         refreshCompanion();
 
+    earCard.syncHostSampleRateIfNeeded();
     tick();
 }

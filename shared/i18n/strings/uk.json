@@ -1770,5 +1770,11 @@
   "ear.bed.vocal": "Вокал",
   "ear.ladder.streak": "Серія {{s}} з {{n}}",
   "ear.ladder.step": "Ступінь {{n}} з {{max}}",
-  "ear.ladder.best": "Рекорд {{b}}"
+  "ear.ladder.best": "Рекорд {{b}}",
+  "module.passErrorLine": "У межах допуску: {{err}} при допуску {{tol}}",
+  "module.levelLineNow": "Крок {{n}} · тепер {{tol}}",
+  "mod.verb.preDelayVocal.name": "Пре-дилей на вокалі",
+  "mod.verb.preDelayVocal.why": "Пауза перед кімнатою: голос попереду чи в ній?",
+  "ear.q.preDelayVoiceHint": "Слухайте паузи між фразами — там чути край кімнати",
+  "ear.q.preDelayTsNote": "Орієнтир 8,5 % (Martellotta, 2010) — це поріг для центру енергії кімнати T_S, а не для ручки Pre-delay. Допуски тут — стартове налаштування для пілоту."
 }

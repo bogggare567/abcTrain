@@ -2,9 +2,11 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "shared/learning/PracticeAudioSource.h"
+#include "shared/learning/PracticeParameterOverrides.h"
 #include "shared/dsp/ReverbEngine.h"
 #include <atomic>
 #include <utility>
+#include <vector>
 
 class WaveformDisplay;
 class SpectrumAnalyzerComponent;
@@ -92,6 +94,37 @@ public:
     void setCheckOverride (const juce::String& parameterID, float value);
     void clearCheckOverride();
 
+    // Non-parametric temporary parameter layer for "Ear" training (message thread).
+    // Never written into APVTS or getStateInformation. Priority: checkOverride ->
+    // practice parameter layer -> APVTS.
+    void setPracticeParameterOverrides (const std::vector<std::pair<juce::String, float>>& list)
+    {
+        PracticeOverrideLayer::Entry entries[PracticeOverrideLayer::maxOverrides];
+        int n = 0;
+        for (const auto& item : list)
+        {
+            if (n >= PracticeOverrideLayer::maxOverrides)
+                break;
+            if (auto* raw = apvts.getRawParameterValue (item.first))
+            {
+                entries[n].param = raw;
+                entries[n].value = item.second;
+                ++n;
+            }
+        }
+        practiceOverridesLayer.publish (entries, n);
+    }
+
+    void clearPracticeParameterOverrides() noexcept { practiceOverridesLayer.clear(); }
+    int activePracticeOverrideCount() const noexcept { return practiceOverridesLayer.activeCount(); }
+
+    float effectiveDspParameterValue (const juce::String& parameterID) const noexcept
+    {
+        if (auto* raw = apvts.getRawParameterValue (parameterID))
+            return valueOf (raw);
+        return 0.0f;
+    }
+
     ReferenceAudioLibrary& getPracticeLibrary() noexcept { return practiceLibrary; }
     PracticeAudioSource& getPracticeSource() noexcept { return practiceSource; }
     juce::PropertiesFile& getSharedProperties() noexcept { return sharedProperties; }
@@ -102,6 +135,7 @@ private:
     // state for all but a few seconds of this plugin's life.
     std::atomic<std::atomic<float>*> checkOverrideTarget { nullptr };
     std::atomic<float> checkOverrideValue { 0.0f };
+    PracticeOverrideLayer practiceOverridesLayer;
 
     // Resolved once at construction: no parameter-map lookup on the audio thread.
     struct CachedParams
@@ -117,10 +151,15 @@ private:
         std::atomic<float>* routing = nullptr;
     } params;
 
-    // Audio thread. One atomic pointer compare and one load per read.
+    // Audio thread: setCheckOverride -> practiceOverridesLayer -> APVTS raw.
+    // Fixed array + atomics only; never moves the host parameter or allocates.
     float valueOf (std::atomic<float>* raw) const noexcept
     {
-        return raw == checkOverrideTarget.load() ? checkOverrideValue.load() : raw->load();
+        if (raw == nullptr)
+            return 0.0f;
+        if (raw == checkOverrideTarget.load (std::memory_order_acquire))
+            return checkOverrideValue.load (std::memory_order_acquire);
+        return practiceOverridesLayer.valueFor (raw);
     }
 
     // Product-wide preferences (the same "abcTrain" file the theme,

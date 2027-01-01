@@ -136,7 +136,7 @@ void LearnerEQProcessor::prepareToPlay (double newSampleRate, int samplesPerBloc
     }
 
     activeAmount.reset (sampleRate, 0.02);
-    activeAmount.setCurrentAndTargetValue (bypassParam->load() > 0.5f ? 0.0f : 1.0f);
+    activeAmount.setCurrentAndTargetValue (read (bypassParam) > 0.5f ? 0.0f : 1.0f);
 
     // Headroom over the promised block size: some hosts send larger blocks
     // than they announced (offline bounces), and makeCopyOf would then
@@ -266,7 +266,7 @@ void LearnerEQProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
     // untreated input alongside whatever bypass leaves in `buffer`.
     dryBuffer.makeCopyOf (buffer, true);
 
-    activeAmount.setTargetValue (bypassParam->load() > 0.5f ? 0.0f : 1.0f);
+    activeAmount.setTargetValue (read (bypassParam) > 0.5f ? 0.0f : 1.0f);
 
     if (activeAmount.isSmoothing() || activeAmount.getTargetValue() > 0.0f)
     {

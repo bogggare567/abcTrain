@@ -71,7 +71,9 @@ namespace
         return { p.apvts, LearnerEQProcessor::bypassParamId, p.getSharedProperties(),
                  p.getPracticeLibrary(), p.getPracticeSource(),
                  [&p] (const juce::String& id, float v) { p.setCheckOverride (id, v); },
-                 [&p] { p.clearCheckOverride(); } };
+                 [&p] { p.clearCheckOverride(); },
+                 [&p] (const std::vector<std::pair<juce::String, float>>& list) { p.setPracticeParameterOverrides (list); },
+                 [&p] { p.clearPracticeParameterOverrides(); } };
     }
 
     const char* typeKey (EQCoefficients::BandType type)
@@ -709,10 +711,12 @@ void LearnerEQEditor::pushSelectedBandToControls()
 
     if (! hasBand)
     {
-        if (slopeSlider.isVisible())
+        const bool wantSlope = false;
+        const bool wantGain = ! isEarMode();
+        if (slopeSlider.isVisible() != wantSlope || gainSlider.isVisible() != wantGain)
         {
-            slopeSlider.setVisible (false);
-            gainSlider.setVisible (true);
+            slopeSlider.setVisible (wantSlope);
+            gainSlider.setVisible (wantGain);
             repaint (knobCaptions[1]);
         }
 
@@ -728,10 +732,11 @@ void LearnerEQEditor::pushSelectedBandToControls()
     // its slope in the same place instead.
     const auto slope = EQCoefficients::usesSlope (type);
 
-    if (slopeSlider.isVisible() != slope)
+    if (gainSlider.isVisible() != (! slope && ! isEarMode())
+        || slopeSlider.isVisible() != (slope && ! isEarMode()))
     {
-        gainSlider.setVisible (! slope);
-        slopeSlider.setVisible (slope);
+        gainSlider.setVisible (! slope && ! isEarMode());
+        slopeSlider.setVisible (slope && ! isEarMode());
         repaint (knobCaptions[1]);
     }
 
