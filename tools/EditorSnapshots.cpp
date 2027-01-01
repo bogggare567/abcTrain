@@ -174,7 +174,8 @@ namespace
                        liveRoundOpen, liveRoundAnswer, soundsChecked,
                        hearingSetup, hearingTest, hearingResult, hearingOffer, eqHearing, studioEQHearing,
                        lessons, lessonEq, lessonComp, profile, supportPage, startSheet, splash,
-                       earFeedback, earInstrument, earMap, earPass, earStreak, earRecord };
+                       earFeedback, earInstrument, earMap, earPass, earStreak, earRecord,
+                       earPreDelayVocalQ, earPreDelayVocalPass, earPreDelayVocalMiss };
 
     juce::String pristineLibraryForEarScenes;
     juce::File pristineLibraryFileForEarScenes;
@@ -250,7 +251,9 @@ namespace
                                || extra == Extra::settingsHearing);
 
             if (extra == Extra::earMap || extra == Extra::earFeedback || extra == Extra::earPass
-                || extra == Extra::earStreak || extra == Extra::earRecord)
+                || extra == Extra::earStreak || extra == Extra::earRecord
+                || extra == Extra::earPreDelayVocalQ || extra == Extra::earPreDelayVocalPass
+                || extra == Extra::earPreDelayVocalMiss)
                 resetLibraryForEarScene ();
 
             ProcessorType processor;
@@ -528,6 +531,15 @@ namespace
                 if (extra == Extra::earRecord)
                     editor.earRecordForSnapshot ();
 
+                if (extra == Extra::earPreDelayVocalQ)
+                    editor.preDelayVocalQuestionForSnapshot ();
+
+                if (extra == Extra::earPreDelayVocalPass)
+                    editor.preDelayVocalPassForSnapshot ();
+
+                if (extra == Extra::earPreDelayVocalMiss)
+                    editor.preDelayVocalMissForSnapshot ();
+
                 if (extra == Extra::earInstrument)
                     editor.setEarMode (false);
             }
@@ -703,6 +715,9 @@ int main (int argc, char* argv[])
             failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarFeedback", -1, Extra::earFeedback);
             failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-EarFeedback", -1, Extra::earFeedback);
             failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-EarFeedback", -1, Extra::earFeedback);
+            failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-PreDelayVocalQ", -1, Extra::earPreDelayVocalQ);
+            failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-PreDelayVocalPass", -1, Extra::earPreDelayVocalPass);
+            failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-PreDelayVocalMiss", -1, Extra::earPreDelayVocalMiss);
 
             if (hadLibrary)
             {

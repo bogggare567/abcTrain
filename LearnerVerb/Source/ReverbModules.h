@@ -202,6 +202,31 @@ namespace ReverbModules
                     Unit::rangeFraction, 0.3f, 0.1f,
                     {}, "%", 1.0f
                 }
+            },
+            // "Ear" lesson on live embedded vocal phrases (vocal-live-01/02.flac,
+            // CC BY 4.0). Tolerances 0.7 -> 0.22 are a starting pilot calibration
+            // from verb.preDelay, NOT a measured JND of the preDelay knob:
+            // Martellotta 2010 (PMID 20707435) 8.5% JND refers to room energy
+            // center time T_S in large halls (T = 2..6 s), not preDelay in ms.
+            {
+                "verb.preDelayVocal",
+                "Pre-delay on vocals",
+                "Gap before the reverb: is the voice in front of the room, or inside it?",
+                "Set the pause before the reverb so the voice stays in front of the room on two different vocal phrases.",
+                {
+                    { "0 ms. Reverb starts on the same instant as the voice — consonants blur into the tail.",
+                      { { "type", 1.0f }, { "decay", 2.2f }, { "preDelay", 0.0f }, { "size", 70.0f }, { "damping", 40.0f }, { "dryWet", 50.0f }, { "width", 100.0f }, { "bypass", 0.0f } } },
+                    { "40 ms. The voice lands first and the room follows — presence without losing the space.",
+                      { { "type", 1.0f }, { "decay", 2.2f }, { "preDelay", 40.0f }, { "size", 70.0f }, { "damping", 40.0f }, { "dryWet", 50.0f }, { "width", 100.0f }, { "bypass", 0.0f } } },
+                    { "110 ms. A long gap: the room starts to read as a separate echo after the voice.",
+                      { { "type", 1.0f }, { "decay", 2.2f }, { "preDelay", 110.0f }, { "size", 70.0f }, { "damping", 40.0f }, { "dryWet", 50.0f }, { "width", 100.0f }, { "bypass", 0.0f } } }
+                },
+                {
+                    "preDelay", Bed::vocal,
+                    5.0f, 120.0f, true, 1.0f,
+                    Unit::proportion, 0.7f, 0.22f,
+                    {}, " ms", 1.0f
+                }
             }
         };
     }
