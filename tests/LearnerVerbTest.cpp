@@ -2,6 +2,14 @@
 #include "../LearnerVerb/Source/PluginProcessor.h"
 #include "TestUtils.h"
 #include "../LearnerVerb/Source/RoomView.h"
+#include "../LearnerVerb/Source/ReverbModules.h"
+#include "shared/learning/EarSession.h"
+#include "shared/learning/EarPracticeCore.h"
+#include "shared/learning/ModuleProgress.h"
+#include "shared/audio/LessonAudioBed.h"
+#include <set>
+#include <cmath>
+#include <vector>
 
 // Reverb has no clean closed-form target the way LearnerComp's compression
 // math does, so these are behavioral/smoke tests: does a tail persist
@@ -218,6 +226,407 @@ public:
             expectWithinAbsoluteError (b.getSample (0, 0), 1.0f, 0.02f);
             expect (b.getMagnitude (0, 2000, n - 2000) > 0.0005f, "no tail");
         }
+    beginTest ("verb.preDelayVocal definition is a vocal tuning check with 5..120 ms log targets and 1 ms quantising");
+    {
+        const auto allVerb = ReverbModules::all ();
+        const TrainingModule::Definition* found = nullptr;
+        for (const auto& d : allVerb)
+            if (d.id == "verb.preDelayVocal")
+                found = &d;
+        expect (found != nullptr, "new module is present at the end of ReverbModules::all()");
+
+        const auto& def = *found;
+        expectEquals (def.check.parameterID, juce::String ("preDelay"));
+        expect (def.check.bed == TrainingModule::Bed::vocal, "uses live embedded vocal bed");
+        expect (def.check.unit == TrainingModule::Unit::proportion);
+        expect (EarSession::isTuningCheck (def), "accepted by EarSession tuning filter");
+        expectEquals (def.check.minTarget, 5.0f);
+        expectEquals (def.check.maxTarget, 120.0f);
+        expect (def.check.drawLogarithmically);
+        expectEquals (def.check.quantiseTo, 1.0f);
+        expectEquals (def.check.toleranceAtTierOne, 0.7f);
+        expectEquals (def.check.toleranceAtTopTier, 0.22f);
+        expect (def.demoSteps.size () >= 1 && ! def.demoSteps[0].targetParameters.empty (),
+                "demoSteps[0] provides base room parameters for practice base");
+
+        // Base room parameters come from demoSteps[0] into the non-parametric layer,
+        // never into APVTS, and exclude the checked preDelay itself.
+        const auto base = earcore::buildPracticeBase (def, EarPracticeFamily::verb);
+        bool hasPreDelay = false, hasDryWet50 = false, hasBypass0 = false, hasRouting = false;
+        for (const auto& kv : base)
+        {
+            if (kv.first == "preDelay") hasPreDelay = true;
+            if (kv.first == "dryWet") { hasDryWet50 = std::abs (kv.second - 50.0f) < 1.0e-4f; }
+            if (kv.first == "bypass") { hasBypass0 = std::abs (kv.second) < 1.0e-4f; }
+            if (kv.first == "routing") hasRouting = true;
+        }
+        expect (! hasPreDelay, "checked preDelay excluded from base layer (supplied by knob/target override)");
+        expect (hasDryWet50 && hasBypass0, "base layer carries room dryWet 50 and bypass 0");
+        expect (! hasRouting, "routing is not forced for preDelay skill - project routing kept");
+        expect (base.size () <= (size_t) PracticeOverrideLayer::maxOverrides, "base fits fixed practice layer");
+
+        juce::Random rng (20270101);
+        std::set<float> seenTargets;
+        for (int i = 0; i < 2000; ++i)
+        {
+            const auto t = TrainingModule::drawTarget (def.check, rng);
+            expect (t >= 5.0f - 1.0e-4f && t <= 120.0f + 1.0e-4f, "target inside 5..120 ms");
+            expect (std::abs (t - std::round (t)) < 1.0e-4f, "target quantised to 1 ms");
+            seenTargets.insert (t);
+        }
+        expect (seenTargets.size () >= 80, "at least 80 distinct integer ms targets drawn from 116");
+        expect (std::abs (EarSession::neutralValueFor (def.check) - std::sqrt (600.0f)) < 1.0e-3f);
+    }
+
+    beginTest ("verb.preDelayVocal EarSession progress writes only ear.verb.preDelayVocal and leaves verb.preDelay keys untouched");
+    {
+        juce::PropertiesFile::Options options;
+        options.applicationName = "EarTrainerTests";
+        options.filenameSuffix = "settings";
+        options.folderName = "EarTrainerTests_PreDelayVocal_"
+                             + juce::String (juce::Random::getSystemRandom ().nextInt (1000000));
+        options.getDefaultFile ().deleteFile ();
+
+        {
+            juce::PropertiesFile props (options);
+            ModuleProgress progress (props);
+
+            expectEquals (progress.get ("verb.preDelay").attempts, 0);
+            expect (! progress.isDone ("verb.preDelay"), "old demo module starts not done");
+            expectEquals (progress.get ("ear.verb.preDelay").attempts, 0);
+            const auto legacyDemoBefore = progress.get ("verb.preDelay");
+            const auto legacyEarBefore = progress.get ("ear.verb.preDelay");
+
+            EarSession session;
+            session.setModules (ReverbModules::all ());
+            expectEquals (session.numModules (), 7, "Verb Ear now has 7 tuning skills");
+            int newIdx = -1;
+            for (int i = 0; i < session.numModules (); ++i)
+                if (session.moduleAt (i)->id == "verb.preDelayVocal")
+                    newIdx = i;
+            expectEquals (newIdx, 6, "appended last - existing 6 skill indices unchanged");
+            expect (newIdx >= 0);
+            expect (session.selectModule (newIdx, progress));
+
+            for (int round = 0; round < 12; ++round)
+            {
+                session.beginQuestion (progress);
+                const auto target = session.targetValue ();
+                const auto answer = (round % 3 != 2) ? target : juce::jmin (250.0f, target * 1.9f + 8.0f);
+                expect (session.evaluate (progress, answer));
+                expect (session.isFeedback ());
+            }
+
+            const auto newSt = progress.get ("ear.verb.preDelayVocal");
+            expectEquals (newSt.attempts, 12);
+            const auto legacyDemoAfter = progress.get ("verb.preDelay");
+            const auto legacyEarAfter = progress.get ("ear.verb.preDelay");
+            expectEquals (legacyDemoAfter.attempts, legacyDemoBefore.attempts, "old demo attempts still zero");
+            expectEquals (legacyDemoAfter.level, legacyDemoBefore.level, "old demo level still 1");
+            expectEquals (legacyEarAfter.attempts, legacyEarBefore.attempts, "old ear.preDelay attempts still zero");
+            expect (! progress.isDone ("verb.preDelay"),
+                    "playing new skill did NOT mark old verb.preDelay module done");
+        }
+
+        options.getDefaultFile ().deleteFile ();
+        options.getDefaultFile ().getParentDirectory ().deleteRecursively ();
+    }
+
+    beginTest ("verb.preDelayVocal ten-step tolerance ladder and acceptRange match specification and are knob-reachable");
+    {
+        const auto* def = [&]() -> const TrainingModule::Definition*
+        {
+            for (const auto& d : ReverbModules::all ())
+                if (d.id == "verb.preDelayVocal")
+                    return &d;
+            return nullptr;
+        }();
+        expect (def != nullptr);
+
+        // Exact ladder values from geometric(0.7 -> 0.22) in TrainingModule.cpp / F spec table.
+        const float expectedTol[10] = { 0.7f, 0.615524f, 0.541243f, 0.475926f, 0.418492f,
+                                        0.367988f, 0.32358f, 0.28453f, 0.250193f, 0.22f };
+        for (int i = 0; i < 10; ++i)
+            expectWithinAbsoluteError (TrainingModule::toleranceForLevel (def->check, i + 1),
+                                       expectedTol[i], 2.0e-5f, "toleranceForLevel matches 10-step ladder table");
+
+        for (int level = 1; level <= 10; ++level)
+        {
+            const auto tol = TrainingModule::toleranceForLevel (def->check, level);
+            const auto r = TrainingModule::readout (def->check, 0.0f, 0.0f, level);
+            expect (r.percent, "proportion tolerance displays as percent");
+            expect (std::abs (r.tolerance - tol * 100.0f) < 1.0e-3f);
+
+            for (const float target : { 5.0f, 24.5f, 40.0f, 80.0f, 120.0f })
+            {
+                const auto band = TrainingModule::acceptRange (def->check, target, level);
+                const auto expectedStart = target / (1.0f + tol);
+                const auto expectedEnd = target * (1.0f + tol);
+                expect (std::abs (band.getStart () - expectedStart) < 1.0e-3f);
+                expect (std::abs (band.getEnd () - expectedEnd) < 1.0e-3f);
+                expect (band.getStart () >= 0.0f && band.getEnd () <= 250.0f,
+                        "entire accept band lies inside physical knob range 0..250 ms");
+
+                expect (TrainingModule::passesAtLevel (def->check, target, target, level));
+                expect (! TrainingModule::passesAtLevel (def->check, target, expectedEnd * 1.02f, level));
+            }
+        }
+
+        float prevTol = TrainingModule::toleranceForLevel (def->check, 1);
+        for (int level = 2; level <= 10; ++level)
+        {
+            const auto t = TrainingModule::toleranceForLevel (def->check, level);
+            expect (t < prevTol, "each step narrows tolerance");
+            prevTol = t;
+        }
+    }
+
+    beginTest ("verb.preDelayVocal live vocal material non-empty, unclipped, right length at 44100/48000 and alternates phrases");
+    {
+        for (const double sr : { 44100.0, 48000.0 })
+            for (const int seed : { 100, 101, 100, 101 })
+            {
+                const auto v = LessonAudioBed::render (TrainingModule::Bed::vocal, sr, seed);
+                expectEquals (v.getNumChannels (), 2);
+                expectWithinAbsoluteError (v.getNumSamples () / sr, 9.1, 0.3);
+                expect (v.getRMSLevel (0, 0, v.getNumSamples ()) > 0.02f, "vocal bed is not silent");
+                expect (v.getMagnitude (0, 0, v.getNumSamples ()) <= 0.52f, "vocal bed peak normalised, never clips");
+            }
+
+        const auto n44 = LessonAudioBed::render (TrainingModule::Bed::vocal, 44100.0, 100).getNumSamples ();
+        const auto n48 = LessonAudioBed::render (TrainingModule::Bed::vocal, 48000.0, 100).getNumSamples ();
+        expect (std::abs ((double) n48 - (double) n44 * (48000.0 / 44100.0)) < 6.0,
+                "decodeVocal resamples to requested SR so durations in ms stay equal");
+
+        const auto a = LessonAudioBed::render (TrainingModule::Bed::vocal, 48000.0, 100);
+        const auto b = LessonAudioBed::render (TrainingModule::Bed::vocal, 48000.0, 101);
+        expect (a.getNumSamples () != b.getNumSamples () || a.getSample (0, 20000) != b.getSample (0, 20000),
+                "two phrases are genuinely different embedded recordings");
+
+        juce::PropertiesFile::Options options;
+        options.applicationName = "EarTrainerTests";
+        options.filenameSuffix = "settings";
+        options.folderName = "EarTrainerTests_PreDelayVocalMaterial_"
+                             + juce::String (juce::Random::getSystemRandom ().nextInt (100000000));
+        options.storageFormat = juce::PropertiesFile::storeAsXML;
+
+        {
+            juce::PropertiesFile props (options);
+            ModuleProgress progress (props);
+            LearnerVerbProcessor p;
+            p.prepareToPlay (48000.0, 512);   // host runs at 48 kHz even though card default fallback is 44.1 kHz
+
+            struct RoundState
+            {
+                EarSession session;
+                EarSound::State soundState;
+                float knob = 0.0f;
+                bool baseApplied = false;
+                bool bedLive = false;
+                double lastSr = 0.0;
+                int bedSeed = 1234;
+                int bedCounter = 0;
+                earcore::StateRefs refs()
+                {
+                    return { session, soundState, knob, baseApplied, bedLive, lastSr, bedSeed, bedCounter };
+                }
+            } st;
+
+            double recordedSr = 0.0;
+            int recordedSeed = -1;
+            earcore::SoundHooks hooks;
+            hooks.setPracticeParams = [&p] (const std::vector<std::pair<juce::String, float>>& l)
+            { p.setPracticeParameterOverrides (l); };
+            hooks.clearPracticeParams = [&p] { p.clearPracticeParameterOverrides(); };
+            hooks.setCheckOverride = [&p] (const juce::String& id, float v) { p.setCheckOverride (id, v); };
+            hooks.clearCheckOverride = [&p] { p.clearCheckOverride(); };
+            hooks.publishBed = [&p, &recordedSr, &recordedSeed] (TrainingModule::Bed bed, double sr, int seed)
+            {
+                recordedSr = sr;
+                recordedSeed = seed;
+                p.getPracticeSource ().publishOverrideBuffer (LessonAudioBed::render (bed, sr, seed));
+            };
+            hooks.clearBed = [&p] { p.getPracticeSource ().clearOverrideBuffer (); };
+            hooks.liveSampleRate = [&p] { return p.getSampleRate (); };
+            hooks.setWidgetKnobSilently = [] (float v) { return v; };
+
+            st.session.setModules (ReverbModules::all ());
+            for (int i = 0; i < st.session.numModules (); ++i)
+                if (st.session.moduleAt (i)->id == "verb.preDelayVocal")
+                    st.session.selectModule (i, progress);
+
+            int lastParity = -1;
+            juce::Random rng (424242);
+            for (int step = 0; step < 300; ++step)
+            {
+                const int op = rng.nextInt (4);
+                const int prevSeed = st.bedSeed;
+                bool phraseExpectedNew = false;
+
+                if (op == 0)
+                {
+                    earcore::prepareInitialQuestion (st.refs (), progress, hooks);
+                    phraseExpectedNew = true;
+                }
+                else if (op == 1)
+                {
+                    earcore::advanceToNextRound (st.refs (), progress, 44100.0, EarPracticeFamily::verb, hooks);
+                    phraseExpectedNew = true;
+                }
+                else if (op == 2)
+                {
+                    earcore::applyAuditionSource (st.refs (), EarSound::Source::phrase, 44100.0, EarPracticeFamily::verb, hooks);
+                    phraseExpectedNew = true;
+                }
+                else
+                {
+                    earcore::retryQuestion (st.refs (), progress, 44100.0, EarPracticeFamily::verb, hooks);
+                }
+
+                if (phraseExpectedNew)
+                {
+                    const int par = st.bedSeed % 2;
+                    if (lastParity >= 0 && par == lastParity)
+                    {
+                        expect (false, "each new round / new phrase must alternate vocal-live-01 vs vocal-live-02");
+                        break;
+                    }
+                    lastParity = par;
+                }
+                else if (st.bedSeed != prevSeed)
+                {
+                    expect (false, "retry on same question must keep the same phrase seed");
+                    break;
+                }
+
+                if (recordedSr != 48000.0)
+                {
+                    expect (false, "bed rendered at live host SR 48000, not stale editor-constructor SR");
+                    break;
+                }
+            }
+
+            // The published practice buffer actually feeds audio into the processor source.
+            earcore::prepareInitialQuestion (st.refs (), progress, hooks);
+            earcore::applyAuditionSource (st.refs (), EarSound::Source::referenceTarget, 44100.0, EarPracticeFamily::verb, hooks);
+            expect (st.bedLive && recordedSeed == st.bedSeed);
+            juce::AudioBuffer<float> srcBuf (2, 512);
+            bool played = false;
+            for (int bIdx = 0; bIdx < 40; ++bIdx)
+            {
+                srcBuf.clear ();
+                played = p.getPracticeSource ().fillBlock (srcBuf);
+            }
+            expect (played, "practice override buffer plays");
+            expect (srcBuf.getMagnitude (0, 0, srcBuf.getNumSamples ()) > 0.01f,
+                    "published vocal bed audio is non-silent at processor practice source");
+
+            earcore::leaveAndCleanUp (st.refs (), hooks);
+            expect (! st.bedLive && ! st.baseApplied && p.activePracticeOverrideCount () == 0);
+        }
+
+        options.getDefaultFile ().deleteFile ();
+        options.getDefaultFile ().getParentDirectory ().deleteRecursively ();
+    }
+
+    beginTest ("verb.preDelayVocal practiceOverrides preDelay shifts reverb tail by expected ms at 44100 and 48000 without APVTS writes");
+    {
+        for (const double sr : { 44100.0, 48000.0 })
+        {
+            LearnerVerbProcessor p;
+            p.apvts.getRawParameterValue (LearnerVerbProcessor::routingParamId)->store (1.0f); // send: wet only at output
+            p.apvts.getRawParameterValue ("dryWet")->store (50.0f);
+            p.apvts.getRawParameterValue ("preDelay")->store (50.0f);  // project APVTS preDelay = 50 ms
+            p.apvts.getRawParameterValue ("bypass")->store (0.0f);
+            p.apvts.getRawParameterValue ("type")->store (1.0f);
+            p.apvts.getRawParameterValue ("decay")->store (2.2f);
+            p.apvts.getRawParameterValue ("size")->store (70.0f);
+            p.apvts.getRawParameterValue ("damping")->store (40.0f);
+            p.apvts.getRawParameterValue ("width")->store (100.0f);
+            p.prepareToPlay (sr, 512);
+
+            juce::MemoryBlock beforeState;
+            p.getStateInformation (beforeState);
+
+            auto measureForOverride = [&] (float preDelayMs, float& onsetMs, float& centroidMs)
+            {
+                p.prepareToPlay (sr, 512);   // fresh engine + buffers, preDelay layer re-applied below
+                // Supply preDelay ONLY through the non-parametric practice layer (no setCheckOverride):
+                // proves practiceOverridesLayer itself drives real processBlock DSP.
+                p.setPracticeParameterOverrides ({
+                    { "type", 1.0f }, { "decay", 2.2f }, { "preDelay", preDelayMs },
+                    { "size", 70.0f }, { "damping", 40.0f }, { "width", 100.0f },
+                    { "dryWet", 50.0f }, { "bypass", 0.0f }
+                });
+                expectWithinAbsoluteError (p.effectiveDspParameterValue ("preDelay"), preDelayMs, 1.0e-3f,
+                                           "DSP valueOf reads preDelay from practiceOverrides layer");
+
+                juce::MidiBuffer midi;
+                juce::AudioBuffer<float> blk (2, 512);
+                const int settleBlocks = (int) std::ceil (0.4 * sr / 512.0);   // >> 80 ms preDelay glide + 30 ms mix glide
+                for (int b = 0; b < settleBlocks; ++b)
+                {
+                    blk.clear ();
+                    p.processBlock (blk, midi);
+                }
+
+                const int captureN = (int) (sr * 1.2);
+                std::vector<float> mag;
+                mag.reserve ((size_t) captureN + 1024);
+                bool first = true;
+                while ((int) mag.size () < captureN)
+                {
+                    blk.clear ();
+                    if (first)
+                    {
+                        for (int i = 0; i < 16; ++i)
+                        {
+                            blk.setSample (0, i, 1.0f);
+                            blk.setSample (1, i, 1.0f);
+                        }
+                        first = false;
+                    }
+                    p.processBlock (blk, midi);
+                    for (int i = 0; i < 512; ++i)
+                        mag.push_back (std::abs (blk.getSample (0, i)) + std::abs (blk.getSample (1, i)));
+                }
+
+                float total = 0.0f, weighted = 0.0, onset = -1.0f;
+                for (size_t i = 0; i < mag.size (); ++i)
+                {
+                    total += mag[i];
+                    weighted += (double) i * (double) mag[i];
+                    if (onset < 0.0f && mag[i] > 0.004f)
+                        onset = (float) i;
+                }
+                expect (total > 0.5f, "reverb wet tail non-silent under practice layer override");
+                expect (onset >= 0.0f, "wet onset found above threshold");
+                onsetMs = (onset >= 0.0f ? onset : 0.0f) * 1000.0f / (float) sr;
+                centroidMs = (total > 0.0f ? (float) (weighted / (double) total) : 0.0f) * 1000.0f / (float) sr;
+            };
+
+            float onset5 = 0.0f, cent5 = 0.0f, onset120 = 0.0f, cent120 = 0.0f;
+            measureForOverride (5.0f, onset5, cent5);
+            measureForOverride (120.0f, onset120, cent120);
+
+            const float onsetDelta = onset120 - onset5;
+            const float centDelta = cent120 - cent5;
+            expectWithinAbsoluteError (onsetDelta, 115.0f, 4.0f,
+                                       "wet tail onset shift (120 ms - 5 ms) equals 115 ms at host SR");
+            expectWithinAbsoluteError (centDelta, 115.0f, 4.0f,
+                                       "wet tail energy/time centroid shift equals 115 ms at host SR");
+
+            p.clearPracticeParameterOverrides ();
+            expectWithinAbsoluteError (p.effectiveDspParameterValue ("preDelay"), 50.0f, 1.0e-4f,
+                                       "after clearPracticeParameterOverrides DSP reads APVTS 50 ms again");
+            expectWithinAbsoluteError (p.apvts.getRawParameterValue ("preDelay")->load (), 50.0f, 0.0f,
+                                       "APVTS preDelay stayed 50 ms all along");
+
+            juce::MemoryBlock afterState;
+            p.getStateInformation (afterState);
+            expect (afterState == beforeState, "getStateInformation unchanged by preDelay practice layer");
+        }
+    }
     }
 };
 

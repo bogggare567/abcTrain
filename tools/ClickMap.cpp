@@ -35,6 +35,7 @@
 #include "shared/i18n/LocalisationManager.h"
 
 #include <iostream>
+#include <map>
 #include <vector>
 
 #if JUCE_MAC || JUCE_LINUX
@@ -843,6 +844,455 @@ namespace
                   << problems << " problem(s)\n";
         return problems;
     }
+
+    // DAW project state safety (P0-1 / P0-2) driven through the real card buttons,
+    // real slider and real editors. Uses ONLY editor/card/slider/APVTS methods that
+    // also exist on c0bc255 - so A, B, C, D compile on c0bc255 and FAIL there
+    // (on c0bc255 "Try again" wrote neutral into APVTS, demo base overwrote 8-13
+    // parameters and SliderAttachment wrote knob turns into APVTS).
+    using DawsafeParams = std::map<juce::String, float>;
+
+    void dawsafeSetHostParam (juce::AudioProcessorValueTreeState& apvts, const juce::String& id, float realValue)
+    {
+        if (auto* param = apvts.getParameter (id))
+            param->setValueNotifyingHost (param->convertTo0to1 (realValue));
+    }
+
+    DawsafeParams dawsafeReadParams (juce::AudioProcessorValueTreeState& apvts)
+    {
+        DawsafeParams out;
+        for (auto* param : apvts.getParameters())
+            if (auto* withID = dynamic_cast<juce::AudioProcessorParameterWithID*> (param))
+                if (auto* raw = apvts.getRawParameterValue (withID->paramID))
+                    out[withID->paramID] = raw->load();
+        return out;
+    }
+
+    juce::String dawsafeParamDiff (const DawsafeParams& a, const DawsafeParams& b, float tol = 0.0f)
+    {
+        for (const auto& kv : a)
+        {
+            auto it = b.find (kv.first);
+            if (it == b.end())
+                return "missing parameter " + kv.first;
+            if (std::abs (it->second - kv.second) > tol)
+                return kv.first + ": " + juce::String (kv.second) + " -> " + juce::String (it->second);
+        }
+        return {};
+    }
+
+    juce::MemoryBlock dawsafeStateBlock (juce::AudioProcessor& p)
+    {
+        juce::MemoryBlock b;
+        p.getStateInformation (b);
+        return b;
+    }
+
+    juce::String dawsafeXml (juce::AudioProcessorValueTreeState& apvts)
+    {
+        if (auto xml = apvts.copyState ().createXml ())
+            return xml->toString ();
+        return {};
+    }
+
+    void dawsafeDistinctValues (juce::AudioProcessorValueTreeState& apvts)
+    {
+        for (auto* param : apvts.getParameters ())
+            if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
+                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange ().convertFrom0to1 (0.73)));
+    }
+
+    template <typename ProcessorType, typename EditorType>
+    int runClickDawSafetyA (const juce::String& name, int designW, int designH, int sizeMode)
+    {
+        int problems = 0;
+        {
+            juce::PropertiesFile props (LocalisationManager::makeDefaultOptions ());
+            props.setValue ("language", "ru");
+            props.setValue ("themeMode", "dark");
+            props.saveIfNeeded ();
+        }
+
+        ProcessorType processor;
+        processor.prepareToPlay (44100.0, 512);
+        auto& apvts = processor.apvts;
+        dawsafeDistinctValues (apvts);
+        dawsafeSetHostParam (apvts, "bypass", 1.0f);
+        if (name == "LearnerComp")
+        {
+            dawsafeSetHostParam (apvts, "threshold", -12.0f);
+            dawsafeSetHostParam (apvts, "ratio", 2.0f);
+            dawsafeSetHostParam (apvts, "makeup", 3.0f);
+        }
+        else if (name == "LearnerVerb")
+        {
+            dawsafeSetHostParam (apvts, "routing", 1.0f);
+            dawsafeSetHostParam (apvts, "dryWet", 0.0f);
+            dawsafeSetHostParam (apvts, "decay", 3.7f);
+            dawsafeSetHostParam (apvts, "preDelay", 77.0f);
+        }
+
+        const auto beforeParams = dawsafeReadParams (apvts);
+        const auto beforeBlock = dawsafeStateBlock (processor);
+        const auto beforeXml = dawsafeXml (apvts);
+
+        EditorType editor (processor);
+        editor.setSize (sizeMode == 0 ? designW : 820, sizeMode == 0 ? designH : 600);
+        editor.setVisible (true);
+        editor.setEarMode (true);
+        editor.setSize (sizeMode == 0 ? designW : 820, sizeMode == 0 ? designH : 600);
+
+        auto fail = [&] (const juce::String& what)
+        {
+            if (problems < 12)
+                std::cout << "  BROKEN  " << name << " DAW-safety A: " << what << "\n";
+            ++problems;
+        };
+
+        auto clickBtn = [&] (const juce::String& id) -> bool
+        {
+            auto* b = dynamic_cast<juce::Button*> (findByComponentId (editor, id));
+            if (b == nullptr || b->onClick == nullptr || ! b->isVisible () || ! b->isEnabled ())
+            {
+                fail ("button unreachable: " + id);
+                return false;
+            }
+            b->onClick ();
+            juce::MessageManager::getInstance ()->runDispatchLoopUntil (20);
+            return true;
+        };
+
+        auto cleanState = [&] (const juce::String& stage)
+        {
+            const auto d = dawsafeParamDiff (beforeParams, dawsafeReadParams (apvts));
+            if (d.isNotEmpty ())
+                fail ("APVTS changed at " + stage + ": " + d);
+            if (dawsafeXml (apvts) != beforeXml)
+                fail ("copyState XML changed at " + stage);
+        };
+
+        // Literally the first click on Ear is "Try again" (P0-1 reproduction).
+        clickBtn ("ear-action-retry");
+        cleanState ("first click Retry");
+
+        auto* knobComp = findByComponentId (editor, "ear-tune-knob");
+        auto* tune = dynamic_cast<juce::Slider*> (knobComp);
+        auto* card = (knobComp != nullptr && knobComp->getParentComponent () != nullptr)
+                         ? dynamic_cast<EarGameCardComponent*> (knobComp->getParentComponent ()) : nullptr;
+
+        if (tune == nullptr || card == nullptr)
+        {
+            fail ("ear card or tune knob missing");
+        }
+        else
+        {
+            const auto mn = tune->getMinimum ();
+            const auto mx = tune->getMaximum ();
+
+            for (int round = 0; round < 10; ++round)
+            {
+                clickBtn ("ear-listen-reference");                         // Эталон
+                cleanState ("reference");
+
+                tune->setValue (mn + (0.11 + 0.08 * (round % 10)) * (mx - mn), juce::sendNotificationSync);
+                juce::MessageManager::getInstance ()->runDispatchLoopUntil (20);
+                cleanState ("knob turn");
+
+                clickBtn ("ear-action-primary");                           // Оценить
+                if (! card->sessionState ().isFeedback ())
+                    fail ("primary button did not grade on round " + juce::String (round));
+                clickBtn ("ear-listen-mine");                              // Мой вариант
+                cleanState ("submit + mine");
+
+                if (round % 2 == 0)
+                {
+                    clickBtn ("ear-action-retry");                         // Ещё раз из фидбека
+                    tune->setValue (mn + 0.7 * (mx - mn), juce::sendNotificationSync);
+                    clickBtn ("ear-action-primary");                       // Оценить снова
+                    cleanState ("retry from feedback + regrade");
+                }
+
+                clickBtn ("ear-action-primary");                           // Далее
+                clickBtn ("ear-action-retry");                             // Ещё раз после Далее
+                cleanState ("next + retry");
+
+                clickBtn ("ear-open-map");
+                const int nSkills = card->numSkills ();
+                if (nSkills > 0)
+                    clickBtn ("ear-map-tile-" + juce::String ((round * 3 + 1) % nSkills));
+                cleanState ("map tile switch " + juce::String (round));
+
+                // Round-trip through map while feedback is showing later:
+                if (round % 3 == 0)
+                {
+                    clickBtn ("ear-action-primary");                       // grade current
+                    clickBtn ("ear-open-map");
+                    clickBtn ("ear-map-back");
+                    cleanState ("map open/back during feedback");
+                    clickBtn ("ear-action-primary");                       // Далее
+                }
+            }
+
+            // Explicitly pick last skill tile (7th on Verb = verb.preDelayVocal).
+            clickBtn ("ear-open-map");
+            clickBtn ("ear-map-tile-" + juce::String (juce::jmax (0, card->numSkills () - 1)));
+            cleanState ("last map tile");
+            clickBtn ("ear-action-primary");
+            cleanState ("submit on last skill");
+
+            editor.setEarMode (false);
+            juce::MessageManager::getInstance ()->runDispatchLoopUntil (40);
+            cleanState ("exit to Instrument");
+
+            if (! (dawsafeStateBlock (processor) == beforeBlock))
+                fail ("getStateInformation chunk changed across full Ear session");
+        }
+
+        processor.releaseResources ();
+        return problems;
+    }
+
+    template <typename ProcessorType, typename EditorType>
+    int runClickDawSafetyB (const juce::String& name)
+    {
+        int problems = 0;
+        ProcessorType processor;
+        processor.prepareToPlay (44100.0, 512);
+        auto& apvts = processor.apvts;
+        dawsafeDistinctValues (apvts);
+        const auto beforeParams = dawsafeReadParams (apvts);
+        const auto beforeBlock = dawsafeStateBlock (processor);
+
+        EditorType editor (processor);
+        editor.setVisible (true);
+        editor.setEarMode (true);
+
+        auto* tune = dynamic_cast<juce::Slider*> (findByComponentId (editor, "ear-tune-knob"));
+        auto clickBtn = [&] (const juce::String& id)
+        {
+            if (auto* b = dynamic_cast<juce::Button*> (findByComponentId (editor, id)))
+                if (b->onClick != nullptr && b->isVisible ())
+                    b->onClick ();
+        };
+
+        // 3 questions with knob turned away from project value, staying INSIDE Ear.
+        if (tune != nullptr)
+        {
+            const auto mn = tune->getMinimum (), mx = tune->getMaximum ();
+            for (int q = 0; q < 3; ++q)
+            {
+                clickBtn ("ear-listen-mine");
+                tune->setValue (mn + (0.22 + 0.19 * q) * (mx - mn), juce::sendNotificationSync);
+                juce::MessageManager::getInstance ()->runDispatchLoopUntil (20);
+                if (q == 2)
+                    clickBtn ("ear-action-primary");
+
+                const auto midBlock = dawsafeStateBlock (processor);   // Ctrl+S mid-game
+                ProcessorType restored;
+                restored.setStateInformation (midBlock.getData (), (int) midBlock.getSize ());
+                const auto diff = dawsafeParamDiff (beforeParams, dawsafeReadParams (restored.apvts), 1.0e-3f);
+                if (diff.isNotEmpty () || ! (midBlock == beforeBlock))
+                {
+                    std::cout << "  BROKEN  " << name << " DAW-safety B: mid-training autosave (after "
+                              << (q + 1) << " knob turns, still in Ear) captured non-project state: " << diff << "\n";
+                    ++problems;
+                }
+            }
+        }
+        else
+        {
+            std::cout << "  BROKEN  " << name << " DAW-safety B: knob missing\n";
+            ++problems;
+        }
+
+        editor.setEarMode (false);
+        processor.releaseResources ();
+        return problems;
+    }
+
+    template <typename ProcessorType, typename EditorType>
+    int runClickDawSafetyC (const juce::String& name)
+    {
+        int problems = 0;
+        ProcessorType processor;
+        processor.prepareToPlay (48000.0, 512);
+        auto& apvts = processor.apvts;
+        dawsafeDistinctValues (apvts);
+
+        EditorType editor (processor);
+        editor.setVisible (true);
+        editor.setEarMode (true);
+
+        if (auto* b = dynamic_cast<juce::Button*> (findByComponentId (editor, "ear-listen-mine")))
+            if (b->onClick != nullptr) b->onClick ();
+
+        auto* knobComp = findByComponentId (editor, "ear-tune-knob");
+        auto* tune = dynamic_cast<juce::Slider*> (knobComp);
+        auto* card = (knobComp != nullptr && knobComp->getParentComponent () != nullptr)
+                         ? dynamic_cast<EarGameCardComponent*> (knobComp->getParentComponent ()) : nullptr;
+
+        if (tune != nullptr && card != nullptr)
+        {
+            auto renderOut = [&] ()
+            {
+                juce::MidiBuffer midi;
+                juce::AudioBuffer<float> last;
+                for (int b = 0; b < 20; ++b)
+                {
+                    juce::AudioBuffer<float> buf (2, 512);
+                    buf.clear ();
+                    processor.processBlock (buf, midi);
+                    if (b >= 10) last = buf;
+                }
+                return last;
+            };
+
+            const auto mn = tune->getMinimum (), mx = tune->getMaximum ();
+            tune->setValue (mn + 0.15 * (mx - mn), juce::sendNotificationSync);
+            juce::MessageManager::getInstance ()->runDispatchLoopUntil (20);
+            const auto snapA = dawsafeReadParams (apvts);
+            const auto knobA = card->currentKnobParameterValue ();
+            const auto outA = renderOut ();
+
+            tune->setValue (mn + 0.85 * (mx - mn), juce::sendNotificationSync);
+            juce::MessageManager::getInstance ()->runDispatchLoopUntil (20);
+            const auto snapB = dawsafeReadParams (apvts);
+            const auto knobB = card->currentKnobParameterValue ();
+            const auto outB = renderOut ();
+
+            if (std::abs (knobB - knobA) <= 0.0f || std::abs (knobB - (float) tune->getValue ()) > 1.0e-3f)
+            {
+                std::cout << "  BROKEN  " << name << " DAW-safety C: sessionKnobParameterValue did not track slider position ("
+                          << knobA << " -> " << knobB << ", slider " << tune->getValue () << ")\n";
+                ++problems;
+            }
+
+            const auto apvtsKnobDiff = dawsafeParamDiff (snapA, snapB);
+            if (apvtsKnobDiff.isNotEmpty ())
+            {
+                std::cout << "  BROKEN  " << name << " DAW-safety C: turning knob in knobNow wrote into APVTS project parameters: "
+                          << apvtsKnobDiff << "\n";
+                ++problems;
+            }
+
+            float maxDiff = 0.0f;
+            for (int i = 0; i < outA.getNumSamples (); ++i)
+                maxDiff = juce::jmax (maxDiff, std::abs (outA.getSample (0, i) - outB.getSample (0, i)));
+            if (maxDiff <= 1.0e-4f)
+            {
+                std::cout << "  BROKEN  " << name << " DAW-safety C: processor processBlock audio did not follow knob turn in knobNow (diff="
+                          << maxDiff << ")\n";
+                ++problems;
+            }
+
+            if (auto* b = dynamic_cast<juce::Button*> (findByComponentId (editor, "ear-listen-reference")))
+                if (b->onClick != nullptr) b->onClick ();
+            if (card->currentAuditionSource () != EarSound::Source::referenceTarget)
+            {
+                std::cout << "  BROKEN  " << name << " DAW-safety C: reference button did not select referenceTarget source\n";
+                ++problems;
+            }
+
+            // Clicking Reference or grading must not move session knob back to target:
+            if (auto* b = dynamic_cast<juce::Button*> (findByComponentId (editor, "ear-action-primary")))
+                if (b->onClick != nullptr) b->onClick ();
+            if (std::abs (card->currentKnobParameterValue () - knobB) > (float) juce::jmax (1.0e-3, (mx - mn) * 1.0e-5))
+            {
+                std::cout << "  BROKEN  " << name << " DAW-safety C: knob value jumped away from session knob on submit (was "
+                          << knobB << ", now " << card->currentKnobParameterValue () << ")\n";
+                ++problems;
+            }
+        }
+        else
+        {
+            std::cout << "  BROKEN  " << name << " DAW-safety C: knob or card missing\n";
+            ++problems;
+        }
+
+        editor.setEarMode (false);
+        processor.releaseResources ();
+        return problems;
+    }
+
+    template <typename ProcessorType, typename EditorType>
+    int runClickDawSafetyD (const juce::String& name)
+    {
+        int problems = 0;
+        ProcessorType processor;
+        processor.prepareToPlay (44100.0, 512);
+        auto& apvts = processor.apvts;
+        dawsafeDistinctValues (apvts);
+        const auto initialParams = dawsafeReadParams (apvts);
+
+        EditorType editor (processor);
+        editor.setVisible (true);
+        editor.setEarMode (true);
+
+        auto clickBtn = [&] (const juce::String& id)
+        {
+            if (auto* b = dynamic_cast<juce::Button*> (findByComponentId (editor, id)))
+                if (b->onClick != nullptr && b->isVisible ()) b->onClick ();
+        };
+        auto* tune = dynamic_cast<juce::Slider*> (findByComponentId (editor, "ear-tune-knob"));
+
+        // Play enough UI to trigger lazy snapshot saving on c0bc255.
+        if (tune != nullptr)
+            for (int q = 0; q < 3; ++q)
+            {
+                clickBtn ("ear-listen-reference");
+                tune->setValue (tune->getMinimum () + (0.3 + 0.15 * q) * (tune->getMaximum () - tune->getMinimum ()),
+                                juce::sendNotificationSync);
+                clickBtn ("ear-action-primary");
+                clickBtn ("ear-action-primary");
+            }
+
+        // Mid-Ear external preset load via setStateInformation (as host loads preset) + setValueNotifyingHost:
+        ProcessorType presetSrc;
+        for (auto* param : presetSrc.apvts.getParameters ())
+            if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
+                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange ().convertFrom0to1 (0.28)));
+        const auto presetBlock = dawsafeStateBlock (presetSrc);
+        processor.setStateInformation (presetBlock.getData (), (int) presetBlock.getSize ());
+
+        if (auto* p0 = apvts.getParameter ("threshold"))
+            p0->setValueNotifyingHost (p0->convertTo0to1 (p0->convertFrom0to1 (0.63f)));
+        if (auto* p1 = apvts.getParameter ("dryWet"))
+            p1->setValueNotifyingHost (p1->convertTo0to1 (p1->convertFrom0to1 (0.41f)));
+
+        const auto expectedExternal = dawsafeReadParams (apvts);
+        bool changedVsInitial = false;
+        for (const auto& kv : expectedExternal)
+            if (std::abs (kv.second - initialParams.at (kv.first)) > 1.0e-4f)
+                changedVsInitial = true;
+        if (! changedVsInitial)
+        {
+            std::cout << "  BROKEN  " << name << " DAW-safety D: external preset load did not change parameters (bad setup)\n";
+            ++problems;
+        }
+
+        // Keep using training after loading preset, then leave via setEarMode(false).
+        clickBtn ("ear-listen-mine");
+        if (tune != nullptr)
+            tune->setValue (tune->getMinimum () + 0.5 * (tune->getMaximum () - tune->getMinimum ()), juce::sendNotificationSync);
+        clickBtn ("ear-listen-reference");
+        clickBtn ("ear-action-retry");
+        juce::MessageManager::getInstance ()->runDispatchLoopUntil (20);
+
+        editor.setEarMode (false);   // calls leaveAndCleanUp / restoreParameters on c0bc255
+        juce::MessageManager::getInstance ()->runDispatchLoopUntil (20);
+
+        const auto diff = dawsafeParamDiff (expectedExternal, dawsafeReadParams (apvts));
+        if (diff.isNotEmpty ())
+        {
+            std::cout << "  BROKEN  " << name << " DAW-safety D: host preset loaded mid-Ear was rolled back on exit to Instrument: "
+                      << diff << "\n";
+            ++problems;
+        }
+
+        processor.releaseResources ();
+        return problems;
+    }
+
 }
 
 int main (int argc, char* argv[])
@@ -1128,6 +1578,30 @@ int main (int argc, char* argv[])
             problems += runLearnerEarSuite<LearnerEQProcessor,   LearnerEQEditor>   ("LearnerEQ",   880, 800);
             problems += runLearnerEarSuite<LearnerCompProcessor, LearnerCompEditor> ("LearnerComp", 900, 830);
             problems += runLearnerEarSuite<LearnerVerbProcessor, LearnerVerbEditor> ("LearnerVerb", 880, 800);
+            int dawSafetyProblems = 0;
+            dawSafetyProblems += runClickDawSafetyA<LearnerEQProcessor,   LearnerEQEditor>   ("LearnerEQ", 880, 800, 0);
+            dawSafetyProblems += runClickDawSafetyA<LearnerEQProcessor,   LearnerEQEditor>   ("LearnerEQ", 880, 800, 1);
+            dawSafetyProblems += runClickDawSafetyA<LearnerCompProcessor, LearnerCompEditor> ("LearnerComp", 900, 830, 0);
+            dawSafetyProblems += runClickDawSafetyA<LearnerCompProcessor, LearnerCompEditor> ("LearnerComp", 900, 830, 1);
+            dawSafetyProblems += runClickDawSafetyA<LearnerVerbProcessor, LearnerVerbEditor> ("LearnerVerb", 880, 800, 0);
+            dawSafetyProblems += runClickDawSafetyA<LearnerVerbProcessor, LearnerVerbEditor> ("LearnerVerb", 880, 800, 1);
+            dawSafetyProblems += runClickDawSafetyB<LearnerEQProcessor,   LearnerEQEditor>   ("LearnerEQ");
+            dawSafetyProblems += runClickDawSafetyB<LearnerCompProcessor, LearnerCompEditor> ("LearnerComp");
+            dawSafetyProblems += runClickDawSafetyB<LearnerVerbProcessor, LearnerVerbEditor> ("LearnerVerb");
+            dawSafetyProblems += runClickDawSafetyC<LearnerEQProcessor,   LearnerEQEditor>   ("LearnerEQ");
+            dawSafetyProblems += runClickDawSafetyC<LearnerCompProcessor, LearnerCompEditor> ("LearnerComp");
+            dawSafetyProblems += runClickDawSafetyC<LearnerVerbProcessor, LearnerVerbEditor> ("LearnerVerb");
+            dawSafetyProblems += runClickDawSafetyD<LearnerEQProcessor,   LearnerEQEditor>   ("LearnerEQ");
+            dawSafetyProblems += runClickDawSafetyD<LearnerCompProcessor, LearnerCompEditor> ("LearnerComp");
+            dawSafetyProblems += runClickDawSafetyD<LearnerVerbProcessor, LearnerVerbEditor> ("LearnerVerb");
+            std::cout << "  Learner DAW project-safety A/B/C/D total -> " << dawSafetyProblems << " problem(s)\n";
+            problems += dawSafetyProblems;
+            {
+                juce::PropertiesFile props (LocalisationManager::makeDefaultOptions ());
+                props.setValue ("language", "en");
+                props.setValue ("themeMode", "dark");
+                props.saveIfNeeded ();
+            }
 
             if (hadLibrary)
             {
