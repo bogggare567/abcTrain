@@ -55,7 +55,7 @@ namespace ear_safety_test
     void setDistinctProjectValues (P& p)
     {
         auto& apvts = p.apvts;
-        for (auto* param : apvts.getParameters())
+        for (auto* param : apvts.processor.getParameters ())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
                 param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange().convertFrom0to1 (0.73)));
 
@@ -94,7 +94,7 @@ namespace ear_safety_test
     inline ParamMap readParams (juce::AudioProcessorValueTreeState& apvts)
     {
         ParamMap out;
-        for (auto* p : apvts.getParameters())
+        for (auto* p : apvts.processor.getParameters ())
             if (auto* withID = dynamic_cast<juce::AudioProcessorParameterWithID*> (p))
                 if (auto* raw = apvts.getRawParameterValue (withID->paramID))
                     out[withID->paramID] = raw->load();
@@ -469,7 +469,7 @@ namespace ear_safety_test
         }
 
         P presetSrc;
-        for (auto* param : presetSrc.apvts.getParameters())
+        for (auto* param : presetSrc.getParameters ())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
                 param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange().convertFrom0to1 (0.29)));
         const auto presetBlock = stateBlock (presetSrc);

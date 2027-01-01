@@ -861,7 +861,7 @@ namespace
     DawsafeParams dawsafeReadParams (juce::AudioProcessorValueTreeState& apvts)
     {
         DawsafeParams out;
-        for (auto* param : apvts.getParameters())
+        for (auto* param : apvts.processor.getParameters ())
             if (auto* withID = dynamic_cast<juce::AudioProcessorParameterWithID*> (param))
                 if (auto* raw = apvts.getRawParameterValue (withID->paramID))
                     out[withID->paramID] = raw->load();
@@ -897,7 +897,7 @@ namespace
 
     void dawsafeDistinctValues (juce::AudioProcessorValueTreeState& apvts)
     {
-        for (auto* param : apvts.getParameters ())
+        for (auto* param : apvts.processor.getParameters ())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
                 param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange ().convertFrom0to1 (0.73)));
     }
@@ -1248,7 +1248,7 @@ namespace
 
         // Mid-Ear external preset load via setStateInformation (as host loads preset) + setValueNotifyingHost:
         ProcessorType presetSrc;
-        for (auto* param : presetSrc.apvts.getParameters ())
+        for (auto* param : presetSrc.getParameters ())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
                 param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange ().convertFrom0to1 (0.28)));
         const auto presetBlock = dawsafeStateBlock (presetSrc);
