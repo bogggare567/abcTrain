@@ -1,3 +1,0 @@
-build/LearnerComp_artefacts/Release/VST3/ABC Learner Comp.vst3
-build/LearnerEQ_artefacts/Release/VST3/ABC Learner EQ.vst3
-build/LearnerVerb_artefacts/Release/VST3/ABC Learner Verb.vst3
