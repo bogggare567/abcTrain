@@ -1,4 +1,5 @@
 #include <cstdlib>
+#include <cmath>
 // What can actually be pressed.
 //
 // EditorSnapshots answers "what does this look like". It cannot answer
@@ -616,6 +617,50 @@ namespace
                     ++problems;
                 }
 
+                auto* slotAComp = findByComponentId (editor, "learner-slot-a");
+                auto* slotBComp = findByComponentId (editor, "learner-slot-b");
+                auto* bypassComp = findByComponentId (editor, "learner-bypass");
+
+                auto earChromeHidden = [&]
+                {
+                    return slotAComp != nullptr && slotBComp != nullptr && bypassComp != nullptr
+                        && ! slotAComp->isVisible() && ! slotBComp->isVisible() && ! bypassComp->isVisible();
+                };
+
+                if (! earChromeHidden())
+                {
+                    std::cout << "  BROKEN  " << tag << " A/B or BYPASS visible in Ear mode\n";
+                    ++problems;
+                }
+
+                if (earCard.currentAuditionSource() != EarSound::Source::none || earCard.statusDotLit() || earCard.soundLoopPlaying())
+                {
+                    std::cout << "  BROKEN  " << tag << " initial Ear indicator claims a source before sound started\n";
+                    ++problems;
+                }
+
+                click ("ear-listen-reference", "listen to reference button");
+                if (earCard.currentAuditionSource() != EarSound::Source::referenceTarget || ! earCard.statusDotLit()
+                    || ! earCard.soundLoopPlaying())
+                {
+                    std::cout << "  BROKEN  " << tag << " Reference button did not select reference audition\n";
+                    ++problems;
+                }
+
+                click ("ear-listen-mine", "listen to mine button");
+                if (earCard.currentAuditionSource() != EarSound::Source::knobNow)
+                {
+                    std::cout << "  BROKEN  " << tag << " My setting button did not select knob audition\n";
+                    ++problems;
+                }
+
+                click ("ear-listen-other", "new phrase button");
+                if (earCard.currentAuditionSource() != EarSound::Source::phrase)
+                {
+                    std::cout << "  BROKEN  " << tag << " phrase button did not report phrase source honestly\n";
+                    ++problems;
+                }
+
                 const auto target0 = earCard.sessionState().targetValue();
                 const int module0 = earCard.currentSkillIndex();
 
@@ -669,10 +714,66 @@ namespace
                     ++problems;
                 }
 
+                auto* tune = dynamic_cast<juce::Slider*> (cardKnob);
+                float userKnobBeforeGrade = 0.0f;
+                double paramSpan = 1.0;
+
+                if (tune != nullptr)
+                {
+                    const auto minV = tune->getMinimum();
+                    const auto maxV = tune->getMaximum();
+                    const auto tNow = earCard.sessionState().targetValue();
+
+                    double bestSliderPos = minV;
+                    float bestDist = -1.0f, rawMin = 1.0e30f, rawMax = -1.0e30f;
+
+                    for (int k = 0; k <= 12; ++k)
+                    {
+                        const auto v = minV + (maxV - minV) * ((double) k / 12.0);
+                        tune->setValue (v, juce::sendNotificationSync);
+                        const auto rawV = earCard.currentKnobParameterValue();
+                        rawMin = juce::jmin (rawMin, rawV);
+                        rawMax = juce::jmax (rawMax, rawV);
+
+                        const auto dist = std::abs (rawV - tNow);
+                        if (dist > bestDist)
+                        {
+                            bestDist = dist;
+                            bestSliderPos = v;
+                        }
+                    }
+
+                    tune->setValue (bestSliderPos, juce::sendNotificationSync);
+                    userKnobBeforeGrade = earCard.currentKnobParameterValue();
+                    paramSpan = (double) juce::jmax (1.0e-6f, rawMax - rawMin);
+
+                    if (std::abs (userKnobBeforeGrade - tNow) < 0.2f * (rawMax - rawMin))
+                    {
+                        std::cout << "  BROKEN  " << tag << " could not place knob far from target for jump test\n";
+                        ++problems;
+                    }
+                }
+
                 click ("ear-action-primary", "submit answer");
                 if (! earCard.sessionState().isFeedback())
                 {
                     std::cout << "  BROKEN  " << tag << " primary action did not grade the answer\n";
+                    ++problems;
+                }
+
+                const auto knobTol = (float) juce::jmax (1.0e-3, paramSpan * 1.0e-4);
+                if (std::abs (earCard.currentKnobParameterValue() - userKnobBeforeGrade) > knobTol
+                    || std::abs (earCard.sessionState().answerValue() - userKnobBeforeGrade) > knobTol)
+                {
+                    std::cout << "  BROKEN  " << tag << " knob jumped away from user answer on submit: knob "
+                              << earCard.currentKnobParameterValue() << " answer " << userKnobBeforeGrade
+                              << " target " << earCard.sessionState().targetValue() << "\n";
+                    ++problems;
+                }
+
+                if (earCard.currentAuditionSource() != EarSound::Source::referenceTarget)
+                {
+                    std::cout << "  BROKEN  " << tag << " after submit sound/indicator should be reference while knob stays on answer\n";
                     ++problems;
                 }
 
@@ -682,9 +783,11 @@ namespace
                 const auto fbTarget = earCard.sessionState().targetValue();
                 click ("ear-open-map", "open map from feedback");
                 click ("ear-map-back", "back from map to feedback");
-                if (! earCard.sessionState().isFeedback() || earCard.sessionState().targetValue() != fbTarget)
+                if (! earCard.sessionState().isFeedback() || earCard.sessionState().targetValue() != fbTarget
+                    || std::abs (earCard.currentKnobParameterValue() - userKnobBeforeGrade) > knobTol
+                    || earCard.currentAuditionSource() != EarSound::Source::referenceTarget || ! earChromeHidden())
                 {
-                    std::cout << "  BROKEN  " << tag << " map round-trip lost feedback state\n";
+                    std::cout << "  BROKEN  " << tag << " map round-trip lost feedback, knob or sound state\n";
                     ++problems;
                 }
 
@@ -695,16 +798,40 @@ namespace
                     ++problems;
                 }
 
-                editor.setEarMode (false);
-                if (editor.isEarMode() || editor.isEarMapOpen() || earCard.isVisible())
+                auto centreReachable = [&] (juce::Component* c) -> bool
                 {
-                    std::cout << "  BROKEN  " << tag << " switching to Instrument left Ear or map visible\n";
+                    if (c == nullptr || ! c->isVisible() || ! c->isEnabled())
+                        return false;
+
+                    const auto r = editor.getLocalArea (c, c->getLocalBounds());
+                    if (r.isEmpty())
+                        return false;
+
+                    const auto centre = r.getCentre();
+                    if (! editor.getLocalBounds().contains (centre))
+                        return false;
+
+                    auto* hit = editor.getComponentAt (centre);
+                    return hit != nullptr && isSelfOrAncestorOf (c, hit);
+                };
+
+                editor.setEarMode (false);
+                if (editor.isEarMode() || editor.isEarMapOpen() || earCard.isVisible()
+                    || ! centreReachable (slotAComp) || ! centreReachable (slotBComp) || ! centreReachable (bypassComp))
+                {
+                    std::cout << "  BROKEN  " << tag << " Instrument missing reachable A/B and BYPASS\n";
                     ++problems;
                 }
-                editor.setEarMode (true);
-                if (! editor.isEarMode() || ! earCard.isVisible())
+                else
                 {
-                    std::cout << "  BROKEN  " << tag << " switching back to Ear did not show card\n";
+                    click ("learner-slot-b", "Instrument slot B switch");
+                    click ("learner-slot-a", "Instrument slot A switch");
+                }
+
+                editor.setEarMode (true);
+                if (! editor.isEarMode() || ! earCard.isVisible() || ! earChromeHidden())
+                {
+                    std::cout << "  BROKEN  " << tag << " switching back to Ear did not restore Ear-only chrome\n";
                     ++problems;
                 }
             }

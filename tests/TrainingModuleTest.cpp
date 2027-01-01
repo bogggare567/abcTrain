@@ -414,6 +414,140 @@ public:
             }
             options.getDefaultFile ().deleteFile ();
         }
+
+        beginTest ("EarSound starts honestly stopped, never a lit My setting indicator");
+        {
+            EarSound::State st;
+            expect (st.source == EarSound::Source::none);
+            expect (! st.bedPlaying);
+            expect (! EarSound::dotLit (st.source), "no lit dot before the user starts a sound");
+            expect (EarSound::highlightedButton (st.source) == EarSound::Highlight::none);
+            const auto startKey = juce::String (EarSound::statusKey (st.source));
+            expectEquals (startKey, juce::String ("ear.sound.stopped"));
+            expect (startKey != "ear.mySetting" && startKey != "ear.sound.nowMine",
+                    "STEP1/STEP2 showed My setting at question start when nothing was playing");
+
+            st.source = EarSound::Source::knobNow;
+            st.bedPlaying = true;
+            const auto stopAct = st.apply (EarSound::Source::none);
+            expect (stopAct.stopBed && stopAct.clearParamOverride);
+            expect (! st.bedPlaying && st.source == EarSound::Source::none);
+        }
+
+        beginTest ("EarSound button transitions bind one source to override, highlight and label");
+        {
+            EarSound::State st;
+
+            const auto refAct = st.apply (EarSound::Source::referenceTarget);
+            expect (st.source == EarSound::Source::referenceTarget);
+            expect (refAct.ensureBed && refAct.overrideToTarget && ! refAct.clearParamOverride);
+            expect (EarSound::highlightedButton (st.source) == EarSound::Highlight::reference);
+            expectEquals (juce::String (EarSound::statusKey (st.source)), juce::String ("ear.sound.nowReference"));
+
+            const auto mineAct = st.apply (EarSound::Source::knobNow);
+            expect (mineAct.clearParamOverride && ! mineAct.overrideToTarget);
+            expect (EarSound::highlightedButton (st.source) == EarSound::Highlight::mine);
+            expectEquals (juce::String (EarSound::statusKey (st.source)), juce::String ("ear.sound.nowMine"));
+
+            const auto subAct = st.apply (EarSound::Source::submittedAnswer);
+            expect (subAct.overrideToAnswer);
+            expect (EarSound::highlightedButton (st.source) == EarSound::Highlight::mine);
+
+            const auto phAct = st.apply (EarSound::Source::phrase);
+            expect (phAct.publishNewPhrase && phAct.clearParamOverride);
+            expect (EarSound::highlightedButton (st.source) == EarSound::Highlight::otherPhrase);
+            expectEquals (juce::String (EarSound::statusKey (st.source)), juce::String ("ear.sound.nowPhrase"));
+            expect (juce::String (EarSound::statusKey (st.source)) != juce::String ("ear.sound.nowMine"),
+                    "a new phrase must not be labelled My setting");
+        }
+
+        beginTest ("EarSound grading keeps knob on user answer and direction matches knob position");
+        {
+            const auto options = makeMapOptions ("knob");
+            {
+                juce::PropertiesFile props (options);
+                ModuleProgress progress (props);
+                EarSession session;
+                session.setModules (makeTuningDefs (1, "map.knob"));
+                session.setSeed (42);
+                session.beginQuestion (progress);
+
+                const auto target = session.targetValue ();
+                const auto& check = session.current ()->check;
+
+                float missAnswer = target * 2.0f;
+                for (int i = 1; i <= 50; ++i)
+                {
+                    const auto candidate = target * (1.0f + (float) i * 0.2f);
+                    if (! TrainingModule::passesAtLevel (check, target, candidate, session.level ()))
+                    {
+                        missAnswer = candidate;
+                        break;
+                    }
+                }
+
+                session.evaluate (progress, missAnswer);
+                expect (session.isFeedback () && ! session.lastPassedResult ());
+
+                const auto plan = EarSound::planSubmit (missAnswer, session.targetValue ());
+                expectWithinAbsoluteError (plan.knobValueAfter, missAnswer, 0.0001f);
+                expect (std::abs (plan.knobValueAfter - plan.targetForAudition) > 0.01f,
+                        "knob must stay on user answer and never jump to target");
+
+                EarSound::State st;
+                const auto afterAct = st.apply (EarSound::Source::referenceTarget);
+                expect (afterAct.overrideToTarget && st.source == EarSound::Source::referenceTarget);
+            }
+            options.getDefaultFile ().deleteFile ();
+
+            Check freq;
+            freq.unit = Unit::octaves;
+            freq.minTarget = 50.0f;
+            freq.maxTarget = 10000.0f;
+            freq.toleranceAtTierOne = 1.0f;
+            freq.toleranceAtTopTier = 0.2f;
+
+            expect (EarSound::turnDirection (freq, 102.0f, 320.0f, 1) == EarSound::TurnDir::left);
+            expectEquals (juce::String (EarSound::turnHintKey (freq, 102.0f, 320.0f, 1)), juce::String ("ear.turn.leftFromMine"));
+
+            expect (EarSound::turnDirection (freq, 102.0f, 20.0f, 1) == EarSound::TurnDir::right);
+            expectEquals (juce::String (EarSound::turnHintKey (freq, 102.0f, 20.0f, 1)), juce::String ("ear.turn.rightFromMine"));
+            expectEquals (juce::String (EarSound::turnHintKey (freq, 102.0f, 42.0f, 1)), juce::String ("ear.turn.closeRightFromMine"));
+
+            expect (EarSound::turnDirection (freq, 102.0f, 102.0f, 1) == EarSound::TurnDir::none);
+            expect (EarSound::turnDirection (freq, 102.0f, 120.0f, 1) == EarSound::TurnDir::none);
+            expectEquals (juce::String (EarSound::turnHintKey (freq, 102.0f, 120.0f, 1)), juce::String ("ear.passedTitle"));
+
+            Check dB;
+            dB.unit = Unit::decibels;
+            dB.toleranceAtTierOne = 5.0f;
+            dB.toleranceAtTopTier = 2.0f;
+            expect (EarSound::turnDirection (dB, -30.0f, -20.0f, 1) == EarSound::TurnDir::left);
+            expect (EarSound::turnDirection (dB, -30.0f, -40.0f, 1) == EarSound::TurnDir::right);
+        }
+
+        beginTest ("EarSound scalePosition maps linear and logarithmic rulers without leaking target");
+        {
+            Check lin;
+            lin.unit = Unit::rangeFraction;
+            lin.minTarget = 0.0f;
+            lin.maxTarget = 100.0f;
+            lin.drawLogarithmically = false;
+            expectWithinAbsoluteError (EarSound::scalePosition (lin, 0.0f), 0.0f, 0.0001f);
+            expectWithinAbsoluteError (EarSound::scalePosition (lin, 25.0f), 0.25f, 0.0001f);
+            expectWithinAbsoluteError (EarSound::scalePosition (lin, 100.0f), 1.0f, 0.0001f);
+            expectWithinAbsoluteError (EarSound::scalePosition (lin, -10.0f), 0.0f, 0.0001f);
+            expectWithinAbsoluteError (EarSound::scalePosition (lin, 140.0f), 1.0f, 0.0001f);
+
+            Check logF;
+            logF.unit = Unit::octaves;
+            logF.minTarget = 100.0f;
+            logF.maxTarget = 10000.0f;
+            logF.drawLogarithmically = true;
+            expectWithinAbsoluteError (EarSound::scalePosition (logF, 1000.0f), 0.5f, 0.0001f);
+            expectWithinAbsoluteError (EarSound::scalePosition (logF, 100.0f), 0.0f, 0.0001f);
+            expectWithinAbsoluteError (EarSound::scalePosition (logF, 10000.0f), 1.0f, 0.0001f);
+        }
     }
 };
 

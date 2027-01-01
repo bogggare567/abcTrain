@@ -174,7 +174,22 @@ namespace
                        liveRoundOpen, liveRoundAnswer, soundsChecked,
                        hearingSetup, hearingTest, hearingResult, hearingOffer, eqHearing, studioEQHearing,
                        lessons, lessonEq, lessonComp, profile, supportPage, startSheet, splash,
-                       earFeedback, earInstrument, earMap };
+                       earFeedback, earInstrument, earMap, earPass, earStreak, earRecord };
+
+    juce::String pristineLibraryForEarScenes;
+    juce::File pristineLibraryFileForEarScenes;
+    bool hasPristineLibraryForEarScenes = false;
+
+    void resetLibraryForEarScene()
+    {
+        if (pristineLibraryFileForEarScenes.getFullPathName().isEmpty())
+            return;
+
+        if (hasPristineLibraryForEarScenes)
+            pristineLibraryFileForEarScenes.replaceWithText (pristineLibraryForEarScenes);
+        else
+            pristineLibraryFileForEarScenes.deleteFile();
+    }
 
     // The hearing profiles file (ADR 051), fresh for every shot: the offer
     // before training already declined - so it does not appear on every
@@ -233,6 +248,10 @@ namespace
 
             resetHearingStore (extra == Extra::eqHearing || extra == Extra::studioEQHearing
                                || extra == Extra::settingsHearing);
+
+            if (extra == Extra::earMap || extra == Extra::earFeedback || extra == Extra::earPass
+                || extra == Extra::earStreak || extra == Extra::earRecord)
+                resetLibraryForEarScene ();
 
             ProcessorType processor;
             processor.prepareToPlay (44100.0, 512);
@@ -500,6 +519,15 @@ namespace
                 if (extra == Extra::earMap)
                     editor.earMapForSnapshot ();
 
+                if (extra == Extra::earPass)
+                    editor.earPassForSnapshot ();
+
+                if (extra == Extra::earStreak)
+                    editor.earStreakForSnapshot ();
+
+                if (extra == Extra::earRecord)
+                    editor.earRecordForSnapshot ();
+
                 if (extra == Extra::earInstrument)
                     editor.setEarMode (false);
             }
@@ -549,6 +577,20 @@ namespace
 
             for (const auto& line : AbcTrainLookAndFeel::takeTextAudit())
                 std::cout << "OVERFLOW\t" << line << "\n";
+
+            if constexpr (std::is_base_of_v<LearnerEditorBase, EditorType>)
+            {
+                if (auditing && editor.isEarMode())
+                {
+                    if (! editor.lastPaintHadFullTitle())
+                        std::cout << "OVERFLOW\tCUT\t" << snapshotLanguage() << "\t" << name
+                                  << "\ttitle missing ABC prefix\t" << editor.getWidth() << "x" << editor.getHeight() << "\n";
+
+                    if (! editor.earListenButtonsFitForAudit())
+                        std::cout << "OVERFLOW\tCUT\t" << snapshotLanguage() << "\t" << name
+                                  << "\tlisten button text wider than budget\t" << editor.getWidth() << "x" << editor.getHeight() << "\n";
+                }
+            }
 
             if (written)
             {
@@ -640,9 +682,22 @@ int main (int argc, char* argv[])
 
         if (! hadLibrary || library.copyFileTo (backup))
         {
+            pristineLibraryFileForEarScenes = library;
+            hasPristineLibraryForEarScenes = hadLibrary;
+            pristineLibraryForEarScenes = hadLibrary ? library.loadFileAsString() : juce::String();
+
             failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarMap", -1, Extra::earMap);
             failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-EarMap", -1, Extra::earMap);
             failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-EarMap", -1, Extra::earMap);
+            failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarPass", -1, Extra::earPass);
+            failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-EarPass", -1, Extra::earPass);
+            failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-EarPass", -1, Extra::earPass);
+            failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarStreak", -1, Extra::earStreak);
+            failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-EarStreak", -1, Extra::earStreak);
+            failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-EarStreak", -1, Extra::earStreak);
+            failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarRecord", -1, Extra::earRecord);
+            failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-EarRecord", -1, Extra::earRecord);
+            failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-EarRecord", -1, Extra::earRecord);
             failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-Modules", -1, Extra::moduleShelf);
             failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-Modules", -1, Extra::moduleShelf);
             failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarFeedback", -1, Extra::earFeedback);
