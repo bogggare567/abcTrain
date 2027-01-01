@@ -1180,7 +1180,7 @@ private:
     int bedSeed = 1234;
     int bedCounter = 0;
     float flashAmount = 0.0f;
-    int cachedReviewIdx = -2;
+    mutable int cachedReviewIdx = -2;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (EarGameCardComponent)
 };
