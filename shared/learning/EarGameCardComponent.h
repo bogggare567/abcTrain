@@ -13,13 +13,6 @@
 #include <memory>
 #include <vector>
 
-// One rounded exercise card for the "Ear" mode of a Learner editor.
-//
-// Reuses the plugin's own knob through APVTS and the processor's hidden check
-// override (services.setCheckOverride / clearCheckOverride) and the module's
-// synthesized bed through PracticeAudioSource::publishOverrideBuffer. No DSP
-// and no processBlock code. Layout rects are computed once in resized(); paint()
-// only draws into stored rects via fitText / fitLines.
 class EarGameCardComponent : public juce::Component,
                              private juce::Timer
 {
@@ -29,25 +22,24 @@ public:
         juce::String questionTitle = "Match the target by ear";
         juce::String questionSub = "Listen to Reference, then compare with yours on the knob";
         juce::String mySetting = "My setting";
-        juce::String otherSound = "New phrase";
+        juce::String otherPhrase = "New phrase";
         juce::String evaluate = "Check my setting";
         juce::String hintTuning = "Compare on the same phrase, then press Check when it matches.";
         juce::String passedTitle = "Spot on - within tolerance";
         juce::String missedTitle = "Not yet - hear the difference";
         juce::String answerLine = "Target: {{target}} - your answer: {{mine}}";
-        juce::String hintGoLower = "Target is lower - turn left";
-        juce::String hintGoHigher = "Target is higher - turn right";
-        juce::String streakLine = "Streak {{streak}}/{{need}} - step {{level}} - best {{best}}";
         juce::String whySmartReview = "Smart review: your accuracy on this skill is {{pct}}%";
         juce::String ladderRuleHint = "{{need}} right in a row narrow the band · a miss widens it";
         juce::String recordLine = "Your record here: step {{best}} · now step {{level}}";
+        juce::String streakBlock = "Streak {{s}} of {{n}}";
+        juce::String stepBlock = "Step {{n}} of {{max}}";
+        juce::String bestBlock = "Best {{b}}";
 
         juce::String reference = "Reference";
         juce::String again = "Try again";
         juce::String next = "Next";
         juce::String newRecord = "New record";
-        juce::String turnKnob = "Turn the knob";
-        juce::String levelLine = "Step {{n}} - within {{tol}}";
+        juce::String levelLine = "Step {{n}} · within {{tol}}";
         juce::String errorLine = "Off by {{err}}. The band was {{tol}}.";
         juce::String unitOct = "oct";
         juce::String unitKHz = "kHz";
@@ -64,9 +56,6 @@ public:
         : apvts (apvtsToUse), progress (progressToUse), practiceSource (sourceToUse),
           setOverride (std::move (setOverrideFn)), clearOverride (std::move (clearOverrideFn))
     {
-        listenRefButton.style = CardButton::Style::activeSoft;
-        listenMineButton.style = CardButton::Style::activeSoft;
-        otherSoundButton.style = CardButton::Style::quiet;
         actionAButton.style = CardButton::Style::quiet;
 
         listenRefButton.playGlyph = true;
@@ -89,9 +78,10 @@ public:
         actionBButton.style = CardButton::Style::primary;
 
         tuneSlider.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
-        tuneSlider.setTextBoxStyle (juce::Slider::TextBoxBelow, false, 116, 20);
+        tuneSlider.setTextBoxStyle (juce::Slider::NoTextBox, false, 0, 0);
         tuneSlider.setRotaryParameters (juce::MathConstants<float>::pi * 1.2f,
                                         juce::MathConstants<float>::pi * 2.8f, true);
+        tuneSlider.textFromValueFunction = [this] (double v) { return formatValue ((float) v); };
         addAndMakeVisible (tuneSlider);
         refreshSliderColours();
 
@@ -112,6 +102,7 @@ public:
     void setStrings (Strings newStrings)
     {
         strings = std::move (newStrings);
+        refreshCachedTexts();
         refreshButtons();
         tuneSlider.updateText();
         resized();
@@ -144,6 +135,7 @@ public:
         cachedReviewIdx = -2;
         session.setModules (definitions);
         bindKnobToCurrentModule();
+        refreshCachedTexts();
         refreshButtons();
         resized();
         repaint();
@@ -153,24 +145,52 @@ public:
     int currentSkillIndex() const noexcept { return session.moduleIndex(); }
     const EarSession& sessionState() const noexcept { return session; }
 
+    EarSound::Source currentAuditionSource() const noexcept { return soundState.source; }
+    bool statusDotLit() const noexcept { return EarSound::dotLit (soundState.source); }
+    bool soundLoopPlaying() const noexcept { return bedBufferLive; }
+
+    float currentKnobParameterValue() const
+    {
+        const auto* check = currentCheck();
+        return check != nullptr ? rawParamValue (check->parameterID) : 0.0f;
+    }
+
     juce::String skillLabelAt (int index) const
     {
         const auto* def = session.moduleAt (index);
         if (def == nullptr)
             return {};
 
-        return translateText != nullptr ? translateText ("mod." + def->id + ".name", def->name) : def->name;
+        return tr ("mod." + def->id + ".name", def->name);
     }
 
-    // Draws the next target and resets the view to the question state without
-    // touching the user's knob values and without starting audio.
+    bool listenButtonsFitForAudit() const
+    {
+        for (const auto* b : { &listenRefButton, &listenMineButton, &otherSoundButton })
+        {
+            if (b->getWidth() <= 0 || b->getButtonText().isEmpty())
+                return false;
+
+            const auto font = AbcTrainFonts::body (15.0f, "Medium");
+            const auto textW = juce::GlyphArrangement::getStringWidth (font, b->getButtonText());
+            const auto fitRectW = b->getWidth() - 42.0f;
+            const auto byRule = (float) b->getWidth() - 24.0f;
+
+            if (textW > fitRectW + 0.5f || textW > byRule + 0.5f)
+                return false;
+        }
+
+        return true;
+    }
+
     void prepareInitialQuestion()
     {
         leaveAndCleanUp();
         session.beginQuestion (progress);
         bedSeed = 100 + (++bedCounter * 37) % 9000;
-        auditioningReference = false;
+        userTouchedKnob = false;
         bindKnobToCurrentModule();
+        refreshCachedTexts();
         refreshButtons();
         resized();
         repaint();
@@ -184,14 +204,14 @@ public:
         leaveAndCleanUp();
         session.selectModule (index, progress);
         bedSeed = 100 + (++bedCounter * 37) % 9000;
-        auditioningReference = false;
+        userTouchedKnob = false;
         bindKnobToCurrentModule();
+        refreshCachedTexts();
         refreshButtons();
         resized();
         repaint();
     }
 
-    // Message thread. Stops module audio and puts back every knob the user had.
     void leaveAndCleanUp()
     {
         cachedReviewIdx = -2;
@@ -202,11 +222,13 @@ public:
             clearOverride();
 
         practiceSource.clearOverrideBuffer();
+        bedBufferLive = false;
         restoreParameters();
 
-        bedPlaying = false;
+        soundState.resetStopped();
         demoApplied = false;
-        auditioningReference = false;
+        userTouchedKnob = false;
+        refreshCachedTexts();
         refreshButtons();
     }
 
@@ -217,7 +239,7 @@ public:
             return;
 
         ensureParametersSaved();
-        const auto knobBefore = rawParamValue (def->check.parameterID);
+        const auto knobBefore = currentKnobParameterValue();
 
         if (! demoApplied)
         {
@@ -229,18 +251,14 @@ public:
         const auto answerNow = rawParamValue (def->check.parameterID);
         session.evaluate (progress, answerNow);
 
-        if (clearOverride != nullptr)
-            clearOverride();
+        const auto plan = EarSound::planSubmit (answerNow, session.targetValue());
+        setParamValue (def->check.parameterID, plan.knobValueAfter);
 
-        // Reveal: knob moves to the hidden target, as in ModuleScreenComponent,
-        // so with no override active the knob itself now plays the answer.
-        applyingReveal = true;
-        setParamValue (def->check.parameterID, session.targetValue());
-        applyingReveal = false;
+        applyAuditionSource (EarSound::Source::referenceTarget);
 
-        auditioningReference = false;
         flashAmount = 1.0f;
         startTimerHz (60);
+        refreshCachedTexts();
         refreshButtons();
         resized();
         repaint();
@@ -253,23 +271,16 @@ public:
             return;
 
         cachedReviewIdx = -2;
-
-        if (clearOverride != nullptr)
-            clearOverride();
-
         session.beginQuestion (progress);
         bedSeed = 100 + (++bedCounter * 53) % 9000;
+        userTouchedKnob = false;
 
-        if (! session.isFeedback())
-        {
-            ensureInteractiveRound();
-            setParamValue (def->check.parameterID, EarSession::neutralValueFor (def->check));
-            if (bedPlaying)
-                publishBed (bedSeed);
-        }
+        applyAuditionSource (EarSound::Source::knobNow);
+        setParamValue (def->check.parameterID, EarSession::neutralValueFor (def->check));
 
-        auditioningReference = false;
         flashAmount = 0.0f;
+        stopTimer();
+        refreshCachedTexts();
         refreshButtons();
         resized();
         repaint();
@@ -281,13 +292,14 @@ public:
         if (def == nullptr)
             return;
 
-        if (clearOverride != nullptr)
-            clearOverride();
-
-        ensureInteractiveRound();
+        cachedReviewIdx = -2;
         session.retrySameTarget (progress);
         setParamValue (def->check.parameterID, EarSession::neutralValueFor (def->check));
-        auditioningReference = false;
+        applyAuditionSource (EarSound::Source::knobNow);
+
+        flashAmount = 0.0f;
+        stopTimer();
+        refreshCachedTexts();
         refreshButtons();
         resized();
         repaint();
@@ -301,8 +313,6 @@ public:
             submitCurrentAnswer();
     }
 
-    // Real public flow for EditorSnapshots: run a deterministic round and
-    // grade a deliberate near-miss (or pass) through submitCurrentAnswer().
     void answerForSnapshot (bool pass = false, int seed = 42)
     {
         if (session.current() == nullptr)
@@ -326,10 +336,15 @@ public:
             const auto lowerCandidate = band.getStart() - 0.35f * bandWidth;
             chosen = lowerCandidate >= check.minTarget ? lowerCandidate : band.getEnd() + 0.35f * bandWidth;
         }
+        else
+        {
+            const auto inside = target + 0.45f * (band.getEnd() - target);
+            if (TrainingModule::passesAtLevel (check, target, inside, level))
+                chosen = inside;
+        }
 
         chosen = juce::jlimit (check.minTarget, check.maxTarget, chosen);
         setParamValue (check.parameterID, chosen);
-        auditioningReference = false;
         submitCurrentAnswer();
     }
 
@@ -338,91 +353,165 @@ public:
         const auto& theme = AbcTrainTheme::current();
         const auto& rCard = mainCardRect.toFloat();
         const auto radius = isCompactCard() ? 12.0f : 14.0f;
+        const auto compact = isCompactCard();
+        const bool fb = session.isFeedback();
 
         g.setColour (theme.panelBackground);
         g.fillRoundedRectangle (rCard, radius);
         g.setColour (theme.outline);
         g.drawRoundedRectangle (rCard.reduced (0.5f), radius, 1.0f);
 
-        // Short family accent rule at the card's top-left, like the concept wireframes.
-        const auto accentBar = juce::Rectangle<float> (rCard.getX() + 22.0f, rCard.getY(), 92.0f, 4.0f);
-        g.setColour (session.isFeedback() && session.lastPassedResult() ? theme.positive : cardAccent);
-        g.fillRoundedRectangle (accentBar, 2.0f);
+        const auto topAccent = fb ? (session.lastPassedResult() ? theme.positive : theme.negative) : cardAccent;
+        g.setColour (topAccent);
+        g.fillRoundedRectangle (juce::Rectangle<float> (rCard.getX() + 22.0f, rCard.getY(), 92.0f, 4.0f), 2.0f);
 
-        // Pill frame on the top right.
+        // Material meta dot and pill.
+        const auto dotCentre = juce::Point<float> ((float) skillDotRect.getCentreX(), (float) skillDotRect.getCentreY());
+        g.setColour (cardAccent);
+        g.fillEllipse (juce::Rectangle<float> ((float) skillDotRect.getWidth(), (float) skillDotRect.getHeight()).withCentre (dotCentre));
+
+        g.setColour (theme.text);
+        g.setFont (AbcTrainLookAndFeel::labelFont());
+        AbcTrainLookAndFeel::fitText (g, cachedBedName, skillMetaRect.toFloat(), juce::Justification::centredLeft, false);
+
         g.setColour (theme.widgetBackground);
         g.fillRoundedRectangle (pillRect.toFloat(), (float) pillRect.getHeight() * 0.5f);
         g.setColour (theme.outline);
         g.drawRoundedRectangle (pillRect.toFloat().reduced (0.5f), (float) pillRect.getHeight() * 0.5f, 1.0f);
 
-        // Skill dot and label.
-        const auto dotCentre = juce::Point<float> ((float) skillDotRect.getCentreX(), (float) skillDotRect.getCentreY());
-        g.setColour (cardAccent);
-        g.fillEllipse (juce::Rectangle<float> (skillDotRect.toFloat().getWidth(),
-                                              skillDotRect.toFloat().getHeight()).withCentre (dotCentre));
-
-        g.setColour (theme.text);
-        g.setFont (AbcTrainLookAndFeel::labelFont());
-        AbcTrainLookAndFeel::fitText (g, currentSkillTitle(), skillMetaRect, juce::Justification::centredLeft, true);
+        g.setColour (theme.textBright);
+        g.setFont (AbcTrainFonts::body (compact ? 12.5f : 13.5f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedPill, pillRect.reduced (10, 0).toFloat(), juce::Justification::centred, false);
 
         g.setColour (theme.textBright);
-        g.setFont (AbcTrainFonts::body (isCompactCard() ? 12.5f : 13.5f, "Medium"));
-        AbcTrainLookAndFeel::fitText (g, thresholdPillText(), pillRect.reduced (8, 0), juce::Justification::centred, false);
+        g.setFont (AbcTrainFonts::body (compact ? 17.5f : 22.0f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedTitle, titleRect.toFloat(), juce::Justification::centredLeft, false);
 
-        // Question or verdict headline.
-        g.setColour (theme.textBright);
-        g.setFont (AbcTrainFonts::body (isCompactCard() ? 19.0f : 23.0f, "Medium"));
-        AbcTrainLookAndFeel::fitText (g, headlineText(), titleRect, juce::Justification::centredLeft, false);
+        g.setColour (fb ? theme.textBright : theme.text);
+        g.setFont (AbcTrainFonts::body (compact ? 12.5f : 14.0f, fb ? "Medium" : "Regular"));
+        AbcTrainLookAndFeel::fitText (g, cachedSub, subRect.toFloat(), juce::Justification::centredLeft, false);
 
-        // Subtitle: concise instruction in question, real target/answer values in feedback.
-        g.setColour (theme.text);
-        g.setFont (AbcTrainFonts::body (isCompactCard() ? 13.0f : 14.5f, "Regular"));
-        AbcTrainLookAndFeel::fitText (g, subtitleText(), subRect, juce::Justification::centredLeft, false);
-
-        // Knob well.
+        // Left scene panel: skill name, why, big live knob value and blind-safe ruler.
         g.setColour (theme.widgetBackground);
-        g.fillRoundedRectangle (knobWellRect.toFloat(), 10.0f);
+        g.fillRoundedRectangle (scenePanelRect.toFloat(), 12.0f);
         g.setColour (theme.outline);
-        g.drawRoundedRectangle (knobWellRect.toFloat().reduced (0.5f), 10.0f, 1.0f);
+        g.drawRoundedRectangle (scenePanelRect.toFloat().reduced (0.5f), 12.0f, 1.0f);
 
         g.setColour (theme.textBright);
-        g.setFont (AbcTrainFonts::body (isCompactCard() ? 14.0f : 16.0f, "Medium"));
-        AbcTrainLookAndFeel::fitText (g, knobTitleText(), infoTitleRect, juce::Justification::centredLeft, false);
+        g.setFont (AbcTrainFonts::body (compact ? 14.0f : 15.5f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedSkillName, skillTitleRect.toFloat(), juce::Justification::centredLeft, false);
 
         g.setColour (theme.text);
-        g.setFont (AbcTrainFonts::body (isCompactCard() ? 12.0f : 13.5f, "Regular"));
-        AbcTrainLookAndFeel::fitLines (g, whyText(), infoWhyRect, juce::Justification::centredLeft,
-                                       isCompactCard() ? 2 : 3);
-
-        // Now-sounding line inside info column.
-        const auto soundingDot = juce::Rectangle<float> ((float) statusDotRect.getX(), (float) statusDotRect.getY(),
-                                                        (float) statusDotRect.getWidth(), (float) statusDotRect.getHeight());
-        g.setColour (auditioningReference ? cardAccent : theme.positive);
-        g.fillEllipse (soundingDot);
-
-        g.setColour (theme.textBright);
-        g.setFont (AbcTrainLookAndFeel::labelFont());
-        AbcTrainLookAndFeel::fitText (g, soundingText(), statusTextRect, juce::Justification::centredLeft, false);
-
-        // Hint / result lines (fixed two-row band, identical bounds in both phases).
-        g.setColour (theme.textBright);
-        g.setFont (AbcTrainFonts::body (isCompactCard() ? 12.5f : 14.0f, "Medium"));
-        AbcTrainLookAndFeel::fitText (g, feedbackLine1(), feedbackLine1Rect, juce::Justification::centredLeft, false);
+        g.setFont (AbcTrainFonts::body (12.0f, "Regular"));
+        AbcTrainLookAndFeel::fitLines (g, cachedWhy, whyRect, juce::Justification::topLeft, whyMaxLines);
 
         g.setColour (theme.text);
-        g.setFont (AbcTrainFonts::body (isCompactCard() ? 12.0f : 13.0f, "Regular"));
-        AbcTrainLookAndFeel::fitText (g, feedbackLine2(), feedbackLine2Rect, juce::Justification::centredLeft, false);
+        g.setFont (AbcTrainFonts::body (12.5f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedValueLabel, valueLabelRect.toFloat(), juce::Justification::centredLeft, false);
 
-        paintLadder (g);
+        g.setColour (theme.textBright);
+        g.setFont (AbcTrainFonts::body (compact ? 22.0f : 28.0f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedBigValue, bigValueRect.toFloat(), juce::Justification::centredLeft, false);
+
+        paintRuler (g);
+
+        // Status of real sound source below the knob.
+        if (EarSound::dotLit (soundState.source))
+        {
+            g.setColour (cardAccent);
+            g.fillEllipse (statusDotRect.toFloat());
+        }
+        else
+        {
+            g.setColour (theme.textDim);
+            g.drawEllipse (statusDotRect.toFloat(), 1.5f);
+        }
+
+        g.setColour (theme.text);
+        g.setFont (AbcTrainFonts::body (12.5f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedStatus, statusTextRect.toFloat(), juce::Justification::centredLeft, false);
+
+        // Feedback / hint panel with real inner padding (16 px horizontal, 10 px vertical).
+        const auto bandColour = fb ? (session.lastPassedResult() ? theme.positive : theme.negative) : cardAccent;
+        g.setColour (fb ? mixSolid (theme.panelBackground, bandColour, 0.14f)
+                        : mixSolid (theme.panelBackground, cardAccent, 0.06f));
+        g.fillRoundedRectangle (hintPanelRect.toFloat(), 10.0f);
+        g.setColour (fb ? bandColour.withAlpha (0.75f) : theme.outline);
+        g.drawRoundedRectangle (hintPanelRect.toFloat().reduced (0.5f), 10.0f, 1.0f);
 
         if (flashAmount > 0.0f)
         {
-            const auto& themeNow = AbcTrainTheme::current();
-            auto col = (session.lastPassedResult() ? themeNow.positive : themeNow.accent)
-                           .withAlpha (0.10f * flashAmount);
-            g.setColour (col);
-            g.fillRoundedRectangle (feedbackFlashRect.toFloat(), 8.0f);
+            g.setColour (bandColour.withAlpha (0.10f * flashAmount));
+            g.fillRoundedRectangle (hintPanelRect.toFloat(), 10.0f);
         }
+
+        g.setColour (theme.textBright);
+        g.setFont (AbcTrainFonts::body (compact ? 12.5f : 14.0f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedLine1, feedbackLine1Rect.toFloat(), juce::Justification::centredLeft, false);
+
+        g.setColour (theme.text);
+        g.setFont (AbcTrainFonts::body (compact ? 12.0f : 13.0f, "Regular"));
+        AbcTrainLookAndFeel::fitText (g, cachedLine2, feedbackLine2Rect.toFloat(), juce::Justification::centredLeft, false);
+
+        paintLadder (g);
+    }
+
+    void paintOverChildren (juce::Graphics& g) override
+    {
+        // Target arc and tick live on the ring ONLY after grading; knob angle itself is the user's answer.
+        if (! session.isFeedback())
+            return;
+
+        const auto* check = currentCheck();
+        if (check == nullptr || tuneSlider.getWidth() <= 0)
+            return;
+
+        const auto sb = tuneSlider.getBounds().toFloat();
+        const auto centre = sb.getCentre();
+        const auto r = (juce::jmin (sb.getWidth(), sb.getHeight()) - 8.0f) * 0.46f;
+        const auto target = session.targetValue();
+        const auto lvl = session.level();
+        const auto band = TrainingModule::acceptRange (*check, target, lvl);
+        const auto rp = tuneSlider.getRotaryParameters();
+
+        const auto propOf = [this] (float v)
+        {
+            return juce::jlimit (0.0f, 1.0f, (float) tuneSlider.valueToProportionOfLength ((double) v));
+        };
+
+        const auto p0 = propOf (band.getStart());
+        const auto p1 = propOf (band.getEnd());
+        const auto radArc = r + 7.0f;
+
+        if (p1 >= p0)
+        {
+            juce::Path arc;
+            constexpr int steps = 40;
+            for (int i = 0; i <= steps; ++i)
+            {
+                const auto p = p0 + (p1 - p0) * ((float) i / (float) steps);
+                const auto a = rp.startAngleRadians + p * (rp.endAngleRadians - rp.startAngleRadians);
+                const auto pt = centre.getPointOnCircumference (radArc, a);
+                if (i == 0) arc.startNewSubPath (pt);
+                else        arc.lineTo (pt);
+            }
+
+            const auto& theme = AbcTrainTheme::current();
+            g.setColour (theme.positive);
+            g.strokePath (arc, juce::PathStrokeType (3.8f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+        }
+
+        const auto pTarget = propOf (target);
+        const auto ta = rp.startAngleRadians + pTarget * (rp.endAngleRadians - rp.startAngleRadians);
+        const auto outerPt = centre.getPointOnCircumference (r + 11.5f, ta);
+        const auto innerPt = centre.getPointOnCircumference (r + 1.5f, ta);
+        const auto& theme = AbcTrainTheme::current();
+
+        const auto coreInk = theme.mode == AbcTrainTheme::Mode::dark ? theme.bandInk : AbcTrainTheme::dark().textBright;
+        g.setColour (theme.textBright);
+        g.drawLine (juce::Line<float> (innerPt, outerPt), 5.0f);
+        g.setColour (coreInk);
+        g.drawLine (juce::Line<float> (innerPt, outerPt), 2.4f);
     }
 
     void resized() override
@@ -430,68 +519,127 @@ public:
         using JRect = juce::Rectangle<int>;
         const int h = getHeight();
         const bool compact = isCompactCard();
-        const int p = compact ? 14 : 22;
-        const int ladderH = compact ? 56 : 72;
-        const int ladderGap = compact ? 10 : 14;
+        const int p = compact ? 10 : 20;
+        const int ladderH = compact ? 42 : 54;
+        const int ladderGap = compact ? 6 : 10;
 
         JRect all (0, 0, juce::jmax (0, getWidth()), juce::jmax (0, h));
-        ladderRect = all.withTrimmedTop (all.getHeight() - ladderH);
+        ladderRect = all.withTrimmedTop (juce::jmax (0, all.getHeight() - ladderH));
         mainCardRect = all.withHeight (juce::jmax (0, all.getHeight() - ladderH - ladderGap));
 
         auto inner = mainCardRect.reduced (p, p);
         const auto removeGap = [&inner] (int amount) { inner.removeFromTop (amount); };
 
-        auto metaRow = inner.removeFromTop (compact ? 24 : 30);
-        const auto pillW = juce::jmin (260, juce::jmax (150, metaRow.getWidth() * 36 / 100));
-        pillRect = metaRow.removeFromRight (juce::jmin (pillW, metaRow.getWidth() / 2))
-                           .withSizeKeepingCentre (juce::jmin (pillW, metaRow.getWidth() / 2), metaRow.getHeight() - 2);
-        metaRow.removeFromRight (10);
+        auto metaRow = inner.removeFromTop (compact ? 20 : 26);
+        const auto pillW = juce::jmin (280, juce::jmax (150, metaRow.getWidth() * 36 / 100));
+        const auto pw = juce::jmin (pillW, metaRow.getWidth() / 2);
+        pillRect = metaRow.removeFromRight (pw).withSizeKeepingCentre (pw, juce::jmax (14, metaRow.getHeight() - 2));
+        metaRow.removeFromRight (8);
         skillDotRect = metaRow.removeFromLeft (12).withSizeKeepingCentre (8, 8);
-        metaRow.removeFromLeft (4);
+        metaRow.removeFromLeft (6);
         skillMetaRect = metaRow;
+        removeGap (compact ? 3 : 6);
+
+        titleRect = inner.removeFromTop (compact ? 24 : 32);
+        removeGap (compact ? 2 : 4);
+        subRect = inner.removeFromTop (compact ? 18 : 22);
         removeGap (compact ? 6 : 10);
 
-        titleRect = inner.removeFromTop (compact ? 26 : 34);
-        removeGap (compact ? 4 : 6);
-        subRect = inner.removeFromTop (compact ? 20 : 26);
-        removeGap (compact ? 10 : 14);
-
-        const auto listenRow = inner.removeFromTop (compact ? 42 : 54);
-        const auto listenGap = 12;
+        const auto listenRow = inner.removeFromTop (compact ? 36 : 46);
+        const auto listenGap = compact ? 10 : 12;
         const auto lw = juce::jmax (20, (listenRow.getWidth() - 2 * listenGap) / 3);
         listenRefButton.setBounds (listenRow.getX(), listenRow.getY(), lw, listenRow.getHeight());
         listenMineButton.setBounds (listenRow.getX() + lw + listenGap, listenRow.getY(), lw, listenRow.getHeight());
         otherSoundButton.setBounds (listenRow.getX() + 2 * (lw + listenGap), listenRow.getY(),
                                     juce::jmax (20, listenRow.getRight() - (listenRow.getX() + 2 * (lw + listenGap))),
                                     listenRow.getHeight());
-        removeGap (compact ? 10 : 14);
+        removeGap (compact ? 6 : 10);
 
-        auto actionRow = inner.removeFromBottom (compact ? 40 : 50);
-        inner.removeFromBottom (compact ? 10 : 12);
-        auto hintBand = inner.removeFromBottom (compact ? 40 : 46);
-        feedbackLine1Rect = hintBand.removeFromTop (hintBand.getHeight() / 2);
-        feedbackLine2Rect = hintBand;
-        feedbackFlashRect = feedbackLine1Rect.getUnion (feedbackLine2Rect).expanded (4, 2);
+        auto actionRow = inner.removeFromBottom (compact ? 36 : 46);
+        inner.removeFromBottom (compact ? 7 : 10);
+        hintPanelRect = inner.removeFromBottom (compact ? 60 : 64);
+        auto fbInner = hintPanelRect.reduced (16, 10);
+        feedbackLine1Rect = fbInner.removeFromTop (fbInner.getHeight() / 2);
+        feedbackLine2Rect = fbInner;
+        feedbackFlashRect = hintPanelRect;
 
-        inner.removeFromBottom (compact ? 10 : 14);
-        knobWellRect = inner;
+        inner.removeFromBottom (compact ? 6 : 10);
 
-        auto kw = knobWellRect.reduced (compact ? 10 : 18, compact ? 6 : 12);
-        const auto knobZoneW = juce::jmin (kw.getWidth() * 38 / 100,
-                                           juce::jmin (230, juce::jmax (112, kw.getHeight() + 16)));
-        const auto knobZone = kw.removeFromRight (knobZoneW);
-        kw.removeFromRight (compact ? 10 : 18);
+        auto knobArea = inner;
+        const int knobColW = juce::jmin (juce::jmax (160, knobArea.getWidth() / 2),
+                                         juce::jmin (320, juce::jmax (180, knobArea.getWidth() * 36 / 100)));
+        auto knobCol = knobArea.removeFromRight (juce::jmin (knobColW, knobArea.getWidth()));
+        knobArea.removeFromRight (juce::jmin (12, knobArea.getWidth()));
+        scenePanelRect = knobArea;
 
-        const auto sliderSide = juce::jmin (knobZone.getWidth(), juce::jmin (knobZone.getHeight(), 200));
-        tuneSlider.setBounds (knobZone.withSizeKeepingCentre (sliderSide, sliderSide));
+        // Knob column.
+        statusRect = knobCol.removeFromBottom (20);
+        knobCol.removeFromBottom (4);
+        statusDotRect = JRect (statusRect.getX(), statusRect.getCentreY() - 4, 8, 8);
+        statusTextRect = statusRect.withTrimmedLeft (16);
 
-        infoTitleRect = kw.removeFromTop (compact ? 22 : 26);
-        statusRect = kw.removeFromBottom (compact ? 22 : 26);
-        infoWhyRect = kw;
-        statusDotRect = juce::Rectangle<int> (statusRect.getX(), statusRect.getCentreY() - 4, 8, 8);
-        statusTextRect = statusRect.withTrimmedLeft (14);
+        const int sliderSide = juce::jmin (juce::jmax (0, knobCol.getWidth()),
+                                           juce::jmin (juce::jmax (0, knobCol.getHeight()), compact ? 124 : 156));
+        knobSquareRect = knobCol.withSizeKeepingCentre (sliderSide, sliderSide);
+        tuneSlider.setBounds (knobSquareRect);
 
-        const auto actGap = 12;
+        // Left scene panel rows.
+        auto spInner = scenePanelRect.reduced (compact ? 12 : 16, compact ? 8 : 14);
+        const int skillH = compact ? 20 : 24;
+        const int whyH = compact ? 32 : 44;
+        const int valueH = compact ? 30 : 40;
+        const int rulerH = compact ? 34 : 46;
+        const int g1 = compact ? 2 : 4;
+        const int g2 = compact ? 4 : 8;
+        const int g3 = compact ? 6 : 10;
+        const int blockH = skillH + g1 + whyH + g2 + valueH + g3 + rulerH;
+        int y = spInner.getY() + juce::jmax (0, (spInner.getHeight() - blockH) / 2);
+
+        skillTitleRect = JRect (spInner.getX(), y, spInner.getWidth(), skillH);
+        y += skillH + g1;
+        whyRect = JRect (spInner.getX(), y, spInner.getWidth(), whyH);
+        whyMaxLines = compact ? 2 : 3;
+        y += whyH + g2;
+
+        const int valueLabelW = spInner.getWidth() * 38 / 100;
+        valueLabelRect = JRect (spInner.getX(), y, valueLabelW, valueH);
+        bigValueRect = JRect (spInner.getX() + valueLabelW + 8, y,
+                              juce::jmax (0, spInner.getWidth() - valueLabelW - 8), valueH);
+        y += valueH + g3;
+
+        rulerBoxRect = JRect (spInner.getX(), y, spInner.getWidth(), rulerH);
+        const int trackBandH = 16;
+        const int barW = juce::jmax (0, rulerBoxRect.getWidth() - 14);
+        rulerBarRect = JRect (rulerBoxRect.getX() + 7, rulerBoxRect.getY() + trackBandH / 2 - 3, barW, 6);
+        const int labelY = rulerBoxRect.getY() + trackBandH + 3;
+        const int labelH = juce::jmax (12, rulerH - trackBandH - 3);
+        const int loW = rulerBoxRect.getWidth() * 38 / 100;
+        rulerLoLabelRect = JRect (rulerBoxRect.getX(), labelY, loW, labelH);
+        rulerHiLabelRect = JRect (rulerBoxRect.getRight() - loW, labelY, loW, labelH);
+
+        // Bottom two separated ladder groups.
+        auto lad = ladderRect.reduced (14, 0);
+        const int streakGroupW = juce::jmin (230, lad.getWidth() * 30 / 100);
+        auto streakGroup = lad.removeFromLeft (streakGroupW);
+        ladderDividerRect = JRect (lad.getX() + 7, ladderRect.getY() + 9, 1, juce::jmax (0, ladderRect.getHeight() - 18));
+        lad.removeFromLeft (16);
+        auto stepGroup = lad;
+
+        const int line1H = compact ? 16 : 18;
+        const int row2H = compact ? 12 : 14;
+        const int ladderContentH = line1H + 3 + row2H;
+        const int ly = ladderRect.getY() + juce::jmax (2, (ladderH - ladderContentH) / 2);
+
+        streakLabelRect = JRect (streakGroup.getX(), ly, streakGroup.getWidth(), line1H);
+        streakDotsRect = JRect (streakGroup.getX(), ly + line1H + 3, streakGroup.getWidth(), row2H);
+
+        const int stepLabelW = stepGroup.getWidth() * 55 / 100;
+        stepLabelRect = JRect (stepGroup.getX(), ly, stepLabelW, line1H);
+        bestLabelRect = JRect (stepGroup.getX() + stepLabelW + 8, ly,
+                               juce::jmax (0, stepGroup.getWidth() - stepLabelW - 8), line1H);
+        stepBarsRect = JRect (stepGroup.getX(), ly + line1H + 3, stepGroup.getWidth(), row2H);
+
+        const auto actGap = compact ? 10 : 12;
         const auto aw = juce::jmax (20, (actionRow.getWidth() - actGap) / 2);
         actionAButton.setBounds (actionRow.getX(), actionRow.getY(), aw, actionRow.getHeight());
         actionBButton.setBounds (actionRow.getX() + aw + actGap, actionRow.getY(),
@@ -502,7 +650,7 @@ public:
 private:
     struct CardButton : public juce::TextButton
     {
-        enum class Style { quiet, activeSoft, primary, goodSoft, warnSoft };
+        enum class Style { quiet, activeSoft, primary };
         Style style = Style::quiet;
         juce::Colour accentColour { juce::Colours::steelblue };
         bool playGlyph = false;
@@ -511,7 +659,7 @@ private:
         {
             const auto& theme = AbcTrainTheme::current();
             auto area = getLocalBounds().toFloat().reduced (1.0f);
-            const auto radius = juce::jmin (12.0f, area.getHeight() * 0.3f);
+            const auto radius = juce::jmin (10.0f, area.getHeight() * 0.3f);
 
             juce::Colour fill = theme.widgetBackground;
             juce::Colour border = theme.outline;
@@ -530,20 +678,8 @@ private:
                     borderWidth = 1.8f;
                     break;
 
-                case Style::goodSoft:
-                    fill = mixSolid (theme.widgetBackground, theme.positive, 0.16f);
-                    border = theme.positive;
-                    borderWidth = 1.8f;
-                    break;
-
-                case Style::warnSoft:
-                    fill = mixSolid (theme.widgetBackground, theme.accentWarm, 0.16f);
-                    border = theme.accentWarm;
-                    borderWidth = 1.8f;
-                    break;
-
                 case Style::primary:
-                    fill = accentColour.brighter (highlighted ? 0.08f : 0.0f).darker (down ? 0.10f : 0.0f);
+                    fill = accentColour.brighter (highlighted ? 0.06f : 0.0f).darker (down ? 0.10f : 0.0f);
                     border = fill;
                     break;
             }
@@ -554,6 +690,7 @@ private:
             g.drawRoundedRectangle (area.reduced (0.5f), radius, borderWidth);
 
             const auto ink = style == Style::primary ? AbcTrainLookAndFeel::labelColourOn (fill) : theme.textBright;
+            g.setColour (ink);
             g.setFont (AbcTrainFonts::body (15.0f, "Medium"));
 
             if (playGlyph)
@@ -575,7 +712,6 @@ private:
             }
             else
             {
-                g.setColour (ink);
                 AbcTrainLookAndFeel::fitText (g, getButtonText(), area.reduced (8.0f, 2.0f),
                                               juce::Justification::centred, false);
             }
@@ -594,7 +730,7 @@ private:
         flashAmount = juce::jmax (0.0f, flashAmount - 0.12f);
         if (flashAmount <= 0.0f)
             stopTimer();
-        repaint (feedbackFlashRect);
+        repaint (hintPanelRect);
     }
 
     const TrainingModule::Check* currentCheck() const noexcept
@@ -603,14 +739,38 @@ private:
         return def != nullptr ? &def->check : nullptr;
     }
 
+    juce::String tr (const juce::String& key, const juce::String& fallback) const
+    {
+        if (translateText == nullptr)
+            return fallback;
+
+        const auto s = translateText (key, fallback);
+        return s.isEmpty() ? fallback : s;
+    }
+
     juce::String currentSkillTitle() const
     {
         const auto* def = session.current();
-        if (def == nullptr)
-            return {};
+        return def != nullptr ? tr ("mod." + def->id + ".name", def->name) : juce::String();
+    }
 
-        const auto key = "mod." + def->id + ".name";
-        return translateText != nullptr ? translateText (key, def->name) : def->name;
+    juce::String bedMaterialName (TrainingModule::Bed bed) const
+    {
+        const char* key = "ear.bed.drumLoop";
+        const char* fallback = "Drum loop";
+
+        switch (bed)
+        {
+            case TrainingModule::Bed::pinkNoise:  key = "ear.bed.pinkNoise";  fallback = "Pink noise"; break;
+            case TrainingModule::Bed::drumLoop:   key = "ear.bed.drumLoop";   fallback = "Drum loop"; break;
+            case TrainingModule::Bed::singleHit:  key = "ear.bed.singleHit";  fallback = "Single hit"; break;
+            case TrainingModule::Bed::brightHit:  key = "ear.bed.brightHit";  fallback = "Bright hit"; break;
+            case TrainingModule::Bed::bassNote:   key = "ear.bed.bassNote";   fallback = "Bass note"; break;
+            case TrainingModule::Bed::chord:      key = "ear.bed.chord";      fallback = "Chord"; break;
+            case TrainingModule::Bed::vocal:      key = "ear.bed.vocal";      fallback = "Vocal"; break;
+        }
+
+        return tr (key, fallback);
     }
 
     juce::String number (float value, int decimals) const
@@ -625,14 +785,8 @@ private:
         if (bare.isEmpty() || bare == "%" || bare.startsWith (":"))
             return check.unitSuffix;
 
-        if (translateText != nullptr)
-        {
-            const auto translated = translateText ("unit." + bare, juce::String());
-            if (translated.isNotEmpty())
-                return " " + translated;
-        }
-
-        return check.unitSuffix;
+        const auto translated = tr ("unit." + bare, juce::String());
+        return translated.isNotEmpty() ? " " + translated : check.unitSuffix;
     }
 
     juce::String formatValue (float value) const
@@ -675,245 +829,287 @@ private:
         return sign + number (mag, mag < 10.0f ? 1 : 0) + unitSuffix (check);
     }
 
-    juce::String thresholdPillText() const
+    juce::String buildPassLine2 (const ModuleProgress::Outcome& out) const
     {
-        const auto* check = currentCheck();
-        if (check == nullptr)
-            return {};
-
-        const auto lvl = session.isFeedback() ? progress.get (session.progressKey()).level : session.level();
-        return strings.levelLine.replace ("{{n}}", juce::String (lvl))
-                                 .replace ("{{tol}}", formatTolerance (*check, lvl));
-    }
-
-    juce::String headlineText() const
-    {
-        if (! session.isFeedback())
-            return strings.questionTitle;
-
-        return session.lastPassedResult() ? strings.passedTitle : strings.missedTitle;
-    }
-
-    juce::String subtitleText() const
-    {
-        if (! session.isFeedback())
-            return strings.questionSub;
-
-        return strings.answerLine.replace ("{{target}}", formatValue (session.targetValue()))
-                                  .replace ("{{mine}}", formatValue (session.answerValue()));
-    }
-
-    juce::String knobTitleText() const
-    {
-        const auto* check = currentCheck();
-        if (check == nullptr)
-            return {};
-
-        const auto* def = session.current();
-        const auto name = def != nullptr ? currentSkillTitle() : juce::String();
-        const auto lvl = session.isFeedback() ? progress.get (session.progressKey()).level : session.level();
-        juce::ignoreUnused (lvl);
-        return name + " · " + strings.turnKnob;
-    }
-
-    juce::String whyText() const
-    {
-        const auto* def = session.current();
-        if (def == nullptr)
-            return {};
-
-        return translateText != nullptr ? translateText ("mod." + def->id + ".why", def->why) : def->why;
-    }
-
-    juce::String soundingText() const
-    {
-        const auto* def = session.current();
-        if (def == nullptr)
-            return {};
-
-        if (auditioningReference)
-            return strings.reference;
-
-        return strings.mySetting;
-    }
-
-    juce::String feedbackLine1() const
-    {
-        const auto* check = currentCheck();
-        if (check == nullptr)
-            return {};
-
-        if (! session.isFeedback())
-            return strings.hintTuning;
-
-        return strings.errorLine.replace ("{{err}}", formatError (*check, session.targetValue(),
-                                                                   session.answerValue(), session.level()))
-                                 .replace ("{{tol}}", formatTolerance (*check, session.level()));
-    }
-
-    juce::String feedbackLine2() const
-    {
-        const auto* check = currentCheck();
-        if (check == nullptr)
-            return {};
-
-        if (! session.isFeedback())
-        {
-            const auto st = progress.get (session.progressKey());
-            if (st.bestLevel > st.level)
-                return strings.recordLine.replace ("{{best}}", juce::String (st.bestLevel))
-                                          .replace ("{{level}}", juce::String (st.level));
-
-            if (cachedReviewIdx == -2)
-            {
-                const auto pick = EarProgress::recommend (session, progress);
-                cachedReviewIdx = pick.reason == EarProgress::Reason::reviewMisses ? pick.index : -1;
-            }
-
-            if (cachedReviewIdx == session.moduleIndex() && st.attempts > 0)
-                return strings.whySmartReview.replace ("{{pct}}",
-                                                       juce::String (EarProgress::accuracyPercent (st.passes, st.attempts)));
-
-            return strings.ladderRuleHint.replace ("{{need}}", juce::String (ModuleProgress::stepUpAfter));
-        }
-
-        const auto& out = session.outcome();
         if (out.newBest)
             return strings.newRecord + " · " + formatValue (session.targetValue());
 
-        if (session.lastPassedResult())
+        if (out.steppedUp)
         {
-            if (out.steppedUp)
-                return stringsForTransition (true, out.after.level);
-
-            const auto remain = juce::jmax (1, ModuleProgress::stepUpAfter - out.after.stepRun);
-            return tOrEmpty ("module.toNextStep").replace ("{{n}}", juce::String (remain));
+            const auto base = tr ("module.steppedUp", juce::String());
+            if (base.isNotEmpty())
+                return base.replace ("{{from}}", juce::String (session.levelBefore()))
+                           .replace ("{{to}}", juce::String (out.after.level));
         }
 
-        if (out.steppedDown)
-            return stringsForTransition (false, out.after.level);
-
-        const auto r = TrainingModule::readout (*check, session.targetValue(), session.answerValue(), session.level());
-        return r.signedError >= 0.0f ? strings.hintGoLower : strings.hintGoHigher;
+        const auto remain = juce::jmax (1, ModuleProgress::stepUpAfter - out.after.stepRun);
+        const auto toNext = tr ("module.toNextStep", juce::String());
+        return toNext.replace ("{{n}}", juce::String (remain));
     }
 
-    juce::String stringsForTransition (bool up, int toLevel) const
+    void refreshCachedTexts()
     {
-        const auto base = tOrEmpty (up ? "module.steppedUp" : "module.steppedDown");
-        const auto fallback = juce::String (session.levelBefore()) + " -> " + juce::String (toLevel);
-        return (base.isNotEmpty() ? base : fallback).replace ("{{from}}", juce::String (session.levelBefore()))
-                                                 .replace ("{{to}}", juce::String (toLevel));
+        cachedTitle = session.isFeedback() ? (session.lastPassedResult() ? strings.passedTitle : strings.missedTitle)
+                                           : strings.questionTitle;
+
+        const auto* def = session.current();
+        const auto* check = currentCheck();
+        cachedSkillName = currentSkillTitle();
+        cachedWhy = def != nullptr ? tr ("mod." + def->id + ".why", def->why) : juce::String();
+        cachedValueLabel = strings.mySetting;
+        cachedStatus = tr (EarSound::statusKey (soundState.source), strings.mySetting);
+
+        if (session.current() != nullptr && check != nullptr)
+        {
+            cachedProgressState = progress.get (session.progressKey());
+        }
+        else
+        {
+            cachedProgressState = ModuleProgress::State {};
+        }
+
+        if (check != nullptr)
+        {
+            const auto lvl = session.isFeedback() ? cachedProgressState.level : session.level();
+            cachedPill = strings.levelLine.replace ("{{n}}", juce::String (lvl))
+                                          .replace ("{{tol}}", formatTolerance (*check, lvl));
+
+            if (session.isFeedback())
+            {
+                cachedSub = strings.answerLine.replace ("{{target}}", formatValue (session.targetValue()))
+                                              .replace ("{{mine}}", formatValue (session.answerValue()));
+                cachedLine1 = strings.errorLine.replace ("{{err}}", formatError (*check, session.targetValue(),
+                                                                                 session.answerValue(), session.level()))
+                                               .replace ("{{tol}}", formatTolerance (*check, session.level()));
+            }
+            else
+            {
+                cachedSub = strings.questionSub;
+                cachedLine1 = strings.hintTuning;
+            }
+
+            cachedBigValue = formatValue (currentKnobParameterValue());
+            cachedEndLo = formatValue (check->minTarget);
+            cachedEndHi = formatValue (check->maxTarget);
+            refreshTurnLineCache();
+        }
+        else
+        {
+            cachedPill = {};
+            cachedSub = {};
+            cachedLine1 = {};
+            cachedLine2 = {};
+            cachedBigValue = {};
+            cachedEndLo = {};
+            cachedEndHi = {};
+        }
+
+        const auto st = cachedProgressState;
+        cachedStreakLabel = strings.streakBlock.replace ("{{s}}", juce::String (st.stepRun))
+                                               .replace ("{{n}}", juce::String (ModuleProgress::stepUpAfter));
+        cachedStepLabel = strings.stepBlock.replace ("{{n}}", juce::String (st.level))
+                                           .replace ("{{max}}", juce::String (ModuleProgress::maxLevel));
+        cachedBestLabel = strings.bestBlock.replace ("{{b}}", juce::String (st.bestLevel));
     }
 
-    juce::String tOrEmpty (const juce::String& key) const
+    void refreshTurnLineCache()
     {
-        return translateText != nullptr ? translateText (key, juce::String()) : juce::String();
+        const auto* check = currentCheck();
+        if (check == nullptr)
+        {
+            cachedLine2 = {};
+            return;
+        }
+
+        const auto st = progress.get (session.progressKey());
+        if (! session.isFeedback())
+        {
+            if (st.bestLevel > st.level)
+                cachedLine2 = strings.recordLine.replace ("{{best}}", juce::String (st.bestLevel))
+                                                .replace ("{{level}}", juce::String (st.level));
+            else
+            {
+                if (cachedReviewIdx == -2)
+                {
+                    const auto pick = EarProgress::recommend (session, progress);
+                    cachedReviewIdx = pick.reason == EarProgress::Reason::reviewMisses ? pick.index : -1;
+                }
+
+                if (cachedReviewIdx == session.moduleIndex() && st.attempts > 0)
+                    cachedLine2 = strings.whySmartReview.replace ("{{pct}}",
+                                                                   juce::String (EarProgress::accuracyPercent (st.passes, st.attempts)));
+                else
+                    cachedLine2 = strings.ladderRuleHint.replace ("{{need}}", juce::String (ModuleProgress::stepUpAfter));
+            }
+            return;
+        }
+
+        const auto knobNow = currentKnobParameterValue();
+        lastHintKnobValue = knobNow;
+        const auto lvl = session.level();
+
+        if (session.lastPassedResult()
+            && EarSound::turnDirection (*check, session.targetValue(), knobNow, lvl) == EarSound::TurnDir::none)
+        {
+            cachedLine2 = buildPassLine2 (session.outcome());
+            return;
+        }
+
+        const char* key = EarSound::turnHintKey (*check, session.targetValue(), knobNow, lvl);
+        cachedLine2 = tr (key, strings.questionTitle);
+    }
+
+    void paintRuler (juce::Graphics& g)
+    {
+        const auto& theme = AbcTrainTheme::current();
+        const auto* check = currentCheck();
+        if (check == nullptr || rulerBarRect.getWidth() <= 2)
+            return;
+
+        g.setColour (theme.displayBackground);
+        g.fillRoundedRectangle (rulerBarRect.toFloat(), 3.0f);
+        g.setColour (theme.outline);
+        g.drawRoundedRectangle (rulerBarRect.toFloat().reduced (0.5f), 3.0f, 1.0f);
+
+        const float bx = (float) rulerBarRect.getX();
+        const float bw = (float) rulerBarRect.getWidth();
+        const float cy = (float) rulerBarRect.getCentreY();
+        const float knobPos = EarSound::scalePosition (*check, currentKnobParameterValue());
+
+        if (session.isFeedback())
+        {
+            // Reveal only in feedback: tolerance band and target marker appear here and nowhere in question.
+            const auto band = TrainingModule::acceptRange (*check, session.targetValue(), session.level());
+            const auto b0 = EarSound::scalePosition (*check, band.getStart());
+            const auto b1 = EarSound::scalePosition (*check, band.getEnd());
+            const auto bandX0 = bx + juce::jmin (b0, b1) * bw;
+            const auto bandW = std::abs (b1 - b0) * bw;
+
+            if (bandW > 0.5f)
+            {
+                g.setColour (mixSolid (theme.displayBackground, theme.positive, 0.55f));
+                g.fillRect (juce::Rectangle<float> (bandX0, (float) rulerBarRect.getY() + 0.5f, bandW,
+                                                   (float) rulerBarRect.getHeight() - 1.0f));
+            }
+
+            const float targetX = bx + EarSound::scalePosition (*check, session.targetValue()) * bw;
+            juce::Path diamond;
+            diamond.startNewSubPath (targetX, cy - 7.0f);
+            diamond.lineTo (targetX + 6.0f, cy);
+            diamond.lineTo (targetX, cy + 7.0f);
+            diamond.lineTo (targetX - 6.0f, cy);
+            diamond.closeSubPath();
+            g.setColour (theme.textBright);
+            g.fillPath (diamond);
+        }
+
+        // User's knob marker is always the user's knob value, never targetValue.
+        const float knobX = bx + knobPos * bw;
+        g.setColour (theme.textBright);
+        g.fillEllipse (juce::Rectangle<float> (13.0f, 13.0f).withCentre ({ knobX, cy }));
+        g.setColour (cardAccent);
+        g.fillEllipse (juce::Rectangle<float> (8.6f, 8.6f).withCentre ({ knobX, cy }));
+
+        g.setColour (theme.text);
+        g.setFont (AbcTrainFonts::body (11.5f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedEndLo, rulerLoLabelRect.toFloat(), juce::Justification::centredLeft, false);
+        AbcTrainLookAndFeel::fitText (g, cachedEndHi, rulerHiLabelRect.toFloat(), juce::Justification::centredRight, false);
     }
 
     void paintLadder (juce::Graphics& g)
     {
         const auto& theme = AbcTrainTheme::current();
-        const auto compact = isCompactCard();
         const auto& r = ladderRect.toFloat();
 
         g.setColour (theme.panelBackground);
-        g.fillRoundedRectangle (r, 12.0f);
+        g.fillRoundedRectangle (r, 10.0f);
         g.setColour (theme.outline);
-        g.drawRoundedRectangle (r.reduced (0.5f), 12.0f, 1.0f);
+        g.drawRoundedRectangle (r.reduced (0.5f), 10.0f, 1.0f);
 
-        auto inner = ladderRect.reduced (14, 0);
-        const auto state = progress.get (session.progressKey());
+        g.setColour (theme.divider);
+        g.fillRect (ladderDividerRect.toFloat());
 
-        const auto counterW = 52;
-        auto counterRect = inner.removeFromRight (counterW);
-        inner.removeFromRight (12);
-
-        const auto sq = compact ? 18 : 24;
-        const auto sqGap = 6;
-        const auto squaresW = 3 * sq + 2 * sqGap;
-        const auto maxLeftTextW = juce::jmax (60, inner.getWidth() - squaresW - 16 - 160);
-        const auto leftTextW = juce::jmin (compact ? 300 : 340, maxLeftTextW);
-
-        auto textRect = inner.removeFromLeft (leftTextW);
-        inner.removeFromLeft (12);
-
-        // Three series squares.
-        for (int i = 0; i < ModuleProgress::stepUpAfter; ++i)
-        {
-            const auto box = juce::Rectangle<int> (inner.getX() + i * (sq + sqGap),
-                                                  inner.getCentreY() - sq / 2, sq, sq).toFloat();
-            if (i < state.stepRun)
-            {
-                g.setColour (cardAccent);
-                g.fillRoundedRectangle (box, 5.0f);
-            }
-            else
-            {
-                g.setColour (theme.displayBackground);
-                g.fillRoundedRectangle (box, 5.0f);
-                g.setColour (i == state.stepRun ? cardAccent : theme.outline);
-                g.drawRoundedRectangle (box.reduced (0.75f), 5.0f, i == state.stepRun ? 1.5f : 1.0f);
-            }
-        }
-
-        inner.removeFromLeft (squaresW + 16);
-        const auto barsZone = inner.toFloat().reduced (0.0f, (float) (inner.getHeight() - (compact ? 12 : 14)) * 0.5f);
-        const auto barGap = 4.0f;
-        const auto barW = juce::jmax (4.0f, (barsZone.getWidth() - 9.0f * barGap) / 10.0f);
-
-        for (int i = 0; i < 10; ++i)
-        {
-            const auto bx = barsZone.getX() + (float) i * (barW + barGap);
-            const auto box = juce::Rectangle<float> (bx, barsZone.getY(), barW, barsZone.getHeight());
-            if (i < state.level)
-            {
-                g.setColour (cardAccent);
-                g.fillRoundedRectangle (box, 4.0f);
-            }
-            else
-            {
-                g.setColour (theme.displayBackground);
-                g.fillRoundedRectangle (box, 4.0f);
-            }
-        }
-
-        g.setColour (theme.textBright);
-        g.setFont (AbcTrainFonts::body (13.0f, "Medium"));
-        AbcTrainLookAndFeel::fitText (g, juce::String (state.level) + "/" + juce::String (ModuleProgress::maxLevel),
-                                      counterRect, juce::Justification::centredRight, false);
+        const auto st = cachedProgressState;
 
         g.setColour (theme.text);
-        g.setFont (AbcTrainLookAndFeel::labelFont());
-        const auto line = strings.streakLine.replace ("{{streak}}", juce::String (state.stepRun))
-                                           .replace ("{{need}}", juce::String (ModuleProgress::stepUpAfter))
-                                           .replace ("{{level}}", juce::String (state.level))
-                                           .replace ("{{best}}", juce::String (state.bestLevel));
-        AbcTrainLookAndFeel::fitText (g, line, textRect, juce::Justification::centredLeft, false);
+        g.setFont (AbcTrainFonts::body (12.5f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedStreakLabel, streakLabelRect.toFloat(), juce::Justification::centredLeft, false);
+
+        const float dotRadius = streakDotsRect.getHeight() >= 13 ? 5.5f : 4.8f;
+        const float dotSpacing = dotRadius * 2.0f + 8.0f;
+        for (int i = 0; i < ModuleProgress::stepUpAfter; ++i)
+        {
+            const float cx = (float) streakDotsRect.getX() + dotRadius + (float) i * dotSpacing;
+            const float cy = (float) streakDotsRect.getCentreY();
+            const auto dotR = juce::Rectangle<float> (dotRadius * 2.0f, dotRadius * 2.0f).withCentre ({ cx, cy });
+
+            if (i < st.stepRun)
+            {
+                g.setColour (cardAccent);
+                g.fillEllipse (dotR);
+            }
+            else
+            {
+                g.setColour (theme.displayBackground);
+                g.fillEllipse (dotR);
+                g.setColour (i == st.stepRun ? cardAccent : theme.outline);
+                g.drawEllipse (dotR.reduced (0.6f), i == st.stepRun ? 1.5f : 1.0f);
+            }
+        }
+
+        g.setColour (theme.text);
+        g.setFont (AbcTrainFonts::body (12.5f, "Medium"));
+        AbcTrainLookAndFeel::fitText (g, cachedStepLabel, stepLabelRect.toFloat(), juce::Justification::centredLeft, false);
+        AbcTrainLookAndFeel::fitText (g, cachedBestLabel, bestLabelRect.toFloat(), juce::Justification::centredRight, false);
+
+        const auto barsZone = stepBarsRect.toFloat();
+        const float barGap = 4.0f;
+        const float barW = juce::jmax (3.0f, (barsZone.getWidth() - 9.0f * barGap) / 10.0f);
+
+        for (int i = 0; i < ModuleProgress::maxLevel; ++i)
+        {
+            const float x = barsZone.getX() + (float) i * (barW + barGap);
+            const bool isCurrent = (i == st.level - 1);
+            const bool isPassed = (i < st.level - 1);
+            const float h = isCurrent ? barsZone.getHeight() : juce::jmax (4.0f, barsZone.getHeight() - 4.0f);
+            const float y = barsZone.getCentreY() - h * 0.5f;
+            const auto box = juce::Rectangle<float> (x, y, barW, h);
+
+            if (isCurrent)
+            {
+                g.setColour (cardAccent);
+                g.fillRoundedRectangle (box, 3.0f);
+                g.setColour (theme.textBright);
+                g.drawRoundedRectangle (box.reduced (0.8f), 3.0f, 1.5f);
+            }
+            else if (isPassed)
+            {
+                g.setColour (mixSolid (theme.displayBackground, cardAccent, 0.70f));
+                g.fillRoundedRectangle (box, 3.0f);
+            }
+            else
+            {
+                g.setColour (theme.displayBackground);
+                g.fillRoundedRectangle (box, 3.0f);
+                g.setColour (theme.outline);
+                g.drawRoundedRectangle (box.reduced (0.5f), 3.0f, 1.0f);
+            }
+        }
     }
 
     void refreshButtons()
     {
         listenRefButton.setButtonText (strings.reference);
         listenMineButton.setButtonText (strings.mySetting);
-        otherSoundButton.setButtonText (strings.otherSound);
+        otherSoundButton.setButtonText (strings.otherPhrase);
         actionAButton.setButtonText (strings.again);
         actionBButton.setButtonText (session.isFeedback() ? strings.next : strings.evaluate);
 
-        const bool fb = session.isFeedback();
-        if (! fb)
-        {
-            listenRefButton.style = auditioningReference ? CardButton::Style::activeSoft : CardButton::Style::quiet;
-            listenMineButton.style = ! auditioningReference ? CardButton::Style::activeSoft : CardButton::Style::quiet;
-        }
-        else
-        {
-            // In feedback keep an explicit comparison selection visible once pressed.
-            listenRefButton.style = auditioningReference ? CardButton::Style::goodSoft : CardButton::Style::quiet;
-            listenMineButton.style = ! auditioningReference && overrideActiveForAnswer
-                                         ? CardButton::Style::warnSoft : CardButton::Style::quiet;
-        }
+        const auto hl = EarSound::highlightedButton (soundState.source);
+        listenRefButton.style = hl == EarSound::Highlight::reference ? CardButton::Style::activeSoft : CardButton::Style::quiet;
+        listenMineButton.style = hl == EarSound::Highlight::mine ? CardButton::Style::activeSoft : CardButton::Style::quiet;
+        otherSoundButton.style = hl == EarSound::Highlight::otherPhrase ? CardButton::Style::activeSoft : CardButton::Style::quiet;
 
-        otherSoundButton.style = CardButton::Style::quiet;
         actionAButton.style = CardButton::Style::quiet;
         actionBButton.style = CardButton::Style::primary;
 
@@ -925,8 +1121,6 @@ private:
     {
         const auto& theme = AbcTrainTheme::current();
         tuneSlider.setColour (juce::Slider::textBoxTextColourId, theme.textBright);
-        tuneSlider.setColour (juce::Slider::textBoxOutlineColourId, juce::Colours::transparentBlack);
-        tuneSlider.setColour (juce::Slider::textBoxBackgroundColourId, juce::Colours::transparentBlack);
         tuneSlider.setColour (juce::Slider::rotarySliderFillColourId, cardAccent);
         tuneSlider.setColour (juce::Slider::rotarySliderOutlineColourId, theme.widgetBackground);
         tuneSlider.setColour (juce::Slider::thumbColourId, cardAccent);
@@ -970,39 +1164,91 @@ private:
                                                                                                     tuneSlider);
         }
 
-        // Always set after SliderAttachment so they are not replaced by its defaults.
         tuneSlider.textFromValueFunction = [this] (double v) { return formatValue ((float) v); };
         tuneSlider.valueFromTextFunction = [] (const juce::String& text)
         {
             return text.replace (",", ".").retainCharacters ("-0123456789.").getDoubleValue();
         };
         tuneSlider.onDragStart = [this] { onKnobDragStart(); };
+        tuneSlider.onValueChange = [this] { onKnobValueChanged(); };
         tuneSlider.updateText();
         refreshSliderColours();
     }
 
     void onKnobDragStart()
     {
-        if (applyingReveal)
-            return;
-
         userTouchedKnob = true;
         ensureParametersSaved();
+        applyAuditionSource (EarSound::Source::knobNow);
+    }
 
-        if (clearOverride != nullptr)
-            clearOverride();
+    void onKnobValueChanged()
+    {
+        cachedBigValue = formatValue (currentKnobParameterValue());
+        repaint (bigValueRect.expanded (3, 2));
 
-        auditioningReference = false;
-        overrideActiveForAnswer = false;
-
-        if (! bedPlaying)
+        if (session.isFeedback())
         {
-            publishBed (bedSeed);
-            bedPlaying = true;
+            const auto nowKnob = currentKnobParameterValue();
+            if (std::abs (nowKnob - lastHintKnobValue) > 1.0e-4f)
+            {
+                refreshTurnLineCache();
+                repaint (hintPanelRect);
+            }
         }
 
+        if (! scenePanelRect.isEmpty())
+            repaint (rulerBoxRect);
+    }
+
+    void applyAuditionSource (EarSound::Source next)
+    {
+        const auto action = soundState.apply (next);
+        executeAuditionAction (action);
+        refreshCachedTexts();
         refreshButtons();
-        repaint();
+    }
+
+    void executeAuditionAction (const EarSound::Action& action)
+    {
+        const auto* def = session.current();
+        if (def == nullptr)
+            return;
+
+        if (action.stopBed)
+        {
+            if (clearOverride != nullptr)
+                clearOverride();
+            practiceSource.clearOverrideBuffer();
+            bedBufferLive = false;
+            soundState.bedPlaying = false;
+            return;
+        }
+
+        if (action.ensureBed)
+            ensureInteractiveRound();
+
+        if (action.publishNewPhrase)
+        {
+            bedSeed = 100 + (++bedCounter * 29) % 90000;
+            publishBed (bedSeed);
+        }
+
+        if (action.clearParamOverride)
+        {
+            if (clearOverride != nullptr)
+                clearOverride();
+        }
+        else if (action.overrideToTarget)
+        {
+            if (setOverride != nullptr)
+                setOverride (def->check.parameterID, session.targetValue());
+        }
+        else if (action.overrideToAnswer)
+        {
+            if (setOverride != nullptr)
+                setOverride (def->check.parameterID, session.answerValue());
+        }
     }
 
     void saveParameters()
@@ -1048,6 +1294,8 @@ private:
 
         practiceSource.publishOverrideBuffer (
             LessonAudioBed::render (def->check.bed, bedSampleRate, seed));
+        bedBufferLive = true;
+        soundState.bedPlaying = true;
     }
 
     void ensureInteractiveRound()
@@ -1063,11 +1311,8 @@ private:
                     setParamValue (check->parameterID, EarSession::neutralValueFor (*check));
         }
 
-        if (! bedPlaying)
-        {
+        if (! bedBufferLive)
             publishBed (bedSeed);
-            bedPlaying = true;
-        }
     }
 
     void prepareRoundForImmediatePlay()
@@ -1078,7 +1323,6 @@ private:
         setParamValue (session.current()->check.parameterID,
                        EarSession::neutralValueFor (session.current()->check));
         publishBed (bedSeed);
-        bedPlaying = true;
         userTouchedKnob = false;
     }
 
@@ -1087,12 +1331,7 @@ private:
         if (session.current() == nullptr)
             return;
 
-        ensureInteractiveRound();
-        auditioningReference = true;
-        overrideActiveForAnswer = false;
-        if (setOverride != nullptr)
-            setOverride (session.current()->check.parameterID, session.targetValue());
-        refreshButtons();
+        applyAuditionSource (EarSound::Source::referenceTarget);
         repaint();
     }
 
@@ -1101,23 +1340,7 @@ private:
         if (session.current() == nullptr)
             return;
 
-        ensureInteractiveRound();
-        auditioningReference = false;
-
-        if (session.isFeedback())
-        {
-            overrideActiveForAnswer = true;
-            if (setOverride != nullptr)
-                setOverride (session.current()->check.parameterID, session.answerValue());
-        }
-        else
-        {
-            overrideActiveForAnswer = false;
-            if (clearOverride != nullptr)
-                clearOverride();
-        }
-
-        refreshButtons();
+        applyAuditionSource (session.isFeedback() ? EarSound::Source::submittedAnswer : EarSound::Source::knobNow);
         repaint();
     }
 
@@ -1126,26 +1349,7 @@ private:
         if (session.current() == nullptr)
             return;
 
-        ensureInteractiveRound();
-        bedSeed = 100 + (++bedCounter * 29) % 90000;
-        publishBed (bedSeed);
-
-        if (auditioningReference)
-        {
-            if (setOverride != nullptr)
-                setOverride (session.current()->check.parameterID, session.targetValue());
-        }
-        else if (session.isFeedback() && overrideActiveForAnswer)
-        {
-            if (setOverride != nullptr)
-                setOverride (session.current()->check.parameterID, session.answerValue());
-        }
-        else if (clearOverride != nullptr)
-        {
-            clearOverride();
-        }
-
-        refreshButtons();
+        applyAuditionSource (EarSound::Source::phrase);
         repaint();
     }
 
@@ -1156,6 +1360,7 @@ private:
     std::function<void()> clearOverride;
 
     EarSession session;
+    EarSound::State soundState;
     Strings strings;
     juce::Colour cardAccent { juce::Colours::steelblue };
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> tuneAttachment;
@@ -1165,17 +1370,23 @@ private:
     juce::Slider tuneSlider { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow };
 
     juce::Rectangle<int> mainCardRect, ladderRect, pillRect, skillDotRect, skillMetaRect;
-    juce::Rectangle<int> titleRect, subRect, knobWellRect, infoTitleRect, infoWhyRect, statusRect;
-    juce::Rectangle<int> statusDotRect, statusTextRect, feedbackLine1Rect, feedbackLine2Rect, feedbackFlashRect;
+    juce::Rectangle<int> titleRect, subRect, hintPanelRect, feedbackLine1Rect, feedbackLine2Rect, feedbackFlashRect;
+    juce::Rectangle<int> scenePanelRect, skillTitleRect, whyRect, valueLabelRect, bigValueRect, rulerBoxRect, rulerBarRect;
+    juce::Rectangle<int> rulerLoLabelRect, rulerHiLabelRect, knobSquareRect, statusRect, statusDotRect, statusTextRect;
+    juce::Rectangle<int> ladderDividerRect, streakLabelRect, streakDotsRect, stepLabelRect, bestLabelRect, stepBarsRect;
+    int whyMaxLines = 2;
+
+    juce::String cachedTitle, cachedSub, cachedPill, cachedSkillName, cachedWhy, cachedValueLabel, cachedBigValue;
+    juce::String cachedStatus, cachedLine1, cachedLine2, cachedStreakLabel, cachedStepLabel, cachedBestLabel;
+    juce::String cachedEndLo, cachedEndHi;
+    ModuleProgress::State cachedProgressState {};
+    float lastHintKnobValue = -1.0e9f;
 
     std::vector<std::pair<juce::String, float>> savedParameters;
     bool sessionParamsSaved = false;
     bool demoApplied = false;
-    bool bedPlaying = false;
+    bool bedBufferLive = false;
     bool userTouchedKnob = false;
-    bool applyingReveal = false;
-    bool auditioningReference = false;
-    bool overrideActiveForAnswer = false;
     double bedSampleRate = 44100.0;
     int bedSeed = 1234;
     int bedCounter = 0;

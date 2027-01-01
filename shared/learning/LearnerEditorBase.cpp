@@ -87,6 +87,9 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
         addAndMakeVisible (*slot);
     }
 
+    slotA.setComponentID ("learner-slot-a");
+    slotB.setComponentID ("learner-slot-b");
+    bypassButton.setComponentID ("learner-bypass");
     slotA.onClick = [this] { abCompare.select (0); refreshSlots(); };
     slotB.onClick = [this] { abCompare.select (1); refreshSlots(); };
     refreshSlots();
@@ -130,6 +133,9 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
 
     modeSwitch.setOptions ({ 0, 1 }, { t ("ear.mode.ear", "Ear"), t ("ear.mode.instrument", "Instrument") });
     modeSwitch.setUppercase (false);
+    modeSwitch.setEqualCells (true);
+    modeSwitch.setTightTracking (true);
+    modeSwitch.setRounded (true);
     modeSwitch.setAccent (accent);
     modeSwitch.setValue (0, juce::dontSendNotification);
     modeSwitch.onChange = [this] (int value) { setEarMode (value == 0); };
@@ -682,32 +688,39 @@ void LearnerEditorBase::paint (juce::Graphics& g)
         // this window is already open.
         auto title = identity.title;
         auto nameWidth = (int) std::ceil (AbcTrainLookAndFeel::trackedTextWidth (title, font, 1.6f)) + 4;
+        const bool earHeader = isEarMode();
 
-        if (nameWidth > room - 120 && title.startsWith ("ABC "))
+        const auto neededRoom = earHeader ? (room - 8) : (room - 120);
+        if (nameWidth > neededRoom && title.startsWith ("ABC "))
         {
             title = title.substring (4);
             nameWidth = (int) std::ceil (AbcTrainLookAndFeel::trackedTextWidth (title, font, 1.6f)) + 4;
         }
 
+        titleShortenedInLastPaint = (title != identity.title);
+
         nameWidth = juce::jmin (nameWidth, juce::jmax (0, room));
         AbcTrainLookAndFeel::drawTrackedText (g, title, row.removeFromLeft (nameWidth).toFloat(),
                                               font, theme.textBright, 1.6f);
 
-        row.removeFromLeft (12);
-        g.setColour (theme.outline);
-        g.fillRect (row.removeFromLeft (1).withSizeKeepingCentre (1, 22));
-        row.removeFromLeft (12);
+        if (! earHeader)
+        {
+            row.removeFromLeft (12);
+            g.setColour (theme.outline);
+            g.fillRect (row.removeFromLeft (1).withSizeKeepingCentre (1, 22));
+            row.removeFromLeft (12);
 
-        static const char* familyKeys[] = { "lp.family.frequency", "lp.family.dynamics", "lp.family.space", "lp.family.character" };
-        static const char* familyFallbacks[] = { "Frequency", "Dynamics", "Space", "Character" };
-        const auto f = juce::jlimit (0, 3, (int) identity.family);
+            static const char* familyKeys[] = { "lp.family.frequency", "lp.family.dynamics", "lp.family.space", "lp.family.character" };
+            static const char* familyFallbacks[] = { "Frequency", "Dynamics", "Space", "Character" };
+            const auto f = juce::jlimit (0, 3, (int) identity.family);
 
-        if (row.getRight() > familyLimit)
-            row.setRight (familyLimit);
+            if (row.getRight() > familyLimit)
+                row.setRight (familyLimit);
 
-        g.setColour (accent);
-        g.setFont (AbcTrainLookAndFeel::bodyFont());
-        AbcTrainLookAndFeel::fitText (g, t (familyKeys[f], familyFallbacks[f]), row, juce::Justification::centredLeft, true);
+            g.setColour (accent);
+            g.setFont (AbcTrainLookAndFeel::bodyFont());
+            AbcTrainLookAndFeel::fitText (g, t (familyKeys[f], familyFallbacks[f]), row, juce::Justification::centredLeft, true);
+        }
     }
 
     // No panel behind the analysis: the displays are their own wells, and
@@ -771,7 +784,7 @@ void LearnerEditorBase::resized()
         square (themeButton);
         square (updateButton);
         modeSwitch.setVisible (true);
-        const auto mw = juce::jlimit (170, 236, modeSwitch.getPreferredWidth());
+        const auto mw = juce::jlimit (210, 300, modeSwitch.getPreferredWidth());
         const auto mx = (getWidth() - mw) / 2;
         modeSwitch.setBounds (mx, titleRow.getY() + 3, mw, 30);
         familyLimit = juce::jmin (titleRow.getRight() - Spacing::small, mx - Spacing::small);
@@ -783,12 +796,25 @@ void LearnerEditorBase::resized()
     {
         auto toolbar = area.removeFromTop (32);
 
-        bypassButton.setBounds (toolbar.removeFromRight (104));
-        toolbar.removeFromRight (Spacing::small);
+        bypassButton.setVisible (! isEarMode());
+        slotA.setVisible (! isEarMode());
+        slotB.setVisible (! isEarMode());
 
-        slotB.setBounds (toolbar.removeFromRight (38));
-        slotA.setBounds (toolbar.removeFromRight (38));
-        toolbar.removeFromRight (Spacing::small);
+        if (! isEarMode())
+        {
+            bypassButton.setBounds (toolbar.removeFromRight (104));
+            toolbar.removeFromRight (Spacing::small);
+
+            slotB.setBounds (toolbar.removeFromRight (38));
+            slotA.setBounds (toolbar.removeFromRight (38));
+            toolbar.removeFromRight (Spacing::small);
+        }
+        else
+        {
+            bypassButton.setBounds (juce::Rectangle<int>());
+            slotA.setBounds (juce::Rectangle<int>());
+            slotB.setBounds (juce::Rectangle<int>());
+        }
 
         if (embedded)
         {
@@ -815,8 +841,8 @@ void LearnerEditorBase::resized()
             if (! earMapOpen)
             {
                 toolbar.removeFromLeft (juce::jmin (toolbar.getWidth(), Spacing::medium));
-                const auto sw = juce::jmin (toolbar.getWidth(), juce::jmax (96, skillSelector.getPreferredWidth()));
-                skillSelector.setBounds (toolbar.removeFromLeft (sw).withSizeKeepingCentre (sw, 30));
+                const auto sw = juce::jmin (toolbar.getWidth(), skillSelector.getPreferredWidth() + 6);
+                skillSelector.setBounds (toolbar.removeFromLeft (juce::jmax (0, sw)).withSizeKeepingCentre (sw, 30));
             }
             else
             {
@@ -908,24 +934,23 @@ EarGameCardComponent::Strings LearnerEditorBase::earStrings() const
     s.questionTitle = t ("ear.questionTitle", s.questionTitle);
     s.questionSub = t ("ear.questionSub", s.questionSub);
     s.mySetting = t ("ear.mySetting", s.mySetting);
-    s.otherSound = t ("ear.otherSound", s.otherSound);
+    s.otherPhrase = t ("ear.otherPhrase", s.otherPhrase);
     s.evaluate = t ("ear.evaluate", s.evaluate);
     s.hintTuning = t ("ear.hintTuning", s.hintTuning);
     s.passedTitle = t ("ear.passedTitle", s.passedTitle);
     s.missedTitle = t ("ear.missedTitle", s.missedTitle);
     s.answerLine = t ("ear.answerLine", s.answerLine);
-    s.hintGoLower = t ("ear.hintGoLower", s.hintGoLower);
-    s.hintGoHigher = t ("ear.hintGoHigher", s.hintGoHigher);
-    s.streakLine = t ("ear.streakLine", s.streakLine);
     s.whySmartReview = t ("ear.whySmartReview", s.whySmartReview);
     s.ladderRuleHint = t ("ear.ladderRuleHint", s.ladderRuleHint);
     s.recordLine = t ("ear.recordLine", s.recordLine);
+    s.streakBlock = t ("ear.ladder.streak", s.streakBlock);
+    s.stepBlock = t ("ear.ladder.step", s.stepBlock);
+    s.bestBlock = t ("ear.ladder.best", s.bestBlock);
 
     s.reference = t ("module.reference", s.reference);
     s.again = t ("module.again", s.again);
     s.next = t ("module.next", s.next);
     s.newRecord = t ("module.newRecord", s.newRecord);
-    s.turnKnob = t ("module.turnKnob", s.turnKnob);
     s.levelLine = t ("module.levelLine", s.levelLine);
     s.errorLine = t ("module.errorLine", s.errorLine);
     s.unitOct = t ("unit.oct", s.unitOct);
@@ -953,6 +978,9 @@ void LearnerEditorBase::syncEarModeUi()
     modeSwitch.setOptions ({ 0, 1 }, { t ("ear.mode.ear", "Ear"), t ("ear.mode.instrument", "Instrument") });
     modeSwitch.setVisible (! embedded);
     modeSwitch.setValue (ear ? 0 : 1, juce::dontSendNotification);
+    bypassButton.setVisible (! ear);
+    slotA.setVisible (! ear);
+    slotB.setVisible (! ear);
     earMapButton.setVisible (ear);
     earMapButton.setButtonText (t ("ear.map.open", "Lesson map"));
     earMapButton.style = earMapOpen ? earmapui::RoundedButton::Style::activeSoft : earmapui::RoundedButton::Style::quiet;
@@ -1059,6 +1087,40 @@ void LearnerEditorBase::earMapForSnapshot()
     setEarMode (true);
     seedEarMapSampleProgress();
     setEarMapOpen (true);
+}
+
+void LearnerEditorBase::seedEarLadderPassesForSnapshot (int passes)
+{
+    const auto* def = earCard.sessionState().moduleAt (0);
+    if (def == nullptr)
+        return;
+
+    const auto key = EarSession::progressKeyFor (def->id);
+    for (int i = 0; i < passes; ++i)
+        moduleProgress.recordAttempt (key, true);
+}
+
+void LearnerEditorBase::earPassForSnapshot()
+{
+    setEarMode (true);
+    earCard.setFixedSeed (42);
+    earCard.answerForSnapshot (true, 42);
+}
+
+void LearnerEditorBase::earStreakForSnapshot()
+{
+    setEarMode (true);
+    seedEarLadderPassesForSnapshot (10);
+    earCard.setFixedSeed (77);
+    earCard.answerForSnapshot (true, 77);
+}
+
+void LearnerEditorBase::earRecordForSnapshot()
+{
+    setEarMode (true);
+    seedEarLadderPassesForSnapshot (8);
+    earCard.setFixedSeed (99);
+    earCard.answerForSnapshot (true, 99);
 }
 
 void LearnerEditorBase::timerCallback()

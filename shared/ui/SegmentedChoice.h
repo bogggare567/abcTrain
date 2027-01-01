@@ -44,15 +44,30 @@ public:
     // for labels carrying units, where "DB" and "Ч" would be wrong.
     void setUppercase (bool shouldBeUppercase) { uppercase = shouldBeUppercase; repaint(); }
 
+    // Opt-in overrides for the Learner header mode switch; defaults keep
+    // every other SegmentedChoice screen pixel-identical.
+    void setEqualCells (bool shouldBeEqual) { equalCells = shouldBeEqual; repaint(); }
+    void setTightTracking (bool shouldBeTight) { tightTracking = shouldBeTight; repaint(); }
+    void setRounded (bool shouldBeRounded) { rounded = shouldBeRounded; repaint(); }
+
     std::function<void (int)> onChange;
 
     int getPreferredWidth() const
     {
         const auto font = AbcTrainLookAndFeel::labelFont();
-        int w = 0;
+        const auto track = tightTracking ? 0.0f : 1.2f;
 
+        if (equalCells && ! labels.isEmpty())
+        {
+            auto maxCell = 0;
+            for (const auto& l : labels)
+                maxCell = juce::jmax (maxCell, juce::jmax (44, juce::roundToInt (AbcTrainLookAndFeel::trackedTextWidth (shown (l), font, track)) + 24));
+            return maxCell * labels.size();
+        }
+
+        int w = 0;
         for (const auto& l : labels)
-            w += juce::jmax (44, juce::roundToInt (AbcTrainLookAndFeel::trackedTextWidth (shown (l), font, 1.2f)) + 24);
+            w += juce::jmax (44, juce::roundToInt (AbcTrainLookAndFeel::trackedTextWidth (shown (l), font, track)) + 24);
 
         return w;
     }
@@ -73,9 +88,19 @@ public:
         const auto cells = cellBounds();
         const auto mouse = getMouseXYRelative();
 
+        if (rounded)
+        {
+            const auto outer = getLocalBounds().toFloat().reduced (0.5f);
+            const auto radius = juce::jmin (10.0f, outer.getHeight() * 0.5f);
+            g.setColour (theme.widgetBackground);
+            g.fillRoundedRectangle (outer, radius);
+            g.setColour (theme.outline);
+            g.drawRoundedRectangle (outer, radius, 1.0f);
+        }
+
         for (size_t i = 0; i < cells.size(); ++i)
         {
-            const auto r = cells[i].toFloat();
+            const auto r = rounded ? cells[i].toFloat().reduced (2.0f) : cells[i].toFloat();
             const auto selected = values[i] == value;
             const auto hover = isMouseOver() && cells[i].contains (mouse) && isEnabled();
 
@@ -84,12 +109,14 @@ public:
                 // Solid accent when enabled, so labelColourOn's contrast is
                 // computed on the fill actually drawn underneath the label.
                 g.setColour (accent.withAlpha (isEnabled() ? 1.0f : 0.18f));
-                g.fillRect (r);
+                if (rounded) g.fillRoundedRectangle (r, juce::jmin (8.0f, r.getHeight() * 0.5f));
+                else         g.fillRect (r);
             }
             else if (hover)
             {
-                g.setColour (theme.widgetBackground);
-                g.fillRect (r);
+                g.setColour (rounded ? theme.panelBackground : theme.widgetBackground);
+                if (rounded) g.fillRoundedRectangle (r, juce::jmin (8.0f, r.getHeight() * 0.5f));
+                else         g.fillRect (r);
             }
 
             const auto textColour = selected ? (isEnabled() ? AbcTrainLookAndFeel::labelColourOn (accent) : theme.text)
@@ -100,7 +127,7 @@ public:
             // ("85 dB(A)90 dB(A)" on a narrow window).
             const auto text = shown (labels[(int) i]);
             auto cellFont = font;
-            auto tracking = 1.2f;
+            auto tracking = tightTracking ? 0.0f : 1.2f;
             const auto room = r.getWidth() - 6.0f;
 
             if (AbcTrainLookAndFeel::trackedTextWidth (text, cellFont, tracking) > room)
@@ -122,11 +149,14 @@ public:
             }
         }
 
-        g.setColour (theme.outline);
-        g.drawRect (getLocalBounds().toFloat(), 1.0f);
+        if (! rounded)
+        {
+            g.setColour (theme.outline);
+            g.drawRect (getLocalBounds().toFloat(), 1.0f);
 
-        for (size_t i = 1; i < cells.size(); ++i)
-            g.fillRect ((float) cells[i].getX(), 0.0f, 1.0f, (float) getHeight());
+            for (size_t i = 1; i < cells.size(); ++i)
+                g.fillRect ((float) cells[i].getX(), 0.0f, 1.0f, (float) getHeight());
+        }
     }
 
     void mouseUp (const juce::MouseEvent& e) override
@@ -156,15 +186,28 @@ private:
         if (values.empty())
             return cells;
 
+        if (equalCells)
+        {
+            const auto n = (float) labels.size();
+            for (int i = 0; i < labels.size(); ++i)
+            {
+                const auto x0 = juce::roundToInt ((float) i * (float) getWidth() / n);
+                const auto x1 = juce::roundToInt ((float) (i + 1) * (float) getWidth() / n);
+                cells.push_back ({ x0, 0, x1 - x0, getHeight() });
+            }
+            return cells;
+        }
+
         // Widths in proportion to the labels, so "OFF | 90 MIN" does not
         // squeeze the long one to fit the short one.
         const auto font = AbcTrainLookAndFeel::labelFont();
+        const auto track = tightTracking ? 0.0f : 1.2f;
         std::vector<float> widths;
         float total = 0.0f;
 
         for (const auto& l : labels)
         {
-            const auto w = juce::jmax (44.0f, AbcTrainLookAndFeel::trackedTextWidth (shown (l), font, 1.2f) + 24.0f);
+            const auto w = juce::jmax (44.0f, AbcTrainLookAndFeel::trackedTextWidth (shown (l), font, track) + 24.0f);
             widths.push_back (w);
             total += w;
         }
@@ -185,4 +228,7 @@ private:
     juce::StringArray labels;
     int value = 0;
     bool uppercase = true;
+    bool equalCells = false;
+    bool tightTracking = false;
+    bool rounded = false;
 };

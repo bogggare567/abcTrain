@@ -105,6 +105,12 @@ public:
     void openModuleResultForSnapshot (int index, bool ok) { setEarMode (false); moduleScreen.openResultForSnapshot (index, ok); }
     void earFeedbackForSnapshot()                         { setEarMode (true); earCard.setFixedSeed (42); earCard.answerForSnapshot (false, 42); }
     void earMapForSnapshot();
+    void earPassForSnapshot();
+    void earStreakForSnapshot();
+    void earRecordForSnapshot();
+
+    bool lastPaintHadFullTitle() const noexcept { return ! titleShortenedInLastPaint; }
+    bool earListenButtonsFitForAudit() const { return earCard.listenButtonsFitForAudit(); }
 
     void setEarMapOpen (bool shouldBeOpen);
     bool isEarMapOpen() const noexcept { return earMapOpen && isEarMode(); }
@@ -254,6 +260,8 @@ private:
     EarGameCardComponent::Strings earStrings() const;
     EarLessonMapComponent::Strings earMapStrings() const;
     void seedEarMapSampleProgress();
+    void seedEarLadderPassesForSnapshot (int passes);
+    bool titleShortenedInLastPaint = false;
 
     juce::HyperlinkButton soundkorbLink { "soundkorb.ru", juce::URL ("https://soundkorb.ru") };
     UpdateWindow updateWindow;

@@ -235,3 +235,156 @@ namespace EarProgress
         return { juce::jlimit (0, n - 1, session.moduleIndex()), Reason::allAtTop };
     }
 }
+
+namespace EarSound
+{
+    enum class Source { none, referenceTarget, knobNow, submittedAnswer, phrase };
+    enum class Highlight { none, reference, mine, otherPhrase };
+    enum class TurnDir { left, right, none };
+
+    struct Action
+    {
+        bool clearParamOverride = false;
+        bool overrideToTarget = false;
+        bool overrideToAnswer = false;
+        bool ensureBed = false;
+        bool publishNewPhrase = false;
+        bool stopBed = false;
+    };
+
+    struct State
+    {
+        Source source = Source::none;
+        bool bedPlaying = false;
+
+        void resetStopped() noexcept
+        {
+            source = Source::none;
+            bedPlaying = false;
+        }
+
+        Action apply (Source next) noexcept
+        {
+            Action a;
+            source = next;
+
+            switch (next)
+            {
+                case Source::none:
+                    a.clearParamOverride = true;
+                    a.stopBed = bedPlaying;
+                    bedPlaying = false;
+                    break;
+
+                case Source::referenceTarget:
+                    a.ensureBed = true;
+                    a.overrideToTarget = true;
+                    bedPlaying = true;
+                    break;
+
+                case Source::knobNow:
+                    a.ensureBed = true;
+                    a.clearParamOverride = true;
+                    bedPlaying = true;
+                    break;
+
+                case Source::submittedAnswer:
+                    a.ensureBed = true;
+                    a.overrideToAnswer = true;
+                    bedPlaying = true;
+                    break;
+
+                case Source::phrase:
+                    a.ensureBed = true;
+                    a.publishNewPhrase = true;
+                    a.clearParamOverride = true;
+                    bedPlaying = true;
+                    break;
+            }
+
+            return a;
+        }
+    };
+
+    struct SubmitPlan
+    {
+        float knobValueAfter = 0.0f;
+        float targetForAudition = 0.0f;
+    };
+
+    inline SubmitPlan planSubmit (float userKnobValue, float targetValue) noexcept
+    {
+        return { userKnobValue, targetValue };
+    }
+
+    inline bool dotLit (Source s) noexcept
+    {
+        return s != Source::none;
+    }
+
+    inline Highlight highlightedButton (Source s) noexcept
+    {
+        switch (s)
+        {
+            case Source::referenceTarget: return Highlight::reference;
+            case Source::knobNow:
+            case Source::submittedAnswer: return Highlight::mine;
+            case Source::phrase:          return Highlight::otherPhrase;
+            case Source::none:            break;
+        }
+
+        return Highlight::none;
+    }
+
+    inline const char* statusKey (Source s) noexcept
+    {
+        switch (s)
+        {
+            case Source::none:            return "ear.sound.stopped";
+            case Source::referenceTarget: return "ear.sound.nowReference";
+            case Source::knobNow:
+            case Source::submittedAnswer: return "ear.sound.nowMine";
+            case Source::phrase:          return "ear.sound.nowPhrase";
+        }
+
+        return "ear.sound.stopped";
+    }
+
+    inline TurnDir turnDirection (const TrainingModule::Check& check, float target, float knobValue, int level) noexcept
+    {
+        if (TrainingModule::passesAtLevel (check, target, knobValue, level))
+            return TurnDir::none;
+
+        return knobValue > target ? TurnDir::left : TurnDir::right;
+    }
+
+    inline const char* turnHintKey (const TrainingModule::Check& check, float target, float knobValue, int level) noexcept
+    {
+        const auto dir = turnDirection (check, target, knobValue, level);
+        if (dir == TurnDir::none)
+            return "ear.passedTitle";
+
+        const auto r = TrainingModule::readout (check, target, knobValue, level);
+        const auto close = std::abs (r.signedError) <= std::abs (r.tolerance) * 1.4f;
+
+        if (dir == TurnDir::left)
+            return close ? "ear.turn.closeLeftFromMine" : "ear.turn.leftFromMine";
+        return close ? "ear.turn.closeRightFromMine" : "ear.turn.rightFromMine";
+    }
+
+    inline float scalePosition (const TrainingModule::Check& check, float v) noexcept
+    {
+        const auto lo = check.minTarget;
+        const auto hi = check.maxTarget;
+        if (hi <= lo)
+            return 0.5f;
+
+        float t = 0.0f;
+        if (check.drawLogarithmically && lo > 0.0f && v > 0.0f)
+            t = std::log (v / lo) / std::log (hi / lo);
+        else
+            t = (v - lo) / (hi - lo);
+
+        return juce::jlimit (0.0f, 1.0f, t);
+    }
+}
