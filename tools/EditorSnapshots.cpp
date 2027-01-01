@@ -174,7 +174,7 @@ namespace
                        liveRoundOpen, liveRoundAnswer, soundsChecked,
                        hearingSetup, hearingTest, hearingResult, hearingOffer, eqHearing, studioEQHearing,
                        lessons, lessonEq, lessonComp, profile, supportPage, startSheet, splash,
-                       earFeedback, earInstrument };
+                       earFeedback, earInstrument, earMap };
 
     // The hearing profiles file (ADR 051), fresh for every shot: the offer
     // before training already declined - so it does not appear on every
@@ -497,6 +497,9 @@ namespace
                 if (extra == Extra::earFeedback)
                     editor.earFeedbackForSnapshot ();
 
+                if (extra == Extra::earMap)
+                    editor.earMapForSnapshot ();
+
                 if (extra == Extra::earInstrument)
                     editor.setEarMode (false);
             }
@@ -637,6 +640,9 @@ int main (int argc, char* argv[])
 
         if (! hadLibrary || library.copyFileTo (backup))
         {
+            failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarMap", -1, Extra::earMap);
+            failures += renderOne<LearnerCompProcessor, LearnerCompEditor> (outputDir, "LearnerComp-EarMap", -1, Extra::earMap);
+            failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-EarMap", -1, Extra::earMap);
             failures += renderOne<LearnerVerbProcessor, LearnerVerbEditor> (outputDir, "LearnerVerb-Modules", -1, Extra::moduleShelf);
             failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-Modules", -1, Extra::moduleShelf);
             failures += renderOne<LearnerEQProcessor,   LearnerEQEditor>   (outputDir, "LearnerEQ-EarFeedback", -1, Extra::earFeedback);

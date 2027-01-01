@@ -101,8 +101,8 @@ jobs:
       # it in a subshell (rendering dark+light pairs into that folder).
       # TEXT_AUDIT=1 records OVERFLOW CUT/SQUEEZED lines to stdout and does not
       # change its exit code (only PNG write failures do). Each run's own exit
-      # goes to <tag>.exit; audit CUT count additionally writes
-      # audit-cuts-<tag>.exit so the final summary step fails on cut text too.
+      # goes to <tag>.exit; the audit OVERFLOW (CUT + SQUEEZED) count additionally
+      # writes audit-cuts-<tag>.exit so the final summary fails on squeezed text too.
       - name: Render plugin editors and run TEXT_AUDIT
         shell: bash
         run: |
@@ -144,16 +144,16 @@ jobs:
             echo "$rc" > "sim-out/${tag}.exit"
             local cuts=0
             if [ "$audit_env" = "1" ]; then
-              cuts=$(grep -c $'^OVERFLOW\tCUT\t' "sim-out/${tag}.log" 2>/dev/null || true)
+              cuts=$(grep -c $'^OVERFLOW\t' "sim-out/${tag}.log" 2>/dev/null || true)
               case "$cuts" in ''|*[!0-9]*) cuts=0 ;; esac
-              grep $'^OVERFLOW\tCUT\t' "sim-out/${tag}.log" > "sim-out/${tag}.cuts.log" 2>/dev/null || true
+              grep $'^OVERFLOW\t' "sim-out/${tag}.log" > "sim-out/${tag}.cuts.log" 2>/dev/null || true
               if [ "$cuts" -gt 0 ]; then
                 echo "1" > "sim-out/audit-cuts-${tag}.exit"
               else
                 echo "0" > "sim-out/audit-cuts-${tag}.exit"
               fi
             fi
-            echo "${tag}: process exit=$rc, text CUT count=$cuts"
+            echo "${tag}: process exit=$rc, text OVERFLOW (CUT+SQUEEZED) count=$cuts"
           }
 
           if [ -z "$SNAP_BIN" ] || [ ! -x "$SNAP_BIN" ]; then
@@ -166,6 +166,7 @@ jobs:
             write_missing_snap snap-ru-size820x600 1
             write_missing_snap snap-ru-size940x620 1
             write_missing_snap snap-de-size820x600 1
+            write_missing_snap snap-en-size820x600 1
             write_missing_snap snap-en-dark-noaudit 0
             exit 0
           fi
@@ -176,9 +177,10 @@ jobs:
           run_snap snap-en-light            sim-out/snap-en-light          en light ""         1
           run_snap snap-de-dark             sim-out/snap-de-dark           de dark  ""         1
           run_snap snap-de-light            sim-out/snap-de-light          de light ""         1
-          run_snap snap-ru-size820x600      sim-out/snap-ru-size820x600    ru dark  "820x600"  1
+          run_snap snap-ru-size820x600      sim-out/snap-ru-size820x600    ru light "820x600"  1
           run_snap snap-ru-size940x620      sim-out/snap-ru-size940x620    ru dark  "940x620"  1
-          run_snap snap-de-size820x600      sim-out/snap-de-size820x600    de dark  "820x600"  1
+          run_snap snap-de-size820x600      sim-out/snap-de-size820x600    de light "820x600"  1
+          run_snap snap-en-size820x600      sim-out/snap-en-size820x600    en light "820x600"  1
           run_snap snap-en-dark-noaudit     sim-out/snap-en-dark-noaudit   en dark  ""         0
           exit 0
 

@@ -23,6 +23,12 @@
 #include "../Source/PluginProcessor.h"
 #include "../Source/PluginEditor.h"
 #include "../Source/LiveLink.h"
+#include "../LearnerEQ/Source/PluginProcessor.h"
+#include "../LearnerEQ/Source/PluginEditor.h"
+#include "../LearnerComp/Source/PluginProcessor.h"
+#include "../LearnerComp/Source/PluginEditor.h"
+#include "../LearnerVerb/Source/PluginProcessor.h"
+#include "../LearnerVerb/Source/PluginEditor.h"
 #include "shared/ui/AbcTrainTheme.h"
 #include "shared/ui/AbcTrainLookAndFeel.h"
 #include "shared/i18n/LocalisationManager.h"
@@ -112,6 +118,20 @@ namespace
                 return true;
 
         return false;
+    }
+
+    juce::Component* findByComponentId (juce::Component& root, const juce::String& id)
+    {
+        if (root.getComponentID() == id)
+            return &root;
+
+        for (auto* child : root.getChildren())
+        {
+            if (auto* found = findByComponentId (*child, id))
+                return found;
+        }
+
+        return nullptr;
     }
 
     struct Finding
@@ -505,6 +525,197 @@ namespace
 
         return problems;
     }
+
+    template <typename ProcessorType, typename EditorType>
+    int runLearnerEarSuite (const juce::String& name, int designW, int designH)
+    {
+        int problems = 0;
+
+        struct Combo { const char* lang; const char* theme; int w, h; };
+        const Combo combos[] = {
+            { "de", "dark",  820, 600 },
+            { "de", "light", 820, 600 },
+            { "ru", "dark",  820, 600 },
+            { "ru", "light", 820, 600 },
+            { "de", "dark",  designW, designH },
+            { "en", "light", 820, 600 },
+        };
+
+        for (const auto& combo : combos)
+        {
+            {
+                juce::PropertiesFile props (LocalisationManager::makeDefaultOptions());
+                props.setValue ("language", combo.lang);
+                props.setValue ("themeMode", combo.theme);
+                props.saveIfNeeded();
+            }
+
+            ProcessorType processor;
+            processor.prepareToPlay (44100.0, 512);
+            {
+                EditorType editor (processor);
+                editor.setSize (combo.w, combo.h);
+                editor.setVisible (true);
+                editor.setEarMode (true);
+                editor.setSize (combo.w, combo.h);
+
+                const juce::String tag = name + " " + combo.lang + "/" + combo.theme + " "
+                                       + juce::String (combo.w) + "x" + juce::String (combo.h);
+
+                auto auditScreen = [&] (const juce::String& ctx)
+                {
+                    AbcTrainLookAndFeel::takeTextAudit();
+                    AbcTrainLookAndFeel::enableTextAudit (true);
+                    AbcTrainLookAndFeel::setTextAuditContext (ctx);
+                    const auto image = editor.createComponentSnapshot (editor.getLocalBounds(), true, 2.0f);
+                    AbcTrainLookAndFeel::enableTextAudit (false);
+                    juce::ignoreUnused (image);
+
+                    for (const auto& line : AbcTrainLookAndFeel::takeTextAudit())
+                    {
+                        std::cout << "  BROKEN  " << ctx << " text: " << line << "\n";
+                        ++problems;
+                    }
+                };
+
+                Window win { "learner window", combo.w, combo.h, nullptr };
+                problems += report (tag + " question", editor, Expect::everythingLive, 0, win, editor.getLocalBounds());
+                auditScreen (tag + " question");
+
+                auto click = [&] (const juce::String& id, const char* what)
+                {
+                    auto* b = dynamic_cast<juce::Button*> (findByComponentId (editor, id));
+                    if (b == nullptr || ! b->isVisible() || ! b->isEnabled() || b->onClick == nullptr)
+                    {
+                        std::cout << "  BROKEN  " << tag << " cannot click " << what << " (" << id << ")\n";
+                        ++problems;
+                        return false;
+                    }
+                    b->onClick();
+                    return true;
+                };
+
+                auto* cardKnob = findByComponentId (editor, "ear-tune-knob");
+                auto* cardPtr = cardKnob != nullptr ? cardKnob->getParentComponent() : nullptr;
+                auto* backComp = findByComponentId (editor, "ear-map-back");
+                auto* mapComp = backComp != nullptr ? backComp->getParentComponent() : nullptr;
+                auto* card = dynamic_cast<EarGameCardComponent*> (cardPtr);
+                auto* mapObj = dynamic_cast<EarLessonMapComponent*> (mapComp);
+
+                if (card == nullptr || mapObj == nullptr)
+                {
+                    std::cout << "  BROKEN  " << tag << " missing ear card or lesson map\n";
+                    ++problems;
+                    continue;
+                }
+
+                auto& earCard = *card;
+                if (! editor.isEarMode() || ! earCard.isVisible() || mapComp->isVisible())
+                {
+                    std::cout << "  BROKEN  " << tag << " initial Ear screen not showing card\n";
+                    ++problems;
+                }
+
+                const auto target0 = earCard.sessionState().targetValue();
+                const int module0 = earCard.currentSkillIndex();
+
+                click ("ear-open-map", "open lesson map");
+                if (! editor.isEarMapOpen() || ! mapComp->isVisible() || earCard.isVisible())
+                {
+                    std::cout << "  BROKEN  " << tag << " map did not open cleanly\n";
+                    ++problems;
+                }
+                if (earCard.sessionState().targetValue() != target0 || earCard.currentSkillIndex() != module0)
+                {
+                    std::cout << "  BROKEN  " << tag << " opening map changed the round\n";
+                    ++problems;
+                }
+
+                problems += report (tag + " map", editor, Expect::everythingLive, 0, win, editor.getLocalBounds());
+                auditScreen (tag + " map");
+
+                const int otherIdx = (module0 + 1) % juce::jmax (1, earCard.numSkills());
+                click ("ear-map-tile-" + juce::String (otherIdx), "pick another skill tile");
+                if (editor.isEarMapOpen() || earCard.currentSkillIndex() != otherIdx || earCard.sessionState().isFeedback())
+                {
+                    std::cout << "  BROKEN  " << tag << " picking a tile did not switch skill and close map\n";
+                    ++problems;
+                }
+
+                const auto tSame = earCard.sessionState().targetValue();
+                const int curIdx = earCard.currentSkillIndex();
+                click ("ear-open-map", "reopen map for same tile");
+                click ("ear-map-tile-" + juce::String (curIdx), "same current tile");
+                if (editor.isEarMapOpen() || earCard.sessionState().targetValue() != tSame || earCard.currentSkillIndex() != curIdx)
+                {
+                    std::cout << "  BROKEN  " << tag << " clicking current tile reset the round\n";
+                    ++problems;
+                }
+
+                click ("ear-open-map", "open map for back check");
+                click ("ear-map-back", "back to lesson button");
+                if (editor.isEarMapOpen() || earCard.sessionState().targetValue() != tSame)
+                {
+                    std::cout << "  BROKEN  " << tag << " back button did not return to same round\n";
+                    ++problems;
+                }
+
+                click ("ear-open-map", "open map for hero button");
+                const int expectedHero = mapObj->currentRecommendationIndex();
+                click ("ear-map-start", "hero recommended start button");
+                if (editor.isEarMapOpen() || earCard.currentSkillIndex() != expectedHero)
+                {
+                    std::cout << "  BROKEN  " << tag << " hero button did not train the recommended skill\n";
+                    ++problems;
+                }
+
+                click ("ear-action-primary", "submit answer");
+                if (! earCard.sessionState().isFeedback())
+                {
+                    std::cout << "  BROKEN  " << tag << " primary action did not grade the answer\n";
+                    ++problems;
+                }
+
+                problems += report (tag + " feedback", editor, Expect::everythingLive, 0, win, editor.getLocalBounds());
+                auditScreen (tag + " feedback");
+
+                const auto fbTarget = earCard.sessionState().targetValue();
+                click ("ear-open-map", "open map from feedback");
+                click ("ear-map-back", "back from map to feedback");
+                if (! earCard.sessionState().isFeedback() || earCard.sessionState().targetValue() != fbTarget)
+                {
+                    std::cout << "  BROKEN  " << tag << " map round-trip lost feedback state\n";
+                    ++problems;
+                }
+
+                click ("ear-action-primary", "next round after feedback");
+                if (earCard.sessionState().isFeedback())
+                {
+                    std::cout << "  BROKEN  " << tag << " Next after feedback did not start tuning\n";
+                    ++problems;
+                }
+
+                editor.setEarMode (false);
+                if (editor.isEarMode() || editor.isEarMapOpen() || earCard.isVisible())
+                {
+                    std::cout << "  BROKEN  " << tag << " switching to Instrument left Ear or map visible\n";
+                    ++problems;
+                }
+                editor.setEarMode (true);
+                if (! editor.isEarMode() || ! earCard.isVisible())
+                {
+                    std::cout << "  BROKEN  " << tag << " switching back to Ear did not show card\n";
+                    ++problems;
+                }
+            }
+
+            processor.releaseResources();
+        }
+
+        std::cout << "  " << name << ": map/question/feedback round-trips, buttons and text audit -> "
+                  << problems << " problem(s)\n";
+        return problems;
+    }
 }
 
 int main (int argc, char* argv[])
@@ -777,6 +988,35 @@ int main (int argc, char* argv[])
         const auto stopped = ! processor.isRunningHearingTest();
         std::cout << "  " << (stopped ? "the probe stops" : "the probe keeps playing under another page") << "\n";
         problems += stopped ? 0 : 1;
+    }
+
+    std::cout << "\nLearner Ear mode and lesson map\n-------------------------------\n";
+    {
+        const auto library = ReferenceAudioLibrary::makeDefaultOptions().getDefaultFile();
+        const auto backup = library.getSiblingFile (library.getFileName() + ".clickmap-backup");
+        const auto hadLibrary = library.existsAsFile();
+
+        if (! hadLibrary || library.copyFileTo (backup))
+        {
+            problems += runLearnerEarSuite<LearnerEQProcessor,   LearnerEQEditor>   ("LearnerEQ",   880, 800);
+            problems += runLearnerEarSuite<LearnerCompProcessor, LearnerCompEditor> ("LearnerComp", 900, 830);
+            problems += runLearnerEarSuite<LearnerVerbProcessor, LearnerVerbEditor> ("LearnerVerb", 880, 800);
+
+            if (hadLibrary)
+            {
+                backup.copyFileTo (library);
+                backup.deleteFile();
+            }
+            else
+            {
+                library.deleteFile();
+            }
+        }
+        else
+        {
+            std::cout << "couldn't back up library settings - skipping standalone Learner click suite\n";
+            ++problems;
+        }
     }
 
     if (hearingExisted)
