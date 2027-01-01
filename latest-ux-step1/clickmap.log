@@ -1,1 +1,937 @@
-binary not found or not executable: <empty>; build failed, see build.log
+
+Welcome  @ desktop 1180x880
+---------------------------
+  4 live  (of 4)
+
+Welcome - account  @ desktop 1180x880
+-------------------------------------
+  2 live, 3 dead  (of 5)
+  spent   juce::TextButton "With Telegram"  (disabled)
+  spent   juce::TextButton "Send code"  (disabled)
+  spent   juce::TextEditor  (disabled)
+
+Home  @ desktop 1180x880
+------------------------
+  4 live  (of 4)
+
+Training - Practice  @ desktop 1180x880
+---------------------------------------
+  7 live, 4 parked  (of 11)
+
+Training - answered  @ desktop 1180x880
+---------------------------------------
+  7 live, 4 parked  (of 11)
+
+Training - Survival run  @ desktop 1180x880
+-------------------------------------------
+  4 live, 4 dead, 4 parked  (of 12)
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::HyperlinkButton "soundkorb.ru"
+  locked  juce::TextButton "Survival  ▾"
+
+Training - Blitz run  @ desktop 1180x880
+----------------------------------------
+  4 live, 4 dead, 4 parked  (of 12)
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::HyperlinkButton "soundkorb.ru"
+  locked  juce::TextButton "Blitz  ▾"
+
+Training - hint shown  @ desktop 1180x880
+-----------------------------------------
+  6 live, 1 dead, 4 parked  (of 11)
+  spent   juce::TextButton "Shown for this round"  (disabled)
+
+Run results  @ desktop 1180x880
+-------------------------------
+  4 live, 7 under an overlay, 4 parked  (of 15)
+
+Sounds  @ desktop 1180x880
+--------------------------
+  6 live  (of 6)
+
+Settings  @ desktop 1180x880
+----------------------------
+  2 live  (of 2)
+
+Settings - Pro  @ desktop 1180x880
+----------------------------------
+  2 live, 1 parked  (of 3)
+
+Settings - Hearing  @ desktop 1180x880
+--------------------------------------
+  4 live, 7 parked  (of 11)
+
+Hearing notice  @ desktop 1180x880
+----------------------------------
+  9 live, 4 parked  (of 13)
+
+Hearing test - form  @ desktop 1180x880
+---------------------------------------
+  4 live, 1 dead  (of 5)
+  spent   juce::TextButton "Start"  (disabled)
+
+Hearing test - answering  @ desktop 1180x880
+--------------------------------------------
+  4 live  (of 4)
+
+Hearing test - result  @ desktop 1180x880
+-----------------------------------------
+  4 live  (of 4)
+
+Hearing test - offer  @ desktop 1180x880
+----------------------------------------
+  9 live, 4 parked  (of 13)
+
+Achievements  @ desktop 1180x880
+--------------------------------
+  1 live  (of 1)
+
+Studio - EQ  @ desktop 1180x880
+-------------------------------
+  14 live  (of 14)
+
+Studio - Comp  @ desktop 1180x880
+---------------------------------
+  16 live  (of 16)
+
+Studio - Verb  @ desktop 1180x880
+---------------------------------
+  15 live  (of 15)
+
+Live - seminar  @ desktop 1180x880
+----------------------------------
+  10 live  (of 10)
+
+Live - battle  @ desktop 1180x880
+---------------------------------
+  12 live  (of 12)
+
+Live - rating  @ desktop 1180x880
+---------------------------------
+  3 live  (of 3)
+
+Live - local room open  @ desktop 1180x880
+------------------------------------------
+  5 live  (of 5)
+
+Live - online room open  @ desktop 1180x880
+-------------------------------------------
+  10 live  (of 10)
+
+Live - no internet  @ desktop 1180x880
+--------------------------------------
+  13 live  (of 13)
+
+Welcome  @ desktop, smallest 940x620
+------------------------------------
+  4 live  (of 4)
+
+Welcome - account  @ desktop, smallest 940x620
+----------------------------------------------
+  2 live, 3 dead  (of 5)
+  spent   juce::TextButton "With Telegram"  (disabled)
+  spent   juce::TextButton "Send code"  (disabled)
+  spent   juce::TextEditor  (disabled)
+
+Home  @ desktop, smallest 940x620
+---------------------------------
+  4 live  (of 4)
+
+Training - Practice  @ desktop, smallest 940x620
+------------------------------------------------
+  7 live, 4 parked  (of 11)
+
+Training - answered  @ desktop, smallest 940x620
+------------------------------------------------
+  7 live, 4 parked  (of 11)
+
+Training - Survival run  @ desktop, smallest 940x620
+----------------------------------------------------
+  4 live, 4 dead, 4 parked  (of 12)
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::HyperlinkButton "soundkorb.ru"
+  locked  juce::TextButton "Survival  ▾"
+
+Training - Blitz run  @ desktop, smallest 940x620
+-------------------------------------------------
+  4 live, 4 dead, 4 parked  (of 12)
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::HyperlinkButton "soundkorb.ru"
+  locked  juce::TextButton "Blitz  ▾"
+
+Training - hint shown  @ desktop, smallest 940x620
+--------------------------------------------------
+  6 live, 1 dead, 4 parked  (of 11)
+  spent   juce::TextButton "Shown for this round"  (disabled)
+
+Run results  @ desktop, smallest 940x620
+----------------------------------------
+  4 live, 7 under an overlay, 4 parked  (of 15)
+
+Sounds  @ desktop, smallest 940x620
+-----------------------------------
+  8 live  (of 8)
+
+Settings  @ desktop, smallest 940x620
+-------------------------------------
+  2 live, 1 parked  (of 3)
+
+Settings - Pro  @ desktop, smallest 940x620
+-------------------------------------------
+  2 live, 1 parked  (of 3)
+
+Settings - Hearing  @ desktop, smallest 940x620
+-----------------------------------------------
+  4 live, 7 parked  (of 11)
+
+Hearing notice  @ desktop, smallest 940x620
+-------------------------------------------
+  9 live, 4 parked  (of 13)
+
+Hearing test - form  @ desktop, smallest 940x620
+------------------------------------------------
+  4 live, 1 dead  (of 5)
+  spent   juce::TextButton "Start"  (disabled)
+
+Hearing test - answering  @ desktop, smallest 940x620
+-----------------------------------------------------
+  4 live  (of 4)
+
+Hearing test - result  @ desktop, smallest 940x620
+--------------------------------------------------
+  4 live  (of 4)
+
+Hearing test - offer  @ desktop, smallest 940x620
+-------------------------------------------------
+  9 live, 4 parked  (of 13)
+
+Achievements  @ desktop, smallest 940x620
+-----------------------------------------
+  1 live  (of 1)
+
+Studio - EQ  @ desktop, smallest 940x620
+----------------------------------------
+  14 live  (of 14)
+
+Studio - Comp  @ desktop, smallest 940x620
+------------------------------------------
+  16 live  (of 16)
+
+Studio - Verb  @ desktop, smallest 940x620
+------------------------------------------
+  15 live  (of 15)
+
+Live - seminar  @ desktop, smallest 940x620
+-------------------------------------------
+  10 live  (of 10)
+
+Live - battle  @ desktop, smallest 940x620
+------------------------------------------
+  10 live  (of 10)
+
+Live - rating  @ desktop, smallest 940x620
+------------------------------------------
+  3 live  (of 3)
+  small   text squeezed: "World"  20 > 13
+  small   text squeezed: "Country"  27 > 15
+
+Live - local room open  @ desktop, smallest 940x620
+---------------------------------------------------
+  5 live  (of 5)
+  small   text squeezed: "192.168.64.9:8930"  246 > 160
+
+Live - online room open  @ desktop, smallest 940x620
+----------------------------------------------------
+  10 live  (of 10)
+
+Live - no internet  @ desktop, smallest 940x620
+-----------------------------------------------
+  8 live  (of 8)
+
+Welcome  @ iPhone 393x852
+-------------------------
+  2 live  (of 2)
+
+Welcome - account  @ iPhone 393x852
+-----------------------------------
+  2 live, 3 dead  (of 5)
+  spent   juce::TextButton "With Telegram"  (disabled)
+  spent   juce::TextButton "Send code"  (disabled)
+  spent   juce::TextEditor  (disabled)
+
+Home  @ iPhone 393x852
+----------------------
+  2 live, 2 parked  (of 4)
+
+Training - Practice  @ iPhone 393x852
+-------------------------------------
+  6 live, 4 parked  (of 11)
+
+Training - answered  @ iPhone 393x852
+-------------------------------------
+  6 live, 4 parked  (of 11)
+
+Training - Survival run  @ iPhone 393x852
+-----------------------------------------
+  4 live, 3 dead, 4 parked  (of 12)
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::TextButton "Survival  ▾"
+
+Training - Blitz run  @ iPhone 393x852
+--------------------------------------
+  4 live, 3 dead, 4 parked  (of 12)
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::TextButton "Blitz  ▾"
+
+Training - hint shown  @ iPhone 393x852
+---------------------------------------
+  5 live, 1 dead, 4 parked  (of 11)
+  spent   juce::TextButton "Shown for this round"  (disabled)
+
+Run results  @ iPhone 393x852
+-----------------------------
+  4 live, 7 under an overlay, 4 parked  (of 15)
+  small   juce::TextButton "Play again"  353x38
+  small   juce::TextButton "Home"  110x38
+  small   juce::TextButton "Practice"  107x38
+  small   juce::TextButton "Blitz"  107x38
+
+Sounds  @ iPhone 393x852
+------------------------
+  6 live, 2 parked  (of 8)
+
+Settings  @ iPhone 393x852
+--------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "‹  Settings"  200x40
+
+Settings - Pro  @ iPhone 393x852
+--------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "‹  Settings"  200x40
+
+Settings - Hearing  @ iPhone 393x852
+------------------------------------
+  4 live, 7 parked  (of 11)
+  small   juce::TextButton "‹  Settings"  200x40
+  small   CompactSelector "settings.hearingProfile"  204x40
+  small   juce::TextButton "Take the test"  141x40
+
+Hearing notice  @ iPhone 393x852
+--------------------------------
+  8 live, 4 parked  (of 13)
+  small   juce::TextButton "Take a break"  150x30
+  small   juce::TextButton "In 15 min"  130x30
+
+Hearing test - form  @ iPhone 393x852
+-------------------------------------
+  4 live, 1 dead  (of 5)
+  small   juce::TextEditor "hearing.person"  337x34
+  small   juce::TextEditor "hearing.headphones"  337x34
+  small   juce::TextButton "Cancel"  129x36
+  spent   juce::TextButton "Start"  (disabled)
+
+Hearing test - answering  @ iPhone 393x852
+------------------------------------------
+  4 live  (of 4)
+  small   juce::TextButton "Pause"  180x34
+
+Hearing test - result  @ iPhone 393x852
+---------------------------------------
+  4 live  (of 4)
+
+Hearing test - offer  @ iPhone 393x852
+--------------------------------------
+  8 live, 4 parked  (of 13)
+  small   juce::TextButton "Take it"  150x30
+  small   juce::TextButton "Not now"  130x30
+
+Achievements  @ iPhone 393x852
+------------------------------
+  1 live  (of 1)
+
+Studio - EQ  @ iPhone 393x852
+-----------------------------
+  1 live, 1 parked  (of 2)
+
+Studio - Comp  @ iPhone 393x852
+-------------------------------
+  1 live, 1 parked  (of 2)
+
+Studio - Verb  @ iPhone 393x852
+-------------------------------
+  1 live, 1 parked  (of 2)
+
+Live - seminar  @ iPhone 393x852
+--------------------------------
+  3 live, 1 parked  (of 4)
+
+Live - battle  @ iPhone 393x852
+-------------------------------
+  4 live, 1 parked  (of 5)
+  small   juce::TextButton "Find an opponent"  329x36
+  small   juce::TextButton "Sign in"  160x36
+  small   juce::TextButton "Open Community"  161x36
+
+Live - rating  @ iPhone 393x852
+-------------------------------
+  1 live, 2 parked  (of 3)
+
+Live - local room open  @ iPhone 393x852
+----------------------------------------
+  3 live, 4 parked  (of 7)
+
+Live - online room open  @ iPhone 393x852
+-----------------------------------------
+  3 live, 1 parked  (of 4)
+
+Live - no internet  @ iPhone 393x852
+------------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "Check again"  345x32
+
+Welcome  @ iPhone sideways 852x393
+----------------------------------
+  4 live  (of 4)
+
+Welcome - account  @ iPhone sideways 852x393
+--------------------------------------------
+  2 live, 3 dead  (of 5)
+  spent   juce::TextButton "With Telegram"  (disabled)
+  spent   juce::TextButton "Send code"  (disabled)
+  spent   juce::TextEditor  (disabled)
+
+Home  @ iPhone sideways 852x393
+-------------------------------
+  2 live, 2 parked  (of 4)
+
+Training - Practice  @ iPhone sideways 852x393
+----------------------------------------------
+  6 live, 4 parked  (of 11)
+  small   juce::TextButton "Practice  ▾"  104x40
+
+Training - answered  @ iPhone sideways 852x393
+----------------------------------------------
+  6 live, 4 parked  (of 11)
+  small   juce::TextButton "Practice  ▾"  104x40
+
+Training - Survival run  @ iPhone sideways 852x393
+--------------------------------------------------
+  4 live, 3 dead, 4 parked  (of 12)
+  small   juce::TextButton "End run"  66x40
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::TextButton "Survival  ▾"
+
+Training - Blitz run  @ iPhone sideways 852x393
+-----------------------------------------------
+  4 live, 3 dead, 4 parked  (of 12)
+  small   juce::TextButton "End run"  66x40
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::TextButton "Blitz  ▾"
+
+Training - hint shown  @ iPhone sideways 852x393
+------------------------------------------------
+  5 live, 1 dead, 4 parked  (of 11)
+  small   juce::TextButton "Practice  ▾"  104x40
+  spent   juce::TextButton "Shown for this round"  (disabled)
+
+Run results  @ iPhone sideways 852x393
+--------------------------------------
+  4 live, 7 under an overlay, 4 parked  (of 15)
+  small   juce::TextButton "Play again"  150x38
+  small   juce::TextButton "Home"  110x38
+  small   juce::TextButton "Practice"  100x38
+  small   juce::TextButton "Blitz"  100x38
+
+Sounds  @ iPhone sideways 852x393
+---------------------------------
+  8 live  (of 8)
+  small   juce::TextButton "All clips"  100x34
+  small   juce::TextButton "This clip only"  130x34
+
+Settings  @ iPhone sideways 852x393
+-----------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "‹  Settings"  200x40
+
+Settings - Pro  @ iPhone sideways 852x393
+-----------------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "‹  Settings"  200x40
+
+Settings - Hearing  @ iPhone sideways 852x393
+---------------------------------------------
+  4 live, 7 parked  (of 11)
+  small   juce::TextButton "‹  Settings"  200x40
+  small   CompactSelector "settings.hearingProfile"  280x40
+  small   juce::TextButton "Take the test"  180x40
+
+Hearing notice  @ iPhone sideways 852x393
+-----------------------------------------
+  8 live, 4 parked  (of 13)
+  small   juce::TextButton "Take a break"  150x30
+  small   juce::TextButton "In 15 min"  130x30
+  small   juce::TextButton "Practice  ▾"  104x40
+
+Hearing test - form  @ iPhone sideways 852x393
+----------------------------------------------
+  4 live, 1 dead  (of 5)
+  small   juce::TextEditor "hearing.person"  560x34
+  small   juce::TextEditor "hearing.headphones"  560x34
+  small   juce::TextButton "Cancel"  150x36
+  spent   juce::TextButton "Start"  (disabled)
+
+Hearing test - answering  @ iPhone sideways 852x393
+---------------------------------------------------
+  4 live  (of 4)
+  small   juce::TextButton "Pause"  180x34
+
+Hearing test - result  @ iPhone sideways 852x393
+------------------------------------------------
+  1 live, 3 parked  (of 4)
+
+Hearing test - offer  @ iPhone sideways 852x393
+-----------------------------------------------
+  8 live, 4 parked  (of 13)
+  small   juce::TextButton "Take it"  150x30
+  small   juce::TextButton "Not now"  130x30
+  small   juce::TextButton "Practice  ▾"  104x40
+
+Achievements  @ iPhone sideways 852x393
+---------------------------------------
+  1 live  (of 1)
+
+Studio - EQ  @ iPhone sideways 852x393
+--------------------------------------
+  14 live  (of 14)
+  small   juce::TextButton "Bypass"  104x32
+  small   juce::TextButton "A"  38x32
+  small   juce::TextButton "B"  38x32
+  small   juce::TextButton "1"  34x30
+  small   juce::TextButton "+"  34x30
+
+Studio - Comp  @ iPhone sideways 852x393
+----------------------------------------
+  16 live  (of 16)
+  small   juce::TextButton "Bypass"  104x32
+  small   juce::TextButton "A"  38x32
+  small   juce::TextButton "B"  38x32
+
+Studio - Verb  @ iPhone sideways 852x393
+----------------------------------------
+  15 live  (of 15)
+  small   juce::TextButton "Bypass"  104x32
+  small   juce::TextButton "A"  38x32
+  small   juce::TextButton "B"  38x32
+
+Live - seminar  @ iPhone sideways 852x393
+-----------------------------------------
+  3 live, 1 parked  (of 4)
+
+Live - battle  @ iPhone sideways 852x393
+----------------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "Find an opponent"  287x36
+
+Live - rating  @ iPhone sideways 852x393
+----------------------------------------
+  1 live, 2 parked  (of 3)
+
+Live - local room open  @ iPhone sideways 852x393
+-------------------------------------------------
+  3 live, 4 parked  (of 7)
+
+Live - online room open  @ iPhone sideways 852x393
+--------------------------------------------------
+  3 live, 1 parked  (of 4)
+
+Live - no internet  @ iPhone sideways 852x393
+---------------------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "Check again"  170x32
+
+Welcome  @ iPhone SE 375x667
+----------------------------
+  2 live  (of 2)
+
+Welcome - account  @ iPhone SE 375x667
+--------------------------------------
+  2 live, 3 dead  (of 5)
+  spent   juce::TextButton "With Telegram"  (disabled)
+  spent   juce::TextButton "Send code"  (disabled)
+  spent   juce::TextEditor  (disabled)
+
+Home  @ iPhone SE 375x667
+-------------------------
+  2 live, 2 parked  (of 4)
+
+Training - Practice  @ iPhone SE 375x667
+----------------------------------------
+  6 live, 4 parked  (of 11)
+
+Training - answered  @ iPhone SE 375x667
+----------------------------------------
+  6 live, 4 parked  (of 11)
+
+Training - Survival run  @ iPhone SE 375x667
+--------------------------------------------
+  4 live, 3 dead, 4 parked  (of 12)
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::TextButton "Survival  ▾"
+
+Training - Blitz run  @ iPhone SE 375x667
+-----------------------------------------
+  4 live, 3 dead, 4 parked  (of 12)
+  locked  TopNavComponent "topNav"
+  locked  IconButton
+  locked  juce::TextButton "Blitz  ▾"
+
+Training - hint shown  @ iPhone SE 375x667
+------------------------------------------
+  5 live, 1 dead, 4 parked  (of 11)
+  spent   juce::TextButton "Shown for this round"  (disabled)
+
+Run results  @ iPhone SE 375x667
+--------------------------------
+  4 live, 7 under an overlay, 4 parked  (of 15)
+  small   juce::TextButton "Play again"  335x38
+  small   juce::TextButton "Home"  110x38
+  small   juce::TextButton "Practice"  98x38
+  small   juce::TextButton "Blitz"  98x38
+
+Sounds  @ iPhone SE 375x667
+---------------------------
+  6 live, 2 parked  (of 8)
+
+Settings  @ iPhone SE 375x667
+-----------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "‹  Settings"  200x40
+
+Settings - Pro  @ iPhone SE 375x667
+-----------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "‹  Settings"  200x40
+
+Settings - Hearing  @ iPhone SE 375x667
+---------------------------------------
+  4 live, 7 parked  (of 11)
+  small   juce::TextButton "‹  Settings"  200x40
+  small   CompactSelector "settings.hearingProfile"  193x40
+  small   juce::TextButton "Take the test"  134x40
+
+Hearing notice  @ iPhone SE 375x667
+-----------------------------------
+  8 live, 4 parked  (of 13)
+  small   juce::TextButton "Take a break"  150x30
+  small   juce::TextButton "In 15 min"  130x30
+
+Hearing test - form  @ iPhone SE 375x667
+----------------------------------------
+  4 live, 1 dead  (of 5)
+  small   juce::TextEditor "hearing.person"  319x34
+  small   juce::TextEditor "hearing.headphones"  319x34
+  small   juce::TextButton "Cancel"  111x36
+  spent   juce::TextButton "Start"  (disabled)
+
+Hearing test - answering  @ iPhone SE 375x667
+---------------------------------------------
+  4 live  (of 4)
+  small   juce::TextButton "Pause"  180x34
+
+Hearing test - result  @ iPhone SE 375x667
+------------------------------------------
+  4 live  (of 4)
+
+Hearing test - offer  @ iPhone SE 375x667
+-----------------------------------------
+  8 live, 4 parked  (of 13)
+  small   juce::TextButton "Take it"  150x30
+  small   juce::TextButton "Not now"  130x30
+
+Achievements  @ iPhone SE 375x667
+---------------------------------
+  1 live  (of 1)
+
+Studio - EQ  @ iPhone SE 375x667
+--------------------------------
+  1 live, 1 parked  (of 2)
+
+Studio - Comp  @ iPhone SE 375x667
+----------------------------------
+  1 live, 1 parked  (of 2)
+
+Studio - Verb  @ iPhone SE 375x667
+----------------------------------
+  1 live, 1 parked  (of 2)
+
+Live - seminar  @ iPhone SE 375x667
+-----------------------------------
+  3 live, 1 parked  (of 4)
+
+Live - battle  @ iPhone SE 375x667
+----------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "Find an opponent"  311x36
+
+Live - rating  @ iPhone SE 375x667
+----------------------------------
+  1 live, 2 parked  (of 3)
+
+Live - local room open  @ iPhone SE 375x667
+-------------------------------------------
+  3 live, 4 parked  (of 7)
+
+Live - online room open  @ iPhone SE 375x667
+--------------------------------------------
+  3 live, 1 parked  (of 4)
+
+Live - no internet  @ iPhone SE 375x667
+---------------------------------------
+  2 live, 1 parked  (of 3)
+  small   juce::TextButton "Check again"  327x32
+
+Studio - every switch, twice
+------------------------------
+  every plugin opens again
+
+Training -> Training sounds
+---------------------------
+  the exercise goes quiet
+
+Hearing test -> another tab
+---------------------------
+  the probe stops
+
+Learner Ear mode and lesson map
+-------------------------------
+
+LearnerEQ de/dark 820x600 question
+----------------------------------
+  15 live  (of 15)
+
+LearnerEQ de/dark 820x600 map
+-----------------------------
+  14 live  (of 14)
+
+LearnerEQ de/dark 820x600 feedback
+----------------------------------
+  15 live  (of 15)
+
+LearnerEQ de/light 820x600 question
+-----------------------------------
+  15 live  (of 15)
+
+LearnerEQ de/light 820x600 map
+------------------------------
+  14 live  (of 14)
+
+LearnerEQ de/light 820x600 feedback
+-----------------------------------
+  15 live  (of 15)
+
+LearnerEQ ru/dark 820x600 question
+----------------------------------
+  15 live  (of 15)
+
+LearnerEQ ru/dark 820x600 map
+-----------------------------
+  14 live  (of 14)
+
+LearnerEQ ru/dark 820x600 feedback
+----------------------------------
+  15 live  (of 15)
+
+LearnerEQ ru/light 820x600 question
+-----------------------------------
+  15 live  (of 15)
+
+LearnerEQ ru/light 820x600 map
+------------------------------
+  14 live  (of 14)
+
+LearnerEQ ru/light 820x600 feedback
+-----------------------------------
+  15 live  (of 15)
+
+LearnerEQ de/dark 880x800 question
+----------------------------------
+  15 live  (of 15)
+
+LearnerEQ de/dark 880x800 map
+-----------------------------
+  14 live  (of 14)
+
+LearnerEQ de/dark 880x800 feedback
+----------------------------------
+  15 live  (of 15)
+
+LearnerEQ en/light 820x600 question
+-----------------------------------
+  15 live  (of 15)
+
+LearnerEQ en/light 820x600 map
+------------------------------
+  14 live  (of 14)
+
+LearnerEQ en/light 820x600 feedback
+-----------------------------------
+  15 live  (of 15)
+  LearnerEQ: map/question/feedback round-trips, buttons and text audit -> 0 problem(s)
+
+LearnerComp de/dark 820x600 question
+------------------------------------
+  15 live  (of 15)
+
+LearnerComp de/dark 820x600 map
+-------------------------------
+  17 live  (of 17)
+
+LearnerComp de/dark 820x600 feedback
+------------------------------------
+  15 live  (of 15)
+
+LearnerComp de/light 820x600 question
+-------------------------------------
+  15 live  (of 15)
+
+LearnerComp de/light 820x600 map
+--------------------------------
+  17 live  (of 17)
+
+LearnerComp de/light 820x600 feedback
+-------------------------------------
+  15 live  (of 15)
+
+LearnerComp ru/dark 820x600 question
+------------------------------------
+  15 live  (of 15)
+
+LearnerComp ru/dark 820x600 map
+-------------------------------
+  17 live  (of 17)
+
+LearnerComp ru/dark 820x600 feedback
+------------------------------------
+  15 live  (of 15)
+
+LearnerComp ru/light 820x600 question
+-------------------------------------
+  15 live  (of 15)
+
+LearnerComp ru/light 820x600 map
+--------------------------------
+  17 live  (of 17)
+
+LearnerComp ru/light 820x600 feedback
+-------------------------------------
+  15 live  (of 15)
+
+LearnerComp de/dark 900x830 question
+------------------------------------
+  15 live  (of 15)
+
+LearnerComp de/dark 900x830 map
+-------------------------------
+  17 live  (of 17)
+
+LearnerComp de/dark 900x830 feedback
+------------------------------------
+  15 live  (of 15)
+
+LearnerComp en/light 820x600 question
+-------------------------------------
+  15 live  (of 15)
+
+LearnerComp en/light 820x600 map
+--------------------------------
+  17 live  (of 17)
+
+LearnerComp en/light 820x600 feedback
+-------------------------------------
+  15 live  (of 15)
+  LearnerComp: map/question/feedback round-trips, buttons and text audit -> 0 problem(s)
+
+LearnerVerb de/dark 820x600 question
+------------------------------------
+  15 live  (of 15)
+
+LearnerVerb de/dark 820x600 map
+-------------------------------
+  16 live  (of 16)
+
+LearnerVerb de/dark 820x600 feedback
+------------------------------------
+  15 live  (of 15)
+
+LearnerVerb de/light 820x600 question
+-------------------------------------
+  15 live  (of 15)
+
+LearnerVerb de/light 820x600 map
+--------------------------------
+  16 live  (of 16)
+
+LearnerVerb de/light 820x600 feedback
+-------------------------------------
+  15 live  (of 15)
+
+LearnerVerb ru/dark 820x600 question
+------------------------------------
+  15 live  (of 15)
+
+LearnerVerb ru/dark 820x600 map
+-------------------------------
+  16 live  (of 16)
+
+LearnerVerb ru/dark 820x600 feedback
+------------------------------------
+  15 live  (of 15)
+
+LearnerVerb ru/light 820x600 question
+-------------------------------------
+  15 live  (of 15)
+
+LearnerVerb ru/light 820x600 map
+--------------------------------
+  16 live  (of 16)
+
+LearnerVerb ru/light 820x600 feedback
+-------------------------------------
+  15 live  (of 15)
+
+LearnerVerb de/dark 880x800 question
+------------------------------------
+  15 live  (of 15)
+
+LearnerVerb de/dark 880x800 map
+-------------------------------
+  16 live  (of 16)
+
+LearnerVerb de/dark 880x800 feedback
+------------------------------------
+  15 live  (of 15)
+
+LearnerVerb en/light 820x600 question
+-------------------------------------
+  15 live  (of 15)
+
+LearnerVerb en/light 820x600 map
+--------------------------------
+  16 live  (of 16)
+
+LearnerVerb en/light 820x600 feedback
+-------------------------------------
+  15 live  (of 15)
+  LearnerVerb: map/question/feedback round-trips, buttons and text audit -> 0 problem(s)
+
+every screen behaves the way it says it does
