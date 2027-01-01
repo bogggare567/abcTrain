@@ -137,3 +137,101 @@ private:
     ModuleProgress::Outcome lastOutcome {};
     juce::Random random;
 };
+
+namespace EarProgress
+{
+    struct Totals
+    {
+        int skills = 0;
+        int attempted = 0;
+        int atTop = 0;
+        int attempts = 0;
+        int passes = 0;
+    };
+
+    enum class Reason { reviewMisses, startUntried, climbClean, allAtTop };
+
+    struct Pick
+    {
+        int index = 0;
+        Reason reason = Reason::startUntried;
+    };
+
+    inline juce::String keyAt (const EarSession& session, int index)
+    {
+        const auto* def = session.moduleAt (index);
+        return def != nullptr ? EarSession::progressKeyFor (def->id) : juce::String();
+    }
+
+    inline int accuracyPercent (int passes, int attempts) noexcept
+    {
+        if (attempts <= 0)
+            return 0;
+
+        return (int) std::lround (100.0 * (double) passes / (double) attempts);
+    }
+
+    inline Totals totalsFor (const EarSession& session, const ModuleProgress& progress)
+    {
+        Totals t;
+        const auto n = session.numModules();
+        t.skills = n;
+
+        for (int i = 0; i < n; ++i)
+        {
+            const auto st = progress.get (keyAt (session, i));
+            t.attempts += st.attempts;
+            t.passes += st.passes;
+            t.attempted += st.attempts > 0 ? 1 : 0;
+            t.atTop += st.level >= ModuleProgress::maxLevel ? 1 : 0;
+        }
+
+        return t;
+    }
+
+    inline Pick recommend (const EarSession& session, const ModuleProgress& progress)
+    {
+        const auto n = session.numModules();
+        if (n <= 0)
+            return {};
+
+        int reviewBest = -1;
+        for (int i = 0; i < n; ++i)
+        {
+            const auto st = progress.get (keyAt (session, i));
+            if (st.attempts <= 0 || st.passes >= st.attempts)
+                continue;
+
+            if (reviewBest < 0)
+            {
+                reviewBest = i;
+                continue;
+            }
+
+            const auto bestSt = progress.get (keyAt (session, reviewBest));
+            const auto lhs = (juce::int64) st.passes * (juce::int64) bestSt.attempts;
+            const auto rhs = (juce::int64) bestSt.passes * (juce::int64) st.attempts;
+
+            if (lhs < rhs || (lhs == rhs && (st.level < bestSt.level
+                                            || (st.level == bestSt.level && i < reviewBest))))
+                reviewBest = i;
+        }
+
+        if (reviewBest >= 0)
+            return { reviewBest, Reason::reviewMisses };
+
+        for (int i = 0; i < n; ++i)
+            if (progress.get (keyAt (session, i)).attempts == 0)
+                return { i, Reason::startUntried };
+
+        int lowest = 0;
+        for (int i = 1; i < n; ++i)
+            if (progress.get (keyAt (session, i)).level < progress.get (keyAt (session, lowest)).level)
+                lowest = i;
+
+        if (progress.get (keyAt (session, lowest)).level < ModuleProgress::maxLevel)
+            return { lowest, Reason::climbClean };
+
+        return { juce::jlimit (0, n - 1, session.moduleIndex()), Reason::allAtTop };
+    }
+}

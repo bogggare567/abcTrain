@@ -42,7 +42,8 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
       practiceSelector (services.practiceLibrary, services.practiceSource, services.libraryProperties,
                         [this] { return processor.getSampleRate(); }),
       earCard (services.apvts, moduleProgress, services.practiceSource,
-               services.setCheckOverride, services.clearCheckOverride)
+               services.setCheckOverride, services.clearCheckOverride),
+      earMap (moduleProgress, earCard.sessionState())
 {
     AbcTrainTheme::setMode (settingsFile.getValue (themeModeKey, "dark") == "light" ? AbcTrainTheme::Mode::light
                                                                                      : AbcTrainTheme::Mode::dark);
@@ -98,7 +99,13 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
     addAndMakeVisible (themeButton);
 
     modulesButton.setTooltip (localisation.getText ("module.shelfTitle"));
-    modulesButton.onClick = [this] { setCompanionOpen (! companionOpen); };
+    modulesButton.onClick = [this]
+    {
+        if (isEarMode())
+            setEarMapOpen (! isEarMapOpen());
+        else
+            setCompanionOpen (! companionOpen);
+    };
     addAndMakeVisible (modulesButton);
 
     // The same shelf, as a word, for the toolbar inside the app - where
@@ -128,7 +135,8 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
     modeSwitch.onChange = [this] (int value) { setEarMode (value == 0); };
     addChildComponent (modeSwitch);
 
-    skillSelector.setCaption (t ("module.shelfTitle", "Modules"));
+    skillSelector.setCaption ({});
+    skillSelector.setComponentID ("ear-skill-selector");
     skillSelector.onChange = [this]
     {
         const auto id = skillSelector.getSelectedId();
@@ -143,6 +151,26 @@ LearnerEditorBase::LearnerEditorBase (juce::AudioProcessor& p, Services s, Ident
     earCard.translateText = [this] (const juce::String& key, const juce::String& fallback) { return t (key, fallback); };
     earCard.setAccentColour (accent);
     earCard.setBedSampleRate (processor.getSampleRate() > 1000.0 ? processor.getSampleRate() : 44100.0);
+
+    earMapButton.setComponentID ("ear-open-map");
+    earMapButton.fontHeight = 14.0f;
+    earMapButton.accentColour = accent;
+    earMapButton.style = earmapui::RoundedButton::Style::quiet;
+    earMapButton.setButtonText (t ("ear.map.open", "Lesson map"));
+    earMapButton.onClick = [this] { setEarMapOpen (! isEarMapOpen()); };
+    addChildComponent (earMapButton);
+
+    earMap.translateText = [this] (const juce::String& key, const juce::String& fallback) { return t (key, fallback); };
+    earMap.setAccentColour (accent);
+    earMap.setStrings (earMapStrings());
+    earMap.onBack = [this] { setEarMapOpen (false); };
+    earMap.onChooseModule = [this] (int idx)
+    {
+        if (idx >= 0 && idx < earCard.numSkills() && idx != earCard.currentSkillIndex())
+            earCard.selectSkill (idx);
+        setEarMapOpen (false);
+    };
+    addChildComponent (earMap);
 
     openedAtMs = juce::Time::getMillisecondCounterHiRes();
 }
@@ -511,6 +539,7 @@ void LearnerEditorBase::finishSetup (std::vector<TrainingModule::Definition> mod
     moduleScreen.setModules (std::move (modules));
     earCard.setModules (earModules);
     earCard.setStrings (earStrings());
+    earMap.setStrings (earMapStrings());
     rebuildSkillSelectorItems();
 
     addChildComponent (earCard);
@@ -558,6 +587,9 @@ void LearnerEditorBase::applyTheme()
     materialChips.setAccent (accent);
     modeSwitch.setAccent (accent);
     earCard.setAccentColour (accent);
+    earMap.setAccentColour (accent);
+    earMapButton.accentColour = accent;
+    earMapButton.repaint();
     companion.setAccent (accent);
 
     if (companionWindow != nullptr)
@@ -768,17 +800,33 @@ void LearnerEditorBase::resized()
             toolbar.removeFromRight (Spacing::medium);
         }
 
+        earMapButton.setVisible (isEarMode());
         if (isEarMode())
         {
             materialChips.setVisible (false);
             practiceSelector.setVisible (false);
-            skillSelector.setVisible (true);
-            const auto sw = juce::jmin (toolbar.getWidth(), juce::jmax (170, skillSelector.getPreferredWidth()));
-            skillSelector.setBounds (toolbar.removeFromLeft (sw));
+
+            const auto ebFont = AbcTrainFonts::body (14.0f, "Medium");
+            const auto ebTextW = AbcTrainLookAndFeel::trackedTextWidth (earMapButton.getButtonText(), ebFont, 0.0f);
+            const auto ebw = juce::jmin (toolbar.getWidth(), juce::jlimit (110, 240, (int) std::ceil (ebTextW) + 36));
+            earMapButton.setBounds (toolbar.removeFromLeft (ebw).withSizeKeepingCentre (ebw, 32));
+
+            skillSelector.setVisible (! earMapOpen);
+            if (! earMapOpen)
+            {
+                toolbar.removeFromLeft (juce::jmin (toolbar.getWidth(), Spacing::medium));
+                const auto sw = juce::jmin (toolbar.getWidth(), juce::jmax (96, skillSelector.getPreferredWidth()));
+                skillSelector.setBounds (toolbar.removeFromLeft (sw).withSizeKeepingCentre (sw, 30));
+            }
+            else
+            {
+                skillSelector.setBounds (juce::Rectangle<int>());
+            }
         }
         else
         {
             skillSelector.setVisible (false);
+            skillSelector.setBounds (juce::Rectangle<int>());
             layoutToolbar (toolbar);
         }
     }
@@ -807,12 +855,18 @@ void LearnerEditorBase::resized()
         setInstrumentComponentsVisible (false);
         materialChips.setVisible (false);
         practiceSelector.setVisible (false);
-        earCard.setVisible (true);
+        skillSelector.setVisible (! earMapOpen);
+        earMapButton.setVisible (true);
+        earMap.setVisible (earMapOpen);
+        earCard.setVisible (! earMapOpen);
         earCard.setBounds (area);
+        earMap.setBounds (area);
         skillSelector.setSelectedId (100 + earCard.currentSkillIndex(), juce::dontSendNotification);
         return;
     }
 
+    earMapOpen = false;
+    earMap.setVisible (false);
     earCard.setVisible (false);
     skillSelector.setVisible (false);
 
@@ -863,6 +917,9 @@ EarGameCardComponent::Strings LearnerEditorBase::earStrings() const
     s.hintGoLower = t ("ear.hintGoLower", s.hintGoLower);
     s.hintGoHigher = t ("ear.hintGoHigher", s.hintGoHigher);
     s.streakLine = t ("ear.streakLine", s.streakLine);
+    s.whySmartReview = t ("ear.whySmartReview", s.whySmartReview);
+    s.ladderRuleHint = t ("ear.ladderRuleHint", s.ladderRuleHint);
+    s.recordLine = t ("ear.recordLine", s.recordLine);
 
     s.reference = t ("module.reference", s.reference);
     s.again = t ("module.again", s.again);
@@ -880,7 +937,6 @@ EarGameCardComponent::Strings LearnerEditorBase::earStrings() const
 void LearnerEditorBase::rebuildSkillSelectorItems()
 {
     skillSelector.clearItems ();
-    skillSelector.setCaption (t ("module.shelfTitle", "Modules"));
 
     for (int i = 0; i < earCard.numSkills (); ++i)
     {
@@ -897,8 +953,14 @@ void LearnerEditorBase::syncEarModeUi()
     modeSwitch.setOptions ({ 0, 1 }, { t ("ear.mode.ear", "Ear"), t ("ear.mode.instrument", "Instrument") });
     modeSwitch.setVisible (! embedded);
     modeSwitch.setValue (ear ? 0 : 1, juce::dontSendNotification);
-    skillSelector.setVisible (ear);
-    earCard.setVisible (ear);
+    earMapButton.setVisible (ear);
+    earMapButton.setButtonText (t ("ear.map.open", "Lesson map"));
+    earMapButton.style = earMapOpen ? earmapui::RoundedButton::Style::activeSoft : earmapui::RoundedButton::Style::quiet;
+    earMapButton.repaint();
+    skillSelector.setVisible (ear && ! earMapOpen);
+    earMap.setVisible (ear && earMapOpen);
+    earCard.setVisible (ear && ! earMapOpen);
+    modulesButton.setTooltip (ear ? t ("ear.map.open", "Lesson map") : localisation.getText ("module.shelfTitle"));
 
     if (! ear && ! companionOpen)
         guideTooltip.setVisible (true);
@@ -907,6 +969,8 @@ void LearnerEditorBase::syncEarModeUi()
     rebuildSkillSelectorItems ();
     earCard.setStrings (earStrings ());
     earCard.setAccentColour (accent);
+    earMap.setStrings (earMapStrings ());
+    earMap.setAccentColour (accent);
 }
 
 void LearnerEditorBase::setEarMode (bool shouldUseEarMode)
@@ -917,6 +981,7 @@ void LearnerEditorBase::setEarMode (bool shouldUseEarMode)
         setCompanionOpen (false);
 
     earMode = target;
+    earMapOpen = false;
 
     if (isEarMode())
     {
@@ -936,6 +1001,64 @@ void LearnerEditorBase::setEarMode (bool shouldUseEarMode)
     syncEarModeUi ();
     resized ();
     repaint ();
+}
+
+void LearnerEditorBase::setEarMapOpen (bool shouldBeOpen)
+{
+    earMapOpen = shouldBeOpen && isEarMode();
+
+    syncEarModeUi ();
+    resized ();
+    repaint ();
+}
+
+EarLessonMapComponent::Strings LearnerEditorBase::earMapStrings() const
+{
+    EarLessonMapComponent::Strings s;
+    s.title = t ("ear.map.title", s.title);
+    s.subtitle = t ("ear.map.subtitle", s.subtitle);
+    s.back = t ("module.back", s.back);
+    s.focusLabel = t ("ear.map.focusLabel", s.focusLabel);
+    s.start = t ("ear.map.start", s.start);
+    s.reasonReview = t ("ear.map.reasonReview", s.reasonReview);
+    s.reasonNew = t ("ear.map.reasonNew", s.reasonNew);
+    s.reasonClimb = t ("ear.map.reasonClimb", s.reasonClimb);
+    s.reasonTop = t ("ear.map.reasonTop", s.reasonTop);
+    s.streakShort = t ("ear.map.streakShort", s.streakShort);
+    s.correctShort = t ("ear.map.correctShort", s.correctShort);
+    s.topShort = t ("ear.map.topShort", s.topShort);
+    s.summaryPasses = t ("ear.map.summaryPasses", s.summaryPasses);
+    s.summaryNone = t ("ear.map.summaryNone", s.summaryNone);
+    s.summaryTop = t ("ear.map.summaryTop", s.summaryTop);
+    s.notTried = t ("module.notTried", s.notTried);
+    return s;
+}
+
+void LearnerEditorBase::seedEarMapSampleProgress()
+{
+    const int n = earCard.numSkills();
+
+    const auto runSeq = [this] (int idx, const std::vector<bool>& results)
+    {
+        const auto* def = earCard.sessionState().moduleAt (idx);
+        if (def == nullptr)
+            return;
+
+        const auto key = EarSession::progressKeyFor (def->id);
+        for (const bool passed : results)
+            moduleProgress.recordAttempt (key, passed);
+    };
+
+    if (n > 0) runSeq (0, { true, true, true, true });
+    if (n > 1) runSeq (1, { true, true, true, false, false, false });
+    if (n > 2) runSeq (2, { true, true, true, true, true });
+}
+
+void LearnerEditorBase::earMapForSnapshot()
+{
+    setEarMode (true);
+    seedEarMapSampleProgress();
+    setEarMapOpen (true);
 }
 
 void LearnerEditorBase::timerCallback()

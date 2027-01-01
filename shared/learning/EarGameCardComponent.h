@@ -38,6 +38,9 @@ public:
         juce::String hintGoLower = "Target is lower - turn left";
         juce::String hintGoHigher = "Target is higher - turn right";
         juce::String streakLine = "Streak {{streak}}/{{need}} - step {{level}} - best {{best}}";
+        juce::String whySmartReview = "Smart review: your accuracy on this skill is {{pct}}%";
+        juce::String ladderRuleHint = "{{need}} right in a row narrow the band · a miss widens it";
+        juce::String recordLine = "Your record here: step {{best}} · now step {{level}}";
 
         juce::String reference = "Reference";
         juce::String again = "Try again";
@@ -138,6 +141,7 @@ public:
     void setModules (const std::vector<TrainingModule::Definition>& definitions)
     {
         leaveAndCleanUp();
+        cachedReviewIdx = -2;
         session.setModules (definitions);
         bindKnobToCurrentModule();
         refreshButtons();
@@ -147,6 +151,7 @@ public:
 
     int numSkills() const noexcept { return session.numModules(); }
     int currentSkillIndex() const noexcept { return session.moduleIndex(); }
+    const EarSession& sessionState() const noexcept { return session; }
 
     juce::String skillLabelAt (int index) const
     {
@@ -189,6 +194,7 @@ public:
     // Message thread. Stops module audio and puts back every knob the user had.
     void leaveAndCleanUp()
     {
+        cachedReviewIdx = -2;
         stopTimer();
         flashAmount = 0.0f;
 
@@ -245,6 +251,8 @@ public:
         const auto* def = session.current();
         if (def == nullptr)
             return;
+
+        cachedReviewIdx = -2;
 
         if (clearOverride != nullptr)
             clearOverride();
@@ -753,8 +761,20 @@ private:
         {
             const auto st = progress.get (session.progressKey());
             if (st.bestLevel > st.level)
-                return strings.newRecord + " " + juce::String (st.bestLevel);
-            return {};
+                return strings.recordLine.replace ("{{best}}", juce::String (st.bestLevel))
+                                          .replace ("{{level}}", juce::String (st.level));
+
+            if (cachedReviewIdx == -2)
+            {
+                const auto pick = EarProgress::recommend (session, progress);
+                cachedReviewIdx = pick.reason == EarProgress::Reason::reviewMisses ? pick.index : -1;
+            }
+
+            if (cachedReviewIdx == session.moduleIndex() && st.attempts > 0)
+                return strings.whySmartReview.replace ("{{pct}}",
+                                                       juce::String (EarProgress::accuracyPercent (st.passes, st.attempts)));
+
+            return strings.ladderRuleHint.replace ("{{need}}", juce::String (ModuleProgress::stepUpAfter));
         }
 
         const auto& out = session.outcome();
@@ -1160,6 +1180,7 @@ private:
     int bedSeed = 1234;
     int bedCounter = 0;
     float flashAmount = 0.0f;
+    int cachedReviewIdx = -2;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (EarGameCardComponent)
 };

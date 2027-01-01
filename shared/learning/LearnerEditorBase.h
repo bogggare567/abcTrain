@@ -11,6 +11,7 @@
 #include "shared/learning/CompanionPanel.h"
 #include "shared/learning/PracticeSourceSelector.h"
 #include "shared/learning/EarGameCardComponent.h"
+#include "shared/learning/EarLessonMapComponent.h"
 #include "shared/ui/SegmentedChoice.h"
 #include "shared/updates/UpdateWindow.h"
 #include "shared/ui/WindowFit.h"
@@ -103,6 +104,10 @@ public:
     void openModuleCheckForSnapshot (int index)           { setEarMode (false); moduleScreen.openCheckForSnapshot (index); }
     void openModuleResultForSnapshot (int index, bool ok) { setEarMode (false); moduleScreen.openResultForSnapshot (index, ok); }
     void earFeedbackForSnapshot()                         { setEarMode (true); earCard.setFixedSeed (42); earCard.answerForSnapshot (false, 42); }
+    void earMapForSnapshot();
+
+    void setEarMapOpen (bool shouldBeOpen);
+    bool isEarMapOpen() const noexcept { return earMapOpen && isEarMode(); }
 
 protected:
     // Called by the subclass at the end of its constructor, once its own
@@ -239,11 +244,16 @@ private:
     SegmentedChoice modeSwitch;
     CompactSelector skillSelector;
     EarGameCardComponent earCard;
+    EarLessonMapComponent earMap;
+    earmapui::RoundedButton earMapButton;
+    bool earMapOpen = false;
     bool earMode = true;
 
     void syncEarModeUi();
     void rebuildSkillSelectorItems();
     EarGameCardComponent::Strings earStrings() const;
+    EarLessonMapComponent::Strings earMapStrings() const;
+    void seedEarMapSampleProgress();
 
     juce::HyperlinkButton soundkorbLink { "soundkorb.ru", juce::URL ("https://soundkorb.ru") };
     UpdateWindow updateWindow;

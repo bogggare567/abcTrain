@@ -272,6 +272,148 @@ public:
 
             options.getDefaultFile ().deleteFile ();
         }
+
+        const auto makeTuningDefs = [] (int count, const juce::String& prefix)
+        {
+            std::vector<Definition> defs;
+            for (int i = 0; i < count; ++i)
+            {
+                Definition d;
+                d.id = prefix + "." + juce::String (i);
+                d.check.parameterID = "param" + juce::String (i);
+                d.check.unit = Unit::octaves;
+                d.check.minTarget = 50.0f;
+                d.check.maxTarget = 5000.0f;
+                defs.push_back (d);
+            }
+            return defs;
+        };
+
+        const auto makeMapOptions = [] (const juce::String& tag)
+        {
+            juce::PropertiesFile::Options options;
+            options.applicationName = "EarTrainerTests";
+            options.filenameSuffix = "settings";
+            options.folderName = "EarTrainerTests_EarMap_" + tag + "_"
+                                 + juce::String (juce::Random::getSystemRandom ().nextInt (1000000));
+            options.getDefaultFile ().deleteFile ();
+            return options;
+        };
+
+        beginTest ("EarProgress smart review ranks attempted misses by real pass rate");
+        {
+            const auto options = makeMapOptions ("review");
+            {
+                juce::PropertiesFile props (options);
+                ModuleProgress progress (props);
+                EarSession session;
+                session.setModules (makeTuningDefs (4, "map.rev"));
+
+                expectEquals (session.numModules (), 4);
+
+                auto pick = EarProgress::recommend (session, progress);
+                expect (pick.reason == EarProgress::Reason::startUntried);
+                expectEquals (pick.index, 0);
+
+                const auto k0 = EarProgress::keyAt (session, 0);
+                const auto k1 = EarProgress::keyAt (session, 1);
+                progress.recordAttempt (k0, true);
+                progress.recordAttempt (k0, true);
+
+                pick = EarProgress::recommend (session, progress);
+                expect (pick.reason == EarProgress::Reason::startUntried,
+                        "with no misses on attempted skills, first untried skill is next");
+                expectEquals (pick.index, 1);
+
+                for (const bool passed : { false, true, false, true })
+                    progress.recordAttempt (k1, passed);
+
+                pick = EarProgress::recommend (session, progress);
+                expect (pick.reason == EarProgress::Reason::reviewMisses);
+                expectEquals (pick.index, 1);
+                const auto st1 = progress.get (k1);
+                expectEquals (st1.passes, 2);
+                expectEquals (st1.attempts, 4);
+                expectEquals (EarProgress::accuracyPercent (st1.passes, st1.attempts), 50);
+
+                for (int i = 0; i < 4; ++i)
+                    progress.recordAttempt (k0, false);
+
+                pick = EarProgress::recommend (session, progress);
+                expect (pick.reason == EarProgress::Reason::reviewMisses);
+                expectEquals (pick.index, 0, "2/6 (33%) should beat 2/4 (50%) for smart review");
+
+                const auto k3 = EarProgress::keyAt (session, 3);
+                progress.recordAttempt (k3, false);
+                progress.recordAttempt (k3, false);
+                progress.recordAttempt (k3, true);
+
+                pick = EarProgress::recommend (session, progress);
+                expectEquals (pick.index, 0, "exact 1/3 tie is decided deterministically");
+
+                expectEquals (progress.get ("map.rev.0").attempts, 0, "demo module progress stays untouched");
+                expect (! progress.isDone ("map.rev.0"));
+
+                const auto totals = EarProgress::totalsFor (session, progress);
+                expectEquals (totals.skills, 4);
+                expectEquals (totals.attempted, 3);
+                expectEquals (totals.attempts, 6 + 4 + 3);
+                expectEquals (totals.passes, 2 + 2 + 1);
+            }
+            options.getDefaultFile ().deleteFile ();
+        }
+
+        beginTest ("EarProgress climb and top-step fallbacks follow real ModuleProgress levels");
+        {
+            const auto options = makeMapOptions ("climb");
+            {
+                juce::PropertiesFile props (options);
+                ModuleProgress progress (props);
+                EarSession session;
+                session.setModules (makeTuningDefs (2, "map.cl"));
+
+                const auto k0 = EarProgress::keyAt (session, 0);
+                const auto k1 = EarProgress::keyAt (session, 1);
+
+                progress.recordAttempt (k0, true);
+                for (int i = 0; i < 4; ++i)
+                    progress.recordAttempt (k1, true);
+
+                expectEquals (progress.get (k1).level, 2);
+                expectEquals (progress.get (k0).level, 1);
+
+                auto pick = EarProgress::recommend (session, progress);
+                expect (pick.reason == EarProgress::Reason::climbClean);
+                expectEquals (pick.index, 0);
+
+                for (int i = 0; i < 3; ++i)
+                    progress.recordAttempt (k0, true);
+                expectEquals (progress.get (k0).level, 2);
+
+                pick = EarProgress::recommend (session, progress);
+                expect (pick.reason == EarProgress::Reason::climbClean && pick.index == 0);
+
+                for (int i = 0; i < 40; ++i)
+                {
+                    progress.recordAttempt (k0, true);
+                    progress.recordAttempt (k1, true);
+                }
+
+                expectEquals (progress.get (k0).level, ModuleProgress::maxLevel);
+                expectEquals (progress.get (k1).level, ModuleProgress::maxLevel);
+
+                pick = EarProgress::recommend (session, progress);
+                expect (pick.reason == EarProgress::Reason::allAtTop);
+                expect (pick.index == 0 || pick.index == 1);
+
+                const auto totals = EarProgress::totalsFor (session, progress);
+                expectEquals (totals.atTop, 2);
+                expectEquals (totals.attempted, 2);
+                expectEquals (totals.passes, totals.attempts);
+                expectEquals (EarProgress::accuracyPercent (totals.passes, totals.attempts), 100);
+            }
+            options.getDefaultFile ().deleteFile ();
+        }
     }
 };
 
