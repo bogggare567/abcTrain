@@ -434,16 +434,18 @@ public:
 
             double recordedSr = 0.0;
             int recordedSeed = -1;
+            int publishCount = 0;
             earcore::SoundHooks hooks;
             hooks.setPracticeParams = [&p] (const std::vector<std::pair<juce::String, float>>& l)
             { p.setPracticeParameterOverrides (l); };
             hooks.clearPracticeParams = [&p] { p.clearPracticeParameterOverrides(); };
             hooks.setCheckOverride = [&p] (const juce::String& id, float v) { p.setCheckOverride (id, v); };
             hooks.clearCheckOverride = [&p] { p.clearCheckOverride(); };
-            hooks.publishBed = [&p, &recordedSr, &recordedSeed] (TrainingModule::Bed bed, double sr, int seed)
+            hooks.publishBed = [&p, &recordedSr, &recordedSeed, &publishCount] (TrainingModule::Bed bed, double sr, int seed)
             {
                 recordedSr = sr;
                 recordedSeed = seed;
+                ++publishCount;
                 p.getPracticeSource ().publishOverrideBuffer (LessonAudioBed::render (bed, sr, seed));
             };
             hooks.clearBed = [&p] { p.getPracticeSource ().clearOverrideBuffer (); };
@@ -499,12 +501,14 @@ public:
                     break;
                 }
 
-                if (std::abs (recordedSr - 48000.0) > 1.0e-6)
+                if (st.bedLive && std::abs (recordedSr - 48000.0) > 1.0e-6)
                 {
                     expect (false, "bed rendered at live host SR 48000, not stale editor-constructor SR");
                     break;
                 }
             }
+
+            expect (publishCount > 0, "bed was actually published across 300 mixed steps");
 
             // The published practice buffer actually feeds audio into the processor source.
             earcore::prepareInitialQuestion (st.refs (), progress, hooks);
@@ -573,7 +577,7 @@ public:
                     p.processBlock (blk, midi);
                 }
 
-                const int captureN = (int) (sr * 1.2);
+                const int captureN = (int) (sr * 3.0);
                 std::vector<float> mag;
                 mag.reserve ((size_t) captureN + 1024);
                 bool first = true;

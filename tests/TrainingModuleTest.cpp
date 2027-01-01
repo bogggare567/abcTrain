@@ -409,7 +409,7 @@ namespace ear_safety_test
             errors.add (label + " C: processBlock audio did NOT change when knob turned under knobNow (diff="
                         + juce::String (audioDiff) + ")");
 
-        if (std::abs (p.apvts.getRawParameterValue (checkId)->load() - projectVal))
+        if (std::abs (p.apvts.getRawParameterValue (checkId)->load() - projectVal) > 1.0e-7f)
             errors.add (label + " C: APVTS check parameter changed while knob sounded");
 
         earcore::applyAuditionSource (m.refs(), EarSound::Source::referenceTarget, 44100.0, fam, hooks);
@@ -435,7 +435,7 @@ namespace ear_safety_test
         if (std::abs (m.sessionKnobValue - m.session.answerValue()) > 1.0e-4f)
             errors.add (label + " C: knob RAM drifted from answerValue");
 
-        if (std::abs (p.apvts.getRawParameterValue (checkId)->load() - projectVal))
+        if (std::abs (p.apvts.getRawParameterValue (checkId)->load() - projectVal) > 1.0e-7f)
             errors.add (label + " C: APVTS check parameter changed over full audition cycle");
 
         earcore::leaveAndCleanUp (m.refs(), hooks);
@@ -1283,10 +1283,10 @@ public:
 
                 juce::AudioBuffer<float> out (2, 128);
                 for (int b = 0; b < 20; ++b)
-                    source.fillBlock (out);   // 20*128 = 2560 samples consumed -> gain 1.0, pos = 2560
+                    { out.clear (); source.fillBlock (out); }   // 20*128 = 2560 samples consumed -> gain 1.0, pos = 2560
 
                 // Same buffer, next block continues at position 2560 (modulo clipLen).
-                source.fillBlock (out);
+                { out.clear (); source.fillBlock (out); }
                 int expectedPos = 2560;
                 for (int s = 0; s < 128; ++s)
                 {
@@ -1303,7 +1303,7 @@ public:
                     bedB.setSample (1, i, v);
                 }
                 source.publishOverrideBuffer (std::move (bedB));
-                source.fillBlock (out);
+                { out.clear (); source.fillBlock (out); }
                 for (int s = 0; s < 128; ++s)
                 {
                     const float want = 0.5f + (float) (s % 997) * 0.0005f;

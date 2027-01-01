@@ -343,9 +343,16 @@ namespace earcore
         }
 
         chosen = juce::jlimit (check.minTarget, check.maxTarget, chosen);
-        r.sessionKnobValue = chosen;
+
+        // Snap widget first (range is already bound to this skill) and grade the
+        // exact value the knob displays, so knob, answerLine and passErrorLine agree.
+        float settled = h.setWidgetKnobSilently != nullptr ? h.setWidgetKnobSilently (chosen) : chosen;
+        if (TrainingModule::passesAtLevel (check, target, settled, level) != pass)
+            settled = pass ? target : juce::jlimit (check.minTarget, check.maxTarget,
+                                                   band.getEnd () + 0.25f * band.getLength ());
+        r.sessionKnobValue = settled;
         if (h.setWidgetKnobSilently != nullptr)
-            (void) h.setWidgetKnobSilently (chosen);
+            (void) h.setWidgetKnobSilently (settled);
 
         submitCurrentAnswer (r, progress, fallbackSr, family, h);
     }
