@@ -173,7 +173,7 @@ public:
 
             const auto font = AbcTrainFonts::body (15.0f, "Medium");
             const auto textW = juce::GlyphArrangement::getStringWidth (font, b->getButtonText());
-            const auto fitRectW = b->getWidth() - 42.0f;
+            const auto fitRectW = (float) b->getWidth() - 42.0f;
             const auto byRule = (float) b->getWidth() - 24.0f;
 
             if (textW > fitRectW + 0.5f || textW > byRule + 0.5f)
@@ -855,6 +855,7 @@ private:
         const auto* def = session.current();
         const auto* check = currentCheck();
         cachedSkillName = currentSkillTitle();
+        cachedBedName = def != nullptr ? bedMaterialName (def->check.bed) : juce::String();
         cachedWhy = def != nullptr ? tr ("mod." + def->id + ".why", def->why) : juce::String();
         cachedValueLabel = strings.mySetting;
         cachedStatus = tr (EarSound::statusKey (soundState.source), strings.mySetting);
@@ -1376,7 +1377,7 @@ private:
     juce::Rectangle<int> ladderDividerRect, streakLabelRect, streakDotsRect, stepLabelRect, bestLabelRect, stepBarsRect;
     int whyMaxLines = 2;
 
-    juce::String cachedTitle, cachedSub, cachedPill, cachedSkillName, cachedWhy, cachedValueLabel, cachedBigValue;
+    juce::String cachedTitle, cachedSub, cachedPill, cachedSkillName, cachedWhy, cachedValueLabel, cachedBigValue, cachedBedName;
     juce::String cachedStatus, cachedLine1, cachedLine2, cachedStreakLabel, cachedStepLabel, cachedBestLabel;
     juce::String cachedEndLo, cachedEndHi;
     ModuleProgress::State cachedProgressState {};
