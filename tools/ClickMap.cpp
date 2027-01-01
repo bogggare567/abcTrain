@@ -899,7 +899,7 @@ namespace
     {
         for (auto* param : apvts.processor.getParameters ())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
-                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange ().convertFrom0to1 (0.73)));
+                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange ().convertFrom0to1 (0.73f)));
     }
 
     template <typename ProcessorType, typename EditorType>
@@ -1250,7 +1250,7 @@ namespace
         ProcessorType presetSrc;
         for (auto* param : presetSrc.getParameters ())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
-                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange ().convertFrom0to1 (0.28)));
+                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange ().convertFrom0to1 (0.28f)));
         const auto presetBlock = dawsafeStateBlock (presetSrc);
         processor.setStateInformation (presetBlock.getData (), (int) presetBlock.getSize ());
 

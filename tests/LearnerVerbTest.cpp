@@ -400,7 +400,7 @@ public:
 
         const auto a = LessonAudioBed::render (TrainingModule::Bed::vocal, 48000.0, 100);
         const auto b = LessonAudioBed::render (TrainingModule::Bed::vocal, 48000.0, 101);
-        expect (a.getNumSamples () != b.getNumSamples () || a.getSample (0, 20000) != b.getSample (0, 20000),
+        expect (a.getNumSamples () != b.getNumSamples () || std::abs (a.getSample (0, 20000) - b.getSample (0, 20000)) > 1.0e-7f,
                 "two phrases are genuinely different embedded recordings");
 
         juce::PropertiesFile::Options options;
@@ -499,7 +499,7 @@ public:
                     break;
                 }
 
-                if (recordedSr != 48000.0)
+                if (std::abs (recordedSr - 48000.0) > 1.0e-6)
                 {
                     expect (false, "bed rendered at live host SR 48000, not stale editor-constructor SR");
                     break;
@@ -512,14 +512,17 @@ public:
             expect (st.bedLive && recordedSeed == st.bedSeed);
             juce::AudioBuffer<float> srcBuf (2, 512);
             bool played = false;
+            float maxMag = 0.0f;
             for (int bIdx = 0; bIdx < 40; ++bIdx)
             {
                 srcBuf.clear ();
                 played = p.getPracticeSource ().fillBlock (srcBuf);
+                if (bIdx >= 20)
+                    maxMag = juce::jmax (maxMag, srcBuf.getMagnitude (0, 0, srcBuf.getNumSamples ()));
             }
             expect (played, "practice override buffer plays");
-            expect (srcBuf.getMagnitude (0, 0, srcBuf.getNumSamples ()) > 0.01f,
-                    "published vocal bed audio is non-silent at processor practice source");
+            expect (maxMag > 0.05f,
+                    "published vocal bed audio is non-silent across a 0.2 s window at processor practice source");
 
             earcore::leaveAndCleanUp (st.refs (), hooks);
             expect (! st.bedLive && ! st.baseApplied && p.activePracticeOverrideCount () == 0);

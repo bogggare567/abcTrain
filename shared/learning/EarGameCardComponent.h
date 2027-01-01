@@ -1152,7 +1152,12 @@ private:
         boundParamId = paramId;
 
         if (auto* ranged = dynamic_cast<juce::RangedAudioParameter*> (apvts.getParameter (paramId)))
-            tuneSlider.setNormalisableRange (ranged->getNormalisableRange());
+        {
+            const auto& r = ranged->getNormalisableRange ();
+            tuneSlider.setNormalisableRange (juce::NormalisableRange<double> ((double) r.start, (double) r.end,
+                                                                                (double) r.interval,
+                                                                                r.skew > 0.0f ? (double) r.skew : 1.0));
+        }
 
         tuneSlider.textFromValueFunction = [this] (double v) { return formatValue ((float) v); };
         tuneSlider.valueFromTextFunction = [] (const juce::String& text)

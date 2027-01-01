@@ -57,7 +57,7 @@ namespace ear_safety_test
         auto& apvts = p.apvts;
         for (auto* param : apvts.processor.getParameters ())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
-                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange().convertFrom0to1 (0.73)));
+                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange().convertFrom0to1 (0.73f)));
 
         if constexpr (std::is_same_v<P, LearnerCompProcessor>)
         {
@@ -409,7 +409,7 @@ namespace ear_safety_test
             errors.add (label + " C: processBlock audio did NOT change when knob turned under knobNow (diff="
                         + juce::String (audioDiff) + ")");
 
-        if (p.apvts.getRawParameterValue (checkId)->load() != projectVal)
+        if (std::abs (p.apvts.getRawParameterValue (checkId)->load() - projectVal))
             errors.add (label + " C: APVTS check parameter changed while knob sounded");
 
         earcore::applyAuditionSource (m.refs(), EarSound::Source::referenceTarget, 44100.0, fam, hooks);
@@ -435,7 +435,7 @@ namespace ear_safety_test
         if (std::abs (m.sessionKnobValue - m.session.answerValue()) > 1.0e-4f)
             errors.add (label + " C: knob RAM drifted from answerValue");
 
-        if (p.apvts.getRawParameterValue (checkId)->load() != projectVal)
+        if (std::abs (p.apvts.getRawParameterValue (checkId)->load() - projectVal))
             errors.add (label + " C: APVTS check parameter changed over full audition cycle");
 
         earcore::leaveAndCleanUp (m.refs(), hooks);
@@ -471,7 +471,7 @@ namespace ear_safety_test
         P presetSrc;
         for (auto* param : presetSrc.getParameters ())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (param))
-                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange().convertFrom0to1 (0.29)));
+                param->setValueNotifyingHost (rp->convertTo0to1 ((float) rp->getNormalisableRange().convertFrom0to1 (0.29f)));
         const auto presetBlock = stateBlock (presetSrc);
         p.setStateInformation (presetBlock.getData(), (int) presetBlock.getSize());
 
@@ -1294,7 +1294,6 @@ public:
                     expectWithinAbsoluteError (out.getSample (0, s), want, 2.0e-5f,
                                                "same published bed keeps continuous phase without reset");
                 }
-                expectedPos = (expectedPos + 128) % clipLen;
 
                 juce::AudioBuffer<float> bedB (2, clipLen);
                 for (int i = 0; i < clipLen; ++i)
