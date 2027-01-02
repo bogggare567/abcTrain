@@ -1,0 +1,34 @@
+launcher activity resolved: ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity
+first capture attempt 0: pid='4136' lumaStd=24.94
+ACCEPTED 01-start.png action=cold launch + 14s settle std=24.94 minDiff=1.0000
+skip candidate (tap (842,2064) fraction (0.78,0.86)): std=24.90, minDiffRatio=0.0002
+after action 1: package not in window focus (mCurrentFocus=Window{e03ffbe u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} | mFocusedApp=null), bringing app to front
+after action 1: focus after relaunch: mCurrentFocus=null | mFocusedApp=ActivityRecord{efcd551 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t9}
+skip candidate (tap (540,2064) fraction (0.50,0.86)): std=24.87, minDiffRatio=0.0002
+skip candidate (tap (302,912) fraction (0.28,0.38)): std=24.87, minDiffRatio=0.0002
+after action 3: package not in window focus (mCurrentFocus=Window{e03ffbe u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} | mFocusedApp=ActivityRecord{8b96483 u0 com.google.android.apps.nexus), bringing app to front
+after action 3: focus after relaunch: mCurrentFocus=null | mFocusedApp=ActivityRecord{f10a82a u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t10}
+skip candidate (tap (540,912) fraction (0.50,0.38)): std=24.90, minDiffRatio=0.0002
+skip candidate (tap (302,1392) fraction (0.28,0.58)): std=24.90, minDiffRatio=0.0002
+after action 5: package not in window focus (mCurrentFocus=Window{6238e71 u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{8b96483 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}), bringing app to front
+after action 5: focus after relaunch: mCurrentFocus=null | mFocusedApp=ActivityRecord{2548999 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t11}
+skip candidate (swipe (540,1680)->(540,720)): std=24.90, minDiffRatio=0.0002
+skip candidate (tap (777,840) fraction (0.72,0.35)): std=24.90, minDiffRatio=0.0002
+after action 7: package not in window focus (mCurrentFocus=Window{e03ffbe u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} | mFocusedApp=ActivityRecord{8b96483 u0 com.google.android.apps.nexus), bringing app to front
+after action 7: focus after relaunch: mCurrentFocus=null | mFocusedApp=ActivityRecord{cf6402e u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t12}
+skip candidate (tap (540,1800) fraction (0.50,0.75)): std=24.90, minDiffRatio=0.0002
+skip candidate (tap (216,2040) fraction (0.20,0.85)): std=24.90, minDiffRatio=0.0002
+after action 9: package not in window focus (mCurrentFocus=Window{e03ffbe u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} | mFocusedApp=ActivityRecord{8b96483 u0 com.google.android.apps.nexus), bringing app to front
+after action 9: focus after relaunch: mCurrentFocus=null | mFocusedApp=ActivityRecord{c9ff693 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t13}
+skip candidate (swipe (540,720)->(540,1680)): std=24.90, minDiffRatio=0.0002
+skip candidate (tap (864,2040) fraction (0.80,0.85)): std=24.91, minDiffRatio=0.0002
+Traceback (most recent call last):
+  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 350, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 288, in main
+    assert_healthy(f"before action {i}")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 209, in assert_healthy
+    raise RuntimeError(f"package {args.package} process not running at {tag}")
+RuntimeError: package ru.soundkorb.abctrain process not running at before action 11

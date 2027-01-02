@@ -1,4 +1,5 @@
-date=2027-01-02T07:09:45Z
-sha=b059ac2f3f7404bcf4fa06a3fbcfb26ec918baa2
+date=2027-01-02T07:42:10Z
+sha=9bd7f900559ee94b97527c0ceb90cb3b1dd80371
 ref=feat/ux-step1-game-focus
-run_id=53261679869
+run_id=53264944663
+emu-smoke.exit=1
