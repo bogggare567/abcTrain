@@ -177,17 +177,24 @@ def main():
     run_adb(args.serial, ["shell", "logcat", "-c"], timeout=20, check=False)
     run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
 
-    def ensure_foreground(tag):
+    def foreground_info():
         focus = run_adb(args.serial, ["shell", "dumpsys", "window"], timeout=25, check=False)
-        focus_lines = [ln.strip() for ln in focus.splitlines() if "mCurrentFocus" in ln or "mFocusedApp" in ln]
-        focus_txt = " | ".join(focus_lines)
-        if args.package not in focus_txt:
-            print(f"{tag}: package not in window focus ({focus_txt[:200]}), bringing app to front", flush=True)
+        cur_lines = [ln.strip() for ln in focus.splitlines() if "mCurrentFocus" in ln]
+        app_lines = [ln.strip() for ln in focus.splitlines() if "mFocusedApp" in ln]
+        cur_txt = cur_lines[0] if cur_lines else ""
+        # A real focused window line names package/Activity or System UI dialog
+        has_window_focus = (" u0 " in cur_txt or " u0a" in cur_txt) and "null" not in cur_txt
+        in_app = has_window_focus and (args.package in cur_txt)
+        return in_app, (cur_txt + " | " + (app_lines[0] if app_lines else ""))[:260]
+
+    def ensure_foreground(tag):
+        in_app, txt = foreground_info()
+        if not in_app:
+            print(f"{tag}: app not current focus ({txt}), bringing app to front", flush=True)
             run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30, check=False)
             time.sleep(6)
-            focus2 = run_adb(args.serial, ["shell", "dumpsys", "window"], timeout=25, check=False)
-            focus_lines2 = [ln.strip() for ln in focus2.splitlines() if "mCurrentFocus" in ln or "mFocusedApp" in ln]
-            print(f"{tag}: focus after relaunch: {' | '.join(focus_lines2)[:220]}", flush=True)
+            _, txt2 = foreground_info()
+            print(f"{tag}: focus after relaunch: {txt2}", flush=True)
 
     # Screen size from first capture (retry up to 3 times on slow cold start)
     first_bytes = first_png = None
@@ -218,10 +225,20 @@ def main():
                 if args.package in window:
                     fatal_blocks += 1
         anr_blocks = sum(1 for ln in lines if "ANR in" in ln and args.package in ln)
-        if fatal_blocks or anr_blocks:
-            raise RuntimeError(f"{tag}: FATAL EXCEPTION blocks={fatal_blocks}, ANR blocks={anr_blocks}\n" + "\n".join(pkg_logs[-30:]))
+        native_fatal = 0
+        for i, ln in enumerate(lines):
+            if "Fatal signal" in ln and ("F/libc" in ln or "DEBUG" in ln):
+                window = "\n".join(lines[i:min(len(lines), i + 14)])
+                if f">>> {args.package} <<<" in window or args.package in ln:
+                    native_fatal += 1
+        state["fatalNative"] = native_fatal
+        state["fatalJava"] = fatal_blocks
+        state["anr"] = anr_blocks
+        if fatal_blocks or anr_blocks or native_fatal:
+            raise RuntimeError(f"{tag}: FATAL EXCEPTION blocks={fatal_blocks}, ANR blocks={anr_blocks}, native Fatal signal={native_fatal}\n" + "\n".join(pkg_logs[-30:]))
         return pid
 
+    state = {"fatalNative": 0, "fatalJava": 0, "anr": 0}
     pid0 = assert_healthy("after launch")
     m0, sd0 = luma_stats(first_pixels, ch)
     if sd0 <= 5.0:
@@ -267,47 +284,116 @@ def main():
     labels = ["start", "after-tap", "round", "answer-or-result"]
     try_save(first_bytes, first_png, labels[0], "cold launch + 14s settle")
 
-    fractions = [
-        ("tap", 0.78, 0.86),
-        ("tap", 0.50, 0.86),
-        ("tap", 0.28, 0.38),
-        ("tap", 0.50, 0.38),
+    # Curated points matching real layout fractions (Welcome next/continue row ~0.90,
+    # primary buttons ~0.75-0.80 right, card rows in upper-middle grid).
+    curated = [
+        ("tap", 0.78, 0.90),
+        ("tap", 0.65, 0.90),
+        ("tap", 0.50, 0.35),
+        ("tap", 0.30, 0.42),
+        ("tap", 0.70, 0.42),
+        ("tap", 0.50, 0.58),
         ("tap", 0.28, 0.58),
-        ("swipe", 0.5, 0.7, 0.5, 0.3),
-        ("tap", 0.72, 0.35),
-        ("tap", 0.50, 0.75),
-        ("tap", 0.20, 0.85),
-        ("swipe", 0.5, 0.3, 0.5, 0.7),
-        ("tap", 0.80, 0.85),
-        ("tap", 0.25, 0.72),
+        ("tap", 0.72, 0.58),
+        ("tap", 0.50, 0.72),
+        ("tap", 0.75, 0.86),
     ]
 
-    for i, spec in enumerate(fractions):
-        if len(saved) >= 4:
-            break
-        assert_healthy(f"before action {i}")
-        ensure_foreground(f"before action {i}")
-        kind = spec[0]
+    def row_hotspots(px, ch, ww, hh):
+        # Rows with high local luma variance in middle band contain text/buttons/cards
+        # rather than flat background. Pure Python subsampled scan (<= 160 cols).
+        cols = min(160, max(16, ww // 6))
+        x_step = max(1, (ww * ch) // cols)
+        stride = ww * ch
+        candidates = []
+        y0, y1 = int(hh * 0.14), int(hh * 0.84)
+        y_step = max(1, hh // 160)
+        for yy in range(y0, y1, y_step):
+            base = yy * stride
+            vals = []
+            for xx in range(0, stride, x_step):
+                o = base + xx
+                l = (int(px[o]) * 299 + int(px[o + 1]) * 587 + int(px[o + 2]) * 114) // 1000 if ch >= 3 else int(px[o])
+                vals.append(l)
+            if not vals:
+                continue
+            m = sum(vals) / float(len(vals))
+            var = sum((v - m) ** 2 for v in vals) / float(len(vals))
+            candidates.append((var, yy))
+        candidates.sort(reverse=True)
+        picked = []
+        for _, yy in candidates:
+            if all(abs(yy - py) > max(28, hh // 18) for _, py in picked):
+                frac_y = yy / float(max(1, hh))
+                for fx in (0.32, 0.5, 0.68):
+                    picked.append((fx, round(frac_y, 3)))
+            if len(picked) >= 9:
+                break
+        return picked[:9]
+
+    actions_done = 0
+
+    def perform_and_capture(desc, kind, a=0.5, b=0.5, c=0.5, d=0.5):
+        nonlocal actions_done
+        actions_done += 1
+        assert_healthy(f"before action {actions_done} ({desc})")
+        in_app, _ = foreground_info()
+        if not in_app:
+            ensure_foreground(f"pre-{actions_done}")
         if kind == "tap":
-            x = int(w * spec[1])
-            y = int(h * spec[2])
-            desc = f"tap ({x},{y}) fraction ({spec[1]:.2f},{spec[2]:.2f})"
+            x, y = int(w * a), int(h * b)
             run_adb(args.serial, ["shell", "input", "tap", str(x), str(y)], timeout=20)
-        else:
-            x1, y1 = int(w * spec[1]), int(h * spec[2])
-            x2, y2 = int(w * spec[3]), int(h * spec[4])
-            desc = f"swipe ({x1},{y1})->({x2},{y2})"
+            desc = f"{desc}: tap ({x},{y}) fraction ({a:.2f},{b:.2f})"
+        elif kind == "swipe":
+            x1, y1, x2, y2 = int(w * a), int(h * b), int(w * c), int(h * d)
             run_adb(args.serial, ["shell", "input", "swipe", str(x1), str(y1), str(x2), str(y2), "350"], timeout=20)
+            desc = f"{desc}: swipe ({x1},{y1})->({x2},{y2})"
+        elif kind == "back":
+            run_adb(args.serial, ["shell", "input", "keyevent", "KEYCODE_BACK"], timeout=20)
+            desc = f"{desc}: KEYCODE_BACK"
         time.sleep(5)
-        # Ensure app still in foreground; if a tap exited to launcher, relaunch
-        ensure_foreground(f"after action {i}")
-        pid = run_adb(args.serial, ["shell", "pidof", args.package], timeout=15, check=False).strip()
-        if not pid:
+        # If a Back or tap exited our app to launcher, bring our app back (relaunch counts as app navigation, not crash)
+        in_app_now, focus_now = foreground_info()
+        if not in_app_now:
             run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
             time.sleep(6)
-            desc += " (relaunched after app process ended)"
+            desc += " (brought app back to foreground)"
         png_bytes, decoded = screencap(args.serial)
-        try_save(png_bytes, decoded, labels[min(len(saved), len(labels) - 1)], desc)
+        return try_save(png_bytes, decoded, labels[min(len(saved), len(labels) - 1)], desc)
+
+    for spec in curated:
+        if len(saved) >= 4:
+            break
+        perform_and_capture("curated", spec[0], *spec[1:])
+
+    # Adaptive second pass: use current screen variance hotspots, and alternate BACK
+    # (returns to a previously visited screen) with fresh hotspot taps to collect >=3.
+    extra = 0
+    while len(saved) < 3 and extra < 16:
+        extra += 1
+        png_bytes, decoded = screencap(args.serial)
+        ww, hh, cc, cur_px = decoded
+        spots = row_hotspots(cur_px, cc, ww, hh)
+        added_this_round = False
+        for fx, fy in spots:
+            if len(saved) >= 4:
+                break
+            if perform_and_capture(f"hotspot-{extra}", "tap", fx, fy):
+                added_this_round = True
+                break
+        if len(saved) >= 3:
+            break
+        # BACK then screenshot: prior screen differs from current screen
+        if perform_and_capture(f"back-nav-{extra}", "back"):
+            continue
+        if not added_this_round and extra in (3, 8, 12):
+            # Fresh relaunch (cold-start root screen) gives a distinct baseline vs current
+            run_adb(args.serial, ["shell", "am", "force-stop", args.package], timeout=20, check=False)
+            run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
+            time.sleep(10)
+            ensure_foreground(f"cold-relaunch-{extra}")
+            png_b, dec_b = screencap(args.serial)
+            try_save(png_b, dec_b, "relaunch", f"clean relaunch #{extra} (no force-crash, normal am start)")
 
     assert_healthy("after all screenshots")
 
@@ -334,8 +420,10 @@ def main():
         "androidRelease": rel,
         "emulatorAbiList": abis_prop,
         "apkAbiChecked": args.abi,
-        "fatalExceptionBlocks": 0,
-        "anrBlocks": 0,
+        "fatalExceptionBlocks": state["fatalJava"],
+        "anrBlocks": state["anr"],
+        "nativeFatalSignalBlocks": state["fatalNative"],
+        "actionsPerformed": actions_done,
         "screenshotCount": len(saved),
         "distinctMd5Count": distinct_md5,
         "screenshots": saved,
