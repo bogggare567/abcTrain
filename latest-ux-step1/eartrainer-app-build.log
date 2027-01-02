@@ -4,8 +4,8 @@
 [ 45%] Built target SampleData
 [ 54%] Built target UiSoundData
 [ 59%] Built target FontData
-[ 59%] Building CXX object CMakeFiles/EarTrainer.dir/Source/PluginProcessor.cpp.o
 [ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/PluginEditor.cpp.o
+[ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/PluginProcessor.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.cpp:1:
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:3:
 /Users/runner/work/abcTrain/abcTrain/Source/SplashOverlay.h:123:24: warning: declaration shadows a local variable [-Wshadow]
@@ -112,6 +112,12 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h
 /Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:18: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
    84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
       |                  ^~~~~~~~~~ ~
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.cpp:1:
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:29:
+In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreensaver.h:4:
+/Users/runner/work/abcTrain/abcTrain/shared/audio/AmbientInstruments.h:164:47: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  164 |             const auto x = b.getX() + slot * (i + 0.5f);
+      |                                               ^ ~
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:29:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreensaver.h:4:
@@ -125,12 +131,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcesso
 /Users/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.h:69:21: note: declared here
    69 |     AudioProcessor& processor;
       |                     ^
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.cpp:1:
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:29:
-In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreensaver.h:4:
-/Users/runner/work/abcTrain/abcTrain/shared/audio/AmbientInstruments.h:164:47: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
-  164 |             const auto x = b.getX() + slot * (i + 0.5f);
-      |                                               ^ ~
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.cpp:1:
 /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:1507:26: warning: non-static data member 'processor' of 'EarTrainerEditor' shadows member inherited from type 'AudioProcessorEditor' [-Wshadow-field]
  1507 |     EarTrainerProcessor& processor;
@@ -337,20 +337,20 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreens
 /Users/runner/work/abcTrain/abcTrain/Source/SettingsScreenComponent.cpp:1565:33: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
  1565 |         if (scroller.getLimit() != (float) compactScrollMax)
       |             ~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~
+38 warnings generated.
+[ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/RunResultsComponent.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/HearingTestScreen.cpp:507:29: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
   507 |     if (scroller.getLimit() != (float) overflow)
       |         ~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~
-38 warnings generated.
-[ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/RunResultsComponent.cpp.o
 1 warning generated.
 [ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/StartSheetComponent.cpp.o
 [ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/Haptics.cpp.o
 [ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/ProfileScreenComponent.cpp.o
 [ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/TopNavComponent.cpp.o
+[ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/AchievementsScreenComponent.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/TopNavComponent.cpp:291:35: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
   291 |         else if (glow[(size_t) i] != target)
       |                  ~~~~~~~~~~~~~~~~ ^  ~~~~~~
-[ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/AchievementsScreenComponent.cpp.o
 1 warning generated.
 [ 63%] Building CXX object CMakeFiles/EarTrainer.dir/Source/StudioScreenComponent.cpp.o
 [ 68%] Building CXX object CMakeFiles/EarTrainer.dir/Source/LessonLibrary.cpp.o
@@ -487,6 +487,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 [ 68%] Building CXX object CMakeFiles/EarTrainer.dir/Source/LiveAccount.cpp.o
 3 warnings generated.
 [ 68%] Building CXX object CMakeFiles/EarTrainer.dir/Source/OnlineBattle.cpp.o
+[ 68%] Building CXX object CMakeFiles/EarTrainer.dir/Source/LocalRoom.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/LiveAccount.cpp:143:39: warning: declaration shadows a local variable [-Wshadow-uncaptured-local]
   143 |     pool.addJob ([this, flag = alive, job = std::move (job)]
       |                                       ^
@@ -499,7 +500,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 /Users/runner/work/abcTrain/abcTrain/Source/LiveAccount.cpp:198:119: note: previous declaration is here
   198 | void LiveAccount::battleCall (const juce::String& method, const juce::String& path, const juce::var& body, BattleDone done)
       |                                                                                                                       ^
-[ 68%] Building CXX object CMakeFiles/EarTrainer.dir/Source/LocalRoom.cpp.o
 2 warnings generated.
 [ 68%] Building CXX object CMakeFiles/EarTrainer.dir/Source/SeminarHost.cpp.o
 [ 68%] Building CXX object CMakeFiles/EarTrainer.dir/Source/SeminarArchive.cpp.o
@@ -527,6 +527,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/Own
 /Users/runner/work/abcTrain/abcTrain/shared/audio/BuiltInSynth.h:484:132: warning: implicit conversion from 'size_t' (aka 'unsigned long') to 'double' may lose precision [-Wimplicit-int-float-conversion]
   484 |                 addAt (b, chordOf (sr, chords[c], 2.0, [sr] (double hz) { return fm (sr, hz, 2.0, 1.0, 2.2, 0.25, 1.1); }), (int) (c * 2.0 * sr), 1.0f);
       |                                                                                                                                    ^ ~
+[ 72%] Building CXX object CMakeFiles/EarTrainer.dir/Source/OwnPlugins/OwnLesson.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:24:17: warning: enumeration values 'other' and 'analyzer' not explicitly handled in switch [-Wswitch-enum]
    24 |         switch (pc)
       |                 ^~
@@ -568,7 +569,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/Own
 /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:2223:45: warning: missing field 'desc' initializer [-Wmissing-field-initializers]
  2223 |             e.variants.push_back ({ f, name });
       |                                             ^
-[ 72%] Building CXX object CMakeFiles/EarTrainer.dir/Source/OwnPlugins/OwnLesson.cpp.o
 [ 72%] Building CXX object CMakeFiles/EarTrainer.dir/Source/Hotkeys.cpp.o
 13 warnings generated.
 [ 72%] Building CXX object CMakeFiles/EarTrainer.dir/Source/BattleRecords.cpp.o
@@ -721,8 +721,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/audio/Referenc
   505 |         const auto sliceSamples = (int) (options.sliceSeconds * sampleRate);
       |                    ^
 9 warnings generated.
-[ 81%] Building CXX object CMakeFiles/EarTrainer.dir/shared/audio/InstrumentLabel.cpp.o
 1 warning generated.
+[ 81%] Building CXX object CMakeFiles/EarTrainer.dir/shared/audio/InstrumentLabel.cpp.o
 [ 81%] Building CXX object CMakeFiles/EarTrainer.dir/shared/audio/LessonAudioBed.cpp.o
 [ 86%] Building CXX object CMakeFiles/EarTrainer.dir/shared/audio/UiSounds.cpp.o
 [ 86%] Building CXX object CMakeFiles/EarTrainer.dir/shared/audio/PackCatalog.cpp.o
@@ -730,7 +730,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/audio/Referenc
 [ 86%] Building CXX object CMakeFiles/EarTrainer.dir/shared/i18n/LocalisationManager.cpp.o
 [ 86%] Building CXX object CMakeFiles/EarTrainer.dir/LearnerEQ/Source/PluginProcessor.cpp.o
 [ 86%] Building CXX object CMakeFiles/EarTrainer.dir/LearnerEQ/Source/PluginEditor.cpp.o
-In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.cpp:1:
+In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.cpp:3:
 In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14:
 /Users/runner/work/abcTrain/abcTrain/shared/learning/EarLessonMapComponent.h:238:90: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
@@ -742,7 +742,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/shared/learning/EarLessonMapComponent.h:237:66: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   237 |         g.fillRoundedRectangle (juce::Rectangle<float> (heroRect.getX() + 1.0f, heroRect.getY() + 16.0f,
       |                                                         ~~~~~~~~~^~~~~~ ~
-In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.cpp:1:
+In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.cpp:3:
 In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:17:
 /Users/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:40: warning: 'getDisplayForPoint' is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
@@ -751,7 +751,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:231:7: note: 'getDisplayForPoint' has been explicitly marked deprecated here
   231 |     [[deprecated ("Prefer the Point<float> overload")]]
       |       ^
-In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.cpp:1:
+In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.cpp:3:
 In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:17:
 /Users/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: 'userArea' is deprecated: Use userBounds [-Wdeprecated-declarations]
@@ -760,7 +760,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:11: note: 'userArea' has been explicitly marked deprecated here
    74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
       |           ^
-In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.cpp:3:
+In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.cpp:1:
 In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14:
 /Users/runner/work/abcTrain/abcTrain/shared/learning/EarLessonMapComponent.h:238:90: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
@@ -772,7 +772,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/shared/learning/EarLessonMapComponent.h:237:66: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   237 |         g.fillRoundedRectangle (juce::Rectangle<float> (heroRect.getX() + 1.0f, heroRect.getY() + 16.0f,
       |                                                         ~~~~~~~~~^~~~~~ ~
-In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.cpp:3:
+In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.cpp:1:
 In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:17:
 /Users/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:40: warning: 'getDisplayForPoint' is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
@@ -781,7 +781,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:231:7: note: 'getDisplayForPoint' has been explicitly marked deprecated here
   231 |     [[deprecated ("Prefer the Point<float> overload")]]
       |       ^
-In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginProcessor.cpp:3:
+In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.cpp:1:
 In file included from /Users/runner/work/abcTrain/abcTrain/LearnerEQ/Source/PluginEditor.h:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:17:
 /Users/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:38:25: warning: 'userArea' is deprecated: Use userBounds [-Wdeprecated-declarations]
@@ -806,6 +806,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/shared/learning/ModuleScreenComponent.cpp:1257:81: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
  1257 |             auto cell = juce::Rectangle<float> (well.getX() + well.getWidth() * i / n, well.getY(),
       |                                                                               ~ ^
+3 warnings generated.
+[ 86%] Building CXX object CMakeFiles/EarTrainer.dir/shared/learning/CompanionPanel.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp:1:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14:
 /Users/runner/work/abcTrain/abcTrain/shared/learning/EarLessonMapComponent.h:238:90: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
@@ -851,10 +853,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp:585:51: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   585 |     setResizeLimits (minimum.x, minimum.y, (int) (width * 1.6f), (int) (height * 1.5f));
       |                                                   ^~~~~ ~
-3 warnings generated.
-[ 86%] Building CXX object CMakeFiles/EarTrainer.dir/shared/learning/CompanionPanel.cpp.o
-9 warnings generated.
 [ 86%] Building CXX object CMakeFiles/EarTrainer.dir/shared/learning/PracticeSourceSelector.cpp.o
+9 warnings generated.
 [ 86%] Building CXX object CMakeFiles/EarTrainer.dir/shared/learning/LessonFile.cpp.o
 [ 90%] Building CXX object CMakeFiles/EarTrainer.dir/shared/learning/KnobGlossary.cpp.o
 [ 90%] Building CXX object CMakeFiles/EarTrainer.dir/shared/ui/AbcTrainTheme.cpp.o
