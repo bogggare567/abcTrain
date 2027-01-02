@@ -122,6 +122,11 @@ namespace
             clip.applyGainRamp (length - fadeSamples, fadeSamples, 1.0f, 0.0f);
         }
 
+        // User slices are levelled once here on write (active RMS above
+        // -60 dBFS, <= +12 dB lift, peak ceiling), so runtime selectFile()
+        // plays stored amplitudes faithfully without re-levelling.
+        ActiveRmsNorm::apply (clip);
+
         return writer->writeFromAudioSampleBuffer (clip, 0, clip.getNumSamples());
     }
 
@@ -715,19 +720,6 @@ float ReferenceAudioLibrary::sustainOf (const juce::AudioBuffer<float>& buffer, 
     return loud > 1.0e-6f ? juce::jlimit (0.0f, 1.0f, median / loud) : 1.0f;
 }
 
-bool ReferenceAudioLibrary::isUserClip (const juce::File& file) const
-{
-    // Built-in starter/synth material keeps its exact calibrated levels
-    // (seeded battles and level-match exercises depend on them). Plain
-    // folders of the learner's own library and imported slices are
-    // levelled by active RMS. Packs are already mastered.
-    for (const auto& category : categories)
-        if (category.files.contains (file))
-            return ! category.name.startsWith ("Built-in") && ! category.isPack;
-
-    return true;
-}
-
 bool ReferenceAudioLibrary::selectFile (const juce::File& file, double targetSampleRate, bool persistSelection)
 {
     const auto cacheKey = file.getFullPathName() + "|" + juce::String (targetSampleRate, 6);
@@ -804,9 +796,6 @@ bool ReferenceAudioLibrary::selectFile (const juce::File& file, double targetSam
     {
         resampled = std::make_unique<juce::AudioBuffer<float>> (mono);
     }
-
-    if (isUserClip (file))
-        ActiveRmsNorm::apply (*resampled);
 
     auto* stored = loadedBuffers.add (resampled.release());
     const auto sustain = sustainOf (*stored, targetSampleRate);

@@ -175,8 +175,11 @@ public:
                 if (l.forOwnPlugin()) ++ownCount; else ++studioCount;
                 expect (l.id.isNotEmpty() && l.titleRu.isNotEmpty() && l.titleEn.isNotEmpty(), l.id);
                 expect (! l.steps.empty(), l.id + ": no steps");
-                expect (l.material.isNotEmpty() && LessonFile::materials().contains (l.material),
-                        l.id + ": unknown material " + l.material);
+                if (l.forOwnPlugin())
+                    expect (l.material == "loop", l.id + ": own lesson material must be loop");
+                else
+                    expect (l.material.isNotEmpty() && LessonFile::materials().contains (l.material),
+                            l.id + ": unknown material " + l.material);
 
                 for (const auto& step : l.steps)
                 {

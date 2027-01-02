@@ -298,7 +298,6 @@ private:
     std::vector<juce::String> loadedKeys;   // parallel to loadedBuffers: fullPath|targetSampleRate
     std::vector<float> loadedSustain;
     std::vector<SpectralContent::Profile> loadedContent;
-    bool isUserClip (const juce::File& file) const;
     std::atomic<const juce::AudioBuffer<float>*> activeBuffer { nullptr };
     std::atomic<float> activeSustain { 1.0f };
     SpectralContent::Profile activeContent;

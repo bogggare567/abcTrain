@@ -155,13 +155,13 @@ public:
                 prevGain = g;
 
                 // After first 0.5 s of recovery check output slope continuity (no clicks).
-                if (b > 48)
-                    for (int i = 0; i < 512; ++i)
-                    {
-                        const float s = quiet.getSample (0, i);
+                for (int i = 0; i < 512; ++i)
+                {
+                    const float s = quiet.getSample (0, i);
+                    if (b > 48)
                         maxQuietStep = juce::jmax (maxQuietStep, std::abs (s - prevSample));
-                        prevSample = s;
-                    }
+                    prevSample = s;
+                }
             }
 
             expect (lim.getGain() > 0.999f, "gain did not return to unity after 3 s: " + juce::String (lim.getGain()));
@@ -225,7 +225,53 @@ public:
             expect (ActiveRmsNorm::measure (impulses).peak <= 0.891f);
         }
 
-        beginTest ("ReferenceAudioLibrary: user clip normalises and keeps 440 Hz pitch at 48 kHz; built-in unchanged; LRU reuses buffer");
+        beginTest ("importAndSlice levels written user slices by active RMS with peak ceiling");
+        {
+            const auto root = juce::File::getSpecialLocation (juce::File::tempDirectory)
+                                  .getChildFile ("EarTrainerStage1Import_" + juce::String (juce::Random::getSystemRandom().nextInt64())).getNonexistentSibling();
+            root.createDirectory();
+            const auto outside = root.getSiblingFile (root.getFileName() + "_sources");
+            outside.deleteRecursively();
+            outside.createDirectory();
+
+            // 24 s continuous 500 Hz tone at peak 0.06 (active RMS about -27.5 dBFS):
+            // lift to -18 dBFS needs about +9.5 dB, inside the +12 dB cap.
+            const auto src = writeToneWav (outside.getChildFile ("quiet-pad.wav"), 44100.0, 24 * 44100, 500.0, 0.06f);
+
+            {
+                auto opts = tempProps ("importnorm");
+                juce::PropertiesFile props (opts);
+                ReferenceAudioLibrary lib (props);
+                lib.setRootFolder (root);
+
+                const int written = lib.importAndSlice (src);
+                expect (written > 0, "expected slices from 24 s tone source");
+
+                const auto clips = root.findChildFiles (juce::File::findFiles, true, "*.wav");
+                expectEquals (clips.size(), written);
+
+                juce::AudioFormatManager fm;
+                fm.registerBasicFormats();
+                for (const auto& f : clips)
+                {
+                    std::unique_ptr<juce::AudioFormatReader> r (fm.createReaderFor (f));
+                    expect (r != nullptr);
+                    if (r == nullptr)
+                        continue;
+                    juce::AudioBuffer<float> buf ((int) r->numChannels, (int) r->lengthInSamples);
+                    r->read (&buf, 0, (int) r->lengthInSamples, 0, true, true);
+                    const auto st = ActiveRmsNorm::measure (buf);
+                    const double rmsDb = 20.0 * std::log10 ((double) juce::jmax (1.0e-9f, st.activeRms));
+                    expectWithinAbsoluteError (rmsDb, (double) ActiveRmsNorm::targetActiveRmsDb, 1.2);
+                    expect (st.peak <= 0.891f, "imported slice exceeded peak ceiling");
+                }
+                expect (src.existsAsFile());
+            }
+            root.deleteRecursively();
+            outside.deleteRecursively();
+        }
+
+        beginTest ("ReferenceAudioLibrary: selectFile keeps file levels, resamples 44.1->48 kHz pitch accurately, LRU reuses pointer");
         {
             const auto root = juce::File::getSpecialLocation (juce::File::tempDirectory)
                                   .getChildFile ("EarTrainerStage1Lib_" + juce::String (juce::Random::getSystemRandom().nextInt64()));
@@ -245,26 +291,15 @@ public:
                 expect (lib.selectFile (userFile, 48000.0, false));
                 const auto* buf = lib.getActiveBuffer();
                 expect (buf != nullptr);
-
-                // Non-persist selection did not touch persisted selectedFileKey.
                 expectEquals (props.getValue ("referenceAudio.selectedFile", juce::String()), juce::String());
 
                 if (buf != nullptr)
                 {
                     expect (std::abs (buf->getNumSamples() - 48000) < 300);
-
-                    // Second select of same file + SR returns the exact same retained buffer (no re-decode).
                     const auto* firstPtr = buf;
                     expect (lib.selectFile (userFile, 48000.0, false));
                     expect (lib.getActiveBuffer() == firstPtr);
 
-                    // Active RMS close to -18 dBFS target and peak ceiling respected.
-                    const auto stats = ActiveRmsNorm::measure (*buf);
-                    expectWithinAbsoluteError (20.0 * std::log10 ((double) juce::jmax (1.0e-9f, stats.activeRms)),
-                                               (double) ActiveRmsNorm::targetActiveRmsDb, 0.6);
-                    expect (stats.peak <= 0.891f);
-
-                    // Zero crossings in interior 0.9 s (0.05..0.95 s) of the resampled tone: 440 Hz -> ~396 cycles.
                     const auto* d = buf->getReadPointer (0);
                     const int s0 = 2400, s1 = juce::jmin (buf->getNumSamples(), 45600);
                     int crossings = 0;
@@ -275,7 +310,7 @@ public:
                             "pitch shifted after 44.1->48 kHz resample, crossings=" + juce::String (crossings));
                 }
 
-                // Built-in starter material is NOT RMS-altered.
+                // Built-in and runtime selection preserve the file's own level (normalisation happens at import write).
                 juce::File builtInFile;
                 for (const auto& cat : lib.getCategories())
                     if (cat.name.startsWith ("Built-in") && ! cat.files.isEmpty())
@@ -284,7 +319,6 @@ public:
                         break;
                     }
                 expect (builtInFile.existsAsFile());
-
                 if (builtInFile.existsAsFile())
                 {
                     juce::AudioFormatManager fm;
@@ -308,7 +342,7 @@ public:
                         {
                             const double loadedRms = (double) ActiveRmsNorm::measure (*bbuf).activeRms;
                             expect (rawRms > 1.0e-6 && std::abs (20.0 * std::log10 (loadedRms / rawRms)) < 0.05,
-                                    "built-in clip gain was changed by user normalisation");
+                                    "selectFile altered stored clip level");
                         }
                     }
                 }

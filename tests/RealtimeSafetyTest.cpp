@@ -927,10 +927,29 @@ public:
             expectEquals (allocDry, 0);
             expectEquals (freeDry, 0);
 
-            // Switching A <-> dry on an aligned signal: bounded slope, no phase jump clicks.
+            // Switching A <-> dry on a continuous aligned sine loop: bounded slope, no phase jump clicks.
+            auto sineRig = std::make_unique<OwnPluginPlayer::Rig>();
+            sineRig->a = std::make_unique<MockDelayPlugin> (256);
+            sineRig->b = std::make_unique<MockDelayPlugin> (256);
+            sineRig->loop.setSize (2, 4096);
+            for (int i = 0; i < 4096; ++i)
+            {
+                const float s = 0.4f * (float) std::sin (2.0 * juce::MathConstants<double>::pi * 187.5 * (double) i / 48000.0);
+                sineRig->loop.setSample (0, i, s);
+                sineRig->loop.setSample (1, i, s);
+            }
+            for (auto* p : { sineRig->a.get(), sineRig->b.get() })
+            {
+                p->setPlayConfigDetails (2, 2, 48000.0, 256);
+                p->prepareToPlay (48000.0, 256);
+            }
+            player.setLoudnessMatch (false);
+            player.setRig (std::move (sineRig));
             player.setListen (OwnPluginPlayer::Listen::a);
             juce::AudioBuffer<float> switchOut (2, 256);
-            float prev = 0.0f, maxJump = 0.0f;
+            for (int b = 0; b < 8; ++b)
+                player.process (switchOut);   // settle crossfade once
+            float prev = switchOut.getSample (0, 255), maxJump = 0.0f;
             for (int b = 0; b < 40; ++b)
             {
                 player.setListen ((b % 2 == 0) ? OwnPluginPlayer::Listen::dry : OwnPluginPlayer::Listen::a);
@@ -942,7 +961,7 @@ public:
                     prev = v;
                 }
             }
-            expect (maxJump < 0.25f, "switching dry<->a produced a jump: " + juce::String (maxJump));
+            expect (maxJump < 0.03f, "switching dry<->a produced a phase-jump click: " + juce::String (maxJump));
             player.setRig (nullptr);
         }
 

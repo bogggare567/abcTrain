@@ -172,8 +172,9 @@ public:
             for (const auto& k : knobs)
                 groupCount[OwnPluginRound::dedupGroupKey (k)]++;
 
-            expectEquals ((int) groupCount.size(), 5);   // 4 distinct rack knobs + 1 shared band key
+            expectEquals ((int) groupCount.size(), 6);   // 4 rack-pair keys + 1 shared band key + Attack
             expectEquals (groupCount[OwnPluginRound::dedupGroupKey (knobs[4])], 2);
+            expectEquals (groupCount[OwnPluginRound::dedupGroupKey (knobs[6])], 1);
 
             std::vector<std::pair<juce::String, juce::String>> namesAndGroups;
             for (const auto& k : knobs)

@@ -9,6 +9,10 @@ on:
       - 'feat/ux-step1-game-focus'
   workflow_dispatch:
 
+concurrency:
+  group: plugin-trust-sim-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
