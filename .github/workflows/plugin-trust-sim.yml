@@ -55,6 +55,64 @@ jobs:
           tail -n 60 sim-out/build.log || true
           exit 0
 
+      - name: Build ABC Ear Trainer Standalone app (branch build gate)
+        shell: bash
+        run: |
+          set +e
+          mkdir -p sim-out
+          APP_LOG=sim-out/eartrainer-app-build.log
+          : > "$APP_LOG"
+          cmake --build build --config Release --target EarTrainer_Standalone --parallel 2 >> "$APP_LOG" 2>&1
+          rc=$?
+          echo "$rc" > sim-out/eartrainer-app-build.exit
+          APP_DIR=""
+          if [ "$rc" -eq 0 ]; then
+            APP_DIR=$(find build -type d -name "*.app" -prune -print 2>/dev/null | head -1)
+            echo "APP_DIR=$APP_DIR" >> "$APP_LOG"
+            if [ -n "$APP_DIR" ]; then
+              lipo -info "$APP_DIR/Contents/MacOS/ABC Ear Trainer" >> "$APP_LOG" 2>&1 || true
+              file "$APP_DIR/Contents/MacOS/ABC Ear Trainer" >> "$APP_LOG" 2>&1 || true
+              ditto -c -k --keepParent "$APP_DIR" "$RUNNER_TEMP/ABC-Ear-Trainer-macOS.zip" >> "$APP_LOG" 2>&1 || true
+            fi
+          fi
+          python3 - "$rc" "$APP_DIR" "$RUNNER_TEMP/ABC-Ear-Trainer-macOS.zip" << "PYEOF"
+          import hashlib, json, os, shutil, sys
+          rc = int(sys.argv[1])
+          app_dir = sys.argv[2]
+          zip_path = sys.argv[3]
+          info = {"buildExit": rc, "target": "EarTrainer_Standalone", "appPath": app_dir,
+                  "zipPresent": False, "zipBytes": 0, "zipSha256": "",
+                  "zipIncludedInResultsBranch": False, "archInfo": ""}
+          for line in open("sim-out/eartrainer-app-build.log", encoding="utf-8", errors="replace"):
+              if "Non-fat file:" in line or "Architectures in the fat file:" in line or "Mach-O" in line:
+                  info["archInfo"] += line.strip() + " | "
+          if os.path.isfile(zip_path):
+              info["zipPresent"] = True
+              info["zipBytes"] = os.path.getsize(zip_path)
+              h = hashlib.sha256()
+              with open(zip_path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1 << 20), b""):
+                      h.update(chunk)
+              info["zipSha256"] = h.hexdigest()
+              if info["zipBytes"] < 80 * 1024 * 1024:
+                  shutil.copy2(zip_path, "sim-out/ABC-Ear-Trainer-macOS.zip")
+                  info["zipIncludedInResultsBranch"] = True
+          with open("sim-out/eartrainer-app-info.json", "w", encoding="utf-8") as f:
+              json.dump(info, f, indent=2)
+          print(json.dumps(info))
+          PYEOF
+          tail -n 30 "$APP_LOG" || true
+          exit 0
+
+      - name: Keep ABC Ear Trainer .app zip (Actions artifact)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: eartrainer-app-macos
+          path: ${{ runner.temp }}/ABC-Ear-Trainer-macOS.zip
+          if-no-files-found: ignore
+
       - name: Run EarTrainerTests
         shell: bash
         run: |

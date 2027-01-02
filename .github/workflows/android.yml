@@ -17,6 +17,7 @@ name: Android
 on:
   push:
     tags: ['v*']
+    branches: ['feat/ux-step1-game-focus']
   workflow_dispatch:
 
 permissions:
