@@ -1,5 +1,5 @@
-App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "4ad88d822797787132ec4d94517d3ab05cf2e59f"}
+App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "3a53c123df03674d69f08bb7327748d504383bf0"}
 Chosen runtime/devices: {"name": "iOS 26.5", "version": "26.5", "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5"} iPhone 16 Pro iPad Air 11-inch (M2)
-iphone simulator SUCCEEDED
+iphone simulator FAILED: Command '['xcrun', 'simctl', 'bootstatus', '8D0E1BFF-19F7-4CA0-A7F2-2883BF305E76', '-b']' timed out after 240 seconds
 ipad simulator SUCCEEDED
-iOS SIM SUMMARY ok= True
+iOS SIM SUMMARY ok= False
