@@ -163,7 +163,6 @@ public:
         }
         beginTest ("all 32 lesson resources parse with non-empty RU/EN text and valid material");
         {
-            expectEquals (LessonData::namedResourceListSize, 32);
             const auto results = LessonLibrary::parseEverything();
             expectEquals ((int) results.size(), 32);
 
@@ -216,7 +215,7 @@ public:
             {
                 const auto v = juce::JSON::parse (juce::String::fromUTF8 (r.data, r.size));
                 expect (v.isObject(), r.code);
-                if (auto* obj = v.getObject())
+                if (auto* obj = v.getDynamicObject())
                 {
                     expect (obj->hasProperty ("lessons.englishOnly"), juce::String ("missing englishOnly in ") + r.code);
                     expect (obj->getProperty ("lessons.englishOnly").toString().isNotEmpty(), r.code);

@@ -1776,5 +1776,8 @@
   "mod.verb.preDelayVocal.name": "Pre-delay sulla voce",
   "mod.verb.preDelayVocal.why": "Pausa prima della stanza: la voce è avanti o dentro?",
   "ear.q.preDelayVoiceHint": "Ascolta le pause tra le frasi: lì si sente il bordo della stanza",
-  "ear.q.preDelayTsNote": "L'8,5% (Martellotta, 2010) è la JND del tempo centrale di energia T_S della sala, non di questo controllo Pre-delay. Le tolleranze sono una calibrazione iniziale per il pilota."
+  "ear.q.preDelayTsNote": "L'8,5% (Martellotta, 2010) è la JND del tempo centrale di energia T_S della sala, non di questo controllo Pre-delay. Le tolleranze sono una calibrazione iniziale per il pilota.",
+  "own.cat.rack": "Rack",
+  "own.quarantineSkipped": "{{name}} ha chiuso l'app - clic per riprovare",
+  "own.knobsCount": "{{visible}}/{{total}} manopole · {{ticked}} attive"
 }

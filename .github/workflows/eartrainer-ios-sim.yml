@@ -48,40 +48,48 @@ jobs:
 
           rc_build=1
           if [ "$rc_cfg" -eq 0 ]; then
-            PROJ=$(find build-ios-sim -maxdepth 3 -name '*.xcodeproj' -type d | head -1)
-            echo "Xcode project: $PROJ"
+            PROJ=$(find build-ios-sim -maxdepth 1 -name '*.xcodeproj' -type d | head -1)
+            echo "Root Xcode project: $PROJ"
             echo "$PROJ" > ios-out/xcodeproj-path.txt
-            xcodebuild -project "$PROJ" -list -json > ios-out/xcode-list.json 2> ios-out/logs/xcode-list-stderr.log
-            SCHEME=$(python3 - "$PROJ" << 'PYSCHEME'
+            if [ -z "$PROJ" ]; then
+              echo "No root .xcodeproj directly in build-ios-sim" > "$FULL_BUILD"
+              rc_build=1
+            else
+              xcodebuild -project "$PROJ" -list -json > ios-out/xcode-list.json 2> ios-out/logs/xcode-list-stderr.log
+              if python3 - << 'PYSCHEME'
           import json, sys
           doc = json.load(open("ios-out/xcode-list.json", encoding="utf-8"))
           schemes = doc.get("project", {}).get("schemes", [])
-          open("ios-out/schemes-list.txt", "w", encoding="utf-8").write("\n".join(schemes) + "\n")
-          print("available schemes:", schemes)
+          with open("ios-out/schemes-list.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(schemes) + "\n")
+          chosen = ""
           for s in schemes:
               sl = s.lower()
               if "eartrainer" in sl and "standalone" in sl and "test" not in sl:
-                  print(s)
+                  chosen = s
                   break
-          else:
+          if not chosen:
               for s in schemes:
                   sl = s.lower()
-                  if sl.startswith("eartrainer") and "test" not in sl and "all" not in sl:
-                      print(s)
+                  if sl.startswith("eartrainer") and "test" not in sl and "all" not in sl and "juce" not in sl:
+                      chosen = s
                       break
-              else:
-                  raise SystemExit("no EarTrainer scheme found in " + repr(schemes))
+          print("available schemes:", schemes, "chosen:", chosen, file=sys.stderr)
+          if not chosen:
+              raise SystemExit("no EarTrainer scheme found in " + repr(schemes))
+          with open("ios-out/chosen-scheme.txt", "w", encoding="utf-8") as f:
+              f.write(chosen + "\n")
           PYSCHEME
-            )
-            echo "Using Xcode scheme: $SCHEME"
-            echo "$SCHEME" > ios-out/chosen-scheme.txt
-
-            xcodebuild -project "$PROJ" -scheme "$SCHEME" -configuration Release \
-              -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-              -derivedDataPath build-ios-dd \
-              ARCHS=arm64 ONLY_ACTIVE_ARCH=YES SDKROOT=iphonesimulator \
-              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > "$FULL_BUILD" 2>&1
-            rc_build=$?
+              then
+                SCHEME=$(cat ios-out/chosen-scheme.txt)
+                echo "Using Xcode scheme: $SCHEME"
+                xcodebuild -project "$PROJ" -scheme "$SCHEME" -configuration Release                   -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'                   -derivedDataPath build-ios-dd                   ARCHS=arm64 ONLY_ACTIVE_ARCH=YES SDKROOT=iphonesimulator                   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > "$FULL_BUILD" 2>&1
+                rc_build=$?
+              else
+                echo "Scheme selection failed - see stderr/schemes-list.txt" > "$FULL_BUILD"
+                rc_build=1
+              fi
+            fi
           else
             echo "cmake configure failed (rc=$rc_cfg); xcodebuild skipped" > "$FULL_BUILD"
           fi
@@ -128,7 +136,7 @@ jobs:
           fi
           exit 0
 
-      - name: Publish iOS simulator results to ci-results branch
+      - name: Publish iOS simulator results to ci-results-ios-sim branch
         if: always()
         shell: bash
         env:
@@ -140,42 +148,110 @@ jobs:
           export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
           export GIT_TERMINAL_PROMPT='0'
+          fail_pub() { echo "::error title=IosPublishFailed::PUBLISH_IOS_RESULTS_FAILED: $1"; exit 1; }
 
           REPO_URL="https://github.com/${GITHUB_REPOSITORY}.git"
-          WORK=/tmp/ios-sim-results
+          RESULTS_DIR=/tmp/ci-results-ios-sim-repo
+          rm -rf "$RESULTS_DIR"
 
-          for attempt in 1 2 3 4; do
-            rm -rf "$WORK"
-            git clone --depth 1 --branch ci-results-abctrain "$REPO_URL" "$WORK"
-            cd "$WORK"
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
-            rm -rf latest-ios-sim
-            mkdir -p latest-ios-sim
-            cp -R "$GITHUB_WORKSPACE/ios-out/." latest-ios-sim/
-            {
-              echo "sha=${{ github.sha }}"
-              echo "run_id=${{ github.run_id }}"
-              echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-              for f in "$GITHUB_WORKSPACE"/ios-out/*.exit; do
-                [ -e "$f" ] || continue
-                echo "$(basename "$f")=$(cat "$f" | tr -d '[:space:]')"
-              done
-            } > latest-ios-sim/summary.txt
-            if git status --porcelain | grep -q .; then
-              git add -A latest-ios-sim
-              git commit -m "ci: ios simulator smoke results (run ${{ github.run_id }})"
+          if git clone --depth 1 --branch ci-results-ios-sim "$REPO_URL" "$RESULTS_DIR"; then
+            cd "$RESULTS_DIR"
+            git checkout -B ci-results-ios-sim
+          else
+            mkdir -p "$RESULTS_DIR"
+            cd "$RESULTS_DIR"
+            git init
+            git checkout -B ci-results-ios-sim
+            git remote add origin "$REPO_URL"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
+
+          rm -rf logs screenshots
+          for f in build-ios-app.exit build-ios-configure.exit ios-sim-run.exit; do rm -f "$f"; done
+          if [ -d "$GITHUB_WORKSPACE/ios-out" ]; then
+            cp -R "$GITHUB_WORKSPACE/ios-out/." . || fail_pub "copy failed"
+          fi
+
+          {
+            echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "sha=${{ github.sha }}"
+            echo "ref=${{ github.ref_name }}"
+            echo "run_id=${{ github.run_id }}"
+            for f in *.exit; do
+              [ -e "$f" ] || continue
+              echo "$(basename "$f")=$(cat "$f" | tr -d '[:space:]')"
+            done
+          } > summary.txt || fail_pub "summary write failed"
+
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "ci: ios simulator smoke results (run ${{ github.run_id }})" || fail_pub "git commit failed"
+            set +e
+            git push origin HEAD:ci-results-ios-sim
+            push_rc=$?
+            set -e
+            if [ "$push_rc" -ne 0 ]; then
+              fail_pub "git push failed (rc=$push_rc)"
             fi
-            if git push origin HEAD:ci-results-abctrain; then
-              echo "Published latest-ios-sim (attempt $attempt)"
-              exit 0
-            fi
-            echo "push attempt $attempt rejected - retrying with fresh clone"
-            cd "$GITHUB_WORKSPACE"
-          done
-          echo "failed to publish ios sim results after retries" >&2
-          exit 1
+          fi
+          echo "Published iOS simulator results to ci-results-ios-sim"
+          exit 0
+
+      - name: Report iOS failure summary as annotations
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          python3 - << 'PYANN'
+          import glob, os
+
+          def esc(s):
+              s = str(s).replace("%", "%25").replace("\r", " ").replace("\n", " | ")
+              return s[:900]
+
+          exits = sorted(glob.glob("ios-out/*.exit"))
+          parts = []
+          for f in exits:
+              code = open(f, encoding="utf-8", errors="replace").read().strip()
+              parts.append(f"{os.path.basename(f)}={code}")
+          nonzero = [p for p in parts if not p.endswith("=0")]
+          if nonzero:
+              print("::error title=IosSimExits::" + esc(" ".join(parts)))
+
+          def show_file(title, path, mode="head", n=14):
+              try:
+                  lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+              except Exception:
+                  return
+              lines = [l for l in lines if l.strip()]
+              sel = lines[-n:] if mode == "tail" else lines[:n]
+              msg = " || ".join(sel)
+              if msg:
+                  print(f"::error title={esc(title)}::{esc(msg)}")
+
+          for pth in ["ios-out/xcodeproj-path.txt", "ios-out/schemes-list.txt"]:
+              show_file(os.path.basename(pth), pth, "head", 20)
+          show_file("xcode errors", "ios-out/logs/xcode-errors.txt", "head", 20)
+          show_file("cmake cfg tail", "ios-out/logs/cmake-ios-configure.log", "tail", 12)
+          show_file("sim_smoke tail", "ios-out/logs/sim_smoke.log", "tail", 16)
+          if os.path.exists("ios-out/screenshots/ios-sim-report.json"):
+              import json
+              try:
+                  rep = json.load(open("ios-out/screenshots/ios-sim-report.json", encoding="utf-8"))
+                  show_msg = []
+                  if rep.get("fatalError"):
+                      show_msg.append("fatal=" + str(rep["fatalError"]))
+                  for d in rep.get("devices", []):
+                      show_msg.append(f"{d.get('kind')}: ok={d.get('ok')} err={str(d.get('error',''))[:220]}")
+                  if not rep.get("ok"):
+                      print("::error title=IosDevices::" + esc(" || ".join(show_msg)))
+              except Exception as e:
+                  pass
+          PYANN
+          exit 0
 
       - name: Summarize iOS simulator exit codes
         if: always()
