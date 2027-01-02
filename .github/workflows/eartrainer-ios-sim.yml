@@ -16,8 +16,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: ios-sim-${{ github.ref }}
-  cancel-in-progress: true
+  group: ios-sim-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
 
 jobs:
   ios-sim:

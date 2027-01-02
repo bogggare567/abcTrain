@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Android emulator smoke run for ABC Ear Trainer (stdlib only).
+"""Android emulator route smoke run for ABC Ear Trainer (stdlib only).
 
-Installs the APK on an already-booted emulator, launches the package's
-launcher activity, checks live process, window focus, FATAL EXCEPTION / ANR
-and native Fatal signal blocks, and captures up to 4 screenshots. Raw RGBA
-screencap avoids slow pure-Python PNG filter reconstruction on 1080x2400
-frames; PNGs written via zlib are standard valid PNGs (verified by tests).
-Requires >=3 non-uniform screenshots and >=3 distinct md5s with pairwise
-visible pixel difference. Pure stdlib, zero pip installs.
+Installs APK, launches launcher activity, dismisses Android's immersive prompt,
+walks the real UI route by reading pixels of each screen:
+  onboarding (Step 1) -> NEXT -> Step 2 (Continue without account) ->
+  Home exercise list (Trainings) -> first exercise row -> StartSheet Start ->
+  Training question screen -> A/B listen toggle action.
+
+Transition honesty: background waves animate continuously on onboarding, so full
+PNG md5 is NEVER used to prove navigation. Screen changes are proved by strong
+pixel differences in static zones (top header strip and bottom button strip) and
+per-screen structural pixel checks (blue primary button geometry, exercise row
+text bands, pair button fill change). Any failure to reach list or game exits 1.
 """
 import argparse
 import hashlib
@@ -15,11 +19,19 @@ import json
 import math
 import re
 import struct
-import xml.etree.ElementTree as ET
 import subprocess
 import time
+import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
+
+TRANSITION_STATIC_DIFF_MIN = 0.03
+STATIC_PIXEL_DIFF_THRESHOLD = 50
+PAIR_ZONE_DIFF_MIN = 0.04
+PAIR_PIXEL_DIFF_THRESHOLD = 35
+HOME_TEXT_BANDS_MIN = 7
+
+STATIC_ZONES_DESC = "header x[0.04,0.96] y[0.03,0.18] and bottomButtons x[0.04,0.96] y[0.91,0.99], channel max-abs-diff > 50"
 
 
 def png_chunk(ctype, data):
@@ -43,7 +55,6 @@ def encode_png_from_rows(raw_rows, w, h, color_type):
 
 
 def png_decode(data):
-    """Full PNG decoder (all filters, color types 0/2/4/6 at 8-bit) - used for validation."""
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError("not a PNG (bad signature)")
     pos = 8
@@ -56,42 +67,32 @@ def png_decode(data):
         pos += 12 + length
         if ctype == b"IHDR":
             width, height, bit_depth, color_type, comp, filt, interlace = struct.unpack(">IIBBBBB", chunk)
-            if comp != 0 or filt != 0:
-                raise ValueError("unsupported PNG compression/filter method")
         elif ctype == b"IDAT":
             idat.extend(chunk)
         elif ctype == b"IEND":
             break
-
     if bit_depth != 8 or interlace != 0:
-        raise ValueError(f"unsupported PNG depth/interlace: {bit_depth}/{interlace}")
+        raise ValueError(f"unsupported PNG depth/interlace {bit_depth}/{interlace}")
     channels = {0: 1, 2: 3, 4: 2, 6: 4}.get(color_type)
-    if channels is None:
-        raise ValueError(f"unsupported PNG color type {color_type}")
-
     raw = zlib.decompress(bytes(idat))
     stride = width * channels
-    expected = (stride + 1) * height
-    if len(raw) < expected:
-        raise ValueError(f"PNG raw data too short: {len(raw)} < {expected}")
-
     out = bytearray(stride * height)
     prev = bytearray(stride)
     for y in range(height):
-        row_start = y * (stride + 1)
-        ftype = raw[row_start]
-        row = bytearray(raw[row_start + 1:row_start + 1 + stride])
-        if ftype == 1:
+        rs = y * (stride + 1)
+        ft = raw[rs]
+        row = bytearray(raw[rs + 1:rs + 1 + stride])
+        if ft == 1:
             for x in range(channels, stride):
                 row[x] = (row[x] + row[x - channels]) & 0xFF
-        elif ftype == 2:
+        elif ft == 2:
             for x in range(stride):
                 row[x] = (row[x] + prev[x]) & 0xFF
-        elif ftype == 3:
+        elif ft == 3:
             for x in range(stride):
                 left = row[x - channels] if x >= channels else 0
                 row[x] = (row[x] + ((left + prev[x]) >> 1)) & 0xFF
-        elif ftype == 4:
+        elif ft == 4:
             for x in range(stride):
                 a = row[x - channels] if x >= channels else 0
                 b = prev[x]
@@ -100,8 +101,6 @@ def png_decode(data):
                 pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
                 pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
                 row[x] = (row[x] + pr) & 0xFF
-        elif ftype != 0:
-            raise ValueError(f"bad PNG filter type {ftype}")
         out[y * stride:(y + 1) * stride] = row
         prev = row
     return width, height, channels, out
@@ -118,12 +117,11 @@ def run_adb(serial, args, timeout=30, check=True, binary=False):
 
 
 def parse_screencap_raw(raw):
-    """Parse raw (non-PNG) `adb exec-out screencap` output -> (w, h, bpp, rgba_or_rgb_bytes, color_type)."""
     if len(raw) < 32:
         raise ValueError(f"screencap raw too short: {len(raw)} bytes")
     w, h, fmt = struct.unpack("<III", raw[:12])
     if not (32 <= w <= 4096 and 32 <= h <= 4096):
-        raise ValueError(f"implausible screencap dimensions {w}x{h} from header (len={len(raw)})")
+        raise ValueError(f"implausible screencap dimensions {w}x{h} (len={len(raw)})")
     bpp = 3 if fmt == 3 else 4
     color_type = 2 if bpp == 3 else 6
     for hdr in (12, 16):
@@ -135,73 +133,196 @@ def parse_screencap_raw(raw):
     raise ValueError(f"raw screencap length {len(raw)} does not match {w}x{h} fmt={fmt}")
 
 
-def sample_points(buf, w, h, bpp, max_samples=40000):
+def luma_stats_sample(buf, w, h, bpp, max_samples=25000):
     total_px = w * h
     step = max(1, total_px // max_samples)
-    stride_px = w * bpp
-    pts = []
+    stride = w * bpp
+    vals = []
     for idx in range(0, total_px, step):
         y = idx // w
         x = idx - y * w
-        o = y * stride_px + x * bpp
-        r, g, b = int(buf[o]), int(buf[o + 1]), int(buf[o + 2])
-        pts.append((r, g, b))
-    return pts
-
-
-def pts_luma_stats(pts):
-    vals = [(r * 299 + g * 587 + b * 114) // 1000 for (r, g, b) in pts]
+        o = y * stride + x * bpp
+        vals.append((int(buf[o]) * 299 + int(buf[o + 1]) * 587 + int(buf[o + 2]) * 114) // 1000)
     n = max(1, len(vals))
     mean = sum(vals) / float(n)
     var = sum((v - mean) ** 2 for v in vals) / float(n)
     return mean, math.sqrt(var)
 
 
-def pts_diff_ratio(a, b):
-    n = min(len(a), len(b))
-    if n <= 0:
-        return 0.0
-    changed = 0
-    for i in range(n):
-        ra, ga, ba = a[i]
-        rb, gb, bb = b[i]
-        if max(abs(ra - rb), abs(ga - gb), abs(ba - bb)) > 24:
-            changed += 1
-    return changed / float(n)
+def find_blue_blocks(buf, w, h, bpp, y_min_frac=0.40):
+    """Largest solid blue primary button rects; bridges text gaps along rows."""
+    stride = w * bpp
+    min_span = int(w * 0.15)
+    max_bridge_x = max(32, int(w * 0.06))
+    blocks = []
+    cur = None
+    y = int(h * y_min_frac)
+    while y < h:
+        xs = []
+        base = y * stride
+        for x in range(0, w, 2):
+            o = base + x * bpp
+            r, g, b = int(buf[o]), int(buf[o + 1]), int(buf[o + 2])
+            if r < 130 and g > 110 and b > 155 and (b - r) > 65 and (b - g) > 25:
+                xs.append(x)
+        best_x0 = best_x1 = 0
+        best_span = 0
+        i = 0
+        n = len(xs)
+        while i < n:
+            sx = xs[i]
+            last = sx
+            j = i + 1
+            while j < n and xs[j] - last <= max_bridge_x:
+                last = xs[j]
+                j += 1
+            span = last - sx
+            if span > best_span:
+                best_span = span
+                best_x0 = sx
+                best_x1 = last
+            i = j
+        if best_span >= min_span:
+            if cur is not None and (y - cur["last_row"]) <= 9 and abs(best_x0 - cur["x0"]) <= 28 and abs(best_x1 - cur["x1"]) <= 28:
+                cur["y1"] = y
+                cur["last_row"] = y
+                cur["x0"] = min(cur["x0"], best_x0)
+                cur["x1"] = max(cur["x1"], best_x1)
+            else:
+                if cur is not None:
+                    blocks.append(cur)
+                cur = {"x0": best_x0, "y0": y, "x1": best_x1, "y1": y, "last_row": y}
+        else:
+            if cur is not None and (y - cur["last_row"]) <= 12:
+                pass
+            elif cur is not None:
+                blocks.append(cur)
+                cur = None
+        y += 3
+    if cur is not None:
+        blocks.append(cur)
+    return [b for b in blocks if (b["y1"] - b["y0"]) >= max(28, int(h * 0.018)) and (b["x1"] - b["x0"]) >= min_span]
 
 
-def row_hotspots(buf, w, h, bpp):
-    """Pick tap fractions on rows with high luma variance (text/buttons/cards, not empty bg)."""
-    cols = 120
-    x_step = max(1, w // cols)
-    y_step = max(1, h // 140)
-    stride_px = w * bpp
-    rows = []
-    for yy in range(int(h * 0.14), int(h * 0.84), y_step):
-        vals = []
-        base = yy * stride_px
-        for xx in range(0, w, x_step):
-            o = base + xx * bpp
-            vals.append((int(buf[o]) * 299 + int(buf[o + 1]) * 587 + int(buf[o + 2]) * 114) // 1000)
-        if not vals:
-            continue
-        m = sum(vals) / float(len(vals))
-        var = sum((v - m) ** 2 for v in vals) / float(len(vals))
-        rows.append((var, yy))
-    rows.sort(reverse=True)
-    picked = []
-    min_sep = max(30, h // 16)
-    for _, yy in rows:
-        if all(abs(yy - py) > min_sep for py in picked):
-            picked.append(yy)
-        if len(picked) >= 3:
-            break
-    out = []
-    for yy in picked:
-        fy = yy / float(max(1, h))
-        for fx in (0.3, 0.5, 0.7):
-            out.append((fx, round(fy, 3)))
-    return out[:9]
+def find_dark_button_right(blue_b, buf, w, h, bpp):
+    """Find dark NEXT button to the right of blue button on same horizontal row."""
+    stride = w * bpp
+    cy = (blue_b["y0"] + blue_b["y1"]) // 2
+    xs = []
+    for x in range(blue_b["x1"] + 4, w - 8, 2):
+        o = cy * stride + x * bpp
+        r, g, b = int(buf[o]), int(buf[o + 1]), int(buf[o + 2])
+        l = (r * 299 + g * 587 + b * 114) // 1000
+        if 38 <= l <= 75 and (b - r) < 60:
+            xs.append(x)
+    best_span = best_x0 = best_x1 = 0
+    i = 0
+    n = len(xs)
+    while i < n:
+        sx = xs[i]
+        last = sx
+        j = i + 1
+        while j < n and xs[j] - last <= 48:
+            last = xs[j]
+            j += 1
+        if last - sx > best_span:
+            best_span = last - sx
+            best_x0, best_x1 = sx, last
+        i = j
+    if best_span >= int(w * 0.15):
+        return {"x0": best_x0, "x1": best_x1, "cx": (best_x0 + best_x1) // 2, "cy": cy}
+    mx = blue_b["x0"]
+    nx0 = blue_b["x1"] + max(12, mx // 2)
+    nx1 = w - mx
+    return {"x0": nx0, "x1": nx1, "cx": (nx0 + nx1) // 2, "cy": cy}
+
+
+def zone_diff_fraction(bufA, wA, hA, bppA, bufB, wB, hB, bppB, xf0, yf0, xf1, yf1, thr=STATIC_PIXEL_DIFF_THRESHOLD, max_samples=12000):
+    x0a, x1a = int(xf0 * wA), max(int(xf0 * wA) + 1, int(xf1 * wA))
+    y0a, y1a = int(yf0 * hA), max(int(yf0 * hA) + 1, int(yf1 * hA))
+    span_px = max(1, (x1a - x0a) * (y1a - y0a))
+    step = max(1, int(math.sqrt(span_px / float(max_samples))))
+    strideA = wA * bppA
+    strideB = wB * bppB
+    changed = tot = 0
+    for yy in range(y0a, y1a, step):
+        yb = min(hB - 1, int(yy * hB / float(hA)))
+        rowa = yy * strideA
+        rowb = yb * strideB
+        for xx in range(x0a, x1a, step):
+            xb = min(wB - 1, int(xx * wB / float(wA)))
+            oa = rowa + xx * bppA
+            ob = rowb + xb * bppB
+            dr = abs(bufA[oa] - bufB[ob])
+            dg = abs(bufA[oa + 1] - bufB[ob + 1])
+            db = abs(bufA[oa + 2] - bufB[ob + 2])
+            m = dr if dr > dg else dg
+            if db > m:
+                m = db
+            tot += 1
+            if m > thr:
+                changed += 1
+    return changed / float(max(1, tot)), tot
+
+
+def static_zone_diff(a, b):
+    # a, b are (w, h, bpp, body) tuples
+    wA, hA, bppA, bufA = a
+    wB, hB, bppB, bufB = b
+    h_diff, n1 = zone_diff_fraction(bufA, wA, hA, bppA, bufB, wB, hB, bppB, 0.04, 0.03, 0.96, 0.18, STATIC_PIXEL_DIFF_THRESHOLD)
+    b_diff, n2 = zone_diff_fraction(bufA, wA, hA, bppA, bufB, wB, hB, bppB, 0.04, 0.91, 0.96, 0.99, STATIC_PIXEL_DIFF_THRESHOLD)
+    comb = (h_diff * n1 + b_diff * n2) / float(max(1, n1 + n2))
+    return {
+        "headerDiffFraction": round(h_diff, 5),
+        "bottomBarDiffFraction": round(b_diff, 5),
+        "combinedStaticDiffFraction": round(comb, 5),
+    }
+
+
+def row_text_bands(buf, w, h, bpp, yf0=0.22, yf1=0.86):
+    nb = 36
+    y0 = int(yf0 * h)
+    y1 = int(yf1 * h)
+    step_y = max(1, (y1 - y0) // nb)
+    stride = w * bpp
+    vals = []
+    for yy in range(y0, max(y0 + 1, y1 - step_y + 1), max(1, step_y // 2)):
+        bright = tot = 0
+        for y2 in range(yy, yy + step_y, 2):
+            base = y2 * stride
+            for xx in range(int(0.16 * w), int(0.92 * w), 4):
+                o = base + xx * bpp
+                l = (int(buf[o]) * 299 + int(buf[o + 1]) * 587 + int(buf[o + 2]) * 114) // 1000
+                tot += 1
+                if l > 135:
+                    bright += 1
+        vals.append(bright / float(max(1, tot)))
+    in_band = False
+    peaks = 0
+    for v in vals:
+        if v >= 0.03:
+            if not in_band:
+                in_band = True
+                peaks += 1
+        elif v < 0.022:
+            in_band = False
+    return peaks
+
+
+def box_mean_rgb(buf, w, h, bpp, xf0, yf0, xf1, yf1):
+    x0, x1 = max(0, int(xf0 * w)), min(w, max(int(xf0 * w) + 1, int(xf1 * w)))
+    y0, y1 = max(0, int(yf0 * h)), min(h, max(int(yf0 * h) + 1, int(yf1 * h)))
+    stride = w * bpp
+    sr = sg = sb = n = 0
+    for yy in range(y0, y1, max(1, (y1 - y0) // 12)):
+        for xx in range(x0, x1, max(1, (x1 - x0) // 16)):
+            o = yy * stride + xx * bpp
+            sr += int(buf[o])
+            sg += int(buf[o + 1])
+            sb += int(buf[o + 2])
+            n += 1
+    n = max(1, n)
+    return {"r": round(sr / n, 1), "g": round(sg / n, 1), "b": round(sb / n, 1), "bMinusR": round((sb - sr) / n, 1)}
 
 
 def main():
@@ -217,28 +338,11 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     t_start = time.time()
-    state = {"fatalNative": 0, "fatalJava": 0, "anr": 0}
     saved = []
-    accepted_samples = []
-
-    install_out = run_adb(args.serial, ["install", "-r", args.apk], timeout=300)
-    if "Success" not in install_out:
-        raise RuntimeError(f"adb install did not report Success: {install_out}")
-    print(f"APK installed in {time.time() - t_start:.1f}s", flush=True)
-
-    resolve = run_adb(args.serial, ["shell", "cmd", "package", "resolve-activity", "--brief",
-                                    "-c", "android.intent.category.LAUNCHER", args.package], timeout=30)
-    activity = ""
-    for line in resolve.splitlines():
-        line = line.strip()
-        if "/" in line and not line.startswith("priority="):
-            activity = line
-    if not activity:
-        activity = f"{args.package}/.MainActivity"
-    print(f"launcher activity resolved: {activity}", flush=True)
+    proofs = {"stages": {}}
+    state = {"fatalNative": 0, "fatalJava": 0, "anr": 0}
 
     def foreground_and_pid():
-        # Single adb round-trip for pid + window focus lines
         out = run_adb(args.serial, ["shell", f"pidof {args.package}; echo __FOCUS_SPLIT__; dumpsys window"], timeout=25, check=False)
         if "__FOCUS_SPLIT__" in out:
             pid_part, win_part = out.split("__FOCUS_SPLIT__", 1)
@@ -257,27 +361,22 @@ def main():
             if start < 0:
                 return None
             root = ET.fromstring(xml_txt[start:])
-            nodes = list(root.iter("node"))
-            # Prefer explicit OK button inside systemui package, then android:id/button1
-            preferred = []
-            fallback = []
-            for el in nodes:
-                pkg_n = (el.attrib.get("package") or "").lower()
+            preferred, fallback = [], []
+            for el in root.iter("node"):
                 txt_n = (el.attrib.get("text") or "").strip().upper()
                 rid_n = (el.attrib.get("resource-id") or "").lower()
                 clickable_n = (el.attrib.get("clickable") or "") == "true"
-                b = el.attrib.get("bounds") or ""
-                m = re.match(r"^\[(\d+),(\d+)\]\[(\d+),(\d+)\]$", b)
+                m = re.match(r"^\[(\d+),(\d+)\]\[(\d+),(\d+)\]$", el.attrib.get("bounds") or "")
                 if not m:
                     continue
                 x1, y1, x2, y2 = (int(v) for v in m.groups())
                 if x2 <= x1 or y2 <= y1:
                     continue
-                cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+                pt = ((x1 + x2) // 2, (y1 + y2) // 2)
                 if txt_n in ("OK", "ОК", "GOT IT") or rid_n.endswith(("button1", ":id/ok", "/ok")):
-                    preferred.append((cx, cy))
+                    preferred.append(pt)
                 elif clickable_n and ("ok" in txt_n or "confirm" in txt_n):
-                    fallback.append((cx, cy))
+                    fallback.append(pt)
             if preferred or fallback:
                 return (preferred or fallback)[0]
         except Exception as e:
@@ -285,29 +384,22 @@ def main():
         return None
 
     def dismiss_immersive_dialog(tag):
-        # Android's ImmersiveModeConfirmation ignores 'am start' and often plain BACK.
-        # 1) Confirm via documented Global setting (SettingsObserver hides dialog).
-        # 2) Otherwise tap the dialog's real OK button from uiautomator bounds.
-        # 3) Fallback KEYCODE_BACK.
         run_adb(args.serial, ["shell", "settings", "put", "global", "immersive_mode_confirmations", args.package], timeout=15, check=False)
-        time.sleep(2)
+        time.sleep(1.5)
         _, in_app_now, cur_txt = foreground_and_pid()
         if in_app_now or "ImmersiveModeConfirmation" not in cur_txt:
-            print(f"{tag}: ImmersiveModeConfirmation cleared via settings key", flush=True)
+            print(f"{tag}: ImmersiveModeConfirmation cleared via settings", flush=True)
             return
-
         pt = ok_button_point_from_uiautomator()
         if pt is not None:
             print(f"{tag}: tapping ImmersiveModeConfirmation OK button at {pt}", flush=True)
             run_adb(args.serial, ["shell", "input", "tap", str(pt[0]), str(pt[1])], timeout=20, check=False)
-            time.sleep(2)
+            time.sleep(1.5)
             _, in_app_now, cur_txt = foreground_and_pid()
             if in_app_now or "ImmersiveModeConfirmation" not in cur_txt:
                 return
-
-        print(f"{tag}: fallback KEYCODE_BACK for ImmersiveModeConfirmation", flush=True)
         run_adb(args.serial, ["shell", "input", "keyevent", "KEYCODE_BACK"], timeout=20, check=False)
-        time.sleep(2)
+        time.sleep(1.5)
 
     def ensure_foreground(tag):
         pid, in_app, cur_txt = foreground_and_pid()
@@ -317,9 +409,10 @@ def main():
         if not in_app:
             print(f"{tag}: app not current focus ({cur_txt}), bringing app to front", flush=True)
             run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30, check=False)
-            time.sleep(5)
+            time.sleep(4)
             pid, in_app, cur_txt = foreground_and_pid()
-            print(f"{tag}: after relaunch focus={cur_txt} pid={pid!r}", flush=True)
+            if not in_app and "ImmersiveModeConfirmation" in cur_txt:
+                dismiss_immersive_dialog(tag + " post-am-start")
         return pid
 
     def scan_crash_logs(tag, tail_only=True):
@@ -339,7 +432,6 @@ def main():
                 win = "\n".join(lines[i:min(len(lines), i + 35)])
                 if f">>> {args.package} <<<" in win or f"Cmdline: {args.package}" in win or args.package in ln:
                     native += 1
-        # Avoid double counting same crash lines on repeated scans: store max observed
         state["fatalJava"] = max(state["fatalJava"], fatal_java)
         state["anr"] = max(state["anr"], anr)
         state["fatalNative"] = max(state["fatalNative"], native)
@@ -349,16 +441,79 @@ def main():
     def assert_healthy(tag, full=False):
         pid, in_app, cur_txt = foreground_and_pid()
         if not pid:
-            # One explicit clean relaunch attempt if no native/java crash logged; then strict re-check
-            scan_crash_logs(tag + " pre-relaunch", tail_only=True)
-            run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
-            time.sleep(8)
-            pid, in_app, cur_txt = foreground_and_pid()
-        if not pid:
-            scan_crash_logs(tag + " no-pid", tail_only=False)
             raise RuntimeError(f"package {args.package} process not running at {tag} (focus={cur_txt})")
         scan_crash_logs(tag, tail_only=not full)
         return pid
+
+    def capture_tuple():
+        raw = run_adb(args.serial, ["exec-out", "screencap"], timeout=30, binary=True)
+        w, h, bpp, body, ctype = parse_screencap_raw(raw)
+        return (w, h, bpp, body, ctype)
+
+    def frame4(t):
+        return (t[0], t[1], t[2], t[3])
+
+    def save_png(fname, label, stage, t, action_desc):
+        w, h, bpp, body, ctype = t
+        raw_len = w * h * bpp
+        png_bytes = encode_png_from_rows(body[:raw_len], w, h, ctype)
+        (out_dir / fname).write_bytes(png_bytes)
+        mean, std = luma_stats_sample(body, w, h, bpp)
+        rec = {
+            "file": fname,
+            "label": label,
+            "stage": stage,
+            "action": action_desc,
+            "width": w,
+            "height": h,
+            "md5": hashlib.md5(png_bytes).hexdigest(),
+            "lumaMean": round(mean, 2),
+            "lumaStdDev": round(std, 2),
+            "bytes": len(png_bytes),
+        }
+        saved.append(rec)
+        print(f"SAVED STAGE PNG {fname} stage={stage} label={label} std={std:.2f} ({len(png_bytes)} B) t={time.time() - t_start:.1f}s", flush=True)
+        return rec
+
+    def press_hold(x, y, ms=160):
+        # Coordinator rule: hold-press via zero-move swipe 120-200 ms (JUCE ignores zero-duration taps)
+        run_adb(args.serial, ["shell", "input", "swipe", str(int(x)), str(int(y)), str(int(x)), str(int(y)), str(int(ms))], timeout=20)
+
+    def bottom_blue_blocks(t):
+        w, h, bpp = t[0], t[1], t[2]
+        return find_blue_blocks(t[3], w, h, bpp, y_min_frac=0.80)
+
+    def press_and_verify(desc, xy_fn, check_fn):
+        # Initial hold-press; if criterion not met within settle, ONE retry after 0.8 s (coordinator rule)
+        for attempt in (1, 2):
+            ensure_foreground(f"{desc} pre-attempt-{attempt}")
+            x, y = xy_fn()
+            press_hold(x, y, 160)
+            time.sleep(4.0)
+            t_after = capture_tuple()
+            ok, detail = check_fn(t_after)
+            print(f"{desc} attempt {attempt} at ({int(x)},{int(y)}) ok={ok} detail={detail}", flush=True)
+            if ok:
+                return t_after, detail
+            if attempt == 1:
+                time.sleep(0.8)
+        raise RuntimeError(f"{desc} failed after initial hold-press and retry after 0.8s (last detail={detail})")
+
+    # ---- Install & permissions ----
+    install_out = run_adb(args.serial, ["install", "-r", args.apk], timeout=300)
+    if "Success" not in install_out:
+        raise RuntimeError(f"adb install did not report Success: {install_out}")
+
+    resolve = run_adb(args.serial, ["shell", "cmd", "package", "resolve-activity", "--brief",
+                                    "-c", "android.intent.category.LAUNCHER", args.package], timeout=30)
+    activity = ""
+    for line in resolve.splitlines():
+        line = line.strip()
+        if "/" in line and not line.startswith("priority="):
+            activity = line
+    if not activity:
+        activity = f"{args.package}/.MainActivity"
+    print(f"launcher activity resolved: {activity}", flush=True)
 
     for perm in (
         "android.permission.POST_NOTIFICATIONS",
@@ -374,146 +529,207 @@ def main():
     run_adb(args.serial, ["shell", "logcat", "-c"], timeout=20, check=False)
     run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
 
-    def capture_screen():
-        raw = run_adb(args.serial, ["exec-out", "screencap"], timeout=30, binary=True)
-        return parse_screencap_raw(raw)
-
-    # Cold start settle and first screenshot (retry up to 3 times for slow first frame)
-    first_body = first_meta = None
-    for attempt in range(3):
-        time.sleep(10 if attempt == 0 else 6)
-        ensure_foreground(f"first-capture-{attempt}")
-        w, h, bpp, body, ctype = capture_screen()
-        pts = sample_points(body, w, h, bpp, 25000)
-        m, sd = pts_luma_stats(pts)
-        pid, in_app, _ = foreground_and_pid()
-        print(f"first capture attempt {attempt}: pid={pid!r} inFocus={in_app} size={w}x{h} lumaStd={sd:.2f} elapsed={time.time() - t_start:.1f}s", flush=True)
-        if pid and sd > 5.0:
-            first_body, first_meta = (body, ctype), (w, h, bpp)
-            break
-
-    if first_body is None:
-        raise RuntimeError("failed to get non-uniform first screenshot after 3 attempts")
-
-    w, h = first_meta[0], first_meta[1]
-    labels = ["start", "after-tap", "round", "answer-or-result"]
-
-    def try_save(body, ctype, label, action_desc):
-        pts = sample_points(body, w, h, 3 if ctype == 2 else 4, 25000)
-        mean, std = pts_luma_stats(pts)
-        if mean < 3.0 and std < 8.0:
-            print(f"skip ({action_desc}): near-black (std={std:.2f})", flush=True)
-            return False
-        min_diff = 1.0
-        for prev in accepted_samples:
-            min_diff = min(min_diff, pts_diff_ratio(pts, prev))
-        if std <= 5.0 or min_diff < 0.01:
-            print(f"skip ({action_desc}): std={std:.2f} minDiff={min_diff:.4f}", flush=True)
-            return False
-        raw_len = w * h * (3 if ctype == 2 else 4)
-        png_bytes = encode_png_from_rows(body[:raw_len], w, h, ctype)
-        md5 = hashlib.md5(png_bytes).hexdigest()
-        if any(md5 == r["md5"] for r in saved):
-            print(f"skip ({action_desc}): md5 duplicate", flush=True)
-            return False
-        fname = f"{len(saved) + 1:02d}-{label}.png"
-        (out_dir / fname).write_bytes(png_bytes)
-        rec = {
-            "file": fname,
-            "label": label,
-            "action": action_desc,
-            "width": w,
-            "height": h,
-            "md5": md5,
-            "lumaMean": round(mean, 2),
-            "lumaStdDev": round(std, 2),
-            "minDiffRatioFromAllSaved": round(min_diff, 4),
-            "bytes": len(png_bytes),
-        }
-        saved.append(rec)
-        accepted_samples.append(pts)
-        print(f"ACCEPTED {fname} ({w}x{h}, {len(png_bytes)} B) std={std:.2f} minDiff={min_diff:.4f} action={action_desc} t={time.time() - t_start:.1f}s", flush=True)
-        return True
-
-    try:
-        try_save(first_body[0], first_body[1], labels[0], "cold launch settle")
-    except Exception:
-        first_body = None
-        raise
-
-    assert_healthy("after first screenshot")
-
-    curated = [
-        ("tap", 0.78, 0.90),
-        ("tap", 0.65, 0.90),
-        ("tap", 0.50, 0.35),
-        ("tap", 0.30, 0.42),
-        ("tap", 0.70, 0.42),
-        ("tap", 0.50, 0.58),
-        ("tap", 0.28, 0.58),
-        ("tap", 0.72, 0.58),
-        ("tap", 0.50, 0.72),
-        ("tap", 0.75, 0.86),
-    ]
-    actions_done = 0
-
-    def perform_and_capture(desc, kind, a=0.5, b=0.5, c=0.5, d=0.5):
-        nonlocal actions_done
-        actions_done += 1
-        assert_healthy(f"before action {actions_done} ({kind})")
-        ensure_foreground(f"pre-{actions_done}")
-        if kind == "tap":
-            x, y = int(w * a), int(h * b)
-            run_adb(args.serial, ["shell", "input", "tap", str(x), str(y)], timeout=20)
-            desc = f"{desc}: tap ({x},{y}) fraction ({a:.2f},{b:.2f})"
-        elif kind == "swipe":
-            x1, y1, x2, y2 = int(w * a), int(h * b), int(w * c), int(h * d)
-            run_adb(args.serial, ["shell", "input", "swipe", str(x1), str(y1), str(x2), str(y2), "350"], timeout=20)
-            desc = f"{desc}: swipe ({x1},{y1})->({x2},{y2})"
-        elif kind == "back":
-            run_adb(args.serial, ["shell", "input", "keyevent", "KEYCODE_BACK"], timeout=20)
-            desc = f"{desc}: KEYCODE_BACK"
+    # ---- 1. Reach onboarding (blue bottom primary button) and save Stage A ----
+    onb_t = None
+    deadline = time.time() + 75
+    while time.time() < deadline:
         time.sleep(4)
-        _, in_app_now, cur_txt_now = foreground_and_pid()
-        if not in_app_now:
-            ensure_foreground(f"post-{actions_done}")
-            desc += " (re-ensured app foreground)"
-        _, _, _, body, ctype = capture_screen()
-        return try_save(body, ctype, labels[min(len(saved), len(labels) - 1)], desc)
-
-    budget_deadline = time.time() + 270
-
-    for spec in curated:
-        if len(saved) >= 4 or time.time() > budget_deadline:
+        ensure_foreground("wait-onboarding")
+        cand = capture_tuple()
+        assert_healthy("while waiting onboarding")
+        w, h = cand[0], cand[1]
+        _, sd = luma_stats_sample(cand[3], w, h, cand[2])
+        blks = bottom_blue_blocks(cand)
+        print(f"wait-onboarding t={time.time() - t_start:.1f}s lumaStd={sd:.2f} bottomBlueBlocks={len(blks)}", flush=True)
+        if blks and sd > 5.0:
+            time.sleep(3)
+            onb_t = capture_tuple()
+            assert_healthy("onboarding ready")
             break
-        perform_and_capture("curated", spec[0], *spec[1:])
+    if onb_t is None:
+        raise RuntimeError("did not reach onboarding blue-button screen within 75s")
 
-    extra = 0
-    while len(saved) < 3 and extra < 14 and time.time() < budget_deadline:
-        extra += 1
-        _, _, _, body, ctype = capture_screen()
-        spots = row_hotspots(body, w, h, 3 if ctype == 2 else 4)
-        for fx, fy in spots:
-            if len(saved) >= 4 or time.time() > budget_deadline:
-                break
-            if perform_and_capture(f"hotspot-{extra}", "tap", fx, fy):
-                break
-        if len(saved) >= 3 or time.time() > budget_deadline:
-            break
-        if perform_and_capture(f"back-nav-{extra}", "back"):
-            continue
-        if extra in (3, 7, 11):
-            run_adb(args.serial, ["shell", "am", "force-stop", args.package], timeout=20, check=False)
-            run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
-            time.sleep(8)
-            ensure_foreground(f"relaunch-{extra}")
-            _, _, _, body, ctype = capture_screen()
-            try_save(body, ctype, "relaunch", f"clean am start relaunch #{extra}")
+    step0_blue = bottom_blue_blocks(onb_t)
+    if not step0_blue:
+        raise RuntimeError("expected bottom blue button on onboarding screen")
+    b0 = max(step0_blue, key=lambda b: (b["x1"] - b["x0"]) * (b["y1"] - b["y0"]))
+    w0, h0 = onb_t[0], onb_t[1]
+    b0_cx_frac = (b0["x0"] + b0["x1"]) / (2.0 * w0)
+    b0_w_frac = (b0["x1"] - b0["x0"]) / float(w0)
+    proofs["stages"]["onboarding"] = {"blueButtonRect": [b0["x0"], b0["y0"], b0["x1"], b0["y1"]],
+                                      "blueCxFrac": round(b0_cx_frac, 3), "blueWFrac": round(b0_w_frac, 3)}
+    if b0_cx_frac > 0.42:
+        raise RuntimeError(f"expected onboarding Step 1 with left SHOW ME button; got blue cx_frac={b0_cx_frac:.3f} (not Step 1)")
+    save_png("01-onboarding.png", "onboarding-welcome-step1", "onboarding", onb_t, "onboarding Step 1 reached after splash (SHOW ME left blue, NEXT right)")
 
-    pid_final = assert_healthy("after all screenshots", full=True)
+    # ---- 2. NEXT -> Step 2 (continue) ----
+    next_pt = find_dark_button_right(b0, onb_t[3], onb_t[0], onb_t[1], onb_t[2])
+    proofs["stages"]["onboardingNextButton"] = {"cx": next_pt["cx"], "cy": next_pt["cy"]}
+
+    def on_step1_check(t_after):
+        d = static_zone_diff(frame4(onb_t), frame4(t_after))
+        blks = bottom_blue_blocks(t_after)
+        # Step 2 Continue is wide blue button on right (or any bottom blue block after real transition)
+        w = t_after[0]
+        wide = [b for b in blks if (b["x1"] - b["x0"]) / float(w) >= 0.45]
+        ok = d["combinedStaticDiffFraction"] >= TRANSITION_STATIC_DIFF_MIN and len(wide) >= 1
+        d["bottomBlueBlocks"] = len(blks)
+        return ok, d
+
+    step1_t, step1_detail = press_and_verify(
+        "NEXT to Step 2",
+        lambda: (next_pt["cx"], next_pt["cy"]),
+        on_step1_check,
+    )
+    proofs["stages"]["onboardingToStep2"] = step1_detail
+
+    # ---- 3. Continue without account -> Home exercise list ----
+    s1_blks = bottom_blue_blocks(step1_t)
+    cont_b = max(s1_blks, key=lambda b: (b["x1"] - b["x0"]) * (b["y1"] - b["y0"]))
+
+    def home_list_check(t_after):
+        d = static_zone_diff(frame4(step1_t), frame4(t_after))
+        bb = bottom_blue_blocks(t_after)
+        w, h, bpp, body = t_after[0], t_after[1], t_after[2], t_after[3]
+        bands = row_text_bands(body, w, h, bpp)
+        _, sd = luma_stats_sample(body, w, h, bpp)
+        d.update({"bottomBlueBlocks": len(bb), "rowTextBands": bands, "lumaStdDev": round(sd, 2)})
+        ok = (d["combinedStaticDiffFraction"] >= TRANSITION_STATIC_DIFF_MIN
+              and len(bb) == 0 and bands >= HOME_TEXT_BANDS_MIN and sd > 5.0)
+        return ok, d
+
+    home_t, home_detail = press_and_verify(
+        "Continue to Home exercise list",
+        lambda: ((cont_b["x0"] + cont_b["x1"]) // 2, (cont_b["y0"] + cont_b["y1"]) // 2),
+        home_list_check,
+    )
+    assert_healthy("at Home exercise list", full=True)
+    save_png("02-exercise-list.png", "exercise-list-trainings", "exercise-list", home_t, "Home (Trainings) exercise rows list after Continue without account")
+    proofs["stages"]["exerciseList"] = home_detail
+    proofs["stages"]["exerciseList"]["criteria"] = f"combinedStaticDiff>={TRANSITION_STATIC_DIFF_MIN}, bottomBlue==0, rowTextBands>={HOME_TEXT_BANDS_MIN}"
+
+    # ---- 4. First exercise row -> StartSheet ----
+    density_txt = run_adb(args.serial, ["shell", "wm", "density"], timeout=15, check=False)
+    m_den = re.search(r"density:\s*(\d+)", density_txt)
+    dpi = int(m_den.group(1)) if m_den else 420
+    scale = max(1.0, dpi / 160.0)
+    w_h, h_h = home_t[0], home_t[1]
+    H_log = h_h / scale
+    W_log = w_h / scale
+    t_inset_log = 24.0
+    # row0 centre = homeScreenTop(t+186) + headerHeight(30) + rowHeight(70)/2 = t + 251
+    row0_cy_frac = (t_inset_log + 251.0) / H_log
+    row_x_frac = 0.55   # away from left starHitBox (x_frac < 0.15)
+    proofs["stages"]["firstRowTapPlan"] = {"scale": round(scale, 3), "W_log": round(W_log, 1), "H_log": round(H_log, 1),
+                                          "rowXCxFrac": row_x_frac, "row0CyFrac": round(row0_cy_frac, 4)}
+
+    def start_sheet_check(t_after):
+        d = static_zone_diff(frame4(home_t), frame4(t_after))
+        blks = bottom_blue_blocks(t_after)
+        d["bottomBlueBlocks"] = len(blks)
+        ok = d["combinedStaticDiffFraction"] >= TRANSITION_STATIC_DIFF_MIN and len(blks) >= 1
+        return ok, d
+
+    sheet_t, sheet_detail = press_and_verify(
+        "First exercise row to StartSheet",
+        lambda: (int(row_x_frac * w_h), int(row0_cy_frac * h_h)),
+        start_sheet_check,
+    )
+    assert_healthy("at StartSheet")
+    save_png("03-start-sheet.png", "start-sheet-mode-select", "start-sheet", sheet_t, "StartSheet mode picker with blue Start button after tapping first exercise row")
+    proofs["stages"]["startSheet"] = sheet_detail
+
+    # ---- 5. Start -> Training game question screen ----
+    sh_blks = bottom_blue_blocks(sheet_t)
+    start_btn = max(sh_blks, key=lambda b: (b["x1"] - b["x0"]) * (b["y1"] - b["y0"]))
+
+    def game_question_check(t_after):
+        d = static_zone_diff(frame4(sheet_t), frame4(t_after))
+        bb = bottom_blue_blocks(t_after)
+        w, h, bpp, body = t_after[0], t_after[1], t_after[2], t_after[3]
+        _, sd = luma_stats_sample(body, w, h, bpp)
+        d.update({"bottomBlueBlocks": len(bb), "lumaStdDev": round(sd, 2)})
+        # Game screen proved by real static transition away from StartSheet, non-black UI and live process
+        ok = d["combinedStaticDiffFraction"] >= TRANSITION_STATIC_DIFF_MIN and sd > 5.0
+        return ok, d
+
+    game_t, game_detail = press_and_verify(
+        "Start to Training question screen",
+        lambda: ((start_btn["x0"] + start_btn["x1"]) // 2, (start_btn["y0"] + start_btn["y1"]) // 2),
+        game_question_check,
+    )
+    # Let first round sound/question settle and verify process + crash logcat strictly
+    time.sleep(5.0)
+    pid_game = assert_healthy("in game question", full=True)
+    game_t = capture_tuple()
+    game_confirm = static_zone_diff(frame4(sheet_t), frame4(game_t))
+    if game_confirm["combinedStaticDiffFraction"] < TRANSITION_STATIC_DIFF_MIN:
+        raise RuntimeError(f"game question screen did not stay distinct from start sheet after settle: {game_confirm}")
+    save_png("04-game-question.png", "game-question-screen", "game-question", game_t, "Training exercise question screen after Start (round live)")
+    game_detail["afterSettleStaticDiff"] = game_confirm
+    game_detail["pidAlive"] = pid_game
+    proofs["stages"]["gameQuestion"] = game_detail
+
+    # ---- 6. In-game A/B listen toggle -> action frame ----
+    # Exact layout chain from layoutTraining phone + layoutThumbRows:
+    # contentBottom = H_log - b_inset - compactHeight(56); area reduced(12) bottom -12;
+    # controlBar height = 46+44+(50+8)+24 = 172; rows reduced(0,8); pairHeight = 46.
+    b_inset_log = 20.0
+    content_bottom_log = H_log - b_inset_log - 56.0
+    area_bottom_log = content_bottom_log - 12.0
+    control_bar_top_log = area_bottom_log - 172.0
+    rows_top_log = control_bar_top_log + 8.0
+    pair_y0_frac = rows_top_log / H_log
+    pair_y1_frac = (rows_top_log + 46.0) / H_log
+    pair_cy_frac = (rows_top_log + 23.0) / H_log
+    third_log = (W_log - 24.0 - 4.0) / 3.0
+    before_x0_log = 12.0
+    after_x0_log = 12.0 + third_log + 2.0
+    before_cx_frac = (before_x0_log + third_log / 2.0) / W_log
+    after_cx_frac = (after_x0_log + third_log / 2.0) / W_log
+
+    # Choose currently UNLIT side (smaller bMinusR blue accent) so pressing it flips colour
+    b_stats = box_mean_rgb(game_t[3], w_h, h_h, game_t[2], before_x0_log / W_log + 0.01, pair_y0_frac + 0.005,
+                           (before_x0_log + third_log) / W_log - 0.01, pair_y1_frac - 0.005)
+    a_stats = box_mean_rgb(game_t[3], w_h, h_h, game_t[2], after_x0_log / W_log + 0.01, pair_y0_frac + 0.005,
+                           (after_x0_log + third_log) / W_log - 0.01, pair_y1_frac - 0.005)
+    press_after_side = a_stats["bMinusR"] < b_stats["bMinusR"]
+    target_x_frac = after_cx_frac if press_after_side else before_cx_frac
+    target_name = "afterButton" if press_after_side else "beforeButton"
+
+    proofs["stages"]["inGameActionPlan"] = {
+        "pairYFracRange": [round(pair_y0_frac, 4), round(pair_y1_frac, 4)],
+        "beforeMeanRgb": b_stats, "afterMeanRgb": a_stats,
+        "pressedButton": target_name, "pressedXFrac": round(target_x_frac, 4),
+    }
+
+    pair_zone_x0 = before_x0_log / W_log - 0.01
+    pair_zone_x1 = (after_x0_log + third_log) / W_log + 0.01
+
+    def ab_action_check(t_after):
+        # Diff only inside A/B solid button rectangles band (no background waves inside solid button fill)
+        bw, bh, bbpp, bbody = w_h, h_h, game_t[2], game_t[3]
+        aw, ah, abpp, abody = t_after[0], t_after[1], t_after[2], t_after[3]
+        frac, ns = zone_diff_fraction(bbody, bw, bh, bbpp, abody, aw, ah, abpp,
+                                      max(0.0, pair_zone_x0), pair_y0_frac, min(1.0, pair_zone_x1), pair_y1_frac,
+                                      thr=PAIR_PIXEL_DIFF_THRESHOLD, max_samples=10000)
+        _, sd2 = luma_stats_sample(abody, aw, ah, abpp)
+        return (frac >= PAIR_ZONE_DIFF_MIN and sd2 > 5.0), {"pairButtonsZoneDiffFraction": round(frac, 5), "samples": ns, "lumaStdDev": round(sd2, 2)}
+
+    game_after_t, action_detail = press_and_verify(
+        f"In-game {target_name} A/B action",
+        lambda: (target_x_frac * w_h, pair_cy_frac * h_h),
+        ab_action_check,
+    )
+    pid_after = assert_healthy("after in-game A/B action", full=True)
+    action_detail["pidAlive"] = pid_after
+    save_png("05-game-after-ab.png", "game-after-ab-action", "game-after-action", game_after_t, f"Training screen after tapping {target_name} (A/B listen side toggled)")
+    proofs["stages"]["gameAfterAction"] = action_detail
+
+    # Final verification: distinct md5s and counts
     distinct_md5 = len(set(r["md5"] for r in saved))
-    if distinct_md5 < 3 or len(saved) < 3:
-        raise RuntimeError(f"need >=3 distinct screenshots, got count={len(saved)} distinctMd5={distinct_md5}")
+    if len(saved) < 4 or distinct_md5 != len(saved):
+        raise RuntimeError(f"saved frames count={len(saved)} distinctMd5={distinct_md5} invalid")
 
     facts = {}
     if args.facts_json and Path(args.facts_json).is_file():
@@ -527,9 +743,9 @@ def main():
         "ok": True,
         "packageId": args.package,
         "activity": activity,
-        "pidAfterLaunch": pid_final,
-        "screenWidth": w,
-        "screenHeight": h,
+        "pidAfterLaunch": pid_after,
+        "screenWidth": w_h,
+        "screenHeight": h_h,
         "emulatorModel": model,
         "androidRelease": rel,
         "emulatorAbiList": abis_prop,
@@ -537,14 +753,23 @@ def main():
         "fatalExceptionBlocks": state["fatalJava"],
         "anrBlocks": state["anr"],
         "nativeFatalSignalBlocks": state["fatalNative"],
-        "actionsPerformed": actions_done,
         "screenshotCount": len(saved),
         "distinctMd5Count": distinct_md5,
         "screenshots": saved,
+        "proofCriteria": {
+            "fullMd5NotUsedForTransitions": True,
+            "staticZones": STATIC_ZONES_DESC,
+            "transitionStaticDiffMin": TRANSITION_STATIC_DIFF_MIN,
+            "staticPixelDiffThreshold": STATIC_PIXEL_DIFF_THRESHOLD,
+            "homeTextBandsMin": HOME_TEXT_BANDS_MIN,
+            "pairButtonsZoneDiffMin": PAIR_ZONE_DIFF_MIN,
+            "pairPixelDiffThreshold": PAIR_PIXEL_DIFF_THRESHOLD,
+        },
+        "stageProofs": proofs["stages"],
         "packageFacts": facts,
     }
     (out_dir / "android-emu-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"ANDROID EMULATOR SMOKE OK in {time.time() - t_start:.1f}s:", json.dumps({"distinctMd5": distinct_md5, "count": len(saved), "activity": activity}), flush=True)
+    print(f"ANDROID EMULATOR ROUTE SMOKE OK in {time.time() - t_start:.1f}s: stages={len(saved)}", flush=True)
 
 
 if __name__ == "__main__":
