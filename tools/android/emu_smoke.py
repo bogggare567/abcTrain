@@ -189,12 +189,19 @@ def main():
             focus_lines2 = [ln.strip() for ln in focus2.splitlines() if "mCurrentFocus" in ln or "mFocusedApp" in ln]
             print(f"{tag}: focus after relaunch: {' | '.join(focus_lines2)[:220]}", flush=True)
 
-    # Screen size from first capture
-    time.sleep(14)
-    ensure_foreground("first-capture")
-    time.sleep(2)
-    first_bytes, first_png = screencap(args.serial)
-    w, h, ch, first_pixels = first_png
+    # Screen size from first capture (retry up to 3 times on slow cold start)
+    first_bytes = first_png = None
+    for attempt in range(3):
+        time.sleep(12 if attempt == 0 else 8)
+        ensure_foreground(f"first-capture-{attempt}")
+        time.sleep(2)
+        first_bytes, first_png = screencap(args.serial)
+        w, h, ch, first_pixels = first_png
+        _m, sd = luma_stats(first_pixels, ch)
+        pid_now = run_adb(args.serial, ["shell", "pidof", args.package], timeout=15, check=False).strip()
+        print(f"first capture attempt {attempt}: pid={pid_now!r} lumaStd={sd:.2f}", flush=True)
+        if pid_now and sd > 5.0:
+            break
 
     def assert_healthy(tag):
         pid = run_adb(args.serial, ["shell", "pidof", args.package], timeout=15, check=False).strip()

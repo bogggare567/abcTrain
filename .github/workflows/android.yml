@@ -335,8 +335,17 @@ jobs:
               print(pix[0] if pix else (ids[0] if ids else "pixel_6"))
           PYDEV
           )
-          echo "Creating AVD abc_emu with $IMG and profile $DEV_PROFILE"
+          AVD_HOME_DIR="/tmp/abc-avd-home"
+          mkdir -p "$AVD_HOME_DIR"
+          export ANDROID_AVD_HOME="$AVD_HOME_DIR"
+          echo "Creating AVD abc_emu in ANDROID_AVD_HOME=$ANDROID_AVD_HOME with $IMG and profile $DEV_PROFILE"
           echo "no" | "$AVD_MGR" create avd -n abc_emu -k "$IMG" -d "$DEV_PROFILE" --force
+          echo "Contents of ANDROID_AVD_HOME:"; ls -la "$ANDROID_AVD_HOME" || true
+          echo "Contents of $HOME/.android/avd (if any):"; ls -la "$HOME/.android/avd" || true
+          test -f "$ANDROID_AVD_HOME/abc_emu.ini" || { echo "abc_emu.ini missing in $ANDROID_AVD_HOME" >&2; find / -name 'abc_emu.ini' 2>/dev/null | head -n 20 >&2 || true; exit 1; }
+          AVDS=$("$EMU" -list-avds 2>&1 || true)
+          echo "emulator -list-avds: $AVDS"
+          grep -q "abc_emu" <<< "$AVDS" || { echo "emulator -list-avds does not list abc_emu" >&2; exit 1; }
 
           if [ "$(uname -s)" = "Linux" ]; then
             if [ -e /dev/kvm ]; then
@@ -357,6 +366,7 @@ jobs:
             echo "ADB=$ADB"
             echo "EMU=$EMU"
             echo "SYS_ABI=$SYS_ABI"
+            echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"
           } >> "$GITHUB_ENV"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
 
@@ -379,7 +389,9 @@ jobs:
               ACCEL="off"
             fi
           fi
-          echo "Starting emulator with accel=$ACCEL abi=$SYS_ABI on $(uname -s)"
+          echo "Starting emulator with accel=$ACCEL abi=$SYS_ABI avdHome=$ANDROID_AVD_HOME on $(uname -s)"
+          ls -la "$ANDROID_AVD_HOME" > "$SHOTS/logs/avd-home-ls.txt" 2>&1 || true
+          "$EMU" -list-avds > "$SHOTS/logs/list-avds.txt" 2>&1 || true
 
           # Ensure a clean adb server state before emulator connects
           "$ADB" kill-server >/dev/null 2>&1 || true
