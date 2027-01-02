@@ -13,7 +13,9 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import struct
+import xml.etree.ElementTree as ET
 import subprocess
 import time
 import zlib
@@ -248,20 +250,64 @@ def main():
         in_app = (" u0 " in cur_txt or " u0a" in cur_txt) and "null" not in cur_txt and args.package in cur_txt
         return pid, in_app, cur_txt[:180]
 
+    def ok_button_point_from_uiautomator():
+        try:
+            xml_txt = run_adb(args.serial, ["shell", "uiautomator dump /sdcard/abc_ui.xml >/dev/null 2>&1; cat /sdcard/abc_ui.xml"], timeout=25, check=False)
+            start = xml_txt.find("<hierarchy")
+            if start < 0:
+                return None
+            root = ET.fromstring(xml_txt[start:])
+            nodes = list(root.iter("node"))
+            # Prefer explicit OK button inside systemui package, then android:id/button1
+            preferred = []
+            fallback = []
+            for el in nodes:
+                pkg_n = (el.attrib.get("package") or "").lower()
+                txt_n = (el.attrib.get("text") or "").strip().upper()
+                rid_n = (el.attrib.get("resource-id") or "").lower()
+                clickable_n = (el.attrib.get("clickable") or "") == "true"
+                b = el.attrib.get("bounds") or ""
+                m = re.match(r"^\[(\d+),(\d+)\]\[(\d+),(\d+)\]$", b)
+                if not m:
+                    continue
+                x1, y1, x2, y2 = (int(v) for v in m.groups())
+                if x2 <= x1 or y2 <= y1:
+                    continue
+                cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+                if txt_n in ("OK", "ОК", "GOT IT") or rid_n.endswith(("button1", ":id/ok", "/ok")):
+                    preferred.append((cx, cy))
+                elif clickable_n and ("ok" in txt_n or "confirm" in txt_n):
+                    fallback.append((cx, cy))
+            if preferred or fallback:
+                return (preferred or fallback)[0]
+        except Exception as e:
+            print(f"uiautomator parse issue: {e}", flush=True)
+        return None
+
     def dismiss_immersive_dialog(tag):
-        # Android's ImmersiveModeConfirmation overlay window keeps window focus over
-        # the app and ignores 'am start'. Back or an outside tap dismisses it once per boot.
-        for attempt in range(3):
+        # Android's ImmersiveModeConfirmation ignores 'am start' and often plain BACK.
+        # 1) Confirm via documented Global setting (SettingsObserver hides dialog).
+        # 2) Otherwise tap the dialog's real OK button from uiautomator bounds.
+        # 3) Fallback KEYCODE_BACK.
+        run_adb(args.serial, ["shell", "settings", "put", "global", "immersive_mode_confirmations", args.package], timeout=15, check=False)
+        time.sleep(2)
+        _, in_app_now, cur_txt = foreground_and_pid()
+        if in_app_now or "ImmersiveModeConfirmation" not in cur_txt:
+            print(f"{tag}: ImmersiveModeConfirmation cleared via settings key", flush=True)
+            return
+
+        pt = ok_button_point_from_uiautomator()
+        if pt is not None:
+            print(f"{tag}: tapping ImmersiveModeConfirmation OK button at {pt}", flush=True)
+            run_adb(args.serial, ["shell", "input", "tap", str(pt[0]), str(pt[1])], timeout=20, check=False)
+            time.sleep(2)
             _, in_app_now, cur_txt = foreground_and_pid()
             if in_app_now or "ImmersiveModeConfirmation" not in cur_txt:
                 return
-            print(f"{tag}: dismissing ImmersiveModeConfirmation (try {attempt + 1})", flush=True)
-            run_adb(args.serial, ["shell", "input", "keyevent", "KEYCODE_BACK"], timeout=20, check=False)
-            time.sleep(2)
-            _, in_app_now, cur_txt = foreground_and_pid()
-            if not in_app_now and "ImmersiveModeConfirmation" in cur_txt:
-                run_adb(args.serial, ["shell", "input", "tap", "80", "320"], timeout=20, check=False)
-                time.sleep(2)
+
+        print(f"{tag}: fallback KEYCODE_BACK for ImmersiveModeConfirmation", flush=True)
+        run_adb(args.serial, ["shell", "input", "keyevent", "KEYCODE_BACK"], timeout=20, check=False)
+        time.sleep(2)
 
     def ensure_foreground(tag):
         pid, in_app, cur_txt = foreground_and_pid()
@@ -323,6 +369,7 @@ def main():
     ):
         run_adb(args.serial, ["shell", "pm", "grant", args.package, perm], timeout=15, check=False)
 
+    run_adb(args.serial, ["shell", "settings", "put", "global", "immersive_mode_confirmations", args.package], timeout=15, check=False)
     run_adb(args.serial, ["shell", "am", "force-stop", args.package], timeout=20, check=False)
     run_adb(args.serial, ["shell", "logcat", "-c"], timeout=20, check=False)
     run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
