@@ -1,6 +1,5 @@
-App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "437ddd95d7c3423342f203f0f9b8eb42ea3f26e0"}
+App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "11415c203d942f6633484a527f13a0a44b8d8f03"}
 Chosen runtime/devices: {"name": "iOS 26.5", "version": "26.5", "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5"} iPhone 16 Pro iPad Air 11-inch (M2)
 iphone simulator SUCCEEDED
-ipad launchctl list retry 0: Command '['xcrun', 'simctl', 'spawn', '42381486-39B7-400C-A5CA-F71E4CC23EA1', 'launchctl', 'list']' timed out after 60 seconds
 ipad simulator SUCCEEDED
 iOS SIM SUMMARY ok= True
