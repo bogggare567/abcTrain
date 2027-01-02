@@ -2,7 +2,7 @@
   "ok": true,
   "packageId": "ru.soundkorb.abctrain",
   "activity": "ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity",
-  "pidAfterLaunch": "4543",
+  "pidAfterLaunch": "4045",
   "screenWidth": 1080,
   "screenHeight": 2400,
   "emulatorModel": "sdk_gphone64_x86_64",
@@ -12,47 +12,162 @@
   "fatalExceptionBlocks": 0,
   "anrBlocks": 0,
   "nativeFatalSignalBlocks": 0,
-  "actionsPerformed": 10,
-  "screenshotCount": 3,
-  "distinctMd5Count": 3,
+  "screenshotCount": 5,
+  "distinctMd5Count": 5,
   "screenshots": [
     {
-      "file": "01-start.png",
-      "label": "start",
-      "action": "cold launch settle",
+      "file": "01-onboarding.png",
+      "label": "onboarding-welcome-step1",
+      "stage": "onboarding",
+      "action": "onboarding Step 1 reached after splash (SHOW ME left blue, NEXT right)",
       "width": 1080,
       "height": 2400,
-      "md5": "e5da3d674e2097bdfb67a6da5abe6d23",
-      "lumaMean": 32.13,
-      "lumaStdDev": 11.52,
-      "minDiffRatioFromAllSaved": 1.0,
-      "bytes": 100595
+      "md5": "6aac4921fa8ce14e488b11a0353ad80c",
+      "lumaMean": 43.72,
+      "lumaStdDev": 27.7,
+      "bytes": 1230955
     },
     {
-      "file": "02-after-tap.png",
-      "label": "after-tap",
-      "action": "curated: tap (842,2160) fraction (0.78,0.90)",
+      "file": "02-exercise-list.png",
+      "label": "exercise-list-trainings",
+      "stage": "exercise-list",
+      "action": "Home (Trainings) exercise rows list after Continue without account",
       "width": 1080,
       "height": 2400,
-      "md5": "6c1373a6a67a103b49939aeeb0ebce5b",
-      "lumaMean": 43.7,
-      "lumaStdDev": 27.68,
-      "minDiffRatioFromAllSaved": 0.0706,
-      "bytes": 1230827
+      "md5": "32f1b723dd6f6e7fa47e454f4fa3da77",
+      "lumaMean": 48.42,
+      "lumaStdDev": 38.4,
+      "bytes": 1283157
     },
     {
-      "file": "03-round.png",
-      "label": "round",
-      "action": "curated: tap (540,1392) fraction (0.50,0.58)",
+      "file": "03-start-sheet.png",
+      "label": "start-sheet-mode-select",
+      "stage": "start-sheet",
+      "action": "StartSheet mode picker with blue Start button after tapping first exercise row",
       "width": 1080,
       "height": 2400,
-      "md5": "af773e1e657445796130f8de805af61f",
-      "lumaMean": 45.02,
-      "lumaStdDev": 27.88,
-      "minDiffRatioFromAllSaved": 0.035,
-      "bytes": 1403063
+      "md5": "f081d91830864f0de07d8deb02161022",
+      "lumaMean": 47.17,
+      "lumaStdDev": 30.71,
+      "bytes": 424889
+    },
+    {
+      "file": "04-game-question.png",
+      "label": "game-question-screen",
+      "stage": "game-question",
+      "action": "Training exercise question screen after Start (round live)",
+      "width": 1080,
+      "height": 2400,
+      "md5": "25f6df7a965edb2acf79ca894a782557",
+      "lumaMean": 50.15,
+      "lumaStdDev": 18.17,
+      "bytes": 1518002
+    },
+    {
+      "file": "05-game-after-ab.png",
+      "label": "game-after-ab-action",
+      "stage": "game-after-action",
+      "action": "Training screen after tapping afterButton (A/B listen side toggled)",
+      "width": 1080,
+      "height": 2400,
+      "md5": "dd66da7684455f40589b9c03c8e9f9d3",
+      "lumaMean": 50.16,
+      "lumaStdDev": 18.17,
+      "bytes": 1517882
     }
   ],
+  "proofCriteria": {
+    "fullMd5NotUsedForTransitions": true,
+    "staticZones": "header x[0.04,0.96] y[0.03,0.18] and bottomButtons x[0.04,0.96] y[0.91,0.99], channel max-abs-diff > 50",
+    "transitionStaticDiffMin": 0.03,
+    "staticPixelDiffThreshold": 50,
+    "homeTextBandsMin": 7,
+    "pairButtonsZoneDiffMin": 0.04,
+    "pairPixelDiffThreshold": 35
+  },
+  "stageProofs": {
+    "onboarding": {
+      "blueButtonRect": [
+        54,
+        2232,
+        526,
+        2343
+      ],
+      "blueCxFrac": 0.269,
+      "blueWFrac": 0.437
+    },
+    "onboardingNextButton": {
+      "cx": 787,
+      "cy": 2287
+    },
+    "onboardingToStep2": {
+      "headerDiffFraction": 0.14964,
+      "bottomBarDiffFraction": 0.4975,
+      "combinedStaticDiffFraction": 0.35715,
+      "bottomBlueBlocks": 1
+    },
+    "exerciseList": {
+      "headerDiffFraction": 0.11767,
+      "bottomBarDiffFraction": 0.40649,
+      "combinedStaticDiffFraction": 0.28996,
+      "bottomBlueBlocks": 0,
+      "rowTextBands": 12,
+      "lumaStdDev": 38.4,
+      "criteria": "combinedStaticDiff>=0.03, bottomBlue==0, rowTextBands>=7"
+    },
+    "firstRowTapPlan": {
+      "scale": 2.625,
+      "W_log": 411.4,
+      "H_log": 914.3,
+      "rowXCxFrac": 0.55,
+      "row0CyFrac": 0.3008
+    },
+    "startSheet": {
+      "headerDiffFraction": 0.05597,
+      "bottomBarDiffFraction": 0.72479,
+      "combinedStaticDiffFraction": 0.45494,
+      "bottomBlueBlocks": 1
+    },
+    "gameQuestion": {
+      "headerDiffFraction": 0.02645,
+      "bottomBarDiffFraction": 0.72475,
+      "combinedStaticDiffFraction": 0.44301,
+      "bottomBlueBlocks": 0,
+      "lumaStdDev": 18.17,
+      "afterSettleStaticDiff": {
+        "headerDiffFraction": 0.02645,
+        "bottomBarDiffFraction": 0.72475,
+        "combinedStaticDiffFraction": 0.44301
+      },
+      "pidAlive": "4045"
+    },
+    "inGameActionPlan": {
+      "pairYFracRange": [
+        0.7244,
+        0.7747
+      ],
+      "beforeMeanRgb": {
+        "r": 53.5,
+        "g": 77.5,
+        "b": 105.6,
+        "bMinusR": 52.1
+      },
+      "afterMeanRgb": {
+        "r": 43.7,
+        "g": 47.8,
+        "b": 64.3,
+        "bMinusR": 20.6
+      },
+      "pressedButton": "afterButton",
+      "pressedXFrac": 0.5
+    },
+    "gameAfterAction": {
+      "pairButtonsZoneDiffFraction": 0.49772,
+      "samples": 21289,
+      "lumaStdDev": 18.17,
+      "pidAlive": "4045"
+    }
+  },
   "packageFacts": {
     "packageId": "ru.soundkorb.abctrain",
     "versionName": "2.3.0",

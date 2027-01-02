@@ -1,5 +1,5 @@
 total 16
-drwxr-xr-x  3 runner runner 4096 Jan  2 10:42 .
-drwxrwxrwt 13 root   root   4096 Jan  2 10:42 ..
-drwxr-xr-x  2 runner runner 4096 Jan  2 10:42 abc_emu.avd
--rw-r--r--  1 runner runner   76 Jan  2 10:42 abc_emu.ini
+drwxr-xr-x  3 runner runner 4096 Jan  2 13:06 .
+drwxrwxrwt 13 root   root   4096 Jan  2 13:06 ..
+drwxr-xr-x  2 runner runner 4096 Jan  2 13:06 abc_emu.avd
+-rw-r--r--  1 runner runner   76 Jan  2 13:06 abc_emu.ini

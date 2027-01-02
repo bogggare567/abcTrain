@@ -1,18 +1,16 @@
-APK installed in 9.6s
 launcher activity resolved: ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity
-first-capture-0: app not current focus (mCurrentFocus=Window{6219c37 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}), bringing app to front
-first-capture-0: after relaunch focus=mCurrentFocus=Window{6d11f4d u0 ImmersiveModeConfirmation} pid='4543'
-first capture attempt 0: pid='4543' inFocus=False size=1080x2400 lumaStd=11.52 elapsed=28.2s
-ACCEPTED 01-start.png (1080x2400, 100595 B) std=11.52 minDiff=1.0000 action=cold launch settle t=28.2s
-pre-1: tapping ImmersiveModeConfirmation OK button at (859, 655)
-ACCEPTED 02-after-tap.png (1080x2400, 1230827 B) std=27.68 minDiff=0.0706 action=curated: tap (842,2160) fraction (0.78,0.90) t=40.5s
-skip (curated: tap (702,2160) fraction (0.65,0.90)): std=27.69 minDiff=0.0019
-skip (curated: tap (540,840) fraction (0.50,0.35)): std=27.33 minDiff=0.0055
-skip (curated: tap (324,1008) fraction (0.30,0.42)): std=27.68 minDiff=0.0022
-skip (curated: tap (756,1008) fraction (0.70,0.42)): std=27.68 minDiff=0.0017
-ACCEPTED 03-round.png (1080x2400, 1403063 B) std=27.88 minDiff=0.0350 action=curated: tap (540,1392) fraction (0.50,0.58) t=66.6s
-skip (curated: tap (302,1392) fraction (0.28,0.58)): std=27.68 minDiff=0.0030
-skip (curated: tap (777,1392) fraction (0.72,0.58)): std=27.68 minDiff=0.0018
-skip (curated: tap (540,1728) fraction (0.50,0.72)): std=27.32 minDiff=0.0046
-skip (curated: tap (810,2064) fraction (0.75,0.86)): std=27.51 minDiff=0.0023
-ANDROID EMULATOR SMOKE OK in 87.6s: {"distinctMd5": 3, "count": 3, "activity": "ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity"}
+wait-onboarding: app not current focus (mCurrentFocus=null), bringing app to front
+wait-onboarding post-am-start: tapping ImmersiveModeConfirmation OK button at (859, 655)
+wait-onboarding t=31.4s lumaStd=17.48 bottomBlueBlocks=0
+wait-onboarding t=36.3s lumaStd=27.64 bottomBlueBlocks=1
+SAVED STAGE PNG 01-onboarding.png stage=onboarding label=onboarding-welcome-step1 std=27.70 (1230955 B) t=40.3s
+NEXT to Step 2 attempt 1 at (787,2287) ok=True detail={'headerDiffFraction': 0.14964, 'bottomBarDiffFraction': 0.4975, 'combinedStaticDiffFraction': 0.35715, 'bottomBlueBlocks': 1}
+Continue to Home exercise list attempt 1 at (693,2287) ok=True detail={'headerDiffFraction': 0.11767, 'bottomBarDiffFraction': 0.40649, 'combinedStaticDiffFraction': 0.28996, 'bottomBlueBlocks': 0, 'rowTextBands': 12, 'lumaStdDev': 38.4}
+SAVED STAGE PNG 02-exercise-list.png stage=exercise-list label=exercise-list-trainings std=38.40 (1283157 B) t=51.2s
+First exercise row to StartSheet attempt 1 at (594,721) ok=True detail={'headerDiffFraction': 0.05597, 'bottomBarDiffFraction': 0.72479, 'combinedStaticDiffFraction': 0.45494, 'bottomBlueBlocks': 1}
+SAVED STAGE PNG 03-start-sheet.png stage=start-sheet label=start-sheet-mode-select std=30.71 (424889 B) t=56.9s
+Start to Training question screen attempt 1 at (539,2286) ok=True detail={'headerDiffFraction': 0.02645, 'bottomBarDiffFraction': 0.72475, 'combinedStaticDiffFraction': 0.44301, 'bottomBlueBlocks': 0, 'lumaStdDev': 18.17}
+SAVED STAGE PNG 04-game-question.png stage=game-question label=game-question-screen std=18.17 (1518002 B) t=67.8s
+In-game afterButton A/B action attempt 1 at (539,1798) ok=True detail={'pairButtonsZoneDiffFraction': 0.49772, 'samples': 21289, 'lumaStdDev': 18.17}
+SAVED STAGE PNG 05-game-after-ab.png stage=game-after-action label=game-after-ab-action std=18.17 (1517882 B) t=72.9s
+ANDROID EMULATOR ROUTE SMOKE OK in 72.9s: stages=5
