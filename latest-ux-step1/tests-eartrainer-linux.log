@@ -1,4 +1,4 @@
-Random seed: 0x4a9ba7c
+Random seed: 0x417ab8e
 -----------------------------------------------------------------
 Starting tests in: Learner plugin output simulation / EQ processBlock gain and cascade response match the drawn magnitude curve...
 Completed tests in Learner plugin output simulation / EQ processBlock gain and cascade response match the drawn magnitude curve
@@ -327,7 +327,7 @@ Starting tests in: Shared engines (ADR 040) / boosts first: no cuts on the first
 Completed tests in Shared engines (ADR 040) / boosts first: no cuts on the first three steps
 -----------------------------------------------------------------
 Starting tests in: Shared engines (ADR 040) / a weak range is asked about more often...
-Low-mids share: uniform 0.141, weighted 0.499
+Low-mids share: uniform 0.147, weighted 0.498
 Completed tests in Shared engines (ADR 040) / a weak range is asked about more often
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Nothing measured excludes nothing...
@@ -346,7 +346,7 @@ Starting tests in: SpectralContent / The verdict does not depend on the sample r
 Completed tests in SpectralContent / The verdict does not depend on the sample rate
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Analysing a long clip is cheap enough for the message thread...
-20 s at 48 kHz analysed in 14.8 ms
+20 s at 48 kHz analysed in 16.2 ms
 Completed tests in SpectralContent / Analysing a long clip is cheap enough for the message thread
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / One sound, one profile...
@@ -440,7 +440,7 @@ Starting tests in: CompressorCheck / attack and release are the times on the kno
 Completed tests in CompressorCheck / attack and release are the times on the knobs (63 % of the step, in dB)
 -----------------------------------------------------------------
 Starting tests in: CompressorCheck / cost per sample (the review's question): report, and a generous ceiling...
-computeGain: 20.7 ns per sample = 0.100 % of one core at 48 kHz (sink 1.03902e+06)
+computeGain: 23.1 ns per sample = 0.111 % of one core at 48 kHz (sink 1.03902e+06)
 Completed tests in CompressorCheck / cost per sample (the review's question): report, and a generous ceiling
 -----------------------------------------------------------------
 Starting tests in: GoldenAudio / Learner EQ: a bell at 1 kHz +6 dB and a 24 dB/oct high-pass at 80 Hz, at 48 and 96 kHz...
@@ -667,10 +667,7 @@ Starting tests in: LearnerVerb / verb.preDelayVocal ten-step tolerance ladder an
 Completed tests in LearnerVerb / verb.preDelayVocal ten-step tolerance ladder and acceptRange match specification and are knob-reachable
 -----------------------------------------------------------------
 Starting tests in: LearnerVerb / verb.preDelayVocal live vocal material non-empty, unclipped, right length at 44100/48000 and alternates phrases...
-!!! Test 35 failed: bed rendered at live host SR 48000, not stale editor-constructor SR
-
-FAILED!!  1 test failed, out of a total of 40
-
+Completed tests in LearnerVerb / verb.preDelayVocal live vocal material non-empty, unclipped, right length at 44100/48000 and alternates phrases
 -----------------------------------------------------------------
 Starting tests in: LearnerVerb / verb.preDelayVocal practiceOverrides preDelay shifts reverb tail by expected ms at 44100 and 48000 without APVTS writes...
 Completed tests in LearnerVerb / verb.preDelayVocal practiceOverrides preDelay shifts reverb tail by expected ms at 44100 and 48000 without APVTS writes
