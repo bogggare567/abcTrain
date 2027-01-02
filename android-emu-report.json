@@ -2,7 +2,7 @@
   "ok": true,
   "packageId": "ru.soundkorb.abctrain",
   "activity": "ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity",
-  "pidAfterLaunch": "4045",
+  "pidAfterLaunch": "3876",
   "screenWidth": 1080,
   "screenHeight": 2400,
   "emulatorModel": "sdk_gphone64_x86_64",
@@ -22,10 +22,10 @@
       "action": "onboarding Step 1 reached after splash (SHOW ME left blue, NEXT right)",
       "width": 1080,
       "height": 2400,
-      "md5": "6aac4921fa8ce14e488b11a0353ad80c",
-      "lumaMean": 43.72,
-      "lumaStdDev": 27.7,
-      "bytes": 1230955
+      "md5": "b2399fc2b5b95f3e872004994b27b842",
+      "lumaMean": 43.7,
+      "lumaStdDev": 27.69,
+      "bytes": 1231477
     },
     {
       "file": "02-exercise-list.png",
@@ -139,7 +139,7 @@
         "bottomBarDiffFraction": 0.72475,
         "combinedStaticDiffFraction": 0.44301
       },
-      "pidAlive": "4045"
+      "pidAlive": "3876"
     },
     "inGameActionPlan": {
       "pairYFracRange": [
@@ -165,7 +165,7 @@
       "pairButtonsZoneDiffFraction": 0.49772,
       "samples": 21289,
       "lumaStdDev": 18.17,
-      "pidAlive": "4045"
+      "pidAlive": "3876"
     }
   },
   "packageFacts": {

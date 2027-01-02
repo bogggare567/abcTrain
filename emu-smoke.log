@@ -1,16 +1,16 @@
 launcher activity resolved: ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity
 wait-onboarding: app not current focus (mCurrentFocus=null), bringing app to front
 wait-onboarding post-am-start: tapping ImmersiveModeConfirmation OK button at (859, 655)
-wait-onboarding t=31.4s lumaStd=17.48 bottomBlueBlocks=0
-wait-onboarding t=36.3s lumaStd=27.64 bottomBlueBlocks=1
-SAVED STAGE PNG 01-onboarding.png stage=onboarding label=onboarding-welcome-step1 std=27.70 (1230955 B) t=40.3s
+wait-onboarding t=32.6s lumaStd=17.49 bottomBlueBlocks=0
+wait-onboarding t=37.9s lumaStd=27.62 bottomBlueBlocks=1
+SAVED STAGE PNG 01-onboarding.png stage=onboarding label=onboarding-welcome-step1 std=27.69 (1231477 B) t=42.0s
 NEXT to Step 2 attempt 1 at (787,2287) ok=True detail={'headerDiffFraction': 0.14964, 'bottomBarDiffFraction': 0.4975, 'combinedStaticDiffFraction': 0.35715, 'bottomBlueBlocks': 1}
 Continue to Home exercise list attempt 1 at (693,2287) ok=True detail={'headerDiffFraction': 0.11767, 'bottomBarDiffFraction': 0.40649, 'combinedStaticDiffFraction': 0.28996, 'bottomBlueBlocks': 0, 'rowTextBands': 12, 'lumaStdDev': 38.4}
-SAVED STAGE PNG 02-exercise-list.png stage=exercise-list label=exercise-list-trainings std=38.40 (1283157 B) t=51.2s
+SAVED STAGE PNG 02-exercise-list.png stage=exercise-list label=exercise-list-trainings std=38.40 (1283157 B) t=53.0s
 First exercise row to StartSheet attempt 1 at (594,721) ok=True detail={'headerDiffFraction': 0.05597, 'bottomBarDiffFraction': 0.72479, 'combinedStaticDiffFraction': 0.45494, 'bottomBlueBlocks': 1}
-SAVED STAGE PNG 03-start-sheet.png stage=start-sheet label=start-sheet-mode-select std=30.71 (424889 B) t=56.9s
+SAVED STAGE PNG 03-start-sheet.png stage=start-sheet label=start-sheet-mode-select std=30.71 (424889 B) t=58.2s
 Start to Training question screen attempt 1 at (539,2286) ok=True detail={'headerDiffFraction': 0.02645, 'bottomBarDiffFraction': 0.72475, 'combinedStaticDiffFraction': 0.44301, 'bottomBlueBlocks': 0, 'lumaStdDev': 18.17}
-SAVED STAGE PNG 04-game-question.png stage=game-question label=game-question-screen std=18.17 (1518002 B) t=67.8s
+SAVED STAGE PNG 04-game-question.png stage=game-question label=game-question-screen std=18.17 (1518002 B) t=68.8s
 In-game afterButton A/B action attempt 1 at (539,1798) ok=True detail={'pairButtonsZoneDiffFraction': 0.49772, 'samples': 21289, 'lumaStdDev': 18.17}
-SAVED STAGE PNG 05-game-after-ab.png stage=game-after-action label=game-after-ab-action std=18.17 (1517882 B) t=72.9s
-ANDROID EMULATOR ROUTE SMOKE OK in 72.9s: stages=5
+SAVED STAGE PNG 05-game-after-ab.png stage=game-after-action label=game-after-ab-action std=18.17 (1517882 B) t=73.8s
+ANDROID EMULATOR ROUTE SMOKE OK in 73.9s: stages=5
