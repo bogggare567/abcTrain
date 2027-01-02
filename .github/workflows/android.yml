@@ -181,12 +181,12 @@ jobs:
           import json, os
           facts = json.load(open(os.path.join(os.environ["GITHUB_WORKSPACE"], "aab", "manifest-facts.json"), encoding="utf-8"))
           abis = facts["abis"]
-          if "arm64-v8a" in abis:
-              runner, emu_abi = "macos-latest", "arm64-v8a"
-          elif "x86_64" in abis:
+          if "x86_64" in abis:
               runner, emu_abi = "ubuntu-latest", "x86_64"
+          elif "arm64-v8a" in abis:
+              runner, emu_abi = "macos-latest", "arm64-v8a"
           else:
-              raise SystemExit("neither arm64-v8a nor x86_64 ABI in built APK: " + repr(abis))
+              raise SystemExit("neither x86_64 nor arm64-v8a ABI in built APK: " + repr(abis))
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
               f.write(f"emu_runner={runner}\nemu_abi={emu_abi}\npackage_id={facts['packageId']}\n")
           print("emulator choice:", runner, emu_abi)
@@ -238,7 +238,7 @@ jobs:
     needs: apk
     if: needs.apk.result == 'success' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[emu-check]') || contains(github.event.head_commit.message, '[mobile-sim]'))
     runs-on: ${{ needs.apk.outputs.emu_runner }}
-    timeout-minutes: 45
+    timeout-minutes: 55
     permissions:
       contents: write
     steps:
@@ -338,8 +338,18 @@ jobs:
           echo "Creating AVD abc_emu with $IMG and profile $DEV_PROFILE"
           echo "no" | "$AVD_MGR" create avd -n abc_emu -k "$IMG" -d "$DEV_PROFILE" --force
 
-          if [ -e /dev/kvm ]; then
-            sudo chmod 666 /dev/kvm || true
+          if [ "$(uname -s)" = "Linux" ]; then
+            if [ -e /dev/kvm ]; then
+              echo 'KERNEL=="kvm", GROUP="kvm", MODE="666"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null || true
+              sudo udevadm control --reload-rules >/dev/null 2>&1 || true
+              sudo udevadm trigger --name-match=kvm >/dev/null 2>&1 || true
+              sudo chmod 666 /dev/kvm || true
+            fi
+            if [ -e /dev/kvm ] && [ -w /dev/kvm ]; then
+              echo "KVM available and writable at /dev/kvm"
+            else
+              echo "KVM not usable (/dev/kvm state: $(ls -l /dev/kvm 2>&1 || true))" >&2
+            fi
           fi
 
           {
@@ -351,60 +361,139 @@ jobs:
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
 
       - name: Boot emulator, install APK, run smoke and capture distinct screenshots
-        timeout-minutes: 20
+        timeout-minutes: 30
         shell: bash
         run: |
           set -euo pipefail
           export PATH="$SDK_ROOT/platform-tools:$PATH"
-          EMU_LOG="$RUNNER_TEMP/emulator-console.log"
-          ACCEL="on"
-          if [ "$(uname -s)" != "Darwin" ] && [ ! -e /dev/kvm ]; then
-            ACCEL="off"
+          SHOTS="$GITHUB_WORKSPACE/emu-shots"
+          mkdir -p "$SHOTS/logs"
+          cp aab-dl/manifest-facts.json "$SHOTS/manifest-facts.json" 2>/dev/null || true
+          EMU_LOG="$SHOTS/logs/emulator-console.log"
+
+          ACCEL="auto"
+          if [ "$(uname -s)" = "Linux" ]; then
+            if [ -c /dev/kvm ] && [ -w /dev/kvm ]; then
+              ACCEL="on"
+            else
+              ACCEL="off"
+            fi
           fi
-          "$EMU" -avd abc_emu -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot             -gpu swiftshader_indirect -accel "$ACCEL" > "$EMU_LOG" 2>&1 &
+          echo "Starting emulator with accel=$ACCEL abi=$SYS_ABI on $(uname -s)"
+
+          # Ensure a clean adb server state before emulator connects
+          "$ADB" kill-server >/dev/null 2>&1 || true
+          "$ADB" start-server >/dev/null 2>&1 || true
+
+          "$EMU" -avd abc_emu -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot \
+            -no-snapshot-save -no-metrics -gpu swiftshader_indirect -accel "$ACCEL" -memory 3072 > "$EMU_LOG" 2>&1 &
           EMU_PID=$!
 
           cleanup_emu() {
             set +e
+            cp "$EMU_LOG" "$SHOTS/logs/emulator-console-final.log" >/dev/null 2>&1 || true
             "$ADB" -s emulator-5554 emu kill >/dev/null 2>&1 || true
             kill "$EMU_PID" >/dev/null 2>&1 || true
-            wait "$EMU_PID" 2>/dev/null || true
+            python3 - "$EMU_PID" << 'PYKILL'
+          import os, sys, time, signal
+          pid = int(sys.argv[1])
+          for _ in range(10):
+              try:
+                  os.kill(pid, 0)
+              except OSError:
+                  break
+              time.sleep(0.5)
+          try:
+              os.kill(pid, signal.SIGKILL)
+          except OSError:
+              pass
+          PYKILL
           }
           trap cleanup_emu EXIT
 
-          "$ADB" -s emulator-5554 wait-for-device
-          booted=""
-          for i in $(seq 1 100); do
-            booted=$("$ADB" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
-            if [ "$booted" = "1" ]; then break; fi
-            sleep 2
-          done
-          if [ "$booted" != "1" ]; then
-            echo "Emulator did not boot to sys.boot_completed=1 in 200 s" >&2
-            tail -n 120 "$EMU_LOG" >&2 || true
-            exit 1
-          fi
-          echo "Emulator booted; settling 8 s"
-          sleep 8
+          python3 - "$ADB" "$EMU_PID" "$EMU_LOG" "$SHOTS" << 'PYBOOT'
+          import subprocess, sys, time, os
+          adb, emu_pid, emu_log, shots = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+
+          def pid_alive(pid):
+              try:
+                  os.kill(pid, 0)
+                  return True
+              except OSError:
+                  return False
+
+          def adb_ok(args, t=8):
+              try:
+                  r = subprocess.run([adb, "-s", "emulator-5554"] + args, capture_output=True, text=True, timeout=t)
+                  return r.returncode, r.stdout
+              except Exception:
+                  return -1, ""
+
+          deadline = time.time() + 420
+          seen_device = False
+          booted = False
+          last_note = time.time()
+          while time.time() < deadline:
+              if not pid_alive(emu_pid):
+                  print("EMULATOR PROCESS EXITED EARLY (pid gone)", flush=True)
+                  break
+              rc, out = adb_ok(["get-state"])
+              if rc == 0 and "device" in out and "offline" not in out:
+                  seen_device = True
+                  rc2, prop = adb_ok(["shell", "getprop", "sys.boot_completed"])
+                  if rc2 == 0 and prop.strip() == "1":
+                      booted = True
+                      break
+              if time.time() - last_note > 30:
+                  print(f"boot wait: elapsed since start, seen_device={seen_device} last_prop={prop.strip()!r}", flush=True)
+                  last_note = time.time()
+              time.sleep(5)
+
+          if not booted:
+              print(f"Emulator failed to boot within budget (seen_device={seen_device})", file=sys.stderr)
+              try:
+                  lc = subprocess.run([adb, "-s", "emulator-5554", "logcat", "-d", "-v", "brief"], capture_output=True, timeout=15)
+                  open(os.path.join(shots, "logs", "logcat-on-boot-fail.txt"), "wb").write(lc.stdout[-400000:])
+              except Exception as e:
+                  print("logcat capture failed:", e, file=sys.stderr)
+              open(os.path.join(shots, "boot-failed.txt"), "w", encoding="utf-8").write(
+                  f"boot timeout or early exit; seen_device={seen_device}\n")
+              sys.exit(1)
+
+          print("sys.boot_completed=1 reached; settling 8 s", flush=True)
+          time.sleep(8)
+          PYBOOT
 
           APK_FILE=$(find apk-dl -name '*.apk' -type f | head -1)
           if [ -z "$APK_FILE" ]; then
             echo "Downloaded APK not found in apk-dl" >&2
             ls -laR apk-dl >&2 || true
+            echo "Downloaded APK not found" > "$SHOTS/boot-failed.txt"
             exit 1
           fi
           echo "Installing and smoke-testing $APK_FILE"
 
-          if ! python3 tools/android/emu_smoke.py               --apk "$APK_FILE" --out-dir "$GITHUB_WORKSPACE/emu-shots"               --serial emulator-5554 --package "${{ needs.apk.outputs.package_id }}"               --facts-json "$GITHUB_WORKSPACE/aab-dl/manifest-facts.json"               --abi "$SYS_ABI"; then
-            echo "=== emulator console tail ===" >&2
-            tail -n 120 "$EMU_LOG" >&2 || true
-            echo "=== adb logcat tail ===" >&2
-            "$ADB" -s emulator-5554 logcat -d -v brief 2>/dev/null | tail -n 200 >&2 || true
-            exit 1
-          fi
+          set +e
+          python3 tools/android/emu_smoke.py \
+            --apk "$APK_FILE" --out-dir "$SHOTS" \
+            --serial emulator-5554 --package "${{ needs.apk.outputs.package_id }}" \
+            --facts-json "$SHOTS/manifest-facts.json" \
+            --abi "$SYS_ABI" 2>&1 | tee "$SHOTS/emu-smoke.log"
+          rc_smoke=${PIPESTATUS[0]}
+          set -e
+          echo "$rc_smoke" > "$SHOTS/emu-smoke.exit"
 
-          cp aab-dl/manifest-facts.json "$GITHUB_WORKSPACE/emu-shots/manifest-facts.json" || true
-          ls -la "$GITHUB_WORKSPACE/emu-shots"
+          python3 - "$ADB" "$SHOTS/logs/logcat-final.txt" << 'PYLC'
+          import subprocess, sys
+          try:
+              r = subprocess.run([sys.argv[1], "-s", "emulator-5554", "logcat", "-d", "-v", "brief"], capture_output=True, timeout=20)
+              open(sys.argv[2], "wb").write(r.stdout[-800000:])
+          except Exception:
+              pass
+          PYLC
+
+          ls -la "$SHOTS"
+          exit "$rc_smoke"
 
       - name: Upload Android emulator screenshots
         if: always()
@@ -428,8 +517,21 @@ jobs:
                   print("::notice title=AndroidEmuReport::" + f"ok={r.get('ok')} shots={r.get('screenshotCount')} distinctMd5={r.get('distinctMd5Count')} activity={r.get('activity')}")
               except Exception as e:
                   print("::error title=AndroidEmuReportParse::" + str(e))
+              if not r.get("ok"):
+                  err = str(r.get("error", ""))[:800]
+                  print("::error title=AndroidEmuFailed::" + err.replace("%", "%25").replace("\n", " | "))
           else:
               print("::error title=AndroidEmuMissingReport::emu-shots/android-emu-report.json absent (boot/install/smoke failed - check steps and artifact)")
+          try:
+              lines = [l.strip() for l in open("emu-shots/emu-smoke.log", encoding="utf-8", errors="replace").read().splitlines() if l.strip()]
+              tail = " || ".join(lines[-10:])[:900].replace("%", "%25")
+              if tail:
+                  print("::notice title=EmuSmokeLogTail::" + tail)
+          except Exception:
+              pass
+          for bf in ["emu-shots/boot-failed.txt"]:
+              if os.path.exists(bf):
+                  print("::error title=EmuBootFailed::" + open(bf).read().strip()[:400])
           PYE
           exit 0
 
@@ -464,7 +566,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
 
-          rm -f ./*.png ./*.json summary.txt
+          rm -rf ./logs ./*.png ./*.json ./*.log ./emu-smoke.exit ./boot-failed.txt summary.txt
           if [ -d "$GITHUB_WORKSPACE/emu-shots" ]; then
             cp -R "$GITHUB_WORKSPACE/emu-shots/." . || fail_pub "copy failed"
           fi
@@ -473,6 +575,9 @@ jobs:
             echo "sha=${{ github.sha }}"
             echo "ref=${{ github.ref_name }}"
             echo "run_id=${{ github.run_id }}"
+            if [ -f emu-smoke.exit ]; then
+              echo "emu-smoke.exit=$(cat emu-smoke.exit | tr -d '[:space:]')"
+            fi
           } > summary.txt || fail_pub "summary write failed"
 
           if [ -n "$(git status --porcelain)" ]; then

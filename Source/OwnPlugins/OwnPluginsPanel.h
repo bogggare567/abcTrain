@@ -215,6 +215,7 @@ private:
     bool userHidPluginWindow = false;
     bool shortBandLayout = false, modeChoiceInHeader = true;
     int railPaintWidth = 300;
+    juce::Rectangle<int> verdictArea;
     std::map<int, bool> knobToggleStates;   // parameter index -> ticked, survives list rebuilds
     void updateKnobsStatus();
     void restoreRoundBase();

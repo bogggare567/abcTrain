@@ -613,11 +613,14 @@ void OwnPluginsPanel::paintListBoxItem (int row, juce::Graphics& g, int width, i
     g.fillRect (r.removeFromBottom (1));
 
     // The formats it has, small at the right: "VST3 AU".
-    const int badgeW = width < 220 ? juce::jmax (30, width / 4) : 78;
-    auto badge = r.removeFromRight (badgeW).reduced (6, 12);
-    g.setColour (theme.textDim);
-    g.setFont (LnF::microFont());
-    LnF::fitText (g, e.formatsText(), badge, juce::Justification::centredRight, false);
+    if (! shortBandLayout || width >= 200)
+    {
+        const int badgeW = 78;
+        auto badge = r.removeFromRight (badgeW).reduced (6, 12);
+        g.setColour (theme.textDim);
+        g.setFont (LnF::microFont());
+        LnF::fitText (g, e.formatsText(), badge, juce::Justification::centredRight, false);
+    }
 
     // The name, and the vendor under it when sorted by name.
     auto textArea = r.reduced (12, 3);
@@ -1720,8 +1723,9 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
 
     g.setColour (theme.textDim);
     g.setFont (LnF::microFont());
-    LnF::fitText (g, all.empty() && ! scanned ? text.scanning : status.isNotEmpty() && current.name.isEmpty() ? status : juce::String(),
-                  juce::Rectangle<int> (12, getHeight() - 30, juce::jmax (40, railPaintWidth - 24), 24), juce::Justification::centredLeft, true);
+    if (! shortBandLayout)
+        LnF::fitText (g, all.empty() && ! scanned ? text.scanning : status.isNotEmpty() && current.name.isEmpty() ? status : juce::String(),
+                      juce::Rectangle<int> (12, getHeight() - 30, listWidth - 24, 24), juce::Justification::centredLeft, true);
 
     // Header: the plugin's name, its vendor and format, and the page's state.
     if (! headerArea.isEmpty())
@@ -1733,7 +1737,8 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
         g.setColour (theme.textBright);
         g.setFont (LnF::headingFont());
         const auto title = current.name.isNotEmpty() ? current.name : text.title;
-        const auto tw = juce::jmin (top.getWidth(), juce::roundToInt (juce::GlyphArrangement::getStringWidth (g.getCurrentFont(), title)) + 8);
+        const auto tw = shortBandLayout ? juce::jmin (top.getWidth() / 2, juce::roundToInt (juce::GlyphArrangement::getStringWidth (g.getCurrentFont(), title)) + 8)
+                                        : juce::jmin (top.getWidth(), juce::roundToInt (juce::GlyphArrangement::getStringWidth (g.getCurrentFont(), title)) + 8);
         LnF::fitText (g, title, top.removeFromLeft (tw), juce::Justification::centredLeft, true);
         if (current.name.isNotEmpty())
         {
@@ -1765,7 +1770,10 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
         g.drawRect (editorFrame);
         g.setColour (theme.textDim);
         g.setFont (LnF::bodyFont());
-        LnF::fitText (g, current.name.isNotEmpty() ? current.name : text.pick, editorFrame.reduced (20), juce::Justification::centred, true);
+        if (shortBandLayout)
+            LnF::fitLines (g, current.name.isNotEmpty() ? current.name : text.pick, editorFrame.reduced (12), juce::Justification::centred, 3, 0.85f);
+        else
+            LnF::fitText (g, current.name.isNotEmpty() ? current.name : text.pick, editorFrame.reduced (20), juce::Justification::centred, true);
     }
 
     if (roundArea.isEmpty() || (player.getRig() == nullptr && knobs.empty()))
@@ -1939,9 +1947,7 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
         {
             g.setColour (answeredIndex == round.correct ? theme.positive : theme.negative);
             g.setFont (LnF::headingFont());
-            const int trimR = shortBandLayout ? 0 : juce::jmin (200, juce::jmax (0, roundArea.getWidth() - 200));
-            LnF::fitText (g, verdict, roundArea.withTrimmedTop (roundArea.getHeight() - 26).withTrimmedRight (trimR),
-                          juce::Justification::centredLeft, true);
+            LnF::fitText (g, verdict, verdictArea, juce::Justification::centredLeft, true);
         }
     }
 }
@@ -1955,98 +1961,145 @@ void OwnPluginsPanel::resized()
     modeChoiceInHeader = true;
     railPaintWidth = listWidth;
 
-    if (area.getHeight() < 340 && area.getWidth() > 0)
+    if (area.getHeight() < 400 && area.getWidth() > 0)
     {
         // Compact landscape strip (e.g. phone sideways inside Studio):
-        // same blocks and controls, rearranged so every control keeps a
-        // pressable size and every line fits without cutting.
+        // same blocks and controls, rearranged into non-overlapping rows
+        // so every control keeps a pressable size and every text line fits.
         shortBandLayout = true;
         modeChoiceInHeader = false;
-        railPaintWidth = juce::jlimit (160, 220, area.getWidth() / 4);
+        railPaintWidth = juce::jlimit (160, 210, area.getWidth() * 33 / 100);
 
-        auto railArea = area.removeFromLeft (railPaintWidth);
         {
-            auto left = railArea.reduced (6, 4);
-            searchBox.setBounds (left.removeFromTop (26));
-            left.removeFromTop (4);
-            sortChoice.setBounds (left.removeFromTop (24));
-            left.removeFromBottom (22);   // painted status strip
-            scanButton.setBounds (left.removeFromBottom (28));
-            left.removeFromBottom (4);
+            auto left = area.removeFromLeft (railPaintWidth).reduced (6, 6);
+            searchBox.setBounds (left.removeFromTop (32));
+            left.removeFromTop (6);
+            sortChoice.setBounds (left.removeFromTop (32));
+            left.removeFromTop (6);
+            scanButton.setBounds (left.removeFromBottom (32));
+            left.removeFromBottom (6);
             list.setBounds (left);
         }
 
-        auto rest = area.reduced (6, 4);
-        headerArea = rest.removeFromTop (24);
-        rest.removeFromTop (3);
+        auto rest = area.reduced (8, 6);
+        headerArea = rest.removeFromTop (64);
+        rest.removeFromTop (4);
 
-        const int edW = juce::jlimit (70, 150, rest.getWidth() / 5);
-        editorFrame = rest.removeFromLeft (edW);
-        lockCover.setBounds (editorFrame);
-        if (pluginEditor != nullptr && pluginWindow == nullptr && pluginEditor->getParentComponent() == this)
-            pluginEditor->setTopLeftPosition (editorFrame.getCentreX() - pluginEditor->getWidth() / 2, editorFrame.getY());
+        const int mcW = juce::jmin (rest.getWidth(), juce::jmax (180, modeChoice.getPreferredWidth() + 16));
+        modeChoice.setBounds (rest.removeFromTop (32).withWidth (mcW));
+        rest.removeFromTop (6);
 
-        rest.removeFromLeft (6);
-        auto stepsCol = rest;
+        roundArea = rest;
 
-        modeChoice.setBounds (stepsCol.removeFromTop (24));
-        stepsCol.removeFromTop (4);
-        roundArea = stepsCol;
+        const int gap = 6;
+        const int rowH = 34;
+        const int listenY = roundArea.getY() + 28;
+        verdictArea = juce::Rectangle<int> (roundArea.getX(), roundArea.getBottom() - 28, roundArea.getWidth(), 28);
 
-        // Non-guessing groups parked inside roundArea cleanly when hidden.
-        knobList.setBounds (roundArea);
-        lessonList.setBounds (roundArea);
-        cardArea = roundArea;
+        if (modeChoice.getValue() == guessStepId)
+        {
+            auto listenRow = juce::Rectangle<int> (roundArea.getX(), listenY, roundArea.getWidth(), rowH);
+            const int dryW = juce::jlimit (48, 64, roundArea.getWidth() / 6);
+            const int nextW = juce::jlimit (56, 84, roundArea.getWidth() / 5);
+            const int abW = juce::jmax (30, (roundArea.getWidth() - dryW - nextW - 3 * gap) / 2);
+            listenA.setBounds (listenRow.removeFromLeft (abW));
+            listenRow.removeFromLeft (gap);
+            listenB.setBounds (listenRow.removeFromLeft (abW));
+            listenRow.removeFromLeft (gap);
+            listenDry.setBounds (listenRow.removeFromLeft (dryW));
+            listenRow.removeFromLeft (gap);
+            startButton.setBounds (listenRow);
 
-        const int rbH = juce::jmin (34, roundArea.getHeight() / 3);
-        auto bottomRow = roundArea.withTrimmedTop (juce::jmax (0, roundArea.getHeight() - rbH)).withHeight (rbH);
-        const int qW = juce::jmax (1, bottomRow.getWidth() / 4);
-        for (auto* b : { &learnLow, &learnHigh, &learnSweep, &learnMine })
-            b->setBounds (bottomRow.removeFromLeft (qW));
-        learnNext.setBounds (bottomRow);
+            const int secondY = listenY + rowH + gap;
+            if (roundOn)
+            {
+                auto optRow = juce::Rectangle<int> (roundArea.getX(), secondY, roundArea.getWidth(), rowH);
+                const int nOpt = juce::jmax (1, (int) round.options.size());
+                const int ow = juce::jmax (30, (optRow.getWidth() - (nOpt - 1) * gap) / nOpt);
+                for (int i = 0; i < optionButtons.size(); ++i)
+                {
+                    optionButtons[i]->setBounds (optRow.removeFromLeft (ow));
+                    optRow.removeFromLeft (gap);
+                }
 
-        const int lW = juce::jmax (1, bottomRow.getWidth() / 3);
-        lessonNext.setBounds (bottomRow.removeFromLeft (lW));
-        lessonBack.setBounds (bottomRow.removeFromLeft (lW));
-        lessonDry.setBounds (bottomRow);
+                const int edTop = secondY + rowH + 8;
+                const int edBottom = verdictArea.getY() - 8;
+                editorFrame = edBottom - edTop >= 30
+                            ? juce::Rectangle<int> (roundArea.getX(), edTop, roundArea.getWidth(), edBottom - edTop)
+                            : juce::Rectangle<int>();
+                lockCover.setBounds (editorFrame);
+                knobViewport.setBounds (juce::Rectangle<int> (roundArea.getX(), secondY, juce::jmax (1, roundArea.getWidth() - 140 - 8), rowH));
+                optionCount.setBounds (juce::Rectangle<int> (roundArea.getRight() - 140, secondY, 140, rowH));
+            }
+            else
+            {
+                optionCount.setBounds (juce::Rectangle<int> (roundArea.getRight() - 140, secondY, 140, rowH));
+                knobViewport.setBounds (juce::Rectangle<int> (roundArea.getX(), secondY,
+                                                              juce::jmax (1, roundArea.getWidth() - 140 - 8), rowH));
+                editorFrame = juce::Rectangle<int>();
+                lockCover.setBounds (editorFrame);
+            }
 
-        // Step 2 rows inside roundArea: question text strip (top 20),
-        // listen row, option row (or viewport), and bottom verdict strip.
-        const int verdictH = verdict.isNotEmpty() ? 24 : 0;
-        const int innerTop = roundArea.getY() + 20;
-        const int innerBottom = roundArea.getBottom() - verdictH - 2;
-        const int availH = juce::jmax (0, innerBottom - innerTop);
-        const int rowH = juce::jmax (28, juce::jmin (40, (availH - 6) / 2));
+            knobHolder.setSize (juce::jmax (1, knobViewport.getWidth() - 12), juce::jmax (rowH, (int) knobToggles.size() * 32));
+            for (int i = 0; i < knobToggles.size(); ++i)
+                knobToggles[i]->setBounds (0, i * 32, juce::jmax (40, knobViewport.getWidth() - 20), 30);
 
-        auto r1 = juce::Rectangle<int> (roundArea.getX(), innerTop, roundArea.getWidth(), rowH);
-        const int gap = 4;
-        const int w4 = juce::jmax (1, (r1.getWidth() - 3 * gap) / 4);
+            knobList.setBounds (roundArea);
+            lessonList.setBounds (roundArea);
+            cardArea = roundArea;
+            for (auto* b : { &learnLow, &learnHigh, &learnSweep, &learnMine, &learnNext })
+                b->setBounds (juce::Rectangle<int>());
+            for (auto* b : { &lessonNext, &lessonBack, &lessonDry })
+                b->setBounds (juce::Rectangle<int>());
+            if (pluginEditor != nullptr && pluginWindow == nullptr && pluginEditor->getParentComponent() == this)
+                pluginEditor->setTopLeftPosition (editorFrame.getCentreX() - pluginEditor->getWidth() / 2, editorFrame.getY());
+            return;
+        }
+
+        // Non-guessing modes (lesson or get-to-know-it): controls in a clean
+        // row above a shared list/card area, below header, never over verdict.
         for (auto* b : { &listenA, &listenB, &listenDry, &startButton })
+            b->setBounds (juce::Rectangle<int>());
+        for (auto* b : optionButtons)
+            b->setBounds (juce::Rectangle<int>());
+        optionCount.setBounds (juce::Rectangle<int>());
+        knobViewport.setBounds (juce::Rectangle<int>());
+
+        const int controlY = listenY;
+        if (learning())
         {
-            b->setBounds (r1.removeFromLeft (w4));
-            r1.removeFromLeft (gap);
+            auto btnRow = juce::Rectangle<int> (roundArea.getX(), controlY, roundArea.getWidth(), rowH);
+            const int lw = juce::jmax (30, (btnRow.getWidth() - 4 * gap) / 5);
+            for (auto* b : { &learnLow, &learnHigh, &learnSweep, &learnMine })
+            {
+                b->setBounds (btnRow.removeFromLeft (lw));
+                btnRow.removeFromLeft (gap);
+            }
+            learnNext.setBounds (btnRow);
+            for (auto* b : { &lessonNext, &lessonBack, &lessonDry })
+                b->setBounds (juce::Rectangle<int>());
+        }
+        else
+        {
+            auto btnRow = juce::Rectangle<int> (roundArea.getX(), controlY, roundArea.getWidth(), rowH);
+            const int lw = juce::jmax (30, (btnRow.getWidth() - 2 * gap) / 3);
+            lessonNext.setBounds (btnRow.removeFromLeft (lw));
+            btnRow.removeFromLeft (gap);
+            lessonBack.setBounds (btnRow.removeFromLeft (lw));
+            btnRow.removeFromLeft (gap);
+            lessonDry.setBounds (btnRow);
+            for (auto* b : { &learnLow, &learnHigh, &learnSweep, &learnMine, &learnNext })
+                b->setBounds (juce::Rectangle<int>());
         }
 
-        const int optY = innerTop + rowH + gap;
-        const int optH = juce::jmax (28, juce::jmin (rowH, innerBottom - optY));
-        optionCount.setBounds (roundArea.getRight() - juce::jmin (140, roundArea.getWidth() / 2), optY,
-                               juce::jmin (140, roundArea.getWidth() / 2), juce::jmin (30, optH));
-        knobViewport.setBounds (juce::Rectangle<int> (roundArea.getX(), optY,
-                                                      juce::jmax (1, roundArea.getWidth() - optionCount.getWidth() - 4), optH));
-        // Recompute knobViewport size/holder cleanly with bounds
-        knobHolder.setSize (knobViewport.getWidth(), juce::jmax (knobViewport.getHeight(), 34));
-        for (int i = 0; i < knobToggles.size(); ++i)
-            knobToggles[i]->setBounds (0, 0, juce::jmax (40, knobViewport.getWidth() - 8), 28);
-
-        const int nOpt = juce::jmax (1, (int) round.options.size());
-        auto optRow = juce::Rectangle<int> (roundArea.getX(), optY, roundArea.getWidth(), optH);
-        const int ow = juce::jmax (1, (optRow.getWidth() - (nOpt - 1) * gap) / nOpt);
-        for (int i = 0; i < optionButtons.size(); ++i)
-        {
-            optionButtons[i]->setBounds (optRow.removeFromLeft (ow));
-            optRow.removeFromLeft (gap);
-        }
-
+        const int bodyTop = controlY + rowH + gap;
+        const int bodyH = juce::jmax (0, verdictArea.getY() - gap - bodyTop);
+        knobList.setBounds (roundArea.getX(), bodyTop, juce::jmax (1, roundArea.getWidth() * 2 / 5), bodyH);
+        cardArea = juce::Rectangle<int> (knobList.getRight() + gap, bodyTop,
+                                         juce::jmax (1, roundArea.getWidth() - knobList.getWidth() - gap), bodyH);
+        lessonList.setBounds (knobList.getBounds());
+        editorFrame = juce::Rectangle<int>();
+        lockCover.setBounds (editorFrame);
         return;
     }
 
@@ -2148,6 +2201,7 @@ void OwnPluginsPanel::resized()
         optionButtons[i]->setBounds (optionsRow.removeFromLeft (w));
         optionsRow.removeFromLeft (Spacing::small);
     }
+    verdictArea = roundArea.withTrimmedTop (roundArea.getHeight() - 30).withTrimmedRight (200);
 }
 
 //==============================================================================

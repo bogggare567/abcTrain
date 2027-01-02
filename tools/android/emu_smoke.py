@@ -164,12 +164,35 @@ def main():
         activity = f"{args.package}/.MainActivity"
     print(f"launcher activity resolved: {activity}", flush=True)
 
+    for perm in (
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+    ):
+        run_adb(args.serial, ["shell", "pm", "grant", args.package, perm], timeout=15, check=False)
+
     run_adb(args.serial, ["shell", "am", "force-stop", args.package], timeout=20, check=False)
     run_adb(args.serial, ["shell", "logcat", "-c"], timeout=20, check=False)
     run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
 
+    def ensure_foreground(tag):
+        focus = run_adb(args.serial, ["shell", "dumpsys", "window"], timeout=25, check=False)
+        focus_lines = [ln.strip() for ln in focus.splitlines() if "mCurrentFocus" in ln or "mFocusedApp" in ln]
+        focus_txt = " | ".join(focus_lines)
+        if args.package not in focus_txt:
+            print(f"{tag}: package not in window focus ({focus_txt[:200]}), bringing app to front", flush=True)
+            run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30, check=False)
+            time.sleep(6)
+            focus2 = run_adb(args.serial, ["shell", "dumpsys", "window"], timeout=25, check=False)
+            focus_lines2 = [ln.strip() for ln in focus2.splitlines() if "mCurrentFocus" in ln or "mFocusedApp" in ln]
+            print(f"{tag}: focus after relaunch: {' | '.join(focus_lines2)[:220]}", flush=True)
+
     # Screen size from first capture
     time.sleep(14)
+    ensure_foreground("first-capture")
+    time.sleep(2)
     first_bytes, first_png = screencap(args.serial)
     w, h, ch, first_pixels = first_png
 
@@ -256,6 +279,7 @@ def main():
         if len(saved) >= 4:
             break
         assert_healthy(f"before action {i}")
+        ensure_foreground(f"before action {i}")
         kind = spec[0]
         if kind == "tap":
             x = int(w * spec[1])
@@ -269,11 +293,12 @@ def main():
             run_adb(args.serial, ["shell", "input", "swipe", str(x1), str(y1), str(x2), str(y2), "350"], timeout=20)
         time.sleep(5)
         # Ensure app still in foreground; if a tap exited to launcher, relaunch
+        ensure_foreground(f"after action {i}")
         pid = run_adb(args.serial, ["shell", "pidof", args.package], timeout=15, check=False).strip()
         if not pid:
             run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
             time.sleep(6)
-            desc += " (relaunched after app left foreground)"
+            desc += " (relaunched after app process ended)"
         png_bytes, decoded = screencap(args.serial)
         try_save(png_bytes, decoded, labels[min(len(saved), len(labels) - 1)], desc)
 
@@ -314,4 +339,43 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        import sys as _sys
+        import traceback
+        out_d = None
+        argv = _sys.argv[1:]
+        if "--out-dir" in argv:
+            try:
+                out_d = Path(argv[argv.index("--out-dir") + 1])
+            except Exception:
+                out_d = None
+        ser = "emulator-5554"
+        if "--serial" in argv:
+            ser = argv[argv.index("--serial") + 1]
+        pkg = "ru.soundkorb.abctrain"
+        if "--package" in argv:
+            pkg = argv[argv.index("--package") + 1]
+        lc_tail = ""
+        try:
+            lc_tail = run_adb(ser, ["shell", "logcat", "-d", "-v", "brief"], timeout=30, check=False)[-60000:]
+        except Exception:
+            pass
+        if out_d is not None:
+            try:
+                out_d.mkdir(parents=True, exist_ok=True)
+                shots = sorted(p.name for p in out_d.glob("*.png"))
+                rep = {
+                    "ok": False,
+                    "packageId": pkg,
+                    "error": str(exc),
+                    "savedPngFiles": shots,
+                    "logcatTail": lc_tail[-30000:],
+                }
+                (out_d / "android-emu-report.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                (out_d / "logcat-tail.txt").write_text(lc_tail, encoding="utf-8")
+            except Exception as werr:
+                print("failed to write failure report:", werr, file=_sys.stderr)
+        traceback.print_exc()
+        _sys.exit(1)

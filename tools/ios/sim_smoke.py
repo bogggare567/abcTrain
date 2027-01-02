@@ -177,6 +177,9 @@ def run_one_device(kind, runtime, device_type, app_path, bundle_id, out_dir, sta
         run(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=240)
         rec["booted"] = True
 
+        cs = subprocess.run(["codesign", "--force", "--sign", "-", "--timestamp=none", "--deep", str(app_path)],
+                            capture_output=True, text=True, timeout=60)
+        rec["codesignAdhocRc"] = cs.returncode
         run(["xcrun", "simctl", "install", udid, str(app_path)], timeout=180)
         rec["installed"] = True
 
@@ -224,7 +227,7 @@ def run_one_device(kind, runtime, device_type, app_path, bundle_id, out_dir, sta
         dr = Path.home() / "Library/Logs/DiagnosticReports"
         crashes = []
         if dr.is_dir():
-            exe = app_path.name
+            exe = app_path.stem
             for p in dr.glob("*.ips"):
                 try:
                     if p.stat().st_mtime >= start_wall - 5 and (exe in p.name or bundle_id in p.name):
@@ -260,8 +263,14 @@ def main():
     with open(plist_path, "rb") as f:
         info = plistlib.load(f)
     bundle_id = info.get("CFBundleIdentifier", "")
+    if not bundle_id or "$" in bundle_id:
+        meta0 = {"appPath": str(app_path), "bundleId": bundle_id, "ok": False, "devices": [],
+                 "fatalError": f"unresolved or empty CFBundleIdentifier: {bundle_id!r}"}
+        (out_dir / "ios-sim-report.json").write_text(json.dumps(meta0, indent=2), encoding="utf-8")
+        return 1
     exe_name = info.get("CFBundleExecutable", app_path.stem)
     min_os = info.get("MinimumOSVersion", "")
+    platforms = info.get("CFBundleSupportedPlatforms", [])
 
     file_r = subprocess.run(["file", str(app_path / exe_name)], capture_output=True, text=True, timeout=30)
     file_info = file_r.stdout.strip()
@@ -270,10 +279,16 @@ def main():
         "appPath": str(app_path),
         "bundleId": bundle_id,
         "minimumOSVersion": min_os,
+        "supportedPlatforms": platforms,
         "fileOutput": file_info,
         "sourceSha": args.source_sha,
     }
     print("App metadata:", json.dumps(meta), flush=True)
+
+    if platforms and "iPhoneSimulator" not in platforms:
+        meta["fatalError"] = f"CFBundleSupportedPlatforms is not simulator-only: {platforms}"
+        (out_dir / "ios-sim-report.json").write_text(json.dumps({**meta, "devices": [], "ok": False}, indent=2), encoding="utf-8")
+        return 1
 
     if "arm64" not in file_info or "Mach-O" not in file_info:
         meta["fatalError"] = "built binary is not arm64 Mach-O for simulator"
@@ -296,8 +311,25 @@ def main():
             rec = run_one_device(kind, runtime, dt, app_path, bundle_id, out_dir, start_wall)
             print(f"{kind} simulator SUCCEEDED", flush=True)
         except Exception as e:
-            rec = {"kind": kind, "ok": False, "error": str(e), "deviceTypeName": dt["name"], "bundleId": bundle_id}
-            print(f"{kind} simulator FAILED: {e}", file=sys.stderr, flush=True)
+            crash_bits = []
+            dr = Path.home() / "Library/Logs/DiagnosticReports"
+            exe_stem = app_path.stem
+            if dr.is_dir():
+                for p in sorted(dr.glob("*.ips"), key=lambda x: x.stat().st_mtime if x.exists() else 0, reverse=True)[:30]:
+                    try:
+                        if p.stat().st_mtime >= start_wall - 10 and (exe_stem in p.name or bundle_id in p.name):
+                            txt = p.read_text(encoding="utf-8", errors="replace")[:4000]
+                            (out_dir / f"{kind}-crash-{len(crash_bits)+1}.ips.txt").write_text(txt, encoding="utf-8")
+                            crash_bits.append(p.name + ": " + txt[:1800])
+                            if len(crash_bits) >= 2:
+                                break
+                    except Exception:
+                        pass
+            # Also grab recent simulator log lines for our process on failure (bounded 20 s)
+            log_tail = ""
+            err_full = str(e) + (" || crash=" + " ; ".join(crash_bits) if crash_bits else "")
+            rec = {"kind": kind, "ok": False, "error": err_full[:3800], "deviceTypeName": dt["name"], "bundleId": bundle_id}
+            print(f"{kind} simulator FAILED: {err_full[:1200]}", file=sys.stderr, flush=True)
         devices.append(rec)
 
     all_ok = all(d.get("ok") for d in devices) and len(devices) == 2
