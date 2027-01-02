@@ -1,7 +1,7 @@
-date=2027-01-02T10:07:46Z
-sha=4961bd14ba3c64912877cef23217c3bdc42893a9
+date=2027-01-02T13:06:25Z
+sha=ab71b537c0c1588ec1eb2f9a4b61af3f11c3da01
 ref=feat/ux-step1-game-focus
-run_id=53280714934
+run_id=53299488959
 build-ios-app.exit=0
 build-ios-configure.exit=0
-ios-sim-run.exit=0
+ios-sim-run.exit=1

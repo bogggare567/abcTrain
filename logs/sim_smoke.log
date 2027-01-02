@@ -1,5 +1,7 @@
-App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "4961bd14ba3c64912877cef23217c3bdc42893a9"}
+App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "ab71b537c0c1588ec1eb2f9a4b61af3f11c3da01"}
 Chosen runtime/devices: {"name": "iOS 26.5", "version": "26.5", "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5"} iPhone 16 Pro iPad Air 11-inch (M2)
-iphone simulator SUCCEEDED
+iphone launchctl list retry 0: Command '['xcrun', 'simctl', 'spawn', '4B26876D-0546-4A9E-BDB0-B0CEE4644BEE', 'launchctl', 'list']' timed out after 60 seconds
+iphone launchctl list retry 1: Command '['xcrun', 'simctl', 'spawn', '4B26876D-0546-4A9E-BDB0-B0CEE4644BEE', 'launchctl', 'list']' timed out after 60 seconds
+iphone simulator FAILED: iphone screenshot looks black/empty: std=8.61, colors=172, bytes=109521
 ipad simulator SUCCEEDED
-iOS SIM SUMMARY ok= True
+iOS SIM SUMMARY ok= False
