@@ -1,4 +1,4 @@
-Random seed: 0x4cd2005
+Random seed: 0x3847273
 -----------------------------------------------------------------
 Starting tests in: Learner plugin output simulation / EQ processBlock gain and cascade response match the drawn magnitude curve...
 Completed tests in Learner plugin output simulation / EQ processBlock gain and cascade response match the drawn magnitude curve
@@ -112,10 +112,7 @@ Starting tests in: AudioSafetyStage1 / importAndSlice levels written user slices
 Completed tests in AudioSafetyStage1 / importAndSlice levels written user slices by active RMS with peak ceiling
 -----------------------------------------------------------------
 Starting tests in: AudioSafetyStage1 / ReferenceAudioLibrary: selectFile keeps file levels, resamples 44.1->48 kHz pitch accurately, LRU reuses pointer...
-!!! Test 4 failed
-
-FAILED!!  1 test failed, out of a total of 12
-
+Completed tests in AudioSafetyStage1 / ReferenceAudioLibrary: selectFile keeps file levels, resamples 44.1->48 kHz pitch accurately, LRU reuses pointer
 -----------------------------------------------------------------
 Starting tests in: OwnPluginLogicStage1 / categories use word boundaries across 35+ real plugin and brand names...
 Completed tests in OwnPluginLogicStage1 / categories use word boundaries across 35+ real plugin and brand names
@@ -402,7 +399,7 @@ Starting tests in: Shared engines (ADR 040) / boosts first: no cuts on the first
 Completed tests in Shared engines (ADR 040) / boosts first: no cuts on the first three steps
 -----------------------------------------------------------------
 Starting tests in: Shared engines (ADR 040) / a weak range is asked about more often...
-Low-mids share: uniform 0.137, weighted 0.485
+Low-mids share: uniform 0.133, weighted 0.494
 Completed tests in Shared engines (ADR 040) / a weak range is asked about more often
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Nothing measured excludes nothing...
@@ -421,7 +418,7 @@ Starting tests in: SpectralContent / The verdict does not depend on the sample r
 Completed tests in SpectralContent / The verdict does not depend on the sample rate
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Analysing a long clip is cheap enough for the message thread...
-20 s at 48 kHz analysed in 14.8 ms
+20 s at 48 kHz analysed in 14.7 ms
 Completed tests in SpectralContent / Analysing a long clip is cheap enough for the message thread
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / One sound, one profile...
@@ -515,7 +512,7 @@ Starting tests in: CompressorCheck / attack and release are the times on the kno
 Completed tests in CompressorCheck / attack and release are the times on the knobs (63 % of the step, in dB)
 -----------------------------------------------------------------
 Starting tests in: CompressorCheck / cost per sample (the review's question): report, and a generous ceiling...
-computeGain: 20.7 ns per sample = 0.099 % of one core at 48 kHz (sink 1.03902e+06)
+computeGain: 20.7 ns per sample = 0.100 % of one core at 48 kHz (sink 1.03902e+06)
 Completed tests in CompressorCheck / cost per sample (the review's question): report, and a generous ceiling
 -----------------------------------------------------------------
 Starting tests in: GoldenAudio / Learner EQ: a bell at 1 kHz +6 dB and a 24 dB/oct high-pass at 80 Hz, at 48 and 96 kHz...
