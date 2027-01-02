@@ -813,6 +813,7 @@ target_sources(EarTrainerTests
         tests/OwnPluginRoundTest.cpp
         tests/OwnPluginLogicTest.cpp
         tests/AudioSafetyStage1Test.cpp
+        tests/FontRegistrationTest.cpp
         Source/OwnPlugins/OwnPluginPlayer.cpp
         tests/OwnLessonTest.cpp
         tests/PluginStateTest.cpp

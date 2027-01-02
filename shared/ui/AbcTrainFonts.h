@@ -8,10 +8,10 @@
 // previous approach - pick the best face this operating system happens to
 // ship - meant the same window looked like three different products on
 // three machines. These twelve faces are embedded through the FontData
-// binary target, registered with JUCE at startup, and from then on can be
-// asked for by family name like any installed font (that is the documented
-// contract of Typeface::createSystemTypefaceFor over raw data, and it is
-// what makes them usable in a fallback list too).
+// binary target, loaded once via Typeface::createSystemTypefaceFor, and
+// the fonts below bind the resulting Typeface directly (not by string
+// style lookup, which is ambiguous for Medium/SemiBold on Android where
+// OpenType subfamily is "Regular"). Fallback companions match by family.
 //
 // **Barlow has no Cyrillic.** The family ships Latin, Latin-ext and
 // Vietnamese, nothing else - so in the original design mockup every

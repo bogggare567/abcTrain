@@ -11,6 +11,12 @@ namespace
 {
     struct EmbeddedFonts
     {
+        struct Entry
+        {
+            juce::String family, weightStyle;
+            juce::Typeface::Ptr face;
+        };
+
         EmbeddedFonts()
         {
             // Every face in the binary target, whatever it is called: the
@@ -20,6 +26,7 @@ namespace
             // fatal - a missing weight should cost a weight, not a window.
             for (int i = 0; i < FontBinaryData::namedResourceListSize; ++i)
             {
+                const juce::String resName = FontBinaryData::namedResourceList[i];
                 const auto* name = FontBinaryData::namedResourceList[i];
                 int size = 0;
 
@@ -27,12 +34,41 @@ namespace
                     data != nullptr && size > 0)
                 {
                     if (auto face = juce::Typeface::createSystemTypefaceFor (data, (size_t) size))
+                    {
+                        // OpenType name ID 2 in our subset files is "Regular" for Medium
+                        // and SemiBold too; the weight name lives in resource/file name.
+                        juce::String weightStyle = "Regular";
+                        if (resName.contains ("SemiBold"))
+                            weightStyle = "SemiBold";
+                        else if (resName.contains ("Medium"))
+                            weightStyle = "Medium";
+                        else if (resName.contains ("Bold"))
+                            weightStyle = "Bold";
+
+                        juce::String family = Family::body;
+                        if (resName.contains ("abcTrainCyr"))
+                        {
+                            if (resName.contains ("SemiCondensed"))
+                                family = Family::cyrSemiCondensed;
+                            else if (resName.contains ("Condensed"))
+                                family = Family::cyrCondensed;
+                            else
+                                family = Family::cyrBody;
+                        }
+                        else if (resName.contains ("SemiCondensed"))
+                            family = Family::semiCondensed;
+                        else if (resName.contains ("Condensed"))
+                            family = Family::condensed;
+
+                        entries.push_back ({ family, weightStyle, face });
                         faces.push_back (std::move (face));
+                    }
                 }
             }
         }
 
         std::vector<juce::Typeface::Ptr> faces;
+        std::vector<Entry> entries;
     };
 
     EmbeddedFonts& embedded()
@@ -54,10 +90,33 @@ namespace
         if (! areEmbeddedFontsAvailable())
             return juce::Font (juce::FontOptions (height, juce::Font::plain));
 
-        // withPointHeight, not the height constructor: the two differ, and
-        // mixing them is how a design's type scale stops matching itself.
-        return juce::Font (juce::FontOptions (juce::String (family), style, height)
-                               .withFallbacks ({ juce::String (fallback) }));
+        // Bind the loaded Typeface directly rather than asking for (family, style)
+        // by strings. On Android JUCE keys memory font cache by OpenType name ID 1
+        // and ID 2 ("Regular" for Medium/SemiBold), so a "Medium"/"SemiBold" string
+        // lookup misses, builds an empty HbFace and segfaults in glyph EdgeTable.
+        const juce::String wantFamily (family), wantStyle (style);
+        const EmbeddedFonts::Entry* chosen = nullptr;
+
+        for (const auto& e : embedded().entries)
+            if (e.family == wantFamily && e.weightStyle == wantStyle)
+            {
+                chosen = &e;
+                break;
+            }
+
+        if (chosen == nullptr)
+            for (const auto& e : embedded().entries)
+                if (e.family == wantFamily)
+                {
+                    chosen = &e;
+                    break;
+                }
+
+        if (chosen != nullptr && chosen->face != nullptr)
+            return juce::Font (juce::FontOptions (chosen->face).withHeight (height)
+                                   .withFallbacks ({ juce::String (fallback) }));
+
+        return juce::Font (juce::FontOptions (height, juce::Font::plain));
     }
 }
 

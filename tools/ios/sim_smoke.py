@@ -182,16 +182,64 @@ def run_one_device(kind, runtime, device_type, app_path, bundle_id, out_dir, sta
         rec["codesignAdhocRc"] = cs.returncode
         run(["xcrun", "simctl", "install", udid, str(app_path)], timeout=180)
         rec["installed"] = True
+        time.sleep(5)
+        run(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=120, check=False)
 
-        lr = run(["xcrun", "simctl", "launch", udid, bundle_id], timeout=60)
-        rec["launchOutput"] = lr.stdout.strip()
-        pid_m = re.search(r":\s*(\d+)\s*$", lr.stdout.strip())
-        pid = int(pid_m.group(1)) if pid_m else 0
+        pid = 0
+        launch_attempts = []
+        launched_ok = False
+        for attempt in range(3):
+            try:
+                lr = subprocess.run(["xcrun", "simctl", "launch", udid, bundle_id],
+                                    capture_output=True, text=True, timeout=150)
+                lout = (lr.stdout or "").strip()
+                launch_attempts.append(f"attempt{attempt + 1} rc={lr.returncode} out={lout[:120]} err={(lr.stderr or '').strip()[:160]}")
+                if lr.returncode == 0:
+                    m = re.search(r":\s*(\d+)\s*$", lout)
+                    if m:
+                        pid = int(m.group(1))
+                    launched_ok = True
+                    break
+            except subprocess.TimeoutExpired:
+                launch_attempts.append(f"attempt{attempt + 1} client timeout after 150s")
+
+            # Client timeout or non-zero rc: check whether the app is already alive in launchd anyway
+            try:
+                lc0 = subprocess.run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"],
+                                     capture_output=True, text=True, timeout=45)
+                if bundle_id in (lc0.stdout or ""):
+                    m0 = re.search(r"(\d+)\s+\d+\s+\S*" + re.escape(bundle_id), lc0.stdout or "")
+                    if m0:
+                        pid = int(m0.group(1))
+                    launch_attempts.append(f"attempt{attempt + 1} found already running via launchctl")
+                    launched_ok = True
+                    break
+            except subprocess.TimeoutExpired:
+                launch_attempts.append(f"attempt{attempt + 1} launchctl probe timed out")
+
+            try:
+                subprocess.run(["xcrun", "simctl", "terminate", udid, bundle_id], capture_output=True, text=True, timeout=30)
+            except subprocess.TimeoutExpired:
+                pass
+            time.sleep(8)
+
+        rec["launchAttempts"] = launch_attempts
+        rec["launchOutput"] = " | ".join(launch_attempts[-2:])
         rec["pid"] = pid
+        if not launched_ok:
+            raise RuntimeError("simctl launch failed after 3 attempts: " + " || ".join(launch_attempts))
 
         time.sleep(15)
 
-        lc = run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"], timeout=60).stdout
+        lc = ""
+        for lc_try in range(3):
+            try:
+                lc = run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"], timeout=60).stdout
+                if lc.strip():
+                    break
+            except Exception as e:
+                print(f"{kind} launchctl list retry {lc_try}: {e}", flush=True)
+                time.sleep(5)
         alive = (bundle_id in lc) or (pid > 0 and re.search(rf"\b{pid}\b", lc) is not None)
         rec["aliveAfter15s"] = alive
         if not alive:
