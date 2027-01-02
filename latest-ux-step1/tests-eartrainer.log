@@ -1,4 +1,4 @@
-Random seed: 0x60d7830
+Random seed: 0x54a9267
 -----------------------------------------------------------------
 Starting tests in: EQGame / exposes one choice per band...
 Completed tests in EQGame / exposes one choice per band
@@ -1007,7 +1007,7 @@ Starting tests in: CompressorCheck / attack and release are the times on the kno
 Completed tests in CompressorCheck / attack and release are the times on the knobs (63 % of the step, in dB)
 -----------------------------------------------------------------
 Starting tests in: CompressorCheck / cost per sample (the review's question): report, and a generous ceiling...
-computeGain: 11.6 ns per sample = 0.056 % of one core at 48 kHz (sink 1.03902e+06)
+computeGain: 11.1 ns per sample = 0.053 % of one core at 48 kHz (sink 1.03902e+06)
 Completed tests in CompressorCheck / cost per sample (the review's question): report, and a generous ceiling
 -----------------------------------------------------------------
 Starting tests in: LocalRoom / the page is served, with the strings substituted and no external request...
@@ -1083,7 +1083,7 @@ Starting tests in: SpectralContent / The verdict does not depend on the sample r
 Completed tests in SpectralContent / The verdict does not depend on the sample rate
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Analysing a long clip is cheap enough for the message thread...
-20 s at 48 kHz analysed in 4.7 ms
+20 s at 48 kHz analysed in 5.2 ms
 Completed tests in SpectralContent / Analysing a long clip is cheap enough for the message thread
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / One sound, one profile...
@@ -1139,7 +1139,7 @@ Starting tests in: Shared engines (ADR 040) / boosts first: no cuts on the first
 Completed tests in Shared engines (ADR 040) / boosts first: no cuts on the first three steps
 -----------------------------------------------------------------
 Starting tests in: Shared engines (ADR 040) / a weak range is asked about more often...
-Low-mids share: uniform 0.140, weighted 0.481
+Low-mids share: uniform 0.135, weighted 0.479
 Completed tests in Shared engines (ADR 040) / a weak range is asked about more often
 -----------------------------------------------------------------
 Starting tests in: Hints / a ruler exercise offers a region, a two-alternative one does not...

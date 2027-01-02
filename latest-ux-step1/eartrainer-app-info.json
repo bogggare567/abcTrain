@@ -3,8 +3,8 @@
   "target": "EarTrainer_Standalone",
   "appPath": "build/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app",
   "zipPresent": true,
-  "zipBytes": 30378355,
-  "zipSha256": "b0467ae222c9b065d5f94e1658192d9265be702cd495461721d1af1b9085db50",
+  "zipBytes": 30378353,
+  "zipSha256": "8bfc1eeead78d6a0520fca8d5a00611baff056f1a8417be7b247b1409f078ade",
   "zipIncludedInResultsBranch": true,
   "archInfo": "Non-fat file: build/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/Contents/MacOS/ABC Ear Trainer is architecture: arm64 | build/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/Contents/MacOS/ABC Ear Trainer: Mach-O 64-bit executable arm64 | "
 }
