@@ -1,4 +1,5 @@
 #include "shared/audio/ReferenceAudioLibrary.h"
+#include "shared/audio/ActiveRmsNorm.h"
 #include "shared/audio/AudioSliceAnalyzer.h"
 #include "shared/audio/InstrumentLabel.h"
 #include "SampleBinaryData.h"
@@ -714,8 +715,45 @@ float ReferenceAudioLibrary::sustainOf (const juce::AudioBuffer<float>& buffer, 
     return loud > 1.0e-6f ? juce::jlimit (0.0f, 1.0f, median / loud) : 1.0f;
 }
 
-bool ReferenceAudioLibrary::selectFile (const juce::File& file, double targetSampleRate)
+bool ReferenceAudioLibrary::isUserClip (const juce::File& file) const
 {
+    // Built-in starter/synth material keeps its exact calibrated levels
+    // (seeded battles and level-match exercises depend on them). Plain
+    // folders of the learner's own library and imported slices are
+    // levelled by active RMS. Packs are already mastered.
+    for (const auto& category : categories)
+        if (category.files.contains (file))
+            return ! category.name.startsWith ("Built-in") && ! category.isPack;
+
+    return true;
+}
+
+bool ReferenceAudioLibrary::selectFile (const juce::File& file, double targetSampleRate, bool persistSelection)
+{
+    const auto cacheKey = file.getFullPathName() + "|" + juce::String (targetSampleRate, 6);
+
+    // Already decoded and prepared in the retained ring? Reuse it instead
+    // of opening and decoding the FLAC/WAV again on the message thread.
+    for (size_t i = 0; i < loadedKeys.size() && i < (size_t) loadedBuffers.size(); ++i)
+    {
+        if (loadedKeys[i] != cacheKey)
+            continue;
+
+        auto* stored = loadedBuffers.getUnchecked ((int) i);
+        activeSustain.store (loadedSustain[i]);
+        activeContent = loadedContent[i];
+        activePresentOctaves.store (activeContent.presentOctaves());
+        activeBuffer.store (stored);
+        selectedFile = file;
+
+        if (persistSelection)
+        {
+            properties.setValue (selectedFileKey, file.getFullPathName());
+            properties.saveIfNeeded();
+        }
+        return true;
+    }
+
     std::unique_ptr<juce::AudioFormatReader> reader (formatManager.createReaderFor (file));
     if (reader == nullptr)
         return false;
@@ -740,15 +778,15 @@ bool ReferenceAudioLibrary::selectFile (const juce::File& file, double targetSam
     // Before resampling, on purpose - see getActiveContent. Kept per file,
     // since a category of a few clips comes round again every few rounds
     // and the analysis is not free on a phone.
-    const auto cacheKey = file.getFullPathName() + "|" + juce::String (file.getLastModificationTime().toMilliseconds());
-    if (! contentCache.contains (cacheKey))
+    const auto contentKey = cacheKey + "|" + juce::String (file.getLastModificationTime().toMilliseconds());
+    if (! contentCache.contains (contentKey))
     {
         if (contentCache.size() > 256)
             contentCache.clear();
 
-        contentCache.set (cacheKey, SpectralContent::analyse (mono.getReadPointer (0), sourceLength, sourceSampleRate));
+        contentCache.set (contentKey, SpectralContent::analyse (mono.getReadPointer (0), sourceLength, sourceSampleRate));
     }
-    const auto content = contentCache[cacheKey];
+    const auto content = contentCache[contentKey];
 
     std::unique_ptr<juce::AudioBuffer<float>> resampled;
 
@@ -767,32 +805,37 @@ bool ReferenceAudioLibrary::selectFile (const juce::File& file, double targetSam
         resampled = std::make_unique<juce::AudioBuffer<float>> (mono);
     }
 
+    if (isUserClip (file))
+        ActiveRmsNorm::apply (*resampled);
+
     auto* stored = loadedBuffers.add (resampled.release());
-    activeSustain.store (sustainOf (*stored, targetSampleRate));
+    const auto sustain = sustainOf (*stored, targetSampleRate);
+    activeSustain.store (sustain);
     activeContent = content;
     activePresentOctaves.store (content.presentOctaves());
     activeBuffer.store (stored);
 
+    loadedKeys.push_back (cacheKey);
+    loadedSustain.push_back (sustain);
+    loadedContent.push_back (content);
+
     // Keep a short tail of previous clips rather than every clip ever
-    // loaded. Freeing the outgoing buffer immediately would be a
-    // use-after-free - the audio thread loads the pointer once and then
-    // reads through the rest of its block - so the old code never freed
-    // anything at all. That is correct and unbounded: EarTrainer selects a
-    // fresh clip on *every round*, at up to 20 seconds each, so a long
-    // session walked into hundreds of megabytes and then into swap, which
-    // is felt as the whole machine stuttering rather than as this plugin.
-    //
-    // Four is far more than the one block of slack the race actually
-    // needs, and it caps the store at a few tens of megabytes.
+    // loaded, capped at four so PCM memory stays bounded.
     while (loadedBuffers.size() > maxRetainedBuffers)
     {
         jassert (loadedBuffers.getFirst() != activeBuffer.load());
         loadedBuffers.remove (0);
+        if (! loadedKeys.empty()) loadedKeys.erase (loadedKeys.begin());
+        if (! loadedSustain.empty()) loadedSustain.erase (loadedSustain.begin());
+        if (! loadedContent.empty()) loadedContent.erase (loadedContent.begin());
     }
 
     selectedFile = file;
-    properties.setValue (selectedFileKey, file.getFullPathName());
-    properties.saveIfNeeded();
+    if (persistSelection)
+    {
+        properties.setValue (selectedFileKey, file.getFullPathName());
+        properties.saveIfNeeded();
+    }
 
     return true;
 }
@@ -930,6 +973,7 @@ void ReferenceAudioLibrary::setActiveCategory (const juce::String& categoryName,
     activeCategory = categoryName;
     properties.setValue ("referenceCategory", activeCategory);
     properties.saveIfNeeded();
+    properties.saveIfNeeded();
 
     advanceToRandomClip (sampleRate);
 }
@@ -951,7 +995,7 @@ void ReferenceAudioLibrary::advanceToRandomClip (double sampleRate)
 
         if (category.files.size() == 1)
         {
-            selectFile (category.files.getReference (0), sampleRate);
+            selectFile (category.files.getReference (0), sampleRate, false);
             return;
         }
 
@@ -964,7 +1008,7 @@ void ReferenceAudioLibrary::advanceToRandomClip (double sampleRate)
 
             if (candidate != selectedFile)
             {
-                selectFile (candidate, sampleRate);
+                selectFile (candidate, sampleRate, false);
                 return;
             }
         }

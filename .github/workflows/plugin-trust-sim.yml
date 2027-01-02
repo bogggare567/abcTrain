@@ -137,26 +137,37 @@ jobs:
         shell: bash
         run: |
           set +e
-          mkdir -p sim-out/clickmap-png
+          mkdir -p sim-out/clickmap-png sim-out/clickmap-light-png
           CLICK_BIN="./build/ClickMap_artefacts/Release/ClickMap"
           if [ ! -x "$CLICK_BIN" ] && [ -d build/ClickMap_artefacts ]; then
             CLICK_BIN=$(find build/ClickMap_artefacts -type f -name ClickMap -perm -u+x -print -quit 2>/dev/null || true)
           fi
+
           rc=1
           if [ -n "$CLICK_BIN" ] && [ -x "$CLICK_BIN" ]; then
-            ( export CLICKMAP_PNG=sim-out/clickmap-png; "$CLICK_BIN" ) > sim-out/clickmap.log 2>&1
+            ( unset CLICKMAP_LIGHT; export CLICKMAP_PNG=sim-out/clickmap-png; "$CLICK_BIN" ) > sim-out/clickmap.log 2>&1
             rc=$?
           else
             echo "binary not found or not executable: ${CLICK_BIN:-<empty>}; build failed, see build.log" > sim-out/clickmap.log
           fi
           echo "$rc" > sim-out/clickmap.exit
           tail -n 20 sim-out/clickmap.log || true
+
+          rc_light=1
+          if [ -n "$CLICK_BIN" ] && [ -x "$CLICK_BIN" ]; then
+            ( export CLICKMAP_LIGHT=1; export CLICKMAP_PNG=sim-out/clickmap-light-png; "$CLICK_BIN" ) > sim-out/clickmap-light.log 2>&1
+            rc_light=$?
+          else
+            echo "binary not found or not executable: ${CLICK_BIN:-<empty>}; build failed, see build.log" > sim-out/clickmap-light.log
+          fi
+          echo "$rc_light" > sim-out/clickmap-light.exit
+          tail -n 20 sim-out/clickmap-light.log || true
           exit 0
 
-      # SNAP_ONLY=Learner matches only the 12 Learner plugin scenes (and their
-      # companion windows). SNAP_DARK is read with std::getenv != nullptr in
-      # EditorSnapshots.cpp, so any value enables dark-only: light runs unset
-      # it in a subshell (rendering dark+light pairs into that folder).
+      # SNAP_ONLY=Learner matches only the Learner plugin scenes (and their
+      # companion windows); trainer runs pass their own SNAP_ONLY lists
+      # (';'-separated scene-name substrings) via argument 7. SNAP_DARK=1
+      # renders dark-only, SNAP_LIGHT=1 renders light-only, neither renders both.
       # TEXT_AUDIT=1 records OVERFLOW CUT/SQUEEZED lines to stdout and does not
       # change its exit code (only PNG write failures do). Each run's own exit
       # goes to <tag>.exit; the audit OVERFLOW (CUT + SQUEEZED) count additionally
@@ -190,12 +201,18 @@ jobs:
             local dark_env="$4"
             local size_env="$5"
             local audit_env="$6"
+            local only_env="${7:-Learner}"
+            local safe_env="${8:-}"
             set +e
             (
-              if [ "$dark_env" = "dark" ]; then export SNAP_DARK=1; else unset SNAP_DARK; fi
+              unset SNAP_DARK SNAP_LIGHT SNAP_SAFE
+              if [ "$dark_env" = "dark" ]; then export SNAP_DARK=1;
+              elif [ "$dark_env" = "light-only" ]; then export SNAP_LIGHT=1;
+              fi
               if [ -n "$size_env" ]; then export SNAP_SIZE="$size_env"; else unset SNAP_SIZE; fi
+              if [ -n "$safe_env" ]; then export SNAP_SAFE="$safe_env"; fi
               if [ "$audit_env" = "1" ]; then export TEXT_AUDIT=1; else unset TEXT_AUDIT; fi
-              export SNAP_ONLY=Learner
+              export SNAP_ONLY="$only_env"
               "$SNAP_BIN" "$dir" "$lang"
             ) > "sim-out/${tag}.log" 2>&1
             local rc=$?
@@ -215,6 +232,10 @@ jobs:
           }
 
           if [ -z "$SNAP_BIN" ] || [ ! -x "$SNAP_BIN" ]; then
+            for tt in snap-trainer-en-dark snap-trainer-en-light snap-trainer-ru snap-trainer-de snap-trainer-phone-393 snap-trainer-ipad-820; do
+              write_missing_snap "$tt" 1
+            done
+            write_missing_snap snap-trainer-gallery 0
             write_missing_snap snap-ru-dark 1
             write_missing_snap snap-ru-light 1
             write_missing_snap snap-en-dark 1
@@ -240,6 +261,20 @@ jobs:
           run_snap snap-de-size820x600      sim-out/snap-de-size820x600    de light "820x600"  1
           run_snap snap-en-size820x600      sim-out/snap-en-size820x600    en light "820x600"  1
           run_snap snap-en-dark-noaudit     sim-out/snap-en-dark-noaudit   en dark  ""         0
+
+          # Trainer's own screens (SNAP_ONLY=EarTrainer* - none of these match
+          # the Learner plugin filter). Core scene lists run with TEXT_AUDIT=1
+          # and gate via audit-cuts-*.exit (Summarize exits checks all .exit).
+          # Full gallery renders every EarTrainer-* scene in both themes.
+          local_core='EarTrainer-Home;EarTrainer-Training;EarTrainer-Answered;EarTrainer-Zoned;EarTrainer-Delay;EarTrainer-Distortion;EarTrainer-Range;EarTrainer-Sounds;EarTrainer-Settings;EarTrainer-StudioEQ;EarTrainer-Lessons;EarTrainer-HearingSetup;EarTrainer-HearingTest;EarTrainer-HearingResult;EarTrainer-StudioOwnPlugin'
+          local_phone_core='EarTrainer-Home;EarTrainer-Training;EarTrainer-Answered;EarTrainer-Zoned;EarTrainer-Delay;EarTrainer-Distortion;EarTrainer-Range'
+          run_snap snap-trainer-en-dark    sim-out/snap-trainer-en-dark    en dark       ""            1 "$local_core" ""
+          run_snap snap-trainer-en-light   sim-out/snap-trainer-en-light   en light-only ""            1 "$local_core" ""
+          run_snap snap-trainer-ru         sim-out/snap-trainer-ru         ru dark       ""            1 "$local_core" ""
+          run_snap snap-trainer-de         sim-out/snap-trainer-de         de dark       ""            1 "$local_core" ""
+          run_snap snap-trainer-phone-393  sim-out/snap-trainer-phone-393  ru dark       "393x852"    1 "$local_phone_core" "59,0,34,0"
+          run_snap snap-trainer-ipad-820   sim-out/snap-trainer-ipad-820   en dark       "820x1180"   1 "$local_core" "24,0,20,0"
+          run_snap snap-trainer-gallery    sim-out/snap-trainer-gallery    en light      ""            0 "EarTrainer" ""
           exit 0
 
       - name: Publish sim outputs to ci-results-abctrain

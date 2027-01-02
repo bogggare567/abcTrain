@@ -1776,5 +1776,8 @@
   "mod.verb.preDelayVocal.name": "보컬 프리딜레이",
   "mod.verb.preDelayVocal.why": "잔향 전 간격: 목소리가 앞에 있나요, 속에 있나요?",
   "ear.q.preDelayVoiceHint": "구절 사이의 쉼을 들어 보세요 — 공간의 경계가 들립니다",
-  "ear.q.preDelayTsNote": "8.5%(Martellotta, 2010)는 공간 에너지 중심 시간 T_S의 식별 한계이며 이 Pre-delay 노브의 JND가 아닙니다. 허용 오차는 파일럿용 초기 설정값입니다."
+  "ear.q.preDelayTsNote": "8.5%(Martellotta, 2010)는 공간 에너지 중심 시간 T_S의 식별 한계이며 이 Pre-delay 노브의 JND가 아닙니다. 허용 오차는 파일럿용 초기 설정값입니다.",
+  "own.cat.rack": "랙",
+  "own.quarantineSkipped": "{{name}} 이전 종료됨 - 클릭하여 재시도",
+  "own.knobsCount": "{{visible}}/{{total}} 노브 · 선택 {{ticked}}"
 }

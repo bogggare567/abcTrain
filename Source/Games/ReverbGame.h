@@ -67,6 +67,8 @@ public:
 
     void newRound() override;
 
+    float getMatchGainForTest() const noexcept { return matchGain; }
+
     void seedNextRound (juce::int64 seed) override { random.setSeed (seed); }
     void submitAnswer (int choiceIndex) override;
 
@@ -221,6 +223,13 @@ private:
     // energy on top of what went in, so without this "Wet" is simply
     // louder and the A/B answers itself.
     float matchGain = 1.0f;
+
+    // Reused offline level-match workspace: prepared once, never
+    // reallocated per round after its first sizing.
+    ReverbEngine measuringEngine;
+    bool measuringPrepared = false;
+    std::vector<float> measureSource;
+    juce::AudioBuffer<float> measureWetBuffer, measureDryScratch, measureWetScratch;
     void updateMatchGain();
 
     // Read on the audio thread every block, written from the UI.

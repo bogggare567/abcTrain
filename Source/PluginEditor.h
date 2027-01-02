@@ -236,6 +236,15 @@ public:
         resized();
     }
 
+    // Opens the real OwnPluginsPanel (no mock/frozen flag) so its async
+    // background scan, real rows and live teardown run in ClickMap.
+    void openOwnPluginLiveForSnapshot()
+    {
+        openStudioForSnapshot (StudioScreenComponent::Effect::eq);
+        studioScreen.selectOwnPlugin();
+        resized();
+    }
+
     void openStudioForSnapshot (StudioScreenComponent::Effect effect)
     {
         showScreen (Screen::home);

@@ -94,6 +94,7 @@ private:
     bool revealDone() const noexcept;
     void invalidateForeground() noexcept { foregroundDirty = true; }
     int currentTickHz = 0;
+    double lastTickMs = 0.0;
 
     // "abcTrain" with a, b and c in their family colours, left-aligned.
     void paintWordmark (juce::Graphics&, juce::Rectangle<float>);

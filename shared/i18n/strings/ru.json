@@ -1776,5 +1776,8 @@
   "mod.verb.preDelayVocal.name": "Предзадержка на голосе",
   "mod.verb.preDelayVocal.why": "Пауза перед комнатой: голос впереди или внутри неё?",
   "ear.q.preDelayVoiceHint": "Слушайте паузу между фразами: там слышен край комнаты",
-  "ear.q.preDelayTsNote": "Ориентир 8,5 % (Martellotta, 2010) — это порог для центра энергии комнаты T_S, а не для ручки Pre-delay. Допуски здесь — стартовая настройка для пилота."
+  "ear.q.preDelayTsNote": "Ориентир 8,5 % (Martellotta, 2010) — это порог для центра энергии комнаты T_S, а не для ручки Pre-delay. Допуски здесь — стартовая настройка для пилота.",
+  "own.cat.rack": "Рэки",
+  "own.quarantineSkipped": "{{name}} закрыл приложение - нажмите для повтора",
+  "own.knobsCount": "{{visible}}/{{total}} ручек · выбрано {{ticked}}"
 }

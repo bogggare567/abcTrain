@@ -811,6 +811,9 @@ target_sources(EarTrainerTests
         tests/UiSoundsTest.cpp
         tests/LoudnessMatchTest.cpp
         tests/OwnPluginRoundTest.cpp
+        tests/OwnPluginLogicTest.cpp
+        tests/AudioSafetyStage1Test.cpp
+        Source/OwnPlugins/OwnPluginPlayer.cpp
         tests/OwnLessonTest.cpp
         tests/PluginStateTest.cpp
         Source/OwnPlugins/OwnLesson.cpp

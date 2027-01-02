@@ -1776,5 +1776,8 @@
   "mod.verb.preDelayVocal.name": "Пре-дилей на вокалі",
   "mod.verb.preDelayVocal.why": "Пауза перед кімнатою: голос попереду чи в ній?",
   "ear.q.preDelayVoiceHint": "Слухайте паузи між фразами — там чути край кімнати",
-  "ear.q.preDelayTsNote": "Орієнтир 8,5 % (Martellotta, 2010) — це поріг для центру енергії кімнати T_S, а не для ручки Pre-delay. Допуски тут — стартове налаштування для пілоту."
+  "ear.q.preDelayTsNote": "Орієнтир 8,5 % (Martellotta, 2010) — це поріг для центру енергії кімнати T_S, а не для ручки Pre-delay. Допуски тут — стартове налаштування для пілоту.",
+  "own.cat.rack": "Рейки",
+  "own.quarantineSkipped": "{{name}} закрив застосунок - натисніть повторити",
+  "own.knobsCount": "{{visible}}/{{total}} ручок · обрано {{ticked}}"
 }

@@ -1776,5 +1776,8 @@
   "mod.verb.preDelayVocal.name": "Pré-delay na voz",
   "mod.verb.preDelayVocal.why": "Pausa antes da sala: a voz fica à frente ou dentro?",
   "ear.q.preDelayVoiceHint": "Ouça as pausas entre as frases: ali se ouve a borda da sala",
-  "ear.q.preDelayTsNote": "Os 8,5 % (Martellotta, 2010) são a JND do centro temporal de energia T_S da sala, não deste botão Pre-delay. As tolerâncias são uma calibração inicial para o piloto."
+  "ear.q.preDelayTsNote": "Os 8,5 % (Martellotta, 2010) são a JND do centro temporal de energia T_S da sala, não deste botão Pre-delay. As tolerâncias são uma calibração inicial para o piloto.",
+  "own.cat.rack": "Racks",
+  "own.quarantineSkipped": "{{name}} fechou o app - clique para repetir",
+  "own.knobsCount": "{{visible}}/{{total}} ajustes · {{ticked}} marcados"
 }

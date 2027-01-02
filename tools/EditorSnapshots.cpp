@@ -217,14 +217,25 @@ namespace
 
         std::vector<AbcTrainTheme::Mode> modes { AbcTrainTheme::Mode::dark, AbcTrainTheme::Mode::light };
 
-        // SNAP_DARK=1: one theme, for quick layout passes.
+        // SNAP_DARK=1: dark theme only. SNAP_LIGHT=1: light theme only.
+        // (Neither set: both themes, as before.)
         if (std::getenv ("SNAP_DARK") != nullptr)
             modes = { AbcTrainTheme::Mode::dark };
+        else if (std::getenv ("SNAP_LIGHT") != nullptr)
+            modes = { AbcTrainTheme::Mode::light };
 
-        // SNAP_ONLY=substring: render only screens whose name contains it.
+        // SNAP_ONLY=substring (or ';'-separated list of substrings): render
+        // screens whose name contains any of the given substrings.
         if (const auto* only = std::getenv ("SNAP_ONLY"))
-            if (! name.containsIgnoreCase (only))
+        {
+            const auto filters = juce::StringArray::fromTokens (only, ";", "");
+            bool anyMatch = filters.isEmpty();
+            for (const auto& f : filters)
+                if (f.isNotEmpty() && name.containsIgnoreCase (f))
+                    anyMatch = true;
+            if (! anyMatch)
                 return 0;
+        }
 
         for (const auto mode : modes)
         {

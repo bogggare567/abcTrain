@@ -1351,7 +1351,15 @@ int main (int argc, char* argv[])
     int problems = 0;
 
     {
-        AbcTrainTheme::setMode (AbcTrainTheme::Mode::dark);
+        // CLICKMAP_LIGHT=1 runs the trainer cases in the light theme;
+        // settings file is backed up above and restored on exit.
+        const bool lightRun = std::getenv ("CLICKMAP_LIGHT") != nullptr;
+        {
+            juce::PropertiesFile props (LocalisationManager::makeDefaultOptions ());
+            props.setValue ("themeMode", lightRun ? "light" : "dark");
+            props.saveIfNeeded ();
+        }
+        AbcTrainTheme::setMode (lightRun ? AbcTrainTheme::Mode::light : AbcTrainTheme::Mode::dark);
 
         struct Case
         {
@@ -1367,6 +1375,14 @@ int main (int argc, char* argv[])
             { "Welcome - account", Expect::everythingLive, 3,         [] (auto& e) { e.openWelcomeAccountForSnapshot(); } },
             { "Home", Expect::everythingLive, 0,                      [] (auto& e) { e.openHomeForSnapshot(); } },
             { "Training - Practice", Expect::everythingLive, 0,       [] (auto& e) { e.openTrainingForSnapshot (0); } },
+            { "Training - Compression", Expect::everythingLive, 0,    [] (auto& e) { e.openTrainingForSnapshot (1); } },
+            { "Training - Reverb", Expect::everythingLive, 0,         [] (auto& e) { e.openTrainingForSnapshot (2); } },
+            { "Training - Pan", Expect::everythingLive, 0,            [] (auto& e) { e.openTrainingForSnapshot (3); } },
+            { "Training - Delay", Expect::everythingLive, 0,          [] (auto& e) { e.openTrainingForSnapshot (4); } },
+            { "Training - Distortion", Expect::everythingLive, 0,     [] (auto& e) { e.openTrainingForSnapshot (5); } },
+            { "Training - StereoWidth", Expect::everythingLive, 0,    [] (auto& e) { e.openTrainingForSnapshot (6); } },
+            { "Training - DB", Expect::everythingLive, 0,             [] (auto& e) { e.openTrainingForSnapshot (7); } },
+            { "Training - Range", Expect::everythingLive, 0,          [] (auto& e) { e.openTrainingForSnapshot (8); } },
             { "Training - answered", Expect::everythingLive, 0,       [] (auto& e) { e.openTrainingForSnapshot (0);
                                                           e.answerForSnapshot(); } },
             { "Training - Survival run", Expect::runLocked, 0,   [] (auto& e) { e.openTrainingForSnapshot (0);
@@ -1390,6 +1406,8 @@ int main (int argc, char* argv[])
             { "Studio - EQ", Expect::everythingLive, 0,               [] (auto& e) { e.openStudioForSnapshot (StudioScreenComponent::Effect::eq); } },
             { "Studio - Comp", Expect::everythingLive, 0,             [] (auto& e) { e.openStudioForSnapshot (StudioScreenComponent::Effect::comp); } },
             { "Studio - Verb", Expect::everythingLive, 0,             [] (auto& e) { e.openStudioForSnapshot (StudioScreenComponent::Effect::verb); } },
+            { "Studio - Own (mock)", Expect::everythingLive, 0,       [] (auto& e) { e.openOwnPluginForSnapshot (false); } },
+            { "Studio - Own (live scan)", Expect::everythingLive, 0,  [] (auto& e) { e.openOwnPluginLiveForSnapshot(); } },
             { "Live - seminar", Expect::everythingLive, 0,            [] (auto& e) { e.openLiveForSnapshot (0); } },
             { "Live - battle", Expect::everythingLive, 0,             [] (auto& e) { e.openLiveForSnapshot (1); } },
             { "Live - rating", Expect::everythingLive, 0,             [] (auto& e) { e.openLiveForSnapshot (2); } },

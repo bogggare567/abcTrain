@@ -1776,5 +1776,8 @@
   "mod.verb.preDelayVocal.name": "ボーカルのプリディレイ",
   "mod.verb.preDelayVocal.why": "残響前の間：声は前に出ているか、中にいるか。",
   "ear.q.preDelayVoiceHint": "フレーズ間の無音に耳を寄せると、部屋の輪郭が聴こえます",
-  "ear.q.preDelayTsNote": "8.5%（Martellotta, 2010）は室のエネルギー重心時刻 T_S の弁別閾で、この Pre-delay つまみの JND ではありません。許容幅はパイロット用の初期設定です。"
+  "ear.q.preDelayTsNote": "8.5%（Martellotta, 2010）は室のエネルギー重心時刻 T_S の弁別閾で、この Pre-delay つまみの JND ではありません。許容幅はパイロット用の初期設定です。",
+  "own.cat.rack": "ラック",
+  "own.quarantineSkipped": "{{name}}: 前回終了 - クリックで再試行",
+  "own.knobsCount": "{{visible}}/{{total}} つまみ · 選択 {{ticked}}"
 }

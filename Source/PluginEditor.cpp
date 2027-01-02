@@ -5617,7 +5617,10 @@ OwnPluginsPanel::Strings EarTrainerEditor::ownPluginStrings() const
     t.sortPurpose = L.getText ("own.sortPurpose");  t.sortName = L.getText ("own.sortName");
     t.sortVendor = L.getText ("own.sortVendor");
     t.categories = { L.getText ("own.cat.eq"), L.getText ("own.cat.dyn"), L.getText ("own.cat.space"),
-                     L.getText ("own.cat.sat"), L.getText ("own.cat.mod"), L.getText ("own.cat.other") };
+                     L.getText ("own.cat.sat"), L.getText ("own.cat.mod"), L.getText ("own.cat.other"),
+                     L.getText ("own.cat.rack") };
+    t.quarantineSkipped = L.getText ("own.quarantineSkipped");
+    t.knobsCount = L.getText ("own.knobsCount");
     t.learn = L.getText ("own.learn");              t.guess = L.getText ("own.guess");
     t.learnIntro = L.getText ("own.learnIntro");    t.guessIntro = L.getText ("own.guessIntro");
     t.low = L.getText ("own.low");                  t.high = L.getText ("own.high");

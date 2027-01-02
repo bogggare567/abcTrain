@@ -62,18 +62,25 @@ public:
                 expectWithinAbsoluteError (v * 5.0f, std::round (v * 5.0f), 1.0e-4f);
         }
 
-        beginTest ("the hidden option is never the player's own position");
+        // Updated for B5's open-window contract: during a round window A
+        // shows r.base (neutral reference, not `original`), so B must differ
+        // from `base`, and `original` is kept intact for restoration after
+        // the answer. (Previously it asserted against `values`, because A
+        // used to stay at the player's setting and exclude it from correct.)
+        beginTest ("during a round B never equals the base shown in window A, and original is preserved");
         {
             juce::Random random (7);
             std::vector<float> values (32, 0.5f);
-            const auto text = [] (int, float v) { return juce::String (juce::roundToInt (v * 100.0f)); };
+            const auto text = [] (int, float v) { return juce::String ((double) v, 4); };
 
             for (int i = 0; i < 200; ++i)
             {
                 const auto r = OwnPluginRound::make (glue, values, 5, random, text);
                 expect (r.knob >= 0);
                 expect (r.correct >= 0 && r.correct < (int) r.options.size());
-                expect (std::abs (r.options[(size_t) r.correct] - values[(size_t) r.knob]) > 0.05f);
+                for (auto v : r.options)
+                    expect (std::abs (v - r.base) > 1.0e-4f);
+                expectWithinAbsoluteError (r.original, values[(size_t) r.knob], 1.0e-6f);
                 expectEquals (r.optionTexts.size(), (int) r.options.size());
             }
         }
@@ -84,13 +91,20 @@ public:
             std::vector<float> values (32, 0.0f);
             // A plugin that answers every position with the same text (its
             // current one) gets the travel in percent instead.
+            // B6 level windows replace the old fixed full-travel 0..1% layout:
+            // an all-same-text knob still gets unique percent labels of its window.
             const auto allOff = [] (int, float) { return juce::String ("OFF"); };
             const auto r = OwnPluginRound::make ({ knob (14, "Mono Maker Frequency") }, values, 5, random, allOff);
-            expectEquals (r.optionTexts.joinIntoString (" "), juce::String ("0% 25% 50% 75% 100%"));
+            expectEquals ((int) r.options.size(), 5);
+            expectEquals (r.optionTexts.size(), (int) r.options.size());
+            for (const auto& t : r.optionTexts)
+                expect (t.endsWith ("%"), t);
 
             const auto offThenNumbers = [] (int, float v) { return v < 0.3f ? juce::String ("OFF") : juce::String (juce::roundToInt (v * 666.0f)); };
             const auto r2 = OwnPluginRound::make ({ knob (14, "Mono Maker Frequency") }, values, 5, random, offThenNumbers);
-            expectEquals ((int) r2.options.size(), 4);
+            expect ((int) r2.options.size() >= 2 && (int) r2.options.size() <= 5);
+            for (int i = 0; i < r2.optionTexts.size(); ++i)
+                expectEquals (r2.optionTexts.indexOf (r2.optionTexts[i]), i);
         }
 
         beginTest ("knobs found inaudible are skipped");

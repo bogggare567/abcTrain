@@ -197,51 +197,59 @@ void ReverbGame::updateMatchGain()
     const auto rate = sampleRate > 0.0 ? sampleRate : 44100.0;
     const auto period = juce::jmax (1, burstPeriodSamples);
     const auto numSamples = period * 4;
-
-    // The first period is processed but not measured: the measuring engine
-    // starts from silence while the live one has been running all round,
-    // and measuring through the build-up reports the wet path quieter than
-    // it is.
     const auto warmUp = period;
 
-    ReverbEngine measuring;
-    measuring.prepare ({ rate, (juce::uint32) numSamples, 2 });
-    measuring.setTypeNow (roundVariant.engine);
-    measuring.setParameters (roundVariant.engine, roundVariant.decaySeconds, roundVariant.preDelayMs,
-                             roundVariant.size, roundVariant.damping, roundVariant.width);
+    if (! measuringPrepared)
+    {
+        measuringEngine.prepare ({ rate, 2048, 2 });
+        measuringPrepared = true;
+    }
 
-    std::vector<float> source ((size_t) numSamples);
-    noise.fillForMeasurement (source.data(), numSamples, 0x5EED);
+    // Identical clean state to a fresh engine, but no buffer or line
+    // allocations once the workspace has reached its size.
+    measuringEngine.resetForOfflineMeasure();
+    measuringEngine.setTypeNow (roundVariant.engine);
+    measuringEngine.setParameters (roundVariant.engine, roundVariant.decaySeconds, roundVariant.preDelayMs,
+                                   roundVariant.size, roundVariant.damping, roundVariant.width);
+
+    measureSource.resize ((size_t) numSamples);
+    auto* source = measureSource.data();
+    noise.fillForMeasurement (source, numSamples, 0x5EED);
 
     if (noise.isPlayingNoise())
     {
         for (int i = 0; i < numSamples; ++i)
         {
             const auto position = i % period;
-            source[(size_t) i] *= position < attackSamples
-                                    ? (float) position / (float) juce::jmax (1, attackSamples)
-                                    : std::exp ((float) -(position - attackSamples) / (float) juce::jmax (1, decayTauSamples));
+            source[i] *= position < attackSamples
+                             ? (float) position / (float) juce::jmax (1, attackSamples)
+                             : std::exp ((float) -(position - attackSamples) / (float) juce::jmax (1, decayTauSamples));
         }
     }
 
     const auto send = roundVariant.send;
-
     matchGain = GainMatch::measure (2, numSamples, warmUp,
-        [&source] (juce::AudioBuffer<float>& buffer)
+        [source] (juce::AudioBuffer<float>& buffer)
         {
             for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
-                buffer.copyFrom (ch, 0, source.data(), buffer.getNumSamples());
+                buffer.copyFrom (ch, 0, source, buffer.getNumSamples());
         },
-        [&measuring, send] (juce::AudioBuffer<float>& buffer)
+        [send, this] (juce::AudioBuffer<float>& buffer)
         {
-            juce::AudioBuffer<float> wet;
-            wet.makeCopyOf (buffer);
-            juce::dsp::AudioBlock<float> block (wet);
-            measuring.process (block);
+            // Engine renders 100% wet: run it on the preallocated wet
+            // workspace and blend dry + send * wet back into buffer.
+            auto& wet = measureWetBuffer;
+            wet.setSize (2, buffer.getNumSamples(), false, false, true);
+            for (int ch = 0; ch < 2; ++ch)
+                wet.copyFrom (ch, 0, buffer, ch, 0, buffer.getNumSamples());
 
-            for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
+            juce::dsp::AudioBlock<float> block (wet);
+            measuringEngine.process (block);
+
+            for (int ch = 0; ch < 2; ++ch)
                 buffer.addFrom (ch, 0, wet, ch, 0, buffer.getNumSamples(), send);
-        });
+        },
+        &measureDryScratch, &measureWetScratch);
 }
 
 void ReverbGame::submitAnswer (int choiceIndex)

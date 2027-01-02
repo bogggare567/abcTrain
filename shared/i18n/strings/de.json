@@ -1776,5 +1776,8 @@
   "mod.verb.preDelayVocal.name": "Pre-Delay am Gesang",
   "mod.verb.preDelayVocal.why": "Pause vor dem Hall: Stimme vorn oder darin?",
   "ear.q.preDelayVoiceHint": "Höre in die Pausen zwischen den Phrasen — dort hörst du den Raumrand",
-  "ear.q.preDelayTsNote": "8,5 % (Martellotta, 2010) ist die JND der Schwerpunktzeit T_S des Raums, nicht dieses Pre-Delay-Reglers. Die Toleranzen sind eine Startkalibrierung für die Pilotphase."
+  "ear.q.preDelayTsNote": "8,5 % (Martellotta, 2010) ist die JND der Schwerpunktzeit T_S des Raums, nicht dieses Pre-Delay-Reglers. Die Toleranzen sind eine Startkalibrierung für die Pilotphase.",
+  "own.cat.rack": "Racks",
+  "own.quarantineSkipped": "{{name}} schloss die App - erneut klicken",
+  "own.knobsCount": "{{visible}}/{{total}} Regler · {{ticked}} gewählt"
 }

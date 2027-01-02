@@ -7,6 +7,8 @@
 #include "shared/dsp/HearingCompensation.h"
 #include "shared/audio/HearingProfile.h"
 #include "../Source/ProbeTone.h"
+#include "../Source/OwnPlugins/OwnPluginPlayer.h"
+#include "shared/dsp/OutputPeakLimiter.h"
 #include <cstdlib>
 #include <new>
 
@@ -73,6 +75,100 @@ void operator delete (void* p, std::size_t) noexcept           { if (p != nullpt
 void operator delete[] (void* p, std::size_t) noexcept         { if (p != nullptr && RtAlloc::armed) ++RtAlloc::frees; std::free (p); }
 void operator delete (void* p, const std::nothrow_t&) noexcept { if (p != nullptr && RtAlloc::armed) ++RtAlloc::frees; std::free (p); }
 void operator delete[] (void* p, const std::nothrow_t&) noexcept { if (p != nullptr && RtAlloc::armed) ++RtAlloc::frees; std::free (p); }
+
+namespace
+{
+    // Synthetic AudioPluginInstance that models an exact sample delay of
+    // getLatencySamples() (like a limiter with lookahead). Buffers for the
+    // delay simulation are preallocated in prepareToPlay: processBlock does
+    // zero heap allocation. Latency-changing params are never added.
+    class MockDelayPlugin : public juce::AudioPluginInstance
+    {
+    public:
+        explicit MockDelayPlugin (int latencyToModel)
+            : juce::AudioPluginInstance (juce::AudioProcessor::BusesProperties()
+                                              .withInput ("In", juce::AudioChannelSet::stereo(), true)
+                                              .withOutput ("Out", juce::AudioChannelSet::stereo(), true)),
+              latencyToModel (latencyToModel)
+        {}
+
+        void fillInPluginDescription (juce::PluginDescription& d) const override
+        {
+            d.name = "MockLatency";
+            d.pluginFormatName = "VST3";
+        }
+
+        const juce::String getName() const override { return "MockLatency"; }
+
+        void prepareToPlay (double, int maxBlock) override
+        {
+            const int ringSize = 16384;
+            ring.setSize (2, ringSize, false, true, false);
+            ring.clear();
+            ringMask = ringSize - 1;
+            ringPos = 0;
+            inCopy.setSize (2, juce::jmax (4096, maxBlock * 4), false, true, false);
+            outCopy.setSize (2, juce::jmax (4096, maxBlock * 4), false, true, false);
+            setLatencySamples (latencyToModel);
+        }
+
+        void releaseResources() override {}
+
+        void processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&) override
+        {
+            const int n = buffer.getNumSamples();
+            const int chans = juce::jmin (2, buffer.getNumChannels());
+            const int ringSize = ring.getNumSamples();
+            if (ringSize == 0 || n > inCopy.getNumSamples())
+                return;
+
+            const int lat = juce::jmin (juce::jmax (0, getLatencySamples()), ringMask);
+
+            for (int ch = 0; ch < chans; ++ch)
+                inCopy.copyFrom (ch, 0, buffer, ch, 0, n);
+
+            float* outW[2] { outCopy.getWritePointer (0), outCopy.getWritePointer (1) };
+            float* rW[2] { ring.getWritePointer (0), ring.getWritePointer (1) };
+            const float* inR[2] { inCopy.getReadPointer (0), inCopy.getReadPointer (1) };
+
+            // Read all delayed samples from ring first, then write inputs.
+            for (int i = 0; i < n; ++i)
+            {
+                const int rIdx = (ringPos + i - lat + 2 * ringSize) & ringMask;
+                for (int ch = 0; ch < chans; ++ch)
+                    outW[ch][i] = rW[ch][rIdx];
+            }
+            for (int i = 0; i < n; ++i)
+            {
+                const int wIdx = (ringPos + i) & ringMask;
+                for (int ch = 0; ch < chans; ++ch)
+                    rW[ch][wIdx] = inR[ch][i];
+            }
+            ringPos = (ringPos + n) & ringMask;
+
+            for (int ch = 0; ch < chans; ++ch)
+                buffer.copyFrom (ch, 0, outCopy, ch, 0, n);
+        }
+
+        double getTailLengthSeconds() const override { return 0.0; }
+        bool acceptsMidi() const override { return false; }
+        bool producesMidi() const override { return false; }
+        juce::AudioProcessorEditor* createEditor() override { return nullptr; }
+        bool hasEditor() const override { return false; }
+        int getNumPrograms() override { return 1; }
+        int getCurrentProgram() override { return 0; }
+        void setCurrentProgram (int) override {}
+        const juce::String getProgramName (int) override { return {}; }
+        void changeProgramName (int, const juce::String&) override {}
+        void getStateInformation (juce::MemoryBlock&) override {}
+        void setStateInformation (const void*, int) override {}
+
+    private:
+        int latencyToModel;
+        juce::AudioBuffer<float> ring, inCopy, outCopy;
+        int ringMask = 0, ringPos = 0;
+    };
+}
 
 class RealtimeSafetyTest : public juce::UnitTest
 {
@@ -758,6 +854,132 @@ public:
                                 + juce::String (repLoud.finite ? 1 : 0) + " peak " + juce::String (repLoud.peak));
                     }
                 }
+        }
+        beginTest ("OwnPluginPlayer: dry matches latency of A (256 samples), switches cleanly, zero heap alloc");
+        {
+            auto rig = std::make_unique<OwnPluginPlayer::Rig>();
+            rig->a = std::make_unique<MockDelayPlugin> (256);
+            rig->b = std::make_unique<MockDelayPlugin> (256);
+
+            rig->loop.setSize (2, 4096);
+            rig->loop.clear();
+            rig->loop.setSample (0, 500, 1.0f);
+            rig->loop.setSample (1, 500, 1.0f);
+
+            for (auto* p : { rig->a.get(), rig->b.get() })
+            {
+                p->setPlayConfigDetails (2, 2, 48000.0, 256);
+                p->prepareToPlay (48000.0, 256);
+            }
+
+            OwnPluginPlayer player;
+            player.prepare (48000.0, 256);
+            player.setRig (std::move (rig));
+            player.setLoudnessMatch (false);   // impulse loop: compare pure timing directly
+
+            auto measurePeak = [&player] (OwnPluginPlayer::Listen mode, int& allocs, int& frees)
+            {
+                player.setListen (mode);
+                juce::AudioBuffer<float> out (2, 256);
+
+                // 16 blocks = exactly one 4096-sample loop period: loopPos returns
+                // to the same phase for every phase below, and 25 ms crossfade settles.
+                for (int b = 0; b < 16; ++b)
+                    player.process (out);
+
+                std::vector<float> collected (4096, 0.0f);
+                allocs = 0;
+                frees = 0;
+                int idx = 0;
+                for (int b = 0; b < 16; ++b)
+                {
+                    out.clear();
+                    RtAlloc::allocations = 0;
+                    RtAlloc::frees = 0;
+                    RtAlloc::armed = true;
+                    player.process (out);
+                    RtAlloc::armed = false;
+                    allocs += RtAlloc::allocations;
+                    frees += RtAlloc::frees;
+                    for (int i = 0; i < 256; ++i)
+                        collected[(size_t) (idx++)] = out.getSample (0, i);
+                }
+
+                int peakIdx = 0;
+                float peakVal = 0.0f;
+                for (int i = 0; i < 4096; ++i)
+                    if (std::abs (collected[(size_t) i]) > peakVal)
+                    {
+                        peakVal = std::abs (collected[(size_t) i]);
+                        peakIdx = i;
+                    }
+                return peakIdx;
+            };
+
+            int allocA = 0, freeA = 0, allocDry = 0, freeDry = 0;
+            const int peakA = measurePeak (OwnPluginPlayer::Listen::a, allocA, freeA);
+            const int peakDry = measurePeak (OwnPluginPlayer::Listen::dry, allocDry, freeDry);
+
+            expectEquals (peakA, peakDry);   // dry and A arrive at the exact same sample
+            expect (peakA > 0, "no impulse found at all in A output");
+            expectEquals (allocA, 0);
+            expectEquals (freeA, 0);
+            expectEquals (allocDry, 0);
+            expectEquals (freeDry, 0);
+
+            // Switching A <-> dry on an aligned signal: bounded slope, no phase jump clicks.
+            player.setListen (OwnPluginPlayer::Listen::a);
+            juce::AudioBuffer<float> switchOut (2, 256);
+            float prev = 0.0f, maxJump = 0.0f;
+            for (int b = 0; b < 40; ++b)
+            {
+                player.setListen ((b % 2 == 0) ? OwnPluginPlayer::Listen::dry : OwnPluginPlayer::Listen::a);
+                player.process (switchOut);
+                for (int i = 0; i < 256; ++i)
+                {
+                    const float v = switchOut.getSample (0, i);
+                    maxJump = juce::jmax (maxJump, std::abs (v - prev));
+                    prev = v;
+                }
+            }
+            expect (maxJump < 0.25f, "switching dry<->a produced a jump: " + juce::String (maxJump));
+            player.setRig (nullptr);
+        }
+
+        beginTest ("OutputPeakLimiter: zero heap allocations/frees inside process on loud input");
+        {
+            OutputPeakLimiter lim;
+            lim.prepare (48000.0, 512, 2);
+            juce::AudioBuffer<float> buf (2, 512);
+
+            for (int i = 0; i < 512; ++i)
+            {
+                buf.setSample (0, i, 1.4f);
+                buf.setSample (1, i, -1.4f);
+            }
+            for (int b = 0; b < 4; ++b)
+                lim.process (buf);
+
+            int allocs = 0, frees = 0;
+            float peak = 0.0f;
+            for (int b = 0; b < 50; ++b)
+            {
+                RtAlloc::allocations = 0;
+                RtAlloc::frees = 0;
+                RtAlloc::armed = true;
+                lim.process (buf);
+                RtAlloc::armed = false;
+                allocs += RtAlloc::allocations;
+                frees += RtAlloc::frees;
+                for (int i = 0; i < 512; ++i)
+                {
+                    peak = juce::jmax (peak, std::abs (buf.getSample (0, i)));
+                    expect (std::isfinite (buf.getSample (0, i)));
+                }
+            }
+            expectEquals (allocs, 0);
+            expectEquals (frees, 0);
+            expect (peak <= 0.891f, "limiter peak exceeded ceiling: " + juce::String (peak));
         }
     }
 };

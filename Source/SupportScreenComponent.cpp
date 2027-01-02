@@ -158,6 +158,7 @@ void SupportScreenComponent::refresh()
     // Restart the reveal: a language switch changes the words, and new
     // text appearing already faded in reads as a glitch.
     elapsedMs = 0.0;
+    lastTickMs = 0.0;
     wordReveal = { { 0.0f, 0.0f, 0.0f } };
     sweepPhase = 0.0;
 
@@ -205,24 +206,43 @@ void SupportScreenComponent::completeReveal()
 void SupportScreenComponent::visibilityChanged()
 {
     if (isVisible())
+    {
         refresh();
+        lastTickMs = 0.0;
+        if (! isTimerRunning())
+            startTimerHz (currentTickHz > 0 ? currentTickHz : tickHz);
+    }
+    else
+    {
+        // Hidden screen: no background ticks at all, and a fresh clock
+        // when it comes back so the ambient phase never jumps.
+        stopTimer();
+        lastTickMs = 0.0;
+    }
 }
 
 void SupportScreenComponent::timerCallback()
 {
-    if (! isVisible())
+    if (! isVisible() || ! isShowing())
+    {
+        stopTimer();
+        lastTickMs = 0.0;
         return;
+    }
 
-    // Sixty a second while things are arriving, thirty after: the
-    // background figures drift over seconds, and on a phone every frame of
-    // this screen is a full-window redraw.
+    // Sixty a second while things are arriving, thirty after. Phases
+    // advance by real elapsed time so frame pacing never changes the
+    // drift speed (ambientPhase and sweepPhase both advance 1 unit/s).
     const auto hz = currentTickHz > 0 ? currentTickHz : tickHz;
+    const auto nowMs = juce::Time::getMillisecondCounterHiRes();
+    const auto dtSec = lastTickMs > 0.0 ? juce::jlimit (0.0, 0.25, (nowMs - lastTickMs) * 0.001) : 1.0 / (double) hz;
+    lastTickMs = nowMs;
 
     if (sweepPhase < 2.0)
-        sweepPhase += 1.0 / (double) hz;
+        sweepPhase = juce::jmin (2.0, sweepPhase + dtSec);
 
-    ambientPhase += 1.0 / (double) hz;
-    elapsedMs += 1000.0 / (double) hz;
+    ambientPhase += dtSec;
+    elapsedMs += dtSec * 1000.0;
 
     for (size_t i = 0; i < wordReveal.size(); ++i)
     {

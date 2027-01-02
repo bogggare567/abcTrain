@@ -14,6 +14,7 @@
 #include "shared/audio/PinkNoiseGenerator.h"
 #include "shared/audio/HearingProfile.h"
 #include "shared/dsp/HearingCompensation.h"
+#include "shared/dsp/OutputPeakLimiter.h"
 #include "ProbeTone.h"
 #include "OwnPlugins/OwnPluginPlayer.h"
 #include <array>
@@ -191,6 +192,7 @@ private:
     HearingCompensation::Processor hearingCompensation;
 
     void applyOutputGain (juce::AudioBuffer<float>&) noexcept;
+    void applyOutputProtection (juce::AudioBuffer<float>&) noexcept;
 
     std::array<std::unique_ptr<juce::AudioProcessor>, numStudioEffects> studio;
     std::atomic<int> studioEffect { -1 };
@@ -224,6 +226,7 @@ private:
     // be the loudest zipper in the product.
     juce::LinearSmoothedValue<float> outputGain { 1.0f };
 
+    OutputPeakLimiter outputLimiter;
     AWeightedMeter outputMeter;
     std::atomic<bool> calibrationNoise { false };
     PinkNoiseGenerator calibrationGenerator { 0x5eed };

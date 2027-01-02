@@ -1,4 +1,6 @@
 #include "OwnPluginsPanel.h"
+#include "OwnPluginLogic.h"
+#include <set>
 #include "shared/learning/KnobGlossary.h"
 #include "shared/ui/AbcTrainLookAndFeel.h"
 #include "shared/ui/AbcTrainTheme.h"
@@ -10,10 +12,33 @@
 namespace
 {
     constexpr int listWidth = 300;
+
+
     constexpr int rowHeight = 40;
     constexpr int bandHeight = 250;   // the steps' band under the plugin's window: one height for both
 
     using LnF = AbcTrainLookAndFeel;
+
+    OwnPluginsPanel::Category toPanelCategory (OwnPluginLogic::Category pc)
+    {
+        switch (pc)
+        {
+            case OwnPluginLogic::Category::eq:         return OwnPluginsPanel::eq;
+            case OwnPluginLogic::Category::dynamics:    return OwnPluginsPanel::dynamics;
+            case OwnPluginLogic::Category::space:       return OwnPluginsPanel::space;
+            case OwnPluginLogic::Category::saturation:  return OwnPluginsPanel::saturation;
+            case OwnPluginLogic::Category::modulation:  return OwnPluginsPanel::modulation;
+            case OwnPluginLogic::Category::rack:        return OwnPluginsPanel::rack;
+            case OwnPluginLogic::Category::instrument:  return OwnPluginsPanel::instrument;
+            default:                                   return OwnPluginsPanel::other;
+        }
+    }
+
+    juce::String variantKeyText (const juce::String& vendor, const juce::String& name, const juce::String& format)
+    {
+        return OwnPluginLogic::pluginGroupKey (vendor, name) + "|" + format;
+    }
+
 }
 
 //==============================================================================
@@ -42,55 +67,15 @@ juce::String OwnPluginsPanel::Entry::formatsText() const
 
 OwnPluginsPanel::Category OwnPluginsPanel::categoryFromName (const juce::String& name)
 {
-    // By the words plugins are named with. A guess, but a good one: a
-    // plugin is named for what it does far more often than not, and the
-    // big vendors' product lines are listed by their own names.
-    const auto n = " " + name.toLowerCase().replaceCharacters ("_-.", "   ") + " ";
-    const auto any = [&n] (std::initializer_list<const char*> words)
-    {
-        for (const auto* w : words)
-            if (n.contains (w))
-                return true;
-        return false;
-    };
-
-    if (any ({ "synth", "piano", "organ", "musicdevice", "sampler", "drum machine", "kontakt", "serum", "vital" }))
-        return instrument;
-    if (any ({ " eq", "eq ", "pro q", "equal", "filter", "gullfoss", "soothe", "curve", "tilt", "pultec", " q4", " q3" }))
-        return eq;
-    if (any ({ "comp", "pro c", "limit", "pro l", "glue", "clip", "gate", "expander", "de ess", "deess", "pro ds",
-               "pro mb", "multiband", "transient", "maxim", "leveler", "rider", "pro g", "dynamic", "1176", "la2a", "la 2a" }))
-        return dynamics;
-    if (any ({ "verb", "room", "hall", "plate", "pro r", "delay", "echo", "timeless", "space", "dearvr", "stereo",
-               "width", "imager", "panner", "spatial", "chamber", "shimmer" }))
-        return space;
-    if (any ({ "sat", "tape", "tube", "drive", "distort", "decapitator", "crush", "cassette", "dirt", "warm", "fuzz",
-               " amp", "revive", "exciter", "trash", "heat", "color", "colour", "lofi", "lo fi" }))
-        return saturation;
-    if (any ({ "chorus", "flang", "phase", "tremolo", "vibrato", "rotary", "ensemble", "pitch", "shift", "micro",
-               "doubler", "modul" }))
-        return modulation;
-    return other;
+    const auto pc = OwnPluginLogic::categoryFromName (name);
+    if (pc == OwnPluginLogic::Category::analyzer)
+        return other;
+    return toPanelCategory (pc);
 }
 
 juce::String OwnPluginsPanel::vendorFromName (const juce::String& name)
 {
-    // The vendors whose prefix is not their name.
-    static const std::pair<const char*, const char*> prefixes[] {
-        { "bx_", "Brainworx" }, { "kHs ", "Kilohearts" }, { "FabFilter", "FabFilter" }, { "Valhalla", "Valhalla DSP" },
-        { "dearVR", "Dear Reality" }, { "Pro-", "FabFilter" }, { "Waves", "Waves" }, { "iZotope", "iZotope" },
-        { "Ozone", "iZotope" }, { "Neutron", "iZotope" }, { "RX ", "iZotope" }, { "Soundtoys", "Soundtoys" },
-        { "UAD", "Universal Audio" }, { "Arturia", "Arturia" }, { "Softube", "Softube" }, { "TDR", "Tokyo Dawn Labs" },
-        { "DLS", "Apple" }, { "Melda", "MeldaProduction" },
-    };
-
-    for (const auto& [prefix, vendor] : prefixes)
-        if (name.startsWith (prefix))
-            return vendor;
-
-    // Otherwise the first word, which is the vendor often enough
-    // ("Cassette" alone stays itself).
-    return name.upToFirstOccurrenceOf (" ", false, false);
+    return OwnPluginLogic::vendorFromName (name);
 }
 
 void OwnPluginsPanel::readVst3Info (const juce::File& bundle, juce::String& vendor, Category& category)
@@ -140,7 +125,8 @@ void OwnPluginsPanel::readVst3Info (const juce::File& bundle, juce::String& vend
 }
 
 //==============================================================================
-OwnPluginsPanel::OwnPluginsPanel (OwnPluginPlayer& p) : player (p)
+OwnPluginsPanel::OwnPluginsPanel (OwnPluginPlayer& p)
+    : juce::Thread ("OwnPluginsScan"), player (p)
 {
    #if JUCE_PLUGINHOST_VST3 || JUCE_PLUGINHOST_AU
     juce::addDefaultFormatsToManager (formats);
@@ -179,6 +165,7 @@ OwnPluginsPanel::OwnPluginsPanel (OwnPluginPlayer& p) : player (p)
         endLesson (false);
         lessonJustFinished = false;
         restoreDemoKnob (false);
+        restoreRoundBase ();
         roundOn = answered = false;
         checking = false;
         stopTimer();
@@ -283,11 +270,23 @@ OwnPluginsPanel::OwnPluginsPanel (OwnPluginPlayer& p) : player (p)
         addChildComponent (b);
     LnF::makePrimary (lessonNext, true);
 
+    loadGuard = std::make_unique<OwnPluginLogic::LoadGuard> (
+        stateDirectory().getChildFile ("loading-marker.json"),
+        stateDirectory().getChildFile ("quarantine.json"));
+
+    {
+        const auto f = guessLevelFile();
+        if (f.existsAsFile())
+            guessLevel = juce::jlimit (1, 10, f.loadFileAsString().trim().getIntValue());
+    }
+
     setStrings (text);
 }
 
 OwnPluginsPanel::~OwnPluginsPanel()
 {
+    if (isThreadRunning())
+        stopThread (5000);
     releasePlugin();
 }
 
@@ -320,64 +319,226 @@ juce::String OwnPluginsPanel::fill (juce::String t, const juce::String& key, con
 //==============================================================================
 void OwnPluginsPanel::scanIfNeeded()
 {
-    if (! scanned)
-        scan();
+    if (! startupCrashChecked && loadGuard != nullptr)
+    {
+        startupCrashChecked = true;
+        const auto crashedName = loadGuard->consumeStartupCrash();
+        if (crashedName.isNotEmpty())
+            quarantineNotice = fill (text.quarantineSkipped, "name", crashedName);
+    }
+
+    if (frozen)
+        return;
+
+    // Session cache hit: switching back to the tab shows the known list
+    // immediately without rescanning or spawning a worker.
+    if (! scanned && sessionCacheValid())
+    {
+        all = sessionCacheList();
+        scanned = true;
+        status = quarantineNotice.isNotEmpty() ? quarantineNotice
+                 : (all.empty() ? text.none : text.found.replace ("{{n}}", juce::String ((int) all.size())));
+        applyFilter();
+        refreshRoundUi();
+        repaint();
+        return;
+    }
+
+    if (scanned || isThreadRunning())
+        return;
+
+    status = quarantineNotice.isNotEmpty() ? quarantineNotice : text.scanning;
+    startBackgroundScan();
 }
 
 void OwnPluginsPanel::scan()
 {
-    // Names only: nothing is loaded while listing, so a plugin that would
-    // crash on load cannot take the list down with it.
-    std::map<juce::String, Entry> byName;
+    if (frozen || isThreadRunning())
+        return;
+    status = text.scanning;
+    startBackgroundScan();
+}
 
-    for (auto* format : formats.getFormats())
+void OwnPluginsPanel::startBackgroundScan()
+{
+    if (frozen || isThreadRunning())
+        return;
+    status = text.scanning;
+    applyFilter();
+    repaint();
+    startThread();
+}
+
+void OwnPluginsPanel::finishScanOnMessageThread (const std::vector<Entry>& found)
+{
+    if (frozen)
+        return;
+
+    all = found;
+    scanned = true;
+
+    sessionCacheList() = all;
+    sessionCacheValid() = true;
+
+    status = quarantineNotice.isNotEmpty() ? quarantineNotice
+             : (all.empty() ? text.none : text.found.replace ("{{n}}", juce::String ((int) all.size())));
+    applyFilter();
+    refreshRoundUi();
+    repaint();
+}
+
+void OwnPluginsPanel::run()
+{
+    // Worker thread: local format manager so nothing shared with the GUI
+    // thread is touched. Path scan + findAllTypesForFile metadata read
+    // (instantiates no audio processors), cancellable per plugin.
+    std::vector<Entry> found;
+
+   #if JUCE_PLUGINHOST_VST3 || JUCE_PLUGINHOST_AU
+    juce::AudioPluginFormatManager workerFormats;
+    juce::addDefaultFormatsToManager (workerFormats);
+
+    std::map<juce::String, Entry> byKey;
+
+    for (auto* format : workerFormats.getFormats())
     {
-        for (const auto& id : format->searchPathsForPlugins (format->getDefaultLocationsToSearch(), true, false))
-        {
-            const auto fmt = format->getName() == "AudioUnit" ? juce::String ("AU") : format->getName();
-            auto name = format->getNameOfPluginFromIdentifier (id);
-            // VST3 answers with the bundle's path on macOS: the name is the
-            // bundle's file name.
-            if (name.containsChar ('/') || name.containsChar ('\\'))
-                name = juce::File (name).getFileNameWithoutExtension();
+        if (threadShouldExit())
+            return;
 
-            // Our own trainer is not something to train on.
-            if (name.containsIgnoreCase ("Ear Trainer") || name.startsWith ("ABC Learner"))
+        const auto fmt = format->getName() == "AudioUnit" ? juce::String ("AU") : format->getName();
+        const auto ids = format->searchPathsForPlugins (format->getDefaultLocationsToSearch(), true, false);
+
+        for (const auto& id : ids)
+        {
+            if (threadShouldExit())
+                return;
+
+            auto bundleName = format->getNameOfPluginFromIdentifier (id);
+            if (bundleName.containsChar ('/') || bundleName.containsChar ('\\'))
+                bundleName = juce::File (bundleName).getFileNameWithoutExtension();
+
+            if (bundleName.containsIgnoreCase ("Ear Trainer") || bundleName.startsWith ("ABC Learner"))
                 continue;
 
-            // Instruments and MIDI effects play nothing on a loop of drums.
             if (fmt == "AU" && (id.contains ("/aumu") || id.contains ("/augn") || id.contains ("/aumi")
                                 || id.contains ("Synths/") || id.contains ("Generators/") || id.contains ("MIDI")))
                 continue;
 
-            auto& e = byName[name.toLowerCase()];
-            if (e.name.isEmpty())
+            juce::OwnedArray<juce::PluginDescription> types;
+            format->findAllTypesForFile (types, id);
+
+            if (types.isEmpty())
             {
-                e.name = name;
-                e.vendor = vendorFromName (name);
-                e.category = categoryFromName (name);
+                const auto pure = OwnPluginLogic::categoryFromName (bundleName);
+                if (pure == OwnPluginLogic::Category::instrument || pure == OwnPluginLogic::Category::analyzer)
+                    continue;
+
+                Variant v;
+                v.format = fmt;
+                v.id = id;
+                v.identity = id;
+
+                auto vendor = vendorFromName (bundleName);
+                auto category = toPanelCategory (pure);
+                if (fmt == "VST3")
+                    readVst3Info (juce::File (id), vendor, category);
+
+                const auto key = OwnPluginLogic::pluginGroupKey (vendor, bundleName);
+                auto& e = byKey[key];
+                if (e.name.isEmpty())
+                {
+                    e.name = bundleName;
+                    e.vendor = vendor;
+                    e.category = category;
+                }
+                e.variants.push_back (v);
+                continue;
             }
 
-            if (fmt == "VST3")
+            for (int ti = 0; ti < types.size(); ++ti)
             {
-                readVst3Info (juce::File (id), e.vendor, e.category);
-                e.variants.insert (e.variants.begin(), { fmt, id });   // VST3 first: loaded first
-            }
-            else
-            {
-                e.variants.push_back ({ fmt, id });
+                if (threadShouldExit())
+                    return;
+
+                const auto* desc = types[ti];
+                if (desc == nullptr || desc->isInstrument)
+                    continue;
+
+                const auto name = desc->name.isNotEmpty() ? desc->name : bundleName;
+                if (name.containsIgnoreCase ("Ear Trainer") || name.startsWith ("ABC Learner"))
+                    continue;
+
+                const auto pure = OwnPluginLogic::categoryFromName (name, desc->category);
+                if (pure == OwnPluginLogic::Category::instrument || pure == OwnPluginLogic::Category::analyzer)
+                    continue;
+
+                Variant v;
+                v.format = fmt;
+                v.id = id;
+                v.desc = *desc;
+                v.hasDesc = true;
+                v.identity = desc->fileOrIdentifier.isNotEmpty() ? desc->fileOrIdentifier : desc->createIdentifierString();
+
+                auto vendor = vendorFromName (name, desc->manufacturerName);
+                auto category = toPanelCategory (pure);
+                if (fmt == "VST3")
+                {
+                    auto infoVendor = vendor;
+                    auto infoCategory = category;
+                    readVst3Info (juce::File (id), infoVendor, infoCategory);
+                    vendor = infoVendor;
+                    if (category == other)
+                        category = infoCategory;
+                }
+
+                const auto key = OwnPluginLogic::pluginGroupKey (vendor, name);
+                auto& e = byKey[key];
+                if (e.name.isEmpty())
+                {
+                    e.name = name;
+                    e.vendor = vendor;
+                    e.category = category;
+                }
+
+                bool dup = false;
+                for (const auto& existing : e.variants)
+                    if (existing.format == v.format && existing.identity == v.identity)
+                        dup = true;
+                if (! dup)
+                    e.variants.push_back (v);
             }
         }
     }
 
-    all.clear();
-    for (auto& [key, e] : byName)
+    for (auto& [key, e] : byKey)
+    {
+        std::stable_sort (e.variants.begin(), e.variants.end(), [] (const Variant& a, const Variant& b)
+                          { return a.format == "VST3" && b.format != "VST3"; });
         if (e.category != instrument)
-            all.push_back (e);
+            found.push_back (e);
+    }
+   #endif
 
-    scanned = true;
-    status = all.empty() ? text.none : text.found.replace ("{{n}}", juce::String ((int) all.size()));
-    applyFilter();
+    // copyable shared_ptr capture for std::function callback; SafePointer
+    // guarantees no use-after-free if the panel closes before delivery.
+    auto results = std::make_shared<std::vector<Entry>> (std::move (found));
+    juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<OwnPluginsPanel> (this), results]
+    {
+        if (safe != nullptr)
+            safe->finishScanOnMessageThread (*results);
+    });
+}
+
+std::vector<OwnPluginsPanel::Entry>& OwnPluginsPanel::sessionCacheList()
+{
+    static std::vector<Entry> cache;
+    return cache;
+}
+
+bool& OwnPluginsPanel::sessionCacheValid()
+{
+    static bool valid = false;
+    return valid;
 }
 
 void OwnPluginsPanel::applyFilter()
@@ -487,7 +648,7 @@ void OwnPluginsPanel::selectedRowsChanged (int lastRowSelected)
         return;
     }
 
-    load (all[(size_t) r.entry]);
+    load (all[(size_t) r.entry], true);
 }
 
 //==============================================================================
@@ -532,13 +693,26 @@ std::unique_ptr<OwnPluginPlayer::Rig> OwnPluginsPanel::buildRig (const Variant& 
         return {};
     }
 
+    std::vector<juce::PluginDescription> typeList;
+    for (auto* t : types)
+        if (t != nullptr)
+            typeList.push_back (*t);
+
+    const int chosenIdx = OwnPluginLogic::selectPluginTypeIndex (typeList, v.desc, v.hasDesc);
+    if (chosenIdx < 0 || chosenIdx >= (int) typeList.size())
+    {
+        error = "not a plugin";
+        return {};
+    }
+    const auto& chosen = typeList[(size_t) chosenIdx];
+
     const auto rate = player.getSampleRate();
     const auto block = player.getBlockSize();
     auto rig = std::make_unique<OwnPluginPlayer::Rig>();
-    rig->a = formats.createPluginInstance (*types[0], rate, block, error);
+    rig->a = formats.createPluginInstance (chosen, rate, block, error);
     if (rig->a == nullptr)
         return {};
-    rig->b = formats.createPluginInstance (*types[0], rate, block, error);
+    rig->b = formats.createPluginInstance (chosen, rate, block, error);
     if (rig->b == nullptr)
         return {};
 
@@ -553,34 +727,63 @@ std::unique_ptr<OwnPluginPlayer::Rig> OwnPluginsPanel::buildRig (const Variant& 
     return rig;
 }
 
+juce::File OwnPluginsPanel::stateDirectory()
+{
+   #if JUCE_MAC
+    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
+               .getChildFile ("Application Support/abcTrain/own-plugins");
+   #else
+    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
+               .getChildFile ("abcTrain/own-plugins");
+   #endif
+}
+
 juce::File OwnPluginsPanel::settingFile (const juce::String& name, const juce::String& format)
 {
-    // Next to the settings file, like the seminar archive. One file per
-    // plugin and format: an AU's state is not a VST3's.
-   #if JUCE_MAC
-    const auto dir = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-                         .getChildFile ("Application Support/abcTrain/own-plugins");
-   #else
-    const auto dir = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-                         .getChildFile ("abcTrain/own-plugins");
-   #endif
-    return dir.getChildFile (juce::File::createLegalFileName (name + " " + format) + ".state");
+    // Legacy file key (name + format): kept for one-time read migration.
+    return stateDirectory().getChildFile (juce::File::createLegalFileName (name + " " + format) + ".state");
+}
+
+juce::File OwnPluginsPanel::settingFile (const juce::String& vendor, const juce::String& name,
+                                         const juce::String& format, const juce::String& identity)
+{
+    return stateDirectory().getChildFile (OwnPluginLogic::settingFileNameFor (vendor, name, format, identity));
+}
+
+juce::String OwnPluginsPanel::variantKey (const Entry& e, const Variant& v)
+{
+    return variantKeyText (e.vendor, e.name, v.format);
+}
+
+juce::File OwnPluginsPanel::guessLevelFile()
+{
+    return stateDirectory().getChildFile ("guess-ladder-level.txt");
+}
+
+void OwnPluginsPanel::saveGuessLevel() const
+{
+    guessLevelFile().replaceWithText (juce::String (guessLevel), false, false, "\n");
 }
 
 void OwnPluginsPanel::releasePlugin()
 {
     endLesson (false);
     restoreDemoKnob (false);
+    restoreRoundBase();   // A must be at the player's own value before saving its state
 
-    // The player's setting (A) is his: it is there the next time he opens
-    // this plugin, as a host would keep it in a project.
     if (auto* rig = player.getRig(); rig != nullptr && ! frozen && current.name.isNotEmpty())
     {
         juce::MemoryBlock state;
         rig->a->getStateInformation (state);
-        const auto file = settingFile (current.name, currentFormat);
+        const auto file = settingFile (current.vendor, current.name, currentFormat, currentVariantIdentity);
         if (state.getSize() > 0 && state.getSize() < 8 * 1024 * 1024 && file.getParentDirectory().createDirectory())
             file.replaceWithData (state.getData(), state.getSize());
+    }
+
+    if (loadGuard != nullptr)
+    {
+        ++markerGeneration;
+        loadGuard->clearMarker();
     }
 
     lessonsHere.clear();
@@ -589,6 +792,7 @@ void OwnPluginsPanel::releasePlugin()
     restoreDemoKnob (false);
     motion = {};
     roundOn = answered = false;
+    userHidPluginWindow = false;
 
     if (pluginWindow != nullptr)
     {
@@ -609,17 +813,24 @@ void OwnPluginsPanel::releasePlugin()
     stopTimer();
     knobs.clear();
     knobToggles.clear();
+    knobToggleStates.clear();
     learnKnobs.clear();
     knobList.updateContent();
     learnPlaying = -1.0f;
     current = {};
     currentFormat = {};
+    currentVariantIdentity = {};
+    currentVariantKey = {};
     refreshRoundUi();
 }
 
-void OwnPluginsPanel::load (const Entry& e)
+void OwnPluginsPanel::load (const Entry& e, bool manual)
 {
-    if (e.name == current.name && player.getRig() != nullptr)
+    if (loadGuard != nullptr && manual)
+        for (const auto& v : e.variants)
+            loadGuard->allowManually (variantKey (e, v));
+
+    if (e.name == current.name && e.vendor == current.vendor && player.getRig() != nullptr)
         return;
 
     releasePlugin();
@@ -627,39 +838,76 @@ void OwnPluginsPanel::load (const Entry& e)
     repaint();
 
     // VST3 first (an AU of bx_glue crashed as two instances on the
-    // author's Mac), then whatever else the plugin comes as.
+    // author's Mac), then whatever else the plugin comes as. Quarantined
+    // variants never auto-load; a manual click has cleared quarantine above.
     juce::String error;
     std::unique_ptr<OwnPluginPlayer::Rig> rig;
+    Variant usedVariant;
+    bool skippedQuarantined = false;
+
     for (const auto& v : e.variants)
     {
+        const auto vKey = variantKey (e, v);
+        if (loadGuard != nullptr)
+        {
+            if (! manual && loadGuard->isQuarantined (vKey))
+            {
+                skippedQuarantined = true;
+                continue;
+            }
+            ++markerGeneration;
+            loadGuard->writeMarker (vKey, e.name);
+        }
+
         rig = buildRig (v, error);
         if (rig != nullptr)
         {
             currentFormat = v.format;
+            usedVariant = v;
+            currentVariantIdentity = v.identity;
+            currentVariantKey = vKey;
             break;
         }
+        // Clean failure (no crash): this variant's marker is not evidence
+        // of a process crash. Clear it before trying the next format.
+        if (loadGuard != nullptr)
+            loadGuard->clearMarker();
     }
 
     if (rig == nullptr)
     {
-        status = fill (fill (text.failed, "name", e.name), "why", error);
+        ++markerGeneration;
+        if (loadGuard != nullptr)
+            loadGuard->clearMarker();
+
+        if (skippedQuarantined)
+            status = fill (text.quarantineSkipped, "name", e.name);
+        else
+            status = fill (fill (text.failed, "name", e.name), "why", error);
         repaint();
         return;
     }
 
     current = e;
 
-    // The setting he left it with last time.
+    // The setting he left it with last time: unique vendor/identity file
+    // first, legacy name-only file as read fallback (migrates on save).
     {
         juce::MemoryBlock saved;
-        if (settingFile (e.name, currentFormat).loadFileAsData (saved) && saved.getSize() > 0)
+        const auto newFile = settingFile (e.vendor, e.name, currentFormat, currentVariantIdentity);
+        const bool loaded = newFile.loadFileAsData (saved) && saved.getSize() > 0;
+        if (! loaded)
+            if (settingFile (e.name, currentFormat).loadFileAsData (saved) && saved.getSize() > 0)
+                loadedFallback();
+        if (saved.getSize() > 0)
             for (auto* inst : { rig->a.get(), rig->b.get() })
                 inst->setStateInformation (saved.getData(), (int) saved.getSize());
     }
 
-    // The knobs, as the host reads them.
+    // The knobs, as the host reads them, with parameter-group path.
     knobs.clear();
     const auto& params = rig->a->getParameters();
+    const auto& rootGroup = rig->a->getParameterTree();
     for (int i = 0; i < params.size(); ++i)
     {
         auto* p = params[i];
@@ -672,29 +920,44 @@ void OwnPluginsPanel::load (const Entry& e)
         k.boolean = p->isBoolean();
         k.meta = p->isMetaParameter();
         k.automatable = p->isAutomatable();
+        k.changesLatency = OwnPluginRound::changesLatencyName (k.name);
+
+        juce::String gp;
+        for (auto* g : rootGroup.getGroupsForParameter (p))
+            if (g != nullptr && g->getParent() != nullptr && g->getName().isNotEmpty())
+                gp = gp.isEmpty() ? g->getName() : gp + "/" + g->getName();
+        k.groupPath = gp;
         knobs.push_back (k);
     }
 
-    // A's own window: the real one. Created before the rig goes to the
-    // audio thread, from the message thread, as a host does.
     if (rig->a->hasEditor())
         pluginEditor.reset (rig->a->createEditorAndMakeActive());
 
     player.setListen (OwnPluginPlayer::Listen::a);
     player.setRig (std::move (rig));
+    userHidPluginWindow = false;
+    quarantineNotice = {};
     status = text.pick;
 
-    // A new plugin starts at a lesson if one fits it, otherwise at getting
-    // to know its knobs one by one.
     rebuildLearnKnobs();
     rebuildLessons();
     modeChoice.setValue (lessonsHere.empty() ? knobsStepId : lessonStepId, juce::dontSendNotification);
     rebuildKnobToggles();
     selectLearnKnob (0);
-    resized();          // editorFrame for this window size
+    resized();
     placeEditor();
     refreshRoundUi();
     repaint();
+
+    // Clear the crash marker only after 5 s of stable running. If loading,
+    // editor creation or early playback crashed the process, the marker
+    // stays on disk and quarantines this plugin on the next start.
+    const int gen = ++markerGeneration;
+    juce::Timer::callAfterDelay (5000, [safe = juce::Component::SafePointer<OwnPluginsPanel> (this), gen]
+    {
+        if (safe != nullptr && safe->markerGeneration == gen && safe->loadGuard != nullptr)
+            safe->loadGuard->clearMarker();
+    });
 }
 
 void OwnPluginsPanel::placeEditor()
@@ -702,10 +965,6 @@ void OwnPluginsPanel::placeEditor()
     if (pluginEditor == nullptr)
         return;
 
-    // A plugin draws at its own size, and its window is a native view that
-    // cannot be scaled from outside (the first version tried, and Gullfoss
-    // spilled over half the page). If it fits the frame it lives in the
-    // page; if not, in a window of its own beside the app.
     const auto fits = pluginEditor->getWidth() <= editorFrame.getWidth()
                    && pluginEditor->getHeight() <= editorFrame.getHeight();
 
@@ -725,29 +984,40 @@ void OwnPluginsPanel::placeEditor()
     {
         struct PluginWindow : public juce::DocumentWindow
         {
-            explicit PluginWindow (const juce::String& name)
-                : juce::DocumentWindow (name, AbcTrainTheme::current().windowBackground, juce::DocumentWindow::closeButton) {}
-            void closeButtonPressed() override { setVisible (false); }
+            PluginWindow (const juce::String& name, OwnPluginsPanel& o)
+                : juce::DocumentWindow (name, AbcTrainTheme::current().windowBackground, juce::DocumentWindow::closeButton), owner (o) {}
+            void closeButtonPressed() override
+            {
+                setVisible (false);
+                owner.noteUserClosedPluginWindow();
+            }
+            OwnPluginsPanel& owner;
         };
 
         removeChildComponent (pluginEditor.get());
-        pluginWindow = std::make_unique<PluginWindow> (current.name);
+        pluginWindow = std::make_unique<PluginWindow> (current.name, *this);
         pluginWindow->setUsingNativeTitleBar (true);
         pluginWindow->setContentNonOwned (pluginEditor.get(), true);
 
-        // Beside the app's window if the screen has room, otherwise over it.
         if (auto* top = getTopLevelComponent())
         {
             auto at = top->getScreenBounds();
-            pluginWindow->setTopLeftPosition (at.getRight() + 8, at.getY());
+            int x = at.getRight() + 8;
+            int y = at.getY();
             if (const auto* d = juce::Desktop::getInstance().getDisplays().getDisplayForRect (at))
-                if (pluginWindow->getRight() > d->userBounds.getRight())
-                    pluginWindow->setTopLeftPosition (juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth()), at.getY() + 60);
+            {
+                if (x + pluginWindow->getWidth() > d->userBounds.getRight())
+                    x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
+                if (y + pluginWindow->getHeight() > d->userBounds.getBottom())
+                    y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
+            }
+            pluginWindow->setTopLeftPosition (x, y);
         }
     }
 
-    pluginWindow->setVisible (true);
-    pluginWindow->toFront (false);
+    pluginWindow->setVisible (! userHidPluginWindow);
+    if (! userHidPluginWindow)
+        pluginWindow->toFront (false);
 }
 
 void OwnPluginsPanel::showPluginWindow (bool shouldShow)
@@ -769,10 +1039,15 @@ void OwnPluginsPanel::rebuildLearnKnobs()
     std::vector<int> copies;
     const auto distinct = distinctKnobs (&copies);
 
+    std::vector<std::pair<juce::String, juce::String>> namesAndGroups;
+    for (const auto& k : knobs)
+        namesAndGroups.emplace_back (k.name, k.groupPath);
+
     for (size_t i = 0; i < distinct.size(); ++i)
     {
         const auto& k = distinct[i];
-        LearnKnob lk { k.index, k.name, KnobGlossary::keyFor (k.name), false, copies[i] };
+        const auto label = OwnPluginLogic::knobDisplayLabel (k.name, k.groupPath, namesAndGroups);
+        LearnKnob lk { k.index, label, KnobGlossary::keyFor (k.name), false, copies[i] };
         (lk.key.isNotEmpty() ? learnKnobs : unknown).push_back (lk);
     }
 
@@ -797,19 +1072,6 @@ std::vector<OwnPluginRound::Knob> OwnPluginsPanel::distinctKnobs (std::vector<in
     // digits make the difference. One of each kind, preferably from a band
     // the player's setting uses ("Band 3 Used" on), so the knob moves
     // something that is actually sounding.
-    const auto pattern = [] (const juce::String& name)
-    {
-        juce::String out;
-        bool inDigits = false;
-        for (auto c : name)
-        {
-            const auto digit = juce::CharacterFunctions::isDigit (c);
-            if (digit && ! inDigits) out << '#';
-            if (! digit) out << c;
-            inDigits = digit;
-        }
-        return out.toLowerCase().trim();
-    };
     const auto bandOf = [] (const juce::String& name)
     {
         const auto at = name.indexOfAnyOf ("0123456789");
@@ -834,7 +1096,7 @@ std::vector<OwnPluginRound::Knob> OwnPluginsPanel::distinctKnobs (std::vector<in
     {
         if (! OwnPluginRound::isTrainable (k))
             continue;
-        const auto key = pattern (k.name);
+        const auto key = OwnPluginRound::dedupGroupKey (k);
         if (groups.find (key) == groups.end())
             order.push_back (key);
         groups[key].push_back (k);
@@ -1046,9 +1308,10 @@ void OwnPluginsPanel::KnobListModel::selectedRowsChanged (int row)
 
 void OwnPluginsPanel::rebuildKnobToggles()
 {
-    // Ticked: the described knobs the player has listened to; if none yet,
-    // the first four described ones. The rest are there, unticked, for
-    // whoever wants them.
+    // Read current button states back into the per-index map before any rebuild.
+    for (auto* t : knobToggles)
+        knobToggleStates[t->getComponentID().getIntValue()] = t->getToggleState();
+
     std::vector<int> heard, known;
     for (const auto& lk : learnKnobs)
     {
@@ -1057,24 +1320,92 @@ void OwnPluginsPanel::rebuildKnobToggles()
         if (lk.heard)
             heard.push_back (lk.index);
     }
-    if (heard.empty())
+
+    std::vector<int> defaultTicked;
+    if (! heard.empty())
+        defaultTicked = heard;
+    else
         for (size_t i = 0; i < known.size() && i < 4; ++i)
-            heard.push_back (known[i]);
+            defaultTicked.push_back (known[i]);
 
-    knobToggles.clear();
-    const auto add = [this, &heard] (const OwnPluginRound::Knob& k)
+    // All trainable knobs in display order: the learning order first,
+    // then any other trainable knobs not listed there. Every knob is
+    // available to tick (not only learnKnobs, as an old comment promised).
+    std::vector<int> orderedIndices;
+    auto addIndex = [&orderedIndices] (int idx)
     {
-        auto* t = knobToggles.add (new juce::ToggleButton (k.name));
-        t->setComponentID (juce::String (k.index));
-        t->setToggleState (std::find (heard.begin(), heard.end(), k.index) != heard.end(), juce::dontSendNotification);
-        knobHolder.addAndMakeVisible (t);
+        if (std::find (orderedIndices.begin(), orderedIndices.end(), idx) == orderedIndices.end())
+            orderedIndices.push_back (idx);
     };
-
-    // In the order of getting to know them; one of each kind of band knob.
     for (const auto& lk : learnKnobs)
         for (const auto& k : knobs)
-            if (k.index == lk.index)
-                add (k);
+            if (k.index == lk.index && OwnPluginRound::isTrainable (k))
+                addIndex (k.index);
+    for (const auto& k : knobs)
+        if (OwnPluginRound::isTrainable (k))
+            addIndex (k.index);
+
+    const auto ticked = OwnPluginLogic::toggleStatesInDisplayOrder (orderedIndices, knobToggleStates, defaultTicked);
+
+    std::vector<std::pair<juce::String, juce::String>> namesAndGroups;
+    for (const auto& k : knobs)
+        namesAndGroups.emplace_back (k.name, k.groupPath);
+
+    knobToggles.clear();
+    for (size_t i = 0; i < orderedIndices.size(); ++i)
+    {
+        const int idx = orderedIndices[i];
+        knobToggleStates[idx] = ticked[i];
+
+        juce::String label;
+        for (const auto& k : knobs)
+            if (k.index == idx)
+            {
+                label = OwnPluginLogic::knobDisplayLabel (k.name, k.groupPath, namesAndGroups);
+                break;
+            }
+
+        auto* t = knobToggles.add (new juce::ToggleButton (label));
+        t->setComponentID (juce::String (idx));
+        t->setToggleState (ticked[i], juce::dontSendNotification);
+        t->onClick = [this, t]
+        {
+            knobToggleStates[t->getComponentID().getIntValue()] = t->getToggleState();
+            updateKnobsStatus();
+            repaint();
+        };
+        knobHolder.addAndMakeVisible (t);
+    }
+
+    updateKnobsStatus();
+}
+
+void OwnPluginsPanel::updateKnobsStatus()
+{
+    if (frozen || player.getRig() == nullptr)
+        return;
+    int ticked = 0;
+    for (const auto& [idx, on] : knobToggleStates)
+        if (on)
+            ++ticked;
+
+    status = text.knobsCount.replace ("{{visible}}", juce::String ((int) knobToggleStates.size()))
+                          .replace ("{{total}}", juce::String ((int) knobs.size()))
+                          .replace ("{{ticked}}", juce::String (ticked));
+}
+
+void OwnPluginsPanel::restoreRoundBase()
+{
+    if (! roundBaseActive)
+        return;
+
+    if (auto* rig = player.getRig())
+        if (juce::isPositiveAndBelow (roundBaseIndex, rig->a->getParameters().size()))
+            if (auto* p = rig->a->getParameters()[roundBaseIndex])
+                p->setValueNotifyingHost (roundBaseSaved);
+
+    roundBaseActive = false;
+    roundBaseIndex = -1;
 }
 
 void OwnPluginsPanel::startRound()
@@ -1083,10 +1414,11 @@ void OwnPluginsPanel::startRound()
     if (rig == nullptr)
         return;
 
+    restoreRoundBase();     // A back to the player's setting before reading/copying it
     restoreDemoKnob (false);
 
-    // The player's setting may have changed since the last round: B starts
-    // from A's state every time, then only the round's knob moves.
+    // B starts from A's state, then only the round's knob moves. Done before
+    // A is parked at `base` so B carries the player's own setting, not base.
     juce::MemoryBlock state;
     rig->a->getStateInformation (state);
     rig->b->setStateInformation (state.getData(), (int) state.getSize());
@@ -1103,9 +1435,21 @@ void OwnPluginsPanel::startRound()
         values.push_back (p->getValue());
 
     const auto& params = rig->a->getParameters();
+    int maxIdx = 0;
+    for (const auto& k : knobs)
+        maxIdx = juce::jmax (maxIdx, k.index);
+    std::vector<double> knobWeights ((size_t) (maxIdx + 1), 1.0);
+    for (const auto& [idx, tries] : knobTries)
+        if (tries > 0 && idx >= 0 && idx < maxIdx + 1)
+        {
+            const double missRate = (double) knobMisses[idx] / (double) tries;
+            // 1.0 for never-missed knob, smoothly up to ~3.0 for a knob missed every time.
+            knobWeights[(size_t) idx] = 1.0 + 2.0 * missRate;
+        }
+
     round = OwnPluginRound::make (ticked, values, optionCount.getValue(), random,
                                   [&params] (int knob, float v) { return params[knob]->getText (v, 32).trim(); },
-                                  silentKnobs);
+                                  silentKnobs, guessLevel, knobWeights);
 
     if (round.knob < 0)
     {
@@ -1116,14 +1460,21 @@ void OwnPluginsPanel::startRound()
         return;
     }
 
-    if (auto* p = rig->b->getParameters()[round.knob])
-        p->setValueNotifyingHost (round.options[(size_t) round.correct]);
+    if (auto* pb = rig->b->getParameters()[round.knob])
+        pb->setValueNotifyingHost (round.options[(size_t) round.correct]);
 
-    // Listen before asking: if B sounds the same as A on this loop, the
-    // round is dropped and another knob taken (timerCallback).
-    // Two stages: 0.4 s for the change to settle (a state copy resets
-    // the plugin's filters, which differs from A for a moment), then the
-    // difference is measured afresh for 0.6 s.
+    // Park A at the neutral base position: its window stays open (Bogdan's
+    // rule) but shows a value matching no option button, so nothing on the
+    // buttons can be ruled out by looking at A's window. `original` returns
+    // in answer() or on cancel/unload.
+    if (auto* pa = rig->a->getParameters()[round.knob])
+    {
+        roundBaseActive = true;
+        roundBaseIndex = round.knob;
+        roundBaseSaved = round.original;
+        pa->setValueNotifyingHost (round.base);
+    }
+
     settleUntilMs = juce::Time::getMillisecondCounterHiRes() + 400.0;
     checkUntilMs = settleUntilMs + 600.0;
     settled = false;
@@ -1196,20 +1547,69 @@ void OwnPluginsPanel::timerCallback()
 
 void OwnPluginsPanel::answer (int option)
 {
-    if (! roundOn || answered || option < 0 || option >= (int) round.options.size())
+    if (! roundOn || answered || checking || option < 0 || option >= (int) round.options.size())
         return;
 
     answered = true;
     answeredIndex = option;
     ++roundCount;
+    restoreRoundBase();   // A's window shows the player's own setting on the verdict
 
     const auto ok = option == round.correct;
     if (ok)
         ++rightCount;
+    if (round.knob >= 0)
+    {
+        knobTries[round.knob] = knobTries[round.knob] + 1;
+        if (! ok)
+            knobMisses[round.knob] = knobMisses[round.knob] + 1;
+    }
+
+    // Guess ladder (persisted separately from the session tally):
+    // 3 in a row moves a level up, a miss moves one level down.
+    if (ok)
+    {
+        if (++guessStepRun >= 3)
+        {
+            guessLevel = juce::jmin (10, guessLevel + 1);
+            guessStepRun = 0;
+        }
+    }
+    else
+    {
+        guessLevel = juce::jmax (1, guessLevel - 1);
+        guessStepRun = 0;
+    }
+    saveGuessLevel();
 
     const auto truth = round.optionTexts[round.correct];
     verdict = ok ? fill (text.right, "value", truth)
                  : fill (fill (text.wrong, "value", truth), "answer", round.optionTexts[option]);
+
+    // Miss magnitude in the plugin's own units on a wrong answer, using
+    // RangedAudioParameter's real range conversion and the plugin's decimal
+    // precision (no pseudo-precise float strings). Existing text line only.
+    if (! ok)
+    {
+        juce::String missPart;
+        if (auto* rig = player.getRig(); rig != nullptr)
+            if (juce::isPositiveAndBelow (round.knob, rig->a->getParameters().size()))
+                if (auto* p = rig->a->getParameters()[round.knob])
+                    if (const auto* ranged = dynamic_cast<const juce::RangedAudioParameter*> (p))
+                    {
+                        const double chosenReal = (double) ranged->convertFrom0to1 (round.options[(size_t) option]);
+                        const double truthReal = (double) ranged->convertFrom0to1 (round.options[(size_t) round.correct]);
+                        const int decimals = OwnPluginRound::decimalsInText (truth);
+                        missPart = OwnPluginRound::formatMissDelta (chosenReal - truthReal, decimals, p->getLabel());
+                    }
+
+        if (missPart.isEmpty())
+        {
+            const double deltaPct = ((double) round.options[(size_t) option] - (double) round.options[(size_t) round.correct]) * 100.0;
+            missPart = OwnPluginRound::formatMissDelta (deltaPct, 1, "%");
+        }
+        verdict << " (" << missPart << ")";
+    }
 
     refreshRoundUi();
     repaint();
@@ -1274,11 +1674,11 @@ void OwnPluginsPanel::refreshRoundUi()
     startButton.setButtonText (roundOn ? text.next : text.start);
     startButton.setEnabled (! roundOn || answered);
 
-    // The plugin's window stays during a round (the author: "после начала
-    // раунда он пропадает"). It shows A - the player's own setting - so it
-    // gives nothing of B away; turning A's knobs to match B by ear is the
-    // exercise done another way, not a cheat.
-    showPluginWindow (true);
+    // The plugin's window stays open during a round (Bogdan: "после начала
+    // раунда он пропадает" must not happen). While roundOn && ! answered it
+    // shows A parked at `base` (matching no button); after answer it shows
+    // A's own value again. Respect an explicit close until the next load.
+    showPluginWindow (! userHidPluginWindow);
     // Over the frame: "locked" during a round, or, when the plugin lives in
     // its own window beside the app, where it went.
     lockCover.setVisible (pluginWindow != nullptr);
@@ -1647,6 +2047,9 @@ void OwnPluginsPanel::resized()
 //==============================================================================
 void OwnPluginsPanel::showForSnapshot (bool learningStep)
 {
+    frozen = true;
+    if (isThreadRunning())
+        stopThread (5000);
     // What the page looks like with plugins on the list and a round on
     // bx_glue's Attack - names and texts as PluginProbe read them on the
     // author's Mac (2026-10-23), no plugin loaded.
@@ -1667,7 +2070,6 @@ void OwnPluginsPanel::showForSnapshot (bool learningStep)
             entry ("kHs Compressor", "Kilohearts", dynamics, { "AU" }), entry ("ValhallaRoom", "Valhalla DSP", space, { "VST3", "AU" }),
             entry ("FabFilter Pro-R 2", "FabFilter", space, { "VST3" }), entry ("Cassette", "Cassette", saturation, { "VST3", "AU" }),
             entry ("dxRevive Pro", "Accentize", other, { "AU" }) };
-    frozen = true;
     scanned = true;
     status = text.found.replace ("{{n}}", juce::String ((int) all.size()));
     applyFilter();
@@ -1711,6 +2113,7 @@ void OwnPluginsPanel::showForSnapshot (bool learningStep)
     round.options = { 0.0f, 0.2f, 0.4f, 0.6f, 0.8f };
     round.optionTexts = { "0.1", "0.3", "1", "3", "10" };
     round.correct = 3;
+    round.base = 0.35f;
     roundOn = true;
     answered = true;
     answeredIndex = 2;

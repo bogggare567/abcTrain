@@ -107,6 +107,7 @@ void EarTrainerProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 
     gameManager.prepare (spec);
 
+    outputLimiter.prepare (sampleRate, samplesPerBlock, juce::jmax (2, getTotalNumOutputChannels()));
     outputMeter.prepare (sampleRate, getTotalNumOutputChannels());
     measureCalibrationNoise (sampleRate);
 
@@ -145,7 +146,7 @@ void EarTrainerProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
     if (hearingTest.load())
     {
         probeTone.render (buffer);
-        outputMeter.process (buffer);
+        applyOutputProtection (buffer);
         return;
     }
 
@@ -164,7 +165,7 @@ void EarTrainerProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
         hearingCompensation.process (buffer);
         uiSounds.render (buffer);
         applyOutputGain (buffer);
-        outputMeter.process (buffer);
+        applyOutputProtection (buffer);
         return;
     }
 
@@ -175,7 +176,7 @@ void EarTrainerProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
         ownPlugin.process (buffer);
         uiSounds.render (buffer);
         applyOutputGain (buffer);
-        outputMeter.process (buffer);
+        applyOutputProtection (buffer);
         return;
     }
 
@@ -194,7 +195,7 @@ void EarTrainerProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
                 buffer.setSample (ch, i, x);
         }
 
-        outputMeter.process (buffer);
+        applyOutputProtection (buffer);
         return;
     }
 
@@ -216,7 +217,7 @@ void EarTrainerProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
 
         // Silence is metered too: quiet time on the menus is what makes a
         // break count as one.
-        outputMeter.process (buffer);
+        applyOutputProtection (buffer);
         return;
     }
 
@@ -282,6 +283,12 @@ void EarTrainerProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
     applyOutputGain (buffer);
 
     // What actually leaves, for the hearing dose.
+    applyOutputProtection (buffer);
+}
+
+void EarTrainerProcessor::applyOutputProtection (juce::AudioBuffer<float>& buffer) noexcept
+{
+    outputLimiter.process (buffer);
     outputMeter.process (buffer);
 }
 

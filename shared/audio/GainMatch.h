@@ -2,6 +2,7 @@
 
 #include <juce_audio_basics/juce_audio_basics.h>
 #include <atomic>
+#include <memory>
 #include <cmath>
 #include <utility>
 
@@ -26,25 +27,26 @@
 // transient the processing happened to sharpen.
 namespace GainMatch
 {
-    inline float rms (const juce::AudioBuffer<float>& buffer) noexcept
+    inline float rms (const juce::AudioBuffer<float>& buffer, int startSample = 0, int numSamples = -1) noexcept
     {
         const auto numChannels = buffer.getNumChannels();
-        const auto numSamples = buffer.getNumSamples();
+        const auto count = numSamples >= 0 ? juce::jmin (numSamples, buffer.getNumSamples() - startSample)
+                                           : buffer.getNumSamples() - startSample;
 
-        if (numChannels <= 0 || numSamples <= 0)
+        if (numChannels <= 0 || count <= 0 || startSample < 0 || startSample >= buffer.getNumSamples())
             return 0.0f;
 
         auto sum = 0.0;
 
         for (int ch = 0; ch < numChannels; ++ch)
         {
-            const auto* data = buffer.getReadPointer (ch);
+            const auto* data = buffer.getReadPointer (ch) + startSample;
 
-            for (int i = 0; i < numSamples; ++i)
+            for (int i = 0; i < count; ++i)
                 sum += (double) data[i] * (double) data[i];
         }
 
-        return (float) std::sqrt (sum / (double) (numChannels * numSamples));
+        return (float) std::sqrt (sum / (double) (numChannels * count));
     }
 
     // How "the same loudness" is measured (t03, ADR 055). Plain RMS, or
@@ -100,31 +102,33 @@ namespace GainMatch
 
     // Root of the K-weighted mean square, summed over channels the way
     // BS.1770 sums them (each channel weighted 1 for L/R).
-    inline float kRms (const juce::AudioBuffer<float>& buffer, double fs) noexcept
+    inline float kRms (const juce::AudioBuffer<float>& buffer, double fs, int startSample = 0, int numSamples = -1) noexcept
     {
         const auto numChannels = buffer.getNumChannels();
-        const auto numSamples = buffer.getNumSamples();
-        if (numChannels <= 0 || numSamples <= 0)
+        const auto count = numSamples >= 0 ? juce::jmin (numSamples, buffer.getNumSamples() - startSample)
+                                           : buffer.getNumSamples() - startSample;
+        if (numChannels <= 0 || count <= 0 || startSample < 0 || startSample >= buffer.getNumSamples())
             return 0.0f;
 
         auto sum = 0.0;
         for (int ch = 0; ch < numChannels; ++ch)
         {
             auto [shelf, hp] = kWeighting (fs);
-            const auto* data = buffer.getReadPointer (ch);
-            for (int i = 0; i < numSamples; ++i)
+            const auto* data = buffer.getReadPointer (ch) + startSample;
+            for (int i = 0; i < count; ++i)
             {
                 const auto y = hp.process (shelf.process ((double) data[i]));
                 sum += y * y;
             }
         }
-        return (float) std::sqrt (sum / (double) (numChannels * numSamples));
+        return (float) std::sqrt (sum / (double) (numChannels * count));
     }
 
     // The loudness the matching compares, in whichever mode is chosen.
-    inline float level (const juce::AudioBuffer<float>& buffer) noexcept
+    inline float level (const juce::AudioBuffer<float>& buffer, int startSample = 0, int numSamples = -1) noexcept
     {
-        return mode.load() == (int) Mode::bs1770 ? kRms (buffer, sampleRate.load()) : rms (buffer);
+        return mode.load() == (int) Mode::bs1770 ? kRms (buffer, sampleRate.load(), startSample, numSamples)
+                                                : rms (buffer, startSample, numSamples);
     }
 
     // The gain that brings `wet` back to `dry`.
@@ -159,7 +163,9 @@ namespace GainMatch
     // different effect and lands several dB out.
     template <typename RenderDry, typename ApplyWet>
     float measure (int numChannels, int numSamples, int warmUpSamples,
-                   RenderDry&& renderDry, ApplyWet&& applyWet)
+                   RenderDry&& renderDry, ApplyWet&& applyWet,
+                   juce::AudioBuffer<float>* scratchDry = nullptr,
+                   juce::AudioBuffer<float>* scratchWet = nullptr)
     {
         if (numSamples <= 0 || numChannels <= 0)
             return 1.0f;
@@ -167,24 +173,35 @@ namespace GainMatch
         const auto skip = juce::jlimit (0, numSamples - 1, warmUpSamples);
         const auto measured = numSamples - skip;
 
-        juce::AudioBuffer<float> dry (numChannels, numSamples);
+        std::unique_ptr<juce::AudioBuffer<float>> ownDry, ownWet;
+        auto* dryPtr = scratchDry;
+        auto* wetPtr = scratchWet;
+        if (dryPtr == nullptr)
+        {
+            ownDry = std::make_unique<juce::AudioBuffer<float>> (numChannels, numSamples);
+            dryPtr = ownDry.get();
+        }
+        else
+            dryPtr->setSize (numChannels, numSamples, false, false, true);
+
+        if (wetPtr == nullptr)
+        {
+            ownWet = std::make_unique<juce::AudioBuffer<float>> (numChannels, numSamples);
+            wetPtr = ownWet.get();
+        }
+        else
+            wetPtr->setSize (numChannels, numSamples, false, false, true);
+
+        auto& dry = *dryPtr;
+        auto& wet = *wetPtr;
         dry.clear();
         renderDry (dry);
 
-        juce::AudioBuffer<float> wet (numChannels, numSamples);
-        wet.makeCopyOf (dry);
+        for (int ch = 0; ch < numChannels; ++ch)
+            wet.copyFrom (ch, 0, dry, ch, 0, numSamples);
         applyWet (wet);
 
-        juce::AudioBuffer<float> dryTail (numChannels, measured);
-        juce::AudioBuffer<float> wetTail (numChannels, measured);
-
-        for (int ch = 0; ch < numChannels; ++ch)
-        {
-            dryTail.copyFrom (ch, 0, dry, ch, skip, measured);
-            wetTail.copyFrom (ch, 0, wet, ch, skip, measured);
-        }
-
-        return from (level (dryTail), level (wetTail));
+        return from (level (dry, skip, measured), level (wet, skip, measured));
     }
 
     template <typename RenderDry, typename ApplyWet>

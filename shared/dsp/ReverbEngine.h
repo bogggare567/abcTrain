@@ -93,6 +93,14 @@ public:
         resetTank();
     }
 
+    // Offline measurement only: identical clean state to a freshly
+    // prepared engine, without reallocating any preallocated lines.
+    void resetForOfflineMeasure()
+    {
+        reset();
+        preDelaySmoothed.setCurrentAndTargetValue (0.0f);
+    }
+
     // Everything after the pre-delay. Called on the audio thread when the
     // type changes, so it only ever clears - it never allocates.
     void resetTank()

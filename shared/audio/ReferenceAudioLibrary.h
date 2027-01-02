@@ -5,6 +5,7 @@
 #include "shared/audio/SpectralContent.h"
 #include <atomic>
 #include <functional>
+#include <vector>
 
 // Lets a player practice EarTrainer's games on real reference audio they
 // supply themselves (e.g. a folder of tracks organised one subfolder per
@@ -185,7 +186,7 @@ public:
     // any previous selection untouched) if the file can't be read as
     // audio. Capped at maxBufferSeconds so a long track doesn't balloon
     // memory - the games loop it from the start once it runs out anyway.
-    bool selectFile (const juce::File& file, double targetSampleRate);
+    bool selectFile (const juce::File& file, double targetSampleRate, bool persistSelection = true);
 
     // Back to pink noise everywhere (see TestSignalGenerator).
     void clearSelection();
@@ -294,6 +295,10 @@ private:
     // buffer, so it cannot be freed at the moment it stops being active.
     static constexpr int maxRetainedBuffers = 4;
     juce::OwnedArray<juce::AudioBuffer<float>> loadedBuffers;
+    std::vector<juce::String> loadedKeys;   // parallel to loadedBuffers: fullPath|targetSampleRate
+    std::vector<float> loadedSustain;
+    std::vector<SpectralContent::Profile> loadedContent;
+    bool isUserClip (const juce::File& file) const;
     std::atomic<const juce::AudioBuffer<float>*> activeBuffer { nullptr };
     std::atomic<float> activeSustain { 1.0f };
     SpectralContent::Profile activeContent;

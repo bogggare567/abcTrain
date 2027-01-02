@@ -4,6 +4,7 @@
 #include "shared/ui/SegmentedChoice.h"
 #include "OwnPluginPlayer.h"
 #include "OwnPluginRound.h"
+#include "OwnPluginLogic.h"
 #include "OwnLesson.h"
 #include <functional>
 #include <memory>
@@ -40,14 +41,16 @@
        trainer). The knobs asked about are the known ones the player has
        listened to, unless he ticks others.
 
-    The player's setting is instance A and is never touched: B is a copy,
-    and a lesson or a knob card that turns A's knobs puts them back.
+    The player's setting is instance A: B is a copy, a lesson or knob card
+    turns A's knobs back, and during a round A's asked knob shows a neutral
+    base value (never one of the options) and returns to A's own value on answer.
     Leaving the page drops both; A's setting is kept in a file per plugin
     and comes back the next time the plugin is opened.
 */
 class OwnPluginsPanel : public juce::Component,
                         private juce::ListBoxModel,
-                        private juce::Timer
+                        private juce::Timer,
+                        private juce::Thread
 {
 public:
     struct Strings
@@ -77,10 +80,12 @@ public:
         juce::String desktopOnly { "Your own plugins are trained on a computer: the plugins live there." };
         juce::String ownWindow { "The plugin's window is bigger than this page: it is open beside the app" };
         juce::String silent { "{{knob}} does not change this loop with your setting - skipped" };
+        juce::String quarantineSkipped { "{{name}} closed the app on last load - click to retry" };
+        juce::String knobsCount { "{{visible}}/{{total}} trainable · {{ticked}} ticked" };
 
         // ADR 067: groups, getting to know the knobs, then guessing.
         juce::String sortPurpose { "By purpose" }, sortName { "A-Z" }, sortVendor { "Vendor" };
-        juce::StringArray categories { "Equalisers", "Dynamics", "Space", "Saturation", "Modulation", "Other" };
+        juce::StringArray categories { "Equalisers", "Dynamics", "Space", "Saturation", "Modulation", "Other", "Racks" };
         juce::String learn { "1 - Get to know it" }, guess { "2 - Guess" };
         juce::String learnIntro { "What each knob does and how it sounds. Then guess it by ear." };
         juce::String low { "Less: {{v}}" }, high { "More: {{v}}" }, mine { "Your setting" }, nextKnob { "Next knob" };
@@ -131,18 +136,27 @@ public:
     // Hotkeys own.a / own.b / own.dry / own.next. False: not handled here.
     bool handleHotkey (const juce::String& actionId);
 
+    // Message thread: marks a user close of the plugin's floating window.
+    void noteUserClosedPluginWindow() noexcept { userHidPluginWindow = true; }
+
     // EditorSnapshots: a list and a round (or the knob cards), without any
     // plugin installed.
     void showForSnapshot (bool learningStep = false);
     void showLessonForSnapshot();
 
     // ---- the list (public for the tests) ----
-    enum Category { eq = 0, dynamics, space, saturation, modulation, other, instrument };
+    enum Category { eq = 0, dynamics, space, saturation, modulation, other, rack, instrument };
     static Category categoryFromName (const juce::String& name);
     static juce::String vendorFromName (const juce::String& name);
 
 private:
-    struct Variant { juce::String format, id; };
+    struct Variant
+    {
+        juce::String format, id;
+        juce::PluginDescription desc;
+        bool hasDesc = false;
+        juce::String identity;
+    };
     struct Entry
     {
         juce::String name, vendor;
@@ -158,8 +172,11 @@ private:
     void selectedRowsChanged (int lastRowSelected) override;
 
     void scan();
+    void startBackgroundScan();
+    void finishScanOnMessageThread (const std::vector<Entry>&);
+    void run() override;   // juce::Thread: background path/metadata scan
     void applyFilter();
-    void load (const Entry&);
+    void load (const Entry&, bool manual = false);
     void rebuildKnobToggles();
     void rebuildLearnKnobs();
     void startRound();
@@ -170,7 +187,12 @@ private:
     juce::String fill (juce::String text, const juce::String& key, const juce::String& value) const;
     std::unique_ptr<OwnPluginPlayer::Rig> buildRig (const Variant&, juce::String& error);
     static juce::AudioBuffer<float> practiceLoop (double sampleRate);
+    static juce::File stateDirectory();
     static juce::File settingFile (const juce::String& name, const juce::String& format);
+    static juce::File settingFile (const juce::String& vendor, const juce::String& name, const juce::String& format, const juce::String& identity);
+    static juce::String variantKey (const Entry&, const Variant&);
+    static std::vector<Entry>& sessionCacheList();
+    static bool& sessionCacheValid();
     static void readVst3Info (const juce::File& bundle, juce::String& vendor, Category& category);
 
     OwnPluginPlayer& player;
@@ -189,7 +211,23 @@ private:
     juce::ListBox list { "plugins", this };
 
     Entry current;
-    juce::String currentFormat;
+    juce::String currentFormat, currentVariantIdentity, currentVariantKey;
+    bool userHidPluginWindow = false;
+    std::map<int, bool> knobToggleStates;   // parameter index -> ticked, survives list rebuilds
+    void updateKnobsStatus();
+    void restoreRoundBase();
+    bool roundBaseActive = false;
+    int roundBaseIndex = -1;
+    float roundBaseSaved = 0.0f;
+
+    std::unique_ptr<OwnPluginLogic::LoadGuard> loadGuard;
+    bool startupCrashChecked = false;
+    juce::String quarantineNotice;
+    int markerGeneration = 0;
+    int guessLevel = 1, guessStepRun = 0;
+    void saveGuessLevel() const;
+    std::map<int, int> knobTries, knobMisses;   // session soft weights per parameter index
+    static juce::File guessLevelFile();
     std::unique_ptr<juce::AudioProcessorEditor> pluginEditor;
     std::unique_ptr<juce::DocumentWindow> pluginWindow;   // when the plugin is bigger than the frame
     void placeEditor();

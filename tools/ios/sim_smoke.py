@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Build product smoke run on iPhone and iPad iOS Simulators (stdlib only).
+
+Creates two fresh simulators on an available iOS runtime, boots, installs
+the .app built for iphonesimulator, launches it, checks it is still running
+and wrote no crash report, takes two screenshots per device and asserts
+portrait size, non-black/non-uniform pixels (luma stddev > 5.0 and many
+distinct colours). Always deletes the simulators it created. Writes a
+JSON report with results for BOTH devices even if one fails, and exits
+non-zero unless both succeeded.
+"""
+import json
+import math
+import os
+import plistlib
+import re
+import struct
+import subprocess
+import sys
+import time
+import zlib
+from pathlib import Path
+
+
+def png_decode(data):
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG")
+    pos = 8
+    width = height = bit_depth = color_type = interlace = 0
+    idat = bytearray()
+    while pos + 8 <= len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        ctype = data[pos + 4:pos + 8]
+        chunk = data[pos + 8:pos + 8 + length]
+        pos += 12 + length
+        if ctype == b"IHDR":
+            width, height, bit_depth, color_type, comp, filt, interlace = struct.unpack(">IIBBBBB", chunk)
+            if comp != 0 or filt != 0:
+                raise ValueError("bad PNG compression method")
+        elif ctype == b"IDAT":
+            idat.extend(chunk)
+        elif ctype == b"IEND":
+            break
+
+    if bit_depth != 8 or interlace != 0:
+        raise ValueError(f"unsupported PNG depth/interlace {bit_depth}/{interlace}")
+    channels = {0: 1, 2: 3, 4: 2, 6: 4}.get(color_type)
+    if channels is None:
+        raise ValueError(f"unsupported PNG color type {color_type}")
+
+    raw = zlib.decompress(bytes(idat))
+    stride = width * channels
+    if len(raw) < (stride + 1) * height:
+        raise ValueError("PNG raw data shorter than expected")
+
+    out = bytearray(stride * height)
+    prev = bytearray(stride)
+    for y in range(height):
+        rs = y * (stride + 1)
+        ft = raw[rs]
+        row = bytearray(raw[rs + 1:rs + 1 + stride])
+        if ft == 1:
+            for x in range(channels, stride):
+                row[x] = (row[x] + row[x - channels]) & 0xFF
+        elif ft == 2:
+            for x in range(stride):
+                row[x] = (row[x] + prev[x]) & 0xFF
+        elif ft == 3:
+            for x in range(stride):
+                left = row[x - channels] if x >= channels else 0
+                row[x] = (row[x] + ((left + prev[x]) >> 1)) & 0xFF
+        elif ft == 4:
+            for x in range(stride):
+                a = row[x - channels] if x >= channels else 0
+                b = prev[x]
+                c = prev[x - channels] if x >= channels else 0
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                row[x] = (row[x] + pr) & 0xFF
+        elif ft != 0:
+            raise ValueError(f"bad PNG filter {ft}")
+        out[y * stride:(y + 1) * stride] = row
+        prev = row
+    return width, height, channels, out
+
+
+def pixel_stats(px, channels):
+    total_px = len(px) // channels
+    step = max(1, total_px // 150000)
+    vals = []
+    colors = set()
+    for idx in range(0, total_px, step):
+        o = idx * channels
+        if channels >= 3:
+            r, g, b = int(px[o]), int(px[o + 1]), int(px[o + 2])
+            l = (r * 299 + g * 587 + b * 114) // 1000
+            colors.add((r, g, b))
+        else:
+            l = int(px[o])
+            colors.add((l, l, l))
+        vals.append(l)
+    n = max(1, len(vals))
+    mean = sum(vals) / float(n)
+    var = sum((v - mean) ** 2 for v in vals) / float(n)
+    return mean, math.sqrt(var), len(colors)
+
+
+def run(cmd, timeout=60, check=True):
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"command failed rc={r.returncode}: {' '.join(cmd)}\nstdout: {r.stdout[-800:]}\nstderr: {r.stderr[-1200:]}")
+    return r
+
+
+def simctl_json(*args):
+    r = run(["xcrun", "simctl", *args, "-j"], timeout=60)
+    return json.loads(r.stdout)
+
+
+def choose_runtime_and_devices():
+    rts = simctl_json("list", "runtimes").get("runtimes", [])
+    ios_rts = []
+    for rt in rts:
+        if rt.get("platform") != "iOS":
+            continue
+        if rt.get("isAvailable") is False or rt.get("availability") in ("unavailable", "(unavailable)"):
+            continue
+        ver = rt.get("version", "0")
+        try:
+            vt = tuple(int(x) for x in ver.split("."))
+        except ValueError:
+            vt = (0,)
+        ios_rts.append((vt, rt))
+    if not ios_rts:
+        raise RuntimeError("no available iOS runtime in xcrun simctl list runtimes")
+    ios_rts.sort(key=lambda x: x[0], reverse=True)
+    runtime = ios_rts[0][1]
+
+    dts = simctl_json("list", "devicetypes").get("devicetypes", [])
+
+    def pick(names_pref, prefix):
+        for want in names_pref:
+            for d in dts:
+                if d.get("name") == want:
+                    return d
+        for d in dts:
+            if d.get("name", "").startswith(prefix):
+                return d
+        raise RuntimeError(f"no device type matching {prefix} in simctl devicetypes")
+
+    iphone = pick(["iPhone 16 Pro", "iPhone 16", "iPhone 17", "iPhone 15"], "iPhone")
+    ipad = pick(["iPad Pro (11-inch) (M4)", "iPad Air 11-inch (M2)", "iPad (A16)", "iPad (10th generation)"], "iPad")
+    return runtime, iphone, ipad
+
+
+def run_one_device(kind, runtime, device_type, app_path, bundle_id, out_dir, start_wall):
+    udid = ""
+    shots = []
+    rec = {
+        "kind": kind,
+        "deviceTypeName": device_type["name"],
+        "deviceTypeId": device_type["identifier"],
+        "runtimeName": runtime["name"],
+        "runtimeVersion": runtime.get("version", ""),
+        "runtimeIdentifier": runtime["identifier"],
+        "bundleId": bundle_id,
+        "ok": False,
+    }
+    try:
+        udid = run(["xcrun", "simctl", "create", f"abc-sim-{kind}", device_type["identifier"], runtime["identifier"]], timeout=60).stdout.strip()
+        if not re.match(r"^[0-9A-Fa-f-]{36}$", udid):
+            raise RuntimeError(f"simctl create returned unexpected UDID: {udid!r}")
+        rec["udid"] = udid
+
+        run(["xcrun", "simctl", "boot", udid], timeout=60)
+        run(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=240)
+        rec["booted"] = True
+
+        run(["xcrun", "simctl", "install", udid, str(app_path)], timeout=180)
+        rec["installed"] = True
+
+        lr = run(["xcrun", "simctl", "launch", udid, bundle_id], timeout=60)
+        rec["launchOutput"] = lr.stdout.strip()
+        pid_m = re.search(r":\s*(\d+)\s*$", lr.stdout.strip())
+        pid = int(pid_m.group(1)) if pid_m else 0
+        rec["pid"] = pid
+
+        time.sleep(15)
+
+        lc = run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"], timeout=60).stdout
+        alive = (bundle_id in lc) or (pid > 0 and re.search(rf"\b{pid}\b", lc) is not None)
+        rec["aliveAfter15s"] = alive
+        if not alive:
+            raise RuntimeError(f"app process not alive in launchctl list after 15s; launchctl sample: {lc[:600]}")
+
+        labels = ["start", "after-pause"]
+        for idx in range(2):
+            if idx == 1:
+                time.sleep(6)
+            shot_path = out_dir / f"{kind}-{idx + 1}-{labels[idx]}.png"
+            run(["xcrun", "simctl", "io", udid, "screenshot", "--type=png", str(shot_path)], timeout=90)
+            raw = shot_path.read_bytes()
+            w, h, ch, px = png_decode(raw)
+            mean, std, ncolors = pixel_stats(px, ch)
+            sinfo = {
+                "file": shot_path.name,
+                "label": labels[idx],
+                "width": w,
+                "height": h,
+                "bytes": len(raw),
+                "lumaMean": round(mean, 2),
+                "lumaStdDev": round(std, 2),
+                "distinctSampledColors": ncolors,
+            }
+            shots.append(sinfo)
+            if w <= 0 or h <= w:
+                raise RuntimeError(f"{kind} screenshot not portrait size: {w}x{h}")
+            if std <= 5.0 or ncolors < 500 or len(raw) < 20000:
+                raise RuntimeError(f"{kind} screenshot looks black/empty: std={std:.2f}, colors={ncolors}, bytes={len(raw)}")
+        rec["screenshots"] = shots
+
+        # Crash report check in host DiagnosticReports for this executable name
+        dr = Path.home() / "Library/Logs/DiagnosticReports"
+        crashes = []
+        if dr.is_dir():
+            exe = app_path.name
+            for p in dr.glob("*.ips"):
+                try:
+                    if p.stat().st_mtime >= start_wall - 5 and (exe in p.name or bundle_id in p.name):
+                        crashes.append(p.name)
+                except OSError:
+                    pass
+        rec["newCrashReports"] = crashes
+        if crashes:
+            raise RuntimeError(f"crash reports found for app: {crashes}")
+
+        rec["ok"] = True
+        return rec
+    finally:
+        if udid:
+            run(["xcrun", "simctl", "shutdown", udid], timeout=45, check=False)
+            run(["xcrun", "simctl", "delete", udid], timeout=60, check=False)
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--app", required=True)
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--source-sha", default="")
+    args = ap.parse_args()
+
+    app_path = Path(args.app).resolve()
+    out_dir = Path(args.out_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    start_wall = time.time()
+
+    plist_path = app_path / "Info.plist"
+    with open(plist_path, "rb") as f:
+        info = plistlib.load(f)
+    bundle_id = info.get("CFBundleIdentifier", "")
+    exe_name = info.get("CFBundleExecutable", app_path.stem)
+    min_os = info.get("MinimumOSVersion", "")
+
+    file_r = subprocess.run(["file", str(app_path / exe_name)], capture_output=True, text=True, timeout=30)
+    file_info = file_r.stdout.strip()
+
+    meta = {
+        "appPath": str(app_path),
+        "bundleId": bundle_id,
+        "minimumOSVersion": min_os,
+        "fileOutput": file_info,
+        "sourceSha": args.source_sha,
+    }
+    print("App metadata:", json.dumps(meta), flush=True)
+
+    if "arm64" not in file_info or "Mach-O" not in file_info:
+        meta["fatalError"] = "built binary is not arm64 Mach-O for simulator"
+        (out_dir / "ios-sim-report.json").write_text(json.dumps({**meta, "devices": [], "ok": False}, indent=2), encoding="utf-8")
+        return 1
+
+    devices = []
+    try:
+        runtime, iphone, ipad = choose_runtime_and_devices()
+        meta["chosenRuntime"] = {"name": runtime["name"], "version": runtime.get("version"), "identifier": runtime["identifier"]}
+        meta["chosenDevices"] = [iphone["name"], ipad["name"]]
+        print("Chosen runtime/devices:", json.dumps(meta["chosenRuntime"]), iphone["name"], ipad["name"], flush=True)
+    except Exception as e:
+        meta["fatalError"] = f"runtime/device selection failed: {e}"
+        (out_dir / "ios-sim-report.json").write_text(json.dumps({**meta, "devices": [], "ok": False}, indent=2), encoding="utf-8")
+        return 1
+
+    for kind, dt in (("iphone", iphone), ("ipad", ipad)):
+        try:
+            rec = run_one_device(kind, runtime, dt, app_path, bundle_id, out_dir, start_wall)
+            print(f"{kind} simulator SUCCEEDED", flush=True)
+        except Exception as e:
+            rec = {"kind": kind, "ok": False, "error": str(e), "deviceTypeName": dt["name"], "bundleId": bundle_id}
+            print(f"{kind} simulator FAILED: {e}", file=sys.stderr, flush=True)
+        devices.append(rec)
+
+    all_ok = all(d.get("ok") for d in devices) and len(devices) == 2
+    report = {**meta, "devices": devices, "ok": all_ok}
+    (out_dir / "ios-sim-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("iOS SIM SUMMARY ok=", all_ok, flush=True)
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

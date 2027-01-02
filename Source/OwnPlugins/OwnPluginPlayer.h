@@ -3,6 +3,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <atomic>
 #include <memory>
+#include <vector>
 
 /**
     The sound of «Свой плагин» (ADR 065): one practice loop through two
@@ -43,8 +44,9 @@ public:
     void prepare (double sampleRate, int maximumBlockSize);
 
     /** Message thread. Takes the rig (nullptr: silence) and frees the old one
-        once the audio thread has let go of it. The instances must already be
-        prepared at the rate and block size given to prepare(). */
+        once the audio thread has let go of it (or deferred deletion once
+        it has, if a stopped driver holds a block). Instances must already
+        be prepared at the rate and block size given to prepare(). */
     void setRig (std::unique_ptr<Rig>);
     Rig* getRig() const noexcept { return rig.load(); }
 
@@ -71,6 +73,7 @@ public:
 
 private:
     void runChunk (Rig&, juce::AudioBuffer<float>& out, int start, int n) noexcept;
+    void drainRetired (bool waitForAudioThread) noexcept;
 
     std::atomic<Rig*> rig { nullptr };
     std::atomic<Rig*> inUse { nullptr };
@@ -84,7 +87,10 @@ private:
     double rate = 48000.0;
     int block = 512;
 
-    juce::AudioBuffer<float> scratchA, scratchB, scratchDry;
+    juce::AudioBuffer<float> scratchA, scratchB, scratchDry, dryDelayed;
+    juce::AudioBuffer<float> dryRing;   // 2 channels, preallocated power-of-two ring
+    int dryRingMask = 0, dryWritePos = 0;
+    std::vector<Rig*> retired;         // message thread only: freed once audio thread has left them
     juce::MidiBuffer noMidi;
     int loopPos = 0;
 

@@ -1,0 +1,198 @@
+name: EarTrainer iOS Simulator smoke (branch)
+
+# Builds ABC Ear Trainer (Standalone target EarTrainer_Standalone) for the
+# iOS Simulator SDK and runs it on fresh iPhone and iPad simulators, with
+# screenshots, process-alive checks and PNG pixel sanity checks. Triggered
+# only on explicit workflow_dispatch or commits carrying [ios-sim] or
+# [mobile-sim] in the commit message so ordinary branch pushes do not spend
+# macOS simulator minutes. Never creates tags or GitHub releases.
+on:
+  push:
+    branches:
+      - 'feat/ux-step1-game-focus'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-sim-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-sim:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios-sim]') || contains(github.event.head_commit.message, '[mobile-sim]')
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configure and build EarTrainer_Standalone for iOS Simulator
+        timeout-minutes: 45
+        shell: bash
+        run: |
+          set +e
+          mkdir -p ios-out/logs
+          FULL_CFG="$RUNNER_TEMP/cmake-ios-configure.log"
+          FULL_BUILD="$RUNNER_TEMP/xcodebuild-ios-full.log"
+
+          cmake -S . -B build-ios-sim -G Xcode -DCMAKE_SYSTEM_NAME=iOS \
+            -DCMAKE_OSX_SYSROOT=iphonesimulator -DCMAKE_BUILD_TYPE=Release > "$FULL_CFG" 2>&1
+          rc_cfg=$?
+          echo "$rc_cfg" > ios-out/build-ios-configure.exit
+          cp "$FULL_CFG" ios-out/logs/cmake-ios-configure.log
+
+          rc_build=1
+          if [ "$rc_cfg" -eq 0 ]; then
+            PROJ=$(find build-ios-sim -maxdepth 3 -name '*.xcodeproj' -type d | head -1)
+            echo "Xcode project: $PROJ"
+            echo "$PROJ" > ios-out/xcodeproj-path.txt
+            xcodebuild -project "$PROJ" -list -json > ios-out/xcode-list.json 2> ios-out/logs/xcode-list-stderr.log
+            SCHEME=$(python3 - "$PROJ" << 'PYSCHEME'
+          import json, sys
+          doc = json.load(open("ios-out/xcode-list.json", encoding="utf-8"))
+          schemes = doc.get("project", {}).get("schemes", [])
+          open("ios-out/schemes-list.txt", "w", encoding="utf-8").write("\n".join(schemes) + "\n")
+          print("available schemes:", schemes)
+          for s in schemes:
+              sl = s.lower()
+              if "eartrainer" in sl and "standalone" in sl and "test" not in sl:
+                  print(s)
+                  break
+          else:
+              for s in schemes:
+                  sl = s.lower()
+                  if sl.startswith("eartrainer") and "test" not in sl and "all" not in sl:
+                      print(s)
+                      break
+              else:
+                  raise SystemExit("no EarTrainer scheme found in " + repr(schemes))
+          PYSCHEME
+            )
+            echo "Using Xcode scheme: $SCHEME"
+            echo "$SCHEME" > ios-out/chosen-scheme.txt
+
+            xcodebuild -project "$PROJ" -scheme "$SCHEME" -configuration Release \
+              -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+              -derivedDataPath build-ios-dd \
+              ARCHS=arm64 ONLY_ACTIVE_ARCH=YES SDKROOT=iphonesimulator \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > "$FULL_BUILD" 2>&1
+            rc_build=$?
+          else
+            echo "cmake configure failed (rc=$rc_cfg); xcodebuild skipped" > "$FULL_BUILD"
+          fi
+          echo "$rc_build" > ios-out/build-ios-app.exit
+
+          grep -n -E "error:|fatal error:" "$FULL_BUILD" | head -n 120 > ios-out/logs/xcode-errors.txt || true
+          tail -n 3000 "$FULL_BUILD" > ios-out/logs/xcodebuild-tail.log || true
+          tail -n 80 "$FULL_CFG" || true
+          tail -n 40 ios-out/logs/xcode-errors.txt || true
+          exit 0
+
+      - name: Run on iPhone Simulator and iPad Simulator and verify screenshots
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          set +e
+          mkdir -p ios-out/screenshots
+          rc_cfg=$(cat ios-out/build-ios-configure.exit 2>/dev/null | tr -d '[:space:]')
+          rc_build=$(cat ios-out/build-ios-app.exit 2>/dev/null | tr -d '[:space:]')
+
+          APP_DIR=""
+          if [ "$rc_cfg" = "0" ] && [ "$rc_build" = "0" ]; then
+            APP_DIR=$(find build-ios-dd -type d -name '*.app' -path '*Release-iphonesimulator*' 2>/dev/null | head -1)
+            if [ -z "$APP_DIR" ]; then
+              APP_DIR=$(find build-ios-dd -type d -name '*.app' 2>/dev/null | head -1)
+            fi
+          fi
+          echo "$APP_DIR" > ios-out/app-bundle-path.txt
+
+          if [ -z "$APP_DIR" ] || [ ! -d "$APP_DIR" ]; then
+            echo "built .app bundle not found (configure=$rc_cfg build=$rc_build)" > ios-out/sim-run-error.txt
+            echo "1" > ios-out/ios-sim-run.exit
+          else
+            echo "Testing app bundle: $APP_DIR"
+            xcrun simctl list runtimes > ios-out/logs/simctl-runtimes.txt 2>&1 || true
+            xcrun simctl list devices available > ios-out/logs/simctl-devices.txt 2>&1 || true
+            python3 tools/ios/sim_smoke.py --app "$APP_DIR" \
+              --out-dir "$GITHUB_WORKSPACE/ios-out/screenshots" \
+              --source-sha "${{ github.sha }}" > ios-out/logs/sim_smoke.log 2>&1
+            rc_sim=$?
+            echo "$rc_sim" > ios-out/ios-sim-run.exit
+            tail -n 60 ios-out/logs/sim_smoke.log || true
+            cat ios-out/screenshots/ios-sim-report.json || true
+          fi
+          exit 0
+
+      - name: Publish iOS simulator results to ci-results branch
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          AUTH_B64=$(printf 'x-access-token:%s' "${GH_TOKEN:-}" | base64 | tr -d '\n')
+          export GIT_CONFIG_COUNT='1'
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
+          export GIT_TERMINAL_PROMPT='0'
+
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}.git"
+          WORK=/tmp/ios-sim-results
+
+          for attempt in 1 2 3 4; do
+            rm -rf "$WORK"
+            git clone --depth 1 --branch ci-results-abctrain "$REPO_URL" "$WORK"
+            cd "$WORK"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
+            rm -rf latest-ios-sim
+            mkdir -p latest-ios-sim
+            cp -R "$GITHUB_WORKSPACE/ios-out/." latest-ios-sim/
+            {
+              echo "sha=${{ github.sha }}"
+              echo "run_id=${{ github.run_id }}"
+              echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              for f in "$GITHUB_WORKSPACE"/ios-out/*.exit; do
+                [ -e "$f" ] || continue
+                echo "$(basename "$f")=$(cat "$f" | tr -d '[:space:]')"
+              done
+            } > latest-ios-sim/summary.txt
+            if git status --porcelain | grep -q .; then
+              git add -A latest-ios-sim
+              git commit -m "ci: ios simulator smoke results (run ${{ github.run_id }})"
+            fi
+            if git push origin HEAD:ci-results-abctrain; then
+              echo "Published latest-ios-sim (attempt $attempt)"
+              exit 0
+            fi
+            echo "push attempt $attempt rejected - retrying with fresh clone"
+            cd "$GITHUB_WORKSPACE"
+          done
+          echo "failed to publish ios sim results after retries" >&2
+          exit 1
+
+      - name: Summarize iOS simulator exit codes
+        if: always()
+        shell: bash
+        run: |
+          failed=0
+          shopt -s nullglob
+          exits=(ios-out/*.exit)
+          if [ "${#exits[@]}" -eq 0 ]; then
+            echo "No ios-out/*.exit files"
+            exit 1
+          fi
+          for f in "${exits[@]}"; do
+            code=$(cat "$f" | tr -d '[:space:]')
+            echo "$f -> $code"
+            if [ "$code" != "0" ]; then
+              failed=1
+            fi
+          done
+          exit "$failed"

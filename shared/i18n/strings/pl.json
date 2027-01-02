@@ -1776,5 +1776,8 @@
   "mod.verb.preDelayVocal.name": "Pre-delay na wokalu",
   "mod.verb.preDelayVocal.why": "Pauza przed salą: głos jest przed nią czy w niej?",
   "ear.q.preDelayVoiceHint": "Słuchaj przerw między frazami — tam słychać brzeg sali",
-  "ear.q.preDelayTsNote": "8,5 % (Martellotta, 2010) to JND czasu środka energii sali T_S, a nie pokrętła Pre-delay. Tolerancje to wyjściowa kalibracja do badania pilotażowego."
+  "ear.q.preDelayTsNote": "8,5 % (Martellotta, 2010) to JND czasu środka energii sali T_S, a nie pokrętła Pre-delay. Tolerancje to wyjściowa kalibracja do badania pilotażowego.",
+  "own.cat.rack": "Racki",
+  "own.quarantineSkipped": "{{name}} zamknął aplikację - kliknij ponownie",
+  "own.knobsCount": "{{visible}}/{{total}} · zaznaczono {{ticked}}"
 }

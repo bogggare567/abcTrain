@@ -5,6 +5,7 @@
 #include "../LearnerComp/Source/PluginProcessor.h"
 #include "../LearnerVerb/Source/PluginProcessor.h"
 #include <set>
+#include "BinaryData.h"
 
 // The course lessons are text a guest author writes (lessons/FORMAT.md,
 // ADR 052). This is the check that stands between a typo in one of those
@@ -159,6 +160,84 @@ public:
             expect (runner.isGliding());
             runner.finish();
             expectWithinAbsoluteError (comp.apvts.getRawParameterValue (LearnerCompProcessor::thresholdParamId)->load(), -24.0f, 0.51f);
+        }
+        beginTest ("all 32 lesson resources parse with non-empty RU/EN text and valid material");
+        {
+            expectEquals (LessonData::namedResourceListSize, 32);
+            const auto results = LessonLibrary::parseEverything();
+            expectEquals ((int) results.size(), 32);
+
+            const auto& shipped = LessonLibrary::all();
+            expectEquals ((int) shipped.size(), 32);
+
+            int studioCount = 0, ownCount = 0;
+            for (const auto& l : shipped)
+            {
+                if (l.forOwnPlugin()) ++ownCount; else ++studioCount;
+                expect (l.id.isNotEmpty() && l.titleRu.isNotEmpty() && l.titleEn.isNotEmpty(), l.id);
+                expect (! l.steps.empty(), l.id + ": no steps");
+                expect (l.material.isNotEmpty() && LessonFile::materials().contains (l.material),
+                        l.id + ": unknown material " + l.material);
+
+                for (const auto& step : l.steps)
+                {
+                    expect (l.text (step, "ru").trim().isNotEmpty(), l.id + ": empty ru step");
+                    expect (l.text (step, "en").trim().isNotEmpty(), l.id + ": empty en step");
+                    if (l.forOwnPlugin())
+                        expect (l.material == "loop", l.id + ": own lesson material must be loop");
+                }
+            }
+            expectEquals (studioCount, 22);
+            expectEquals (ownCount, 10);
+        }
+
+        beginTest ("lessons.englishOnly exists in every one of the 12 locale JSONs and key sets match");
+        {
+            struct LocaleRes { const char* code; const char* data; int size; };
+            const LocaleRes res[] {
+                { "en", BinaryData::en_json, BinaryData::en_jsonSize },
+                { "ru", BinaryData::ru_json, BinaryData::ru_jsonSize },
+                { "de", BinaryData::de_json, BinaryData::de_jsonSize },
+                { "fr", BinaryData::fr_json, BinaryData::fr_jsonSize },
+                { "es", BinaryData::es_json, BinaryData::es_jsonSize },
+                { "pt", BinaryData::pt_json, BinaryData::pt_jsonSize },
+                { "zh-Hans", BinaryData::zhHans_json, BinaryData::zhHans_jsonSize },
+                { "ja", BinaryData::ja_json, BinaryData::ja_jsonSize },
+                { "ko", BinaryData::ko_json, BinaryData::ko_jsonSize },
+                { "it", BinaryData::it_json, BinaryData::it_jsonSize },
+                { "pl", BinaryData::pl_json, BinaryData::pl_jsonSize },
+                { "uk", BinaryData::uk_json, BinaryData::uk_jsonSize },
+            };
+
+            std::set<juce::String> referenceKeys;
+            bool first = true;
+            int checked = 0;
+            for (const auto& r : res)
+            {
+                const auto v = juce::JSON::parse (juce::String::fromUTF8 (r.data, r.size));
+                expect (v.isObject(), r.code);
+                if (auto* obj = v.getObject())
+                {
+                    expect (obj->hasProperty ("lessons.englishOnly"), juce::String ("missing englishOnly in ") + r.code);
+                    expect (obj->getProperty ("lessons.englishOnly").toString().isNotEmpty(), r.code);
+
+                    std::set<juce::String> keys;
+                    const auto& nvs = obj->getProperties();
+                    for (int i = 0; i < nvs.size(); ++i)
+                        keys.insert (nvs.getName (i).toString());
+
+                    if (first)
+                    {
+                        referenceKeys = keys;
+                        first = false;
+                    }
+                    else
+                        expect (keys == referenceKeys, juce::String ("key set mismatch in ") + r.code);
+                    ++checked;
+                }
+            }
+            expectEquals (checked, 12);
+            expectEquals ((int) referenceKeys.size(), 1781);
         }
     }
 };

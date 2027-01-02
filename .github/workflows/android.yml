@@ -31,6 +31,10 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      emu_runner: ${{ steps.abifact.outputs.emu_runner }}
+      emu_abi: ${{ steps.abifact.outputs.emu_abi }}
+      package_id: ${{ steps.abifact.outputs.package_id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -69,8 +73,10 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/abctrain.keystore"
             echo "ANDROID_KEYSTORE=$RUNNER_TEMP/abctrain.keystore" >> "$GITHUB_ENV"
+            echo "KEYSTORE_MODE=permanent-keystore-secret" >> "$GITHUB_ENV"
           else
             echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: the APK is signed with a throwaway debug key and cannot update a previous install."
+            echo "KEYSTORE_MODE=temporary-debug-key-no-secret" >> "$GITHUB_ENV"
             mkdir -p ~/.android
             keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey \
               -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
@@ -113,9 +119,316 @@ jobs:
           name: abcTrain-android
           path: apk/*.apk
 
+      - name: Build the AAB and verify APK + AAB packages
+        id: abifact
+        working-directory: build-android/Builds/Android
+        env:
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/aab"
+          echo "sdk.dir=$ANDROID_HOME" >> local.properties
+
+          # Discover the real Projucer bundle task name (Projucer renames
+          # conflicting Gradle tasks with a trailing underscore, like
+          # assembleRelease_). Ask Gradle rather than hardcoding blindly.
+          ./gradlew --no-daemon tasks --all > "$RUNNER_TEMP/aab-gradle-tasks.txt" 2>&1
+          BUNDLE_TASK=$(python3 - << 'PYTASK'
+          import os, re
+          txt = open(os.environ["RUNNER_TEMP"] + "/aab-gradle-tasks.txt", encoding="utf-8", errors="replace").read()
+          cands = set()
+          for ln in txt.splitlines():
+              head = ln.split(" - ")[0].strip()
+              for tok in head.split():
+                  t = tok.split(":")[-1]
+                  if t.startswith("bundle") and "release" in t.lower() and "test" not in t.lower():
+                      cands.add(t)
+          print("bundle candidates:", sorted(cands), file=__import__("sys").stderr)
+          for pref in ("bundleRelease_", "bundleRelease"):
+              if pref in cands:
+                  print(pref)
+                  break
+          else:
+              raise SystemExit("no release bundle task found in ./gradlew tasks --all: " + repr(sorted(cands)))
+          PYTASK
+          )
+          echo "Using Gradle bundle task: $BUNDLE_TASK"
+          echo "bundle_task=$BUNDLE_TASK" > "$GITHUB_WORKSPACE/aab/gradle-bundle-task.txt"
+          ./gradlew --no-daemon "$BUNDLE_TASK"
+
+          v="$(python3 -c 'import json;print(json.load(open("'"$GITHUB_WORKSPACE"'/versions.json"))["app"])')"
+          AAB_FOUND=$(find . -name '*.aab' | grep -i release | head -1 || true)
+          if [ -z "$AAB_FOUND" ]; then
+            AAB_FOUND=$(find . -name '*.aab' | head -1 || true)
+          fi
+          if [ -z "$AAB_FOUND" ] || [ ! -s "$AAB_FOUND" ]; then
+            echo "No non-empty .aab produced by $BUNDLE_TASK" >&2
+            find . -name '*.aab' -o -name 'build' -maxdepth 3 >&2 || true
+            exit 1
+          fi
+          cp "$AAB_FOUND" "$GITHUB_WORKSPACE/aab/abcTrain-$v-android.aab"
+          echo "Copied AAB from $AAB_FOUND"
+          ls -la "$GITHUB_WORKSPACE/aab"
+
+          # Metadata: show signingConfig lines in generated build.gradle for the log
+          grep -rn "signingConfig" . --include=build.gradle > "$GITHUB_WORKSPACE/aab/gradle-signing-config.txt" || true
+
+          APK_PATH="$GITHUB_WORKSPACE/apk/abcTrain-$v-android.apk"
+          AAB_PATH="$GITHUB_WORKSPACE/aab/abcTrain-$v-android.aab"
+          python3 "$GITHUB_WORKSPACE/tools/android/verify_package.py"             --apk "$APK_PATH" --aab "$AAB_PATH"             --out "$GITHUB_WORKSPACE/aab/manifest-facts.json"
+
+          python3 - << 'PYOUT'
+          import json, os
+          facts = json.load(open("aab/manifest-facts.json", encoding="utf-8"))
+          abis = facts["abis"]
+          if "arm64-v8a" in abis:
+              runner, emu_abi = "macos-latest", "arm64-v8a"
+          elif "x86_64" in abis:
+              runner, emu_abi = "ubuntu-latest", "x86_64"
+          else:
+              raise SystemExit("neither arm64-v8a nor x86_64 ABI in built APK: " + repr(abis))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"emu_runner={runner}\nemu_abi={emu_abi}\npackage_id={facts['packageId']}\n")
+          print("emulator choice:", runner, emu_abi)
+          PYOUT
+
+      - name: Keep the AAB
+        uses: actions/upload-artifact@v6
+        with:
+          name: abcTrain-android-aab
+          path: aab/
+
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v3
         with:
-          files: apk/*.apk
+          files: |
+            apk/*.apk
+            aab/*.aab
           prerelease: ${{ contains(github.ref_name, '-') }}
+
+  emu-smoke:
+    name: Android emulator smoke (APK install, launch, screenshots)
+    needs: apk
+    if: needs.apk.result == 'success' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[emu-check]') || contains(github.event.head_commit.message, '[mobile-sim]'))
+    runs-on: ${{ needs.apk.outputs.emu_runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Download APK artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: abcTrain-android
+          path: apk-dl
+
+      - name: Download AAB and package-facts artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: abcTrain-android-aab
+          path: aab-dl
+
+      - name: Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK, emulator and system image for APK ABI
+        timeout-minutes: 15
+        shell: bash
+        env:
+          SYS_ABI: ${{ needs.apk.outputs.emu_abi }}
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
+            for cand in "$HOME/Library/Android/sdk" "/usr/local/lib/android/sdk" "$HOME/Android/Sdk"; do
+              if [ -d "$cand" ]; then SDK_ROOT="$cand"; break; fi
+            done
+          fi
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
+            echo "Android SDK root not found" >&2
+            exit 1
+          fi
+          echo "Using Android SDK at $SDK_ROOT"
+
+          SM=""
+          for c in "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager; do
+            if [ -x "$c" ]; then SM="$c"; break; fi
+          done
+          if [ -z "$SM" ]; then
+            echo "sdkmanager not found under $SDK_ROOT/cmdline-tools" >&2
+            ls -la "$SDK_ROOT" >&2 || true
+            exit 1
+          fi
+          CT_DIR="$(dirname "$SM")"
+          AVD_MGR="$CT_DIR/avdmanager"
+
+          yes | "$SM" --licenses >/dev/null 2>&1 || true
+          LIST=$("$SM" --list 2>/dev/null || true)
+          IMG=""
+          for api in 34 35 33 36; do
+            cand="system-images;android-${api};google_apis;${SYS_ABI}"
+            if grep -qF "$cand" <<< "$LIST" || [ -d "$SDK_ROOT/system-images/android-$api/google_apis/$SYS_ABI" ]; then
+              IMG="$cand"
+              break
+            fi
+          done
+          if [ -z "$IMG" ]; then
+            echo "No google_apis system image for ABI $SYS_ABI in sdkmanager --list" >&2
+            exit 1
+          fi
+          echo "Installing/ensuring system image $IMG and emulator/platform-tools"
+          "$SM" "platform-tools" "emulator" "$IMG"
+
+          ADB="$SDK_ROOT/platform-tools/adb"
+          EMU="$SDK_ROOT/emulator/emulator"
+          test -x "$ADB"
+          test -x "$EMU"
+
+          DEV_PROFILE=$(python3 - "$SDK_ROOT/emulator/devices.xml" << 'PYDEV'
+          import sys, xml.etree.ElementTree as ET
+          path = sys.argv[1]
+          ids = []
+          try:
+              root = ET.parse(path).getroot()
+              for el in root.iter():
+                  if el.tag.split('}')[-1] == 'id' and el.text and el.text.strip():
+                      ids.append(el.text.strip())
+          except Exception as e:
+              print("devices.xml parse issue:", e, file=sys.stderr)
+          for i in ids:
+              if "pixel_6" in i:
+                  print(i); break
+          else:
+              pix = [x for x in ids if "pixel" in x]
+              print(pix[0] if pix else (ids[0] if ids else "pixel_6"))
+          PYDEV
+          )
+          echo "Creating AVD abc_emu with $IMG and profile $DEV_PROFILE"
+          echo "no" | "$AVD_MGR" create avd -n abc_emu -k "$IMG" -d "$DEV_PROFILE" --force
+
+          if [ -e /dev/kvm ]; then
+            sudo chmod 666 /dev/kvm || true
+          fi
+
+          {
+            echo "SDK_ROOT=$SDK_ROOT"
+            echo "ADB=$ADB"
+            echo "EMU=$EMU"
+            echo "SYS_ABI=$SYS_ABI"
+          } >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Boot emulator, install APK, run smoke and capture distinct screenshots
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$SDK_ROOT/platform-tools:$PATH"
+          EMU_LOG="$RUNNER_TEMP/emulator-console.log"
+          ACCEL="on"
+          if [ "$(uname -s)" != "Darwin" ] && [ ! -e /dev/kvm ]; then
+            ACCEL="off"
+          fi
+          "$EMU" -avd abc_emu -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot             -gpu swiftshader_indirect -accel "$ACCEL" > "$EMU_LOG" 2>&1 &
+          EMU_PID=$!
+
+          cleanup_emu() {
+            set +e
+            "$ADB" -s emulator-5554 emu kill >/dev/null 2>&1 || true
+            kill "$EMU_PID" >/dev/null 2>&1 || true
+            wait "$EMU_PID" 2>/dev/null || true
+          }
+          trap cleanup_emu EXIT
+
+          "$ADB" -s emulator-5554 wait-for-device
+          booted=""
+          for i in $(seq 1 100); do
+            booted=$("$ADB" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+            if [ "$booted" = "1" ]; then break; fi
+            sleep 2
+          done
+          if [ "$booted" != "1" ]; then
+            echo "Emulator did not boot to sys.boot_completed=1 in 200 s" >&2
+            tail -n 120 "$EMU_LOG" >&2 || true
+            exit 1
+          fi
+          echo "Emulator booted; settling 8 s"
+          sleep 8
+
+          APK_FILE=$(find apk-dl -name '*.apk' -type f | head -1)
+          if [ -z "$APK_FILE" ]; then
+            echo "Downloaded APK not found in apk-dl" >&2
+            ls -laR apk-dl >&2 || true
+            exit 1
+          fi
+          echo "Installing and smoke-testing $APK_FILE"
+
+          if ! python3 tools/android/emu_smoke.py               --apk "$APK_FILE" --out-dir "$GITHUB_WORKSPACE/emu-shots"               --serial emulator-5554 --package "${{ needs.apk.outputs.package_id }}"               --facts-json "$GITHUB_WORKSPACE/aab-dl/manifest-facts.json"               --abi "$SYS_ABI"; then
+            echo "=== emulator console tail ===" >&2
+            tail -n 120 "$EMU_LOG" >&2 || true
+            echo "=== adb logcat tail ===" >&2
+            "$ADB" -s emulator-5554 logcat -d -v brief 2>/dev/null | tail -n 200 >&2 || true
+            exit 1
+          fi
+
+          cp aab-dl/manifest-facts.json "$GITHUB_WORKSPACE/emu-shots/manifest-facts.json" || true
+          ls -la "$GITHUB_WORKSPACE/emu-shots"
+
+      - name: Upload Android emulator screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: android-emu-screenshots
+          path: emu-shots/
+          if-no-files-found: warn
+
+      - name: Publish Android emulator screenshots to ci-results branch
+        if: success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          AUTH_B64=$(printf 'x-access-token:%s' "${GH_TOKEN:-}" | base64 | tr -d '\n')
+          export GIT_CONFIG_COUNT='1'
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
+          export GIT_TERMINAL_PROMPT='0'
+
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}.git"
+          WORK=/tmp/android-emu-results
+
+          for attempt in 1 2 3 4; do
+            rm -rf "$WORK"
+            git clone --depth 1 --branch ci-results-abctrain "$REPO_URL" "$WORK"
+            cd "$WORK"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git remote get-url origin >/dev/null 2>&1 || git remote add origin "$REPO_URL"
+            rm -rf latest-android-emu
+            mkdir -p latest-android-emu
+            cp -R "$GITHUB_WORKSPACE/emu-shots/." latest-android-emu/
+            {
+              echo "sha=${{ github.sha }}"
+              echo "run_id=${{ github.run_id }}"
+              echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            } > latest-android-emu/summary.txt
+            if git status --porcelain | grep -q .; then
+              git add -A latest-android-emu
+              git commit -m "ci: android emulator smoke screenshots (run ${{ github.run_id }})"
+            fi
+            if git push origin HEAD:ci-results-abctrain; then
+              echo "Published latest-android-emu (attempt $attempt)"
+              exit 0
+            fi
+            echo "push attempt $attempt rejected (non-ff race) - rebasing and retrying"
+            cd "$GITHUB_WORKSPACE"
+          done
+          echo "failed to publish android emu results after retries" >&2
+          exit 1
