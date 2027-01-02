@@ -1,8 +1,8 @@
-sha=ab71b537c0c1588ec1eb2f9a4b61af3f11c3da01
-version=v2.3.0-43-gab71b53
+sha=9eed196e7a4f2845074d474813b089eed395b8bc
+version=v2.3.0-44-g9eed196
 vst3-build.exit=0
 bundles_count=3
 ok=true
-ABC-Learner-Comp.vst3.zip size=26782597 sha256=36991dd51fba119dc3623e1c52bd10e9ca2b29cf6422201a6498afdd18401cf2
-ABC-Learner-EQ.vst3.zip size=26810169 sha256=f619c164e3848819441d2de24434dae28aea9dd6ff8bb420e0ecdf3835366d42
-ABC-Learner-Verb.vst3.zip size=26819053 sha256=6de8c129f7afc6b7a6802925d4a803d293527bb47c14d0c485ba5b50a335df06
+ABC-Learner-Comp.vst3.zip size=26782596 sha256=3ff8843abadc57b7b7ff15a6437376670866bfb8a1f8cc4efc7abbf34f651e9e
+ABC-Learner-EQ.vst3.zip size=26810167 sha256=3e56e437301de8edeab0a6a5615f21ea99a3c0ebbaaaeb015b64e580a01b572c
+ABC-Learner-Verb.vst3.zip size=26819053 sha256=7a2bcc9625bcd107a46ad889949dd3b7580b5557539c4f1ace18a5f58ae661aa
