@@ -1,97 +1,19 @@
+APK installed in 12.8s
 launcher activity resolved: ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity
-first-capture-0: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-first-capture-0: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-first capture attempt 0: pid='3812' lumaStd=33.89
-ACCEPTED 01-start.png action=cold launch + 14s settle std=33.89 minDiff=1.0000
-pre-1: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-1: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (842,2160) fraction (0.78,0.90) (brought app back to foreground)): std=33.64, minDiffRatio=0.0007
-pre-2: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-2: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (702,2160) fraction (0.65,0.90) (brought app back to foreground)): std=33.12, minDiffRatio=0.0028
-pre-3: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-3: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (540,840) fraction (0.50,0.35) (brought app back to foreground)): std=33.89, minDiffRatio=0.0000
-pre-4: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-4: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (324,1008) fraction (0.30,0.42) (brought app back to foreground)): std=33.60, minDiffRatio=0.0015
-pre-5: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-5: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (756,1008) fraction (0.70,0.42) (brought app back to foreground)): std=33.12, minDiffRatio=0.0022
-pre-6: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-6: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (540,1392) fraction (0.50,0.58) (brought app back to foreground)): std=33.89, minDiffRatio=0.0000
-pre-7: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-7: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (302,1392) fraction (0.28,0.58) (brought app back to foreground)): std=33.60, minDiffRatio=0.0018
-pre-8: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-8: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (777,1392) fraction (0.72,0.58) (brought app back to foreground)): std=33.30, minDiffRatio=0.0000
-pre-9: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-9: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (540,1728) fraction (0.50,0.72) (brought app back to foreground)): std=33.88, minDiffRatio=0.0000
-pre-10: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-10: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (curated: tap (810,2064) fraction (0.75,0.86) (brought app back to foreground)): std=33.60, minDiffRatio=0.0018
-pre-11: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-11: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (345,530) fraction (0.32,0.22) (brought app back to foreground)): std=33.90, minDiffRatio=0.0001
-pre-12: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-12: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (540,530) fraction (0.50,0.22) (brought app back to foreground)): std=33.38, minDiffRatio=0.0000
-pre-13: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-13: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (734,530) fraction (0.68,0.22) (brought app back to foreground)): std=33.60, minDiffRatio=0.0014
-pre-14: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-14: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (345,516) fraction (0.32,0.21) (brought app back to foreground)): std=33.87, minDiffRatio=0.0001
-pre-15: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-15: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (540,516) fraction (0.50,0.21) (brought app back to foreground)): std=33.49, minDiffRatio=0.0000
-pre-16: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-16: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (734,516) fraction (0.68,0.21) (brought app back to foreground)): std=33.60, minDiffRatio=0.0016
-pre-17: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-17: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (345,410) fraction (0.32,0.17) (brought app back to foreground)): std=33.90, minDiffRatio=0.0001
-pre-18: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-18: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (540,410) fraction (0.50,0.17) (brought app back to foreground)): std=33.58, minDiffRatio=0.0000
-pre-19: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-19: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-1: tap (734,410) fraction (0.68,0.17) (brought app back to foreground)): std=33.59, minDiffRatio=0.0019
-pre-20: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-20: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (back-nav-1: KEYCODE_BACK (brought app back to foreground)): std=33.90, minDiffRatio=0.0001
-pre-21: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-21: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-2: tap (345,530) fraction (0.32,0.22) (brought app back to foreground)): std=33.14, minDiffRatio=0.0032
-pre-22: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-22: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-2: tap (540,530) fraction (0.50,0.22) (brought app back to foreground)): std=33.63, minDiffRatio=0.0006
-pre-23: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-23: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-2: tap (734,530) fraction (0.68,0.22) (brought app back to foreground)): std=33.89, minDiffRatio=0.0001
-pre-24: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-24: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-2: tap (345,516) fraction (0.32,0.21) (brought app back to foreground)): std=33.09, minDiffRatio=0.0024
-pre-25: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-25: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
-skip candidate (hotspot-2: tap (540,516) fraction (0.50,0.21) (brought app back to foreground)): std=33.61, minDiffRatio=0.0009
-pre-26: app not current focus (mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}), bringing app to front
-pre-26: focus after relaunch: mCurrentFocus=Window{5a6c5fd u0 ImmersiveModeConfirmation} | mFocusedApp=ActivityRecord{12e6021 u0 ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity t8}
+first-capture-0: app not current focus (mCurrentFocus=Window{cf19fdf u0 ImmersiveModeConfirmation}), bringing app to front
+first-capture-0: after relaunch focus=mCurrentFocus=Window{cf19fdf u0 ImmersiveModeConfirmation} pid='4092'
+first capture attempt 0: pid='4092' inFocus=False size=1080x2400 lumaStd=33.98 elapsed=30.9s
+ACCEPTED 01-start.png (1080x2400, 905122 B) std=33.98 minDiff=1.0000 action=cold launch settle t=31.0s
+pre-1: app not current focus (mCurrentFocus=Window{cf19fdf u0 ImmersiveModeConfirmation}), bringing app to front
+pre-1: after relaunch focus=mCurrentFocus=Window{cf19fdf u0 ImmersiveModeConfirmation} pid='4092'
 Traceback (most recent call last):
-  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 438, in <module>
+  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 488, in <module>
     main()
     ~~~~^^
-  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 381, in main
-    if perform_and_capture(f"hotspot-{extra}", "tap", fx, fy):
-       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 358, in perform_and_capture
-    run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
-    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 127, in run_adb
-    raise RuntimeError(f"adb failed rc={r.returncode}: {cmd}\n{r.stdout[-300:]}\n{r.stderr[-300:]}")
-RuntimeError: adb failed rc=1: ['adb', '-s', 'emulator-5554', 'shell', 'am', 'start', '-n', 'ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity']
-b''
-b"adb: device 'emulator-5554' not found\n"
+  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 425, in main
+    perform_and_capture("curated", spec[0], *spec[1:])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 417, in perform_and_capture
+    body, ctype = capture_screen()
+    ^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2, got 5)

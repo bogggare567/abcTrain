@@ -1,0 +1,532 @@
+sks should be enqueued. feature supported: false, feature enabled: false, eligible / has registered key: false, C11N: false
+I/Bugle   ( 4229): VerifiedSmsStartupTask: Not enqueuing VSMS periodic task, VSMS is disabled or not supported.
+I/Bugle   ( 4229): VerifiedSmsStartupTask: Not calling C11N to get phone numbers.
+W/LocationOracle( 1751): No location returned by GMS core getLastLocation()
+I/NetworkRecognitionRnr( 1751): Using pair HTTP connection
+E/A       ( 1751): onError
+E/A       ( 1751): com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+E/A       ( 1751): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+E/A       ( 1751): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+E/A       ( 1751): 	at com.google.cd.g.a.f.e(PG:2)
+E/A       ( 1751): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+E/A       ( 1751): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+E/A       ( 1751): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+E/A       ( 1751): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+E/A       ( 1751): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/A       ( 1751): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/A       ( 1751): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+E/A       ( 1751): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/A       ( 1751): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/A       ( 1751): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/A       ( 1751): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/A       ( 1751): 	at java.lang.Thread.run(Thread.java:1012)
+E/A       ( 1751): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+E/A       ( 1751): Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+E/A       ( 1751): 	... 15 more
+E/A       ( 1751): Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+E/A       ( 1751): 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+E/A       ( 1751): 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+E/A       ( 1751): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+E/A       ( 1751): 	... 12 more
+E/cr_CronetUrlRequestContext( 1751): Exception in upload method
+E/cr_CronetUrlRequestContext( 1751): com.google.android.apps.gsa.shared.r.d: Error code: 262182
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.i(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:12)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.c.a(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:17)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.bf.execute(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.i(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:12)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.j.a(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.m(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.c.a(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.l(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.common.util.concurrent.d.cancel(PG:8)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.cd.g.a.f.e(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+E/cr_CronetUrlRequestContext( 1751): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+E/cr_CronetUrlRequestContext( 1751): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+E/cr_CronetUrlRequestContext( 1751): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/cr_CronetUrlRequestContext( 1751): 	at java.lang.Thread.run(Thread.java:1012)
+E/cr_CronetUrlRequestContext( 1751): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+I/A       ( 1751): [Upload] Connected
+W/A       ( 1751): Failed to sync device settings.
+I/A       ( 1751): Retrying to sync device settings.
+W/JobScheduler(  524): Job didn't exist in JobStore: 6e45158 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+I/netd    (  337): tetherGetStats() -> {[]} <0.35ms>
+W/SearchServiceCore( 1751): Abort, client detached.
+W/SearchServiceCore( 1751): Abort, client detached.
+I/netd    (  337): bandwidthSetGlobalAlert(2097152) <0.16ms>
+I/Checkin ( 1499): [CheckinOperation] Starting Checkin: Default Task Reason : 1 Force : false UserId : 0 Start time : 87857
+I/CheckinUtil( 1499): Classify the device as Phone. [CONTEXT service_id=130 ]
+I/GCM-GMS ( 1499): Got GMS registration
+I/RemoteProvisionSysSvc(  524): getRegistration(android.hardware.security.keymint.IRemotelyProvisionedComponent/default)
+I/RegistrationProxy(  524): onServiceConnected: com.android.rkpdapp.service.RemoteProvisioningService
+I/RegistrationProxy(  524): IGetRegistrationCallback.onSuccess
+I/servicemanager(    0): Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+I/RemoteProvisionSysSvc(  524): Fetching key 10131 for client 36072303
+I/RegistrationProxy(  524): getKeyAsync operation started with callback 99729532
+I/RkpdRegistrationBinder( 3739): Key requested for : android.hardware.security.keymint.IRemotelyProvisionedComponent/default, clientUid: 1017, keyId: 10131, callback: 181429740
+I/RkpdRegistrationBinder( 3739): Key successfully assigned to client
+I/RemoteProvisionSysSvc(  524): Successfully fetched key for client 36072303
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService finished executing. cause:5 result: 1 elapsed_millis: 1221 uptime_millis: 1221 exec_start_elapsed_seconds: 86 [CONTEXT service_id=218 ]
+I/LockboxIntentOp( 1418): Completed task: true [CONTEXT service_id=26 ]
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:5 exec_start_elapsed_seconds: 88 [CONTEXT service_id=218 ]
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:5 result: 1 elapsed_millis: 68 uptime_millis: 68 exec_start_elapsed_seconds: 88 [CONTEXT service_id=218 ]
+I/Checkin ( 1499): [AndroidCheckinProtoModule] Checkin reason type: 1 attempt count: 1.
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 88 [CONTEXT service_id=218 ]
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 30 uptime_millis: 30 exec_start_elapsed_seconds: 88 [CONTEXT service_id=218 ]
+D/EGL_emulation( 4092): app_time_stats: avg=204.82ms min=174.00ms max=289.14ms count=5
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 88 [CONTEXT service_id=218 ]
+I/TapAndPay( 1418): Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+W/Pay     ( 1499): Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+E/Pay     ( 1499): [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+D/BoundBrokerSvc( 1499): onBind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+D/BoundBrokerSvc( 1499): Loading bound service for intent: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+D/TrafficStats( 3141): tagSocket(117) with statsTag=0x1809, statsUid=-1
+D/TrafficStats( 3141): tagSocket(117) with statsTag=0x1809, statsUid=-1
+D/TrafficStats( 3141): tagSocket(117) with statsTag=0x1809, statsUid=-1
+D/StatusBarIconController(  827): ignoring old pipeline callbacks, because the new mobile icons are enabled
+D/mediaserver(  474): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+D/mediaserver(  474): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+D/EGL_emulation(  827): app_time_stats: avg=1438.23ms min=1438.23ms max=1438.23ms count=1
+I/Pay     ( 1499): Migration flag not enabled. [CONTEXT service_id=198 ]
+W/ElapsedTimeUtils( 1041): getElapsedTime: sSuwFinishedTimeStamp is null
+D/SliceBuilder( 1041): Creating slice for: com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreferenceController
+D/SliceBuilder( 1041): Creating slice for: com.android.settings.gestures.DoubleTapPowerPreferenceController
+D/AudioFlinger(  398): mixer(0x700980add930) throttle end: throttle time(11)
+D/SettingsSliceProvider( 1041): content://com.android.settings.slices/action/hardware_info_device_model loaded from cache
+W/ActivityTaskManager(  524): callingPackage for (uid=2000, pid=4827) has no WPC
+D/KeyguardService(  827): setOccluded(false)
+D/KeyguardViewMediator(  827): setOccluded(false)
+D/KeyguardViewMediator(  827): handleSetOccluded(false)
+I/ActivityTaskManager(  524): START u0 {flg=0x10000000 cmp=ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+D/WindowManagerShell(  827): onActivityRestartAttempt: ComponentInfo{ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity}
+I/Pay     ( 1499): Attempting migration; GP2 not installed. [CONTEXT service_id=198 ]
+W/SystemServiceRegistry( 3141): No service published for: persistent_data_block
+I/gs.intelligence( 3873): Background young concurrent copying GC freed 71661(4319KB) AllocSpace objects, 164(4652KB) LOS objects, 60% free, 5940KB/14MB, paused 30us,14us total 173.422ms
+D/BoundBrokerSvc( 1418): onUnbind: Intent { act=com.google.android.gms.auth.proximity.devicesyncservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+I/Pay     ( 1499): Attempting migration; GP2 not installed. [CONTEXT service_id=198 ]
+I/.gms.persistent( 1418): Background young concurrent copying GC freed 192515(10MB) AllocSpace objects, 2(40KB) LOS objects, 33% free, 22MB/33MB, paused 59.790ms,35us total 211.671ms
+W/binder:3141_4( 3141): type=1400 audit(0.0:35): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/libc    ( 3141): Access denied finding property "persist.adb.tls_server.enable"
+W/binder:3141_4( 3141): type=1400 audit(0.0:36): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+W/libc    ( 3141): Access denied finding property "service.adb.tls.port"
+I/Pay     ( 1499): Migration flag not enabled. [CONTEXT service_id=198 ]
+I/Pay     ( 1499): Migration flag not enabled. [CONTEXT service_id=198 ]
+I/Pay     ( 1499): Migration flag not enabled. [CONTEXT service_id=198 ]
+I/Pay     ( 1499): Migration flag not enabled. [CONTEXT service_id=198 ]
+I/Pay     ( 1499): [SeTosMigration] walletJpEligibility is not enabled [CONTEXT service_id=198 ]
+I/Pay     ( 1499): Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+I/Pay     ( 1499): Migration flag not enabled. [CONTEXT service_id=198 ]
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 781 uptime_millis: 781 exec_start_elapsed_seconds: 88 [CONTEXT service_id=218 ]
+I/resolv  (  337): GetAddrInfoHandler::run: {101 786533 101 983141 10131 0}
+I/resolv  (  337): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2aee6453d0
+I/resolv  (  337): doQuery: rcode=0, ancount=8, return value=168
+I/resolv  (  337): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2a5e6470d0
+I/resolv  (  337): doQuery: rcode=0, ancount=8, return value=264
+D/TrafficStats( 1499): tagSocket(115) with statsTag=0x30000408, statsUid=-1
+W/Conscrypt( 1499): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1499): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+D/BoundBrokerSvc( 1418): onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+W/Conscrypt( 1499): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 89 [CONTEXT service_id=218 ]
+I/TapAndPay( 1418): Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 77 uptime_millis: 77 exec_start_elapsed_seconds: 89 [CONTEXT service_id=218 ]
+D/EGL_emulation( 4092): app_time_stats: avg=201.32ms min=146.49ms max=279.38ms count=5
+W/Conscrypt( 1499): Could not set socket write timeout: java.net.SocketException: Socket closed
+W/Conscrypt( 1499): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+W/Conscrypt( 1499): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+D/AudioFlinger(  398): mixer(0x700980add930) throttle end: throttle time(10)
+I/netd    (  337): tetherGetStats() -> {[]} <0.36ms>
+I/netd    (  337): bandwidthRemoveInterfaceQuota(eth0) <0.39ms>
+I/netd    (  337): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.38ms>
+I/netd    (  337): bandwidthSetGlobalAlert(2097152) <0.09ms>
+I/Checkin ( 1499): [CheckinRequestProcessor] updateCheckinIdTokenFileFromResponse, Reading existing AID
+I/Checkin ( 1499): [CheckinRequestProcessor] Default Task : Checkin Succeeded: https://android.googleapis.com/checkin (fragment #1).
+I/system_server(  524): Background young concurrent copying GC freed 788235(21MB) AllocSpace objects, 12(1136KB) LOS objects, 38% free, 31MB/51MB, paused 250us,291us total 314.198ms
+I/Checkin ( 1499): [CheckinOperation] Checkin Operation finished with result: SUCCESS finish time: 89451.
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 89 [CONTEXT service_id=218 ]
+E/AndroidFutures( 1562): Failed updating experiments for package com.google.android.apps.wellbeing.device#com.google.android.apps.wellbeing
+E/AndroidFutures( 1562): lnc: Timed out: lmb@bc7cccb[status=PENDING, info=[delegate=[lkh@47a3ca8[status=PENDING, info=[inputFuture=[ljo@87733c1[status=PENDING, info=[exceptionType=[class java.util.concurrent.TimeoutException], fallback=[bwg@4cc0766]]]], function=[propagating=[gxy@4046aa7]]]]]]]
+E/AndroidFutures( 1562): 	at tk_trace.Updating experiments(Unknown Source:0)
+E/AndroidFutures( 1562): 	at tk_trace.handleBroadcast(Unknown Source:0)
+E/AndroidFutures( 1562): 	at tk_trace.Broadcast to com.google.apps.tiktok.experiments.phenotype.ConfigurationUpdatedReceiver_Receiver com.google.android.gms.phenotype.UPDATE(Unknown Source:0)
+E/AndroidFutures( 1562): 	Suppressed: ksm: 
+E/AndroidFutures( 1562): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+E/AndroidFutures( 1562): 		at tk_trace.Fetching experiments for device(unfinished)(Unknown Source:0)
+E/AndroidFutures( 1562): 		at tk_trace.Updating experiments 0 ms(Unknown Source:0)
+I/PhenotypeBackgroundRecv( 1562): Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.wellbeing
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 244 uptime_millis: 244 exec_start_elapsed_seconds: 89 [CONTEXT service_id=218 ]
+I/PhenotypeBackgroundRecv( 1562): Skipping com.google.android.apps.wellbeing.device#com.google.android.apps.wellbeing which doesn't use ProcessStable flags.
+D/CompatibilityChangeReporter(  524): Compat change id reported: 266524688; UID 10132; state: DISABLED
+D/ConnectivityService(  524): requestNetwork for uid/pid:10132/1751 activeRequest: null callbackRequest: 123 [NetworkRequest [ REQUEST id=123, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+I/netd    (  337): networkSetPermissionForNetwork(100, 0) <1.14ms>
+D/ConnectivityService(  524): NetReassign [123 : null → 100] [c 0] [a 22] [i 1]
+D/ConnectivityService(  524): reportNetworkConnectivity(101, false) by 10132
+D/NetworkMonitor/101(  974): Forcing reevaluation for UID 10132. Dns signal count: 0
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+D/TrafficStats(  974): tagSocket(109) with statsTag=0xffffff81, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+D/TrafficStats(  974): tagSocket(109) with statsTag=0xffffff81, statsUid=-1
+E/MendelPackageState( 4229): Failed to fetch after encountering old config
+E/MendelPackageState( 4229): ctft: Timed out: ctef@152e00b[status=PENDING, info=[delegate=[ctaz@40eeee8[status=PENDING, info=[inputFuture=[byrl@6969901[status=PENDING, info=[bphe@883a3a6]]], exceptionType=[class bnmn], fallback=[chaj@44d71e7]]]]]]
+E/MendelPackageState( 4229): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+E/MendelPackageState( 4229): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+E/MendelPackageState( 4229): 	at tk_trace.Application.onCreate(Unknown Source:0)
+E/MendelPackageState( 4229): 	at tk_trace.Application creation(Unknown Source:0)
+E/MendelPackageState( 4229): 	at tk_trace.BuglePhoneApplicationBase#attatchBaseContext(Unknown Source:0)
+E/MendelPackageState( 4229): 	Suppressed: cnqp: 
+E/MendelPackageState( 4229): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+I/resolv  (  337): ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2b2e63d0b0
+I/resolv  (  337): ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2b2e63d970
+I/resolv  (  337): ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2a5e645310
+I/resolv  (  337): ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2bee640eb0
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/NetworkMonitor/101(  974): PROBE_DNS www.google.com 66ms OK 142.251.157.119,142.251.155.119,142.251.156.119,142.251.153.119,142.251.150.119,142.251.154.119,142.251.152.119,142.251.151.119,2001:4860:482d:7700::,2001:4860:4829:7700::,2001:4860:4828:7700::,2001:4860:4826:7700::,2001:4860:4827:7700::,2001:4860:482c:7700::,2001:4860:482b:7700::,2001:4860:482a:7700::
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+D/NetworkMonitor/101(  974): PROBE_DNS connectivitycheck.gstatic.com 72ms OK 142.251.150.120,2001:4860:4826:7800::
+I/resolv  (  337): GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+I/resolv  (  337): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2bee640eb0
+I/resolv  (  337): doQuery: rcode=0, ancount=8, return value=160
+I/resolv  (  337): GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+I/resolv  (  337): res_nmkquery: (QUERY, IN, A)
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2b2e63d970
+I/resolv  (  337): doQuery: rcode=0, ancount=1, return value=63
+I/resolv  (  337): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2a5e645310
+I/resolv  (  337): doQuery: rcode=0, ancount=8, return value=256
+D/TrafficStats(  974): tagSocket(108) with statsTag=0xffffff81, statsUid=-1
+I/resolv  (  337): res_nmkquery: (QUERY, IN, AAAA)
+I/resolv  (  337): resolv_cache_lookup: FOUND IN CACHE entry=0x7e2b2e63d0b0
+I/resolv  (  337): doQuery: rcode=0, ancount=1, return value=75
+D/TrafficStats(  974): tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+I/PermissionControllerServiceImpl(  832): Updating user sensitive for user 0
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.udc.service.UdcContextInitService started execution. cause:5 exec_start_elapsed_seconds: 89 [CONTEXT service_id=218 ]
+D/NetworkMonitor/101(  974): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=47ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 02 Jan 2027 09:11:11 GMT], X-Android-Received-Millis=[1798881071013], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798881070999]}
+D/NetworkMonitor/101(  974): PROBE_HTTPS https://www.google.com/generate_204 time=88ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sat, 02 Jan 2027 09:11:11 GMT], X-Android-Received-Millis=[1798881071051], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798881071024]}
+D/NetworkMonitor/101(  974): isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=168ms
+D/ConnectivityService(  524): [101 WIFI] validation passed
+I/FuseDaemon( 1648): Background young concurrent copying GC freed 20929(1271KB) AllocSpace objects, 31(620KB) LOS objects, 35% free, 3510KB/5455KB, paused 27us,12us total 121.216ms
+E/AndroidFutures( 4229): Failed to obtain initial snapshot
+E/AndroidFutures( 4229): ctft: Timed out: ctef@8754583[status=PENDING, info=[delegate=[ctaz@b6eb300[status=PENDING, info=[inputFuture=[byrl@aac6739[status=PENDING, info=[bphe@1f1817e]]], exceptionType=[class bnmn], fallback=[chaj@44d71e7]]]]]]
+E/AndroidFutures( 4229): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+E/AndroidFutures( 4229): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+E/AndroidFutures( 4229): 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+E/AndroidFutures( 4229): 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+E/AndroidFutures( 4229): 	at tk_trace.Startup Listeners(Unknown Source:0)
+E/AndroidFutures( 4229): 	at tk_trace.Application.onCreate(Unknown Source:0)
+E/AndroidFutures( 4229): 	at tk_trace.Application creation(Unknown Source:0)
+E/AndroidFutures( 4229): 	at tk_trace.BuglePhoneApplicationBase#attatchBaseContext(Unknown Source:0)
+E/AndroidFutures( 4229): 	Suppressed: cnqp: 
+E/AndroidFutures( 4229): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+I/SnapshotHandler( 4229): Unable to retrieve flag snapshot for com.google.android.libraries.consentverifier#com.google.android.apps.messaging, using defaults.
+I/NetworkScheduler.Stats( 1418): Task com.google.android.gms/com.google.android.gms.udc.service.UdcContextInitService finished executing. cause:5 result: 1 elapsed_millis: 281 uptime_millis: 281 exec_start_elapsed_seconds: 89 [CONTEXT service_id=218 ]
+W/ModernMediaScanner( 1648): Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=10170, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=<unknown>, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1720722121, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=192000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/ringtones/Perseus.ogg, _size=236343, album=ringtones, genre=null, is_alarm=0, title=Perseus, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+W/ModernMediaScanner( 1648): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ModernMediaScanner( 1648): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+W/ModernMediaScanner( 1648): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+W/ModernMediaScanner( 1648): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+W/ModernMediaScanner( 1648): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:456)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:611)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:575)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder.$r8$lambda$z6PmNgi8nEawad46M5nyYc14aRM(SQLiteQueryBuilder.java:0)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder$$ExternalSyntheticLambda4.apply(R8$$SyntheticClass:0)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:574)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$20(MediaProvider.java:4846)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.$r8$lambda$A8_bSAcDGkyGiCcvRo57xoMQkf8(MediaProvider.java:0)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda39.apply(R8$$SyntheticClass:0)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:4836)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:4818)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:5287)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:4980)
+W/ModernMediaScanner( 1648): 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+W/ModernMediaScanner( 1648): 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+W/ModernMediaScanner( 1648): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2653)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:5339)
+W/ModernMediaScanner( 1648): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2644)
+W/ModernMediaScanner( 1648): 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2246)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:938)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:928)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:834)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:319)
+W/ModernMediaScanner( 1648): 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+W/ModernMediaScanner( 1648): 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:435)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:398)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:387)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:246)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1939)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:204)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:172)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:95)
+W/ModernMediaScanner( 1648): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+W/ModernMediaScanner( 1648): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+W/ModernMediaScanner( 1648): 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+W/ModernMediaScanner( 1648): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/ModernMediaScanner( 1648): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/ModernMediaScanner( 1648): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/ModernMediaScanner( 1648): 	at java.lang.Thread.run(Thread.java:1012)
+W/ModernMediaScanner( 1648): Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=3498, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=<unknown>, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1720722121, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=80000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/ringtones/CanisMajor.ogg, _size=31133, album=ringtones, genre=null, is_alarm=0, title=Canis Major, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+W/ModernMediaScanner( 1648): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+W/ModernMediaScanner( 1648): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+W/ModernMediaScanner( 1648): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+W/ModernMediaScanner( 1648): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+W/ModernMediaScanner( 1648): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:456)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:611)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:575)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder.$r8$lambda$z6PmNgi8nEawad46M5nyYc14aRM(SQLiteQueryBuilder.java:0)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder$$ExternalSyntheticLambda4.apply(R8$$SyntheticClass:0)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:574)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$20(MediaProvider.java:4846)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.$r8$lambda$A8_bSAcDGkyGiCcvRo57xoMQkf8(MediaProvider.java:0)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda39.apply(R8$$SyntheticClass:0)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:4836)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:4818)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:5287)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:4980)
+W/ModernMediaScanner( 1648): 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+W/ModernMediaScanner( 1648): 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+W/ModernMediaScanner( 1648): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2653)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:5339)
+W/ModernMediaScanner( 1648): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2644)
+W/ModernMediaScanner( 1648): 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2246)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:938)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:928)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:834)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:319)
+W/ModernMediaScanner( 1648): 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+W/ModernMediaScanner( 1648): 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:435)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:398)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:387)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:246)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1939)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:204)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:172)
+W/ModernMediaScanner( 1648): 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:95)
+W/ModernMediaScanner( 1648): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+W/ModernMediaScanner( 1648): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+W/ModernMediaScanner( 1648): 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+W/ModernMediaScanner( 1648): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/ModernMediaScanner( 1648): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/ModernMediaScanner( 1648): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/ModernMediaScanner( 1648): 	at java.lang.Thread.run(Thread.java:1012)
+I/gs.intelligence( 3873): Background concurrent copying GC freed 178518(8510KB) AllocSpace objects, 15(2780KB) LOS objects, 49% free, 5525KB/10MB, paused 120us,6us total 149.362ms
+D/EGL_emulation( 4092): app_time_stats: avg=166.74ms min=113.92ms max=188.68ms count=7
+W/YouTubeMusic( 1739): Could not register for notifications with InnerTube: 
+W/YouTubeMusic( 1739): abqx: zvm: Precondition check failed.
+W/YouTubeMusic( 1739): 	at abqn.apply(Unknown Source:4)
+W/YouTubeMusic( 1739): 	at yyi.r(PG:5)
+W/YouTubeMusic( 1739): 	at yyi.b(PG:2)
+W/YouTubeMusic( 1739): 	at abqp.d(PG:4)
+W/YouTubeMusic( 1739): 	at agsb.c(PG:63)
+W/YouTubeMusic( 1739): 	at agsb.j(PG:38)
+W/YouTubeMusic( 1739): 	at agsb.d(PG:3)
+W/YouTubeMusic( 1739): 	at agrz.run(Unknown Source:2)
+W/YouTubeMusic( 1739): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+W/YouTubeMusic( 1739): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+W/YouTubeMusic( 1739): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/YouTubeMusic( 1739): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/YouTubeMusic( 1739): 	at smg.run(PG:2)
+W/YouTubeMusic( 1739): 	at java.lang.Thread.run(Thread.java:1012)
+W/YouTubeMusic( 1739): 	at snu.run(PG:5)
+W/YouTubeMusic( 1739): Caused by: zvm: Precondition check failed.
+W/YouTubeMusic( 1739): 	at abpb.e(PG:5)
+W/YouTubeMusic( 1739): 	at zhp.f(PG:1)
+W/YouTubeMusic( 1739): 	at zhp.e(PG:1)
+W/YouTubeMusic( 1739): 	at zgl.run(PG:19)
+W/YouTubeMusic( 1739): 	at aosb.run(PG:3)
+W/YouTubeMusic( 1739): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+W/YouTubeMusic( 1739): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+W/YouTubeMusic( 1739): 	at yxr.run(PG:11)
+W/YouTubeMusic( 1739): 	at java.lang.Thread.run(Thread.java:1012)
+W/YouTubeMusic( 1739): Caused by: efc
+W/YouTubeMusic( 1739): 	at zgl.run(PG:13)
+W/YouTubeMusic( 1739): 	... 5 more
+D/ActivityManager(  524): freezing 1560 com.google.android.ext.services
+E/AndroidFutures( 2756): Failed updating experiments for package com.google.android.libraries.search.audio.device#com.google.android.tts
+E/AndroidFutures( 2756): fxa: 
+E/AndroidFutures( 2756): 	at tk_trace.Updating experiments(Unknown Source:0)
+E/AndroidFutures( 2756): 	at tk_trace.handleBroadcast(Unknown Source:0)
+E/AndroidFutures( 2756): 	at tk_trace.Broadcast to com.google.apps.tiktok.experiments.phenotype.ConfigurationUpdatedReceiver_Receiver com.google.android.gms.phenotype.UPDATE(Unknown Source:0)
+E/AndroidFutures( 2756): 	Suppressed: fwz: 
+E/AndroidFutures( 2756): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+E/AndroidFutures( 2756): 		at tk_trace.Fetching experiments for device(unfinished)(Unknown Source:0)
+E/AndroidFutures( 2756): 		at tk_trace.Updating experiments 0 ms(Unknown Source:0)
+E/AndroidFutures( 2756): 	Suppressed: crq: Thread[Lite Thread #0,5,main] in state WAITING blocked on java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@66f24ee
+E/AndroidFutures( 2756): 		at jdk.internal.misc.Unsafe.park(Native Method)
+E/AndroidFutures( 2756): 		at java.util.concurrent.locks.LockSupport.park(LockSupport.java:341)
+E/AndroidFutures( 2756): 		at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:506)
+E/AndroidFutures( 2756): 		at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3466)
+E/AndroidFutures( 2756): 		at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3437)
+E/AndroidFutures( 2756): 		at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1623)
+E/AndroidFutures( 2756): 		at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+E/AndroidFutures( 2756): 		at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1071)
+E/AndroidFutures( 2756): 		at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1131)
+E/AndroidFutures( 2756): 		at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+E/AndroidFutures( 2756): 		at bqj.run(PG:3)
+E/AndroidFutures( 2756): 		at java.lang.Thread.run(Thread.java:1012)
+E/AndroidFutures( 2756): 		at crf.run(PG:5)
+E/AndroidFutures( 2756): 	Caused by: fxa: 
+E/AndroidFutures( 2756): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+E/AndroidFutures( 2756): 		at tk_trace.Fetching experiments for device(Unknown Source:0)
+E/AndroidFutures( 2756): 		at tk_trace.Updating experiments(Unknown Source:0)
+I/PhenotypeBackgroundRecv( 2756): Skipping com.google.android.libraries.search.device#com.google.android.tts which doesn't use ProcessStable flags.
+I/netd    (  337): tetherGetStats() -> {[]} <0.29ms>
+I/netd    (  337): bandwidthSetGlobalAlert(2097152) <0.12ms>
+D/BoundBrokerSvc( 1418): onUnbind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+D/BoundBrokerSvc( 1499): onUnbind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+I/HttpGrpcBindableService( 2061): [pfd-write] DOWNLOAD COMPLETE: Downloaded 38498810 bytes from URL [https://storage.googleapis.com/captions/aiai-en-US-v3003.zip].
+I/AstreaHttpConnection( 1684): Download completed for url [https://storage.googleapis.com/captions/aiai-en-US-v3003.zip].
+I/SP.AiAi ( 1684): <==== Finishing job {W:b:u:l, bg}, 31695 ms. elapsed since start
+I/.gms.persistent( 1418): Background young concurrent copying GC freed 156993(9657KB) AllocSpace objects, 0(0B) LOS objects, 26% free, 24MB/33MB, paused 2.413ms,18us total 111.038ms
+I/SP.AiAi ( 1684): Download stopped: captions_i18n_v0_en-US:asr_en-US_v3003, succeeded, size: 38498810
+W/A       ( 1751): [Download] response code: 400
+I/SP.AiAi ( 1684): Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+I/SP.AiAi ( 1684): Scheduling job with delay of 0s for {W:b:u:l, bg}, 5 candidates
+D/OomAdjuster(  524): Not killing cached processes
+I/SP.AiAi ( 1684): ====> Starting job {W:b:u:l, bg}
+I/SP.AiAi ( 1684): Scheduling: download stopped, 0 started, 0 paused, 6 scheduled, 6 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}, manifests:text-classifier-annotator-272525175 * {W:b:u:l, bg}, manifests:text-classifier-actions-1140547708 * {W:b:u:l, bg}, manifests:text-classifier-langid-1941001461 * {W:b:u:l, bg}, kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090 * {W:b:u:l, bg}, actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848 * {W:b:u:l, bg}
+D/EGL_emulation( 4092): app_time_stats: avg=187.96ms min=131.32ms max=238.26ms count=6
+D/AudioFlinger(  398): mixer(0x700980add930) throttle end: throttle time(1)
+I/netd    (  337): tetherGetStats() -> {[]} <0.30ms>
+I/netd    (  337): bandwidthSetGlobalAlert(2097152) <0.08ms>
+I/netd    (  337): bandwidthRemoveInterfaceQuota(eth0) <0.49ms>
+I/netd    (  337): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.47ms>
+I/SP.AiAi ( 1684): Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+I/SP.AiAi ( 1684): Scheduling: job start ({W:b:u:l, bg}), 5 started, 0 paused, 1 scheduled, 6 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}, manifests:text-classifier-annotator-272525175 @ * {W:b:u:l, bg}, manifests:text-classifier-actions-1140547708 @ * {W:b:u:l, bg}, manifests:text-classifier-langid-1941001461 @ * {W:b:u:l, bg}, kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090 @ * {W:b:u:l, bg}, actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848 @ * {W:b:u:l, bg}
+I/SP.AiAi ( 1684): Requesting download of URL https://gstatic.com/matchmaker/tclib_models/annotator/v803/en/superpacks_manifest.zip to text-classifier-annotator-272525175.zip.fetched (constraints: W:b:u:l)
+I/SP.AiAi ( 1684): Requesting download of URL https://gstatic.com/matchmaker/tclib_models/actions/v104/en-us/superpacks_manifest.zip to text-classifier-actions-1140547708.zip.fetched (constraints: W:b:u:l)
+I/SP.AiAi ( 1684): Requesting download of URL https://gstatic.com/matchmaker/tclib_models/langid/v1/superpacks_manifest.zip to text-classifier-langid-1941001461.zip.fetched (constraints: W:b:u:l)
+I/SP.AiAi ( 1684): Requesting download of URL https://gstatic.com/matchmaker/kg_collections_table/21051103/collections_table_main_21980965fbd997111d89f86c16e9e090.zip to collections_table_main_21980965fbd997111d89f86c16e9e090.zip.fetched (constraints: W:b:u:l)
+I/SP.AiAi ( 1684): Requesting download of URL https://gstatic.com/matchmaker/kg_actions_ranking_table/211005/table_5f787033cc44fc7a8804e0030b2bf848.zip to table_5f787033cc44fc7a8804e0030b2bf848.zip.fetched (constraints: W:b:u:l)
+I/HttpGrpcBindableService( 2061): Downloading requested for URL 'https://gstatic.com/matchmaker/tclib_models/annotator/v803/en/superpacks_manifest.zip'
+I/HttpGrpcBindableService( 2061): Responding with header information for URL 'https://gstatic.com/matchmaker/tclib_models/annotator/v803/en/superpacks_manifest.zip'
+I/HttpGrpcBindableService( 2061): [pfd-write] DOWNLOAD COMPLETE: Downloaded 404 bytes from URL [https://gstatic.com/matchmaker/tclib_models/annotator/v803/en/superpacks_manifest.zip].
+I/AstreaHttpConnection( 1684): Started download from url='https://gstatic.com/matchmaker/tclib_models/annotator/v803/en/superpacks_manifest.zip'
+I/AstreaHttpConnection( 1684): Download completed for url [https://gstatic.com/matchmaker/tclib_models/annotator/v803/en/superpacks_manifest.zip].
+I/SP.AiAi ( 1684): Download stopped: manifests:text-classifier-annotator-272525175, succeeded, size: 404
+I/HttpGrpcBindableService( 2061): Downloading requested for URL 'https://gstatic.com/matchmaker/tclib_models/actions/v104/en-us/superpacks_manifest.zip'
+I/SP.AiAi ( 1684): Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+I/SP.AiAi ( 1684): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 5 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}, manifests:text-classifier-actions-1140547708 @ {W:b:u:l, bg}, manifests:text-classifier-langid-1941001461 @ {W:b:u:l, bg}, kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090 @ {W:b:u:l, bg}, actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848 @ {W:b:u:l, bg}
+I/HttpGrpcBindableService( 2061): Responding with header information for URL 'https://gstatic.com/matchmaker/tclib_models/actions/v104/en-us/superpacks_manifest.zip'
+I/HttpGrpcBindableService( 2061): [pfd-write] DOWNLOAD COMPLETE: Downloaded 408 bytes from URL [https://gstatic.com/matchmaker/tclib_models/actions/v104/en-us/superpacks_manifest.zip].
+I/AstreaHttpConnection( 1684): Started download from url='https://gstatic.com/matchmaker/tclib_models/actions/v104/en-us/superpacks_manifest.zip'
+D/EGL_emulation( 4092): app_time_stats: avg=119.28ms min=107.69ms max=142.83ms count=9
+I/AstreaHttpConnection( 1684): Download completed for url [https://gstatic.com/matchmaker/tclib_models/actions/v104/en-us/superpacks_manifest.zip].
+I/SP.AiAi ( 1684): Download stopped: manifests:text-classifier-actions-1140547708, succeeded, size: 408
+I/HttpGrpcBindableService( 2061): Downloading requested for URL 'https://gstatic.com/matchmaker/tclib_models/langid/v1/superpacks_manifest.zip'
+I/SP.AiAi ( 1684): Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+I/SP.AiAi ( 1684): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 4 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}, manifests:text-classifier-langid-1941001461 @ {W:b:u:l, bg}, kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090 @ {W:b:u:l, bg}, actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848 @ {W:b:u:l, bg}
+I/HttpGrpcBindableService( 2061): Responding with header information for URL 'https://gstatic.com/matchmaker/tclib_models/langid/v1/superpacks_manifest.zip'
+I/AstreaHttpConnection( 1684): Started download from url='https://gstatic.com/matchmaker/tclib_models/langid/v1/superpacks_manifest.zip'
+I/HttpGrpcBindableService( 2061): [pfd-write] DOWNLOAD COMPLETE: Downloaded 399 bytes from URL [https://gstatic.com/matchmaker/tclib_models/langid/v1/superpacks_manifest.zip].
+I/AstreaHttpConnection( 1684): Download completed for url [https://gstatic.com/matchmaker/tclib_models/langid/v1/superpacks_manifest.zip].
+I/SP.AiAi ( 1684): Download stopped: manifests:text-classifier-langid-1941001461, succeeded, size: 399
+I/HttpGrpcBindableService( 2061): Downloading requested for URL 'https://gstatic.com/matchmaker/kg_collections_table/21051103/collections_table_main_21980965fbd997111d89f86c16e9e090.zip'
+I/SP.AiAi ( 1684): Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+I/HttpGrpcBindableService( 2061): Responding with header information for URL 'https://gstatic.com/matchmaker/kg_collections_table/21051103/collections_table_main_21980965fbd997111d89f86c16e9e090.zip'
+I/HttpGrpcBindableService( 2061): [pfd-write] DOWNLOAD COMPLETE: Downloaded 613 bytes from URL [https://gstatic.com/matchmaker/kg_collections_table/21051103/collections_table_main_21980965fbd997111d89f86c16e9e090.zip].
+I/AstreaHttpConnection( 1684): Started download from url='https://gstatic.com/matchmaker/kg_collections_table/21051103/collections_table_main_21980965fbd997111d89f86c16e9e090.zip'
+I/AstreaHttpConnection( 1684): Download completed for url [https://gstatic.com/matchmaker/kg_collections_table/21051103/collections_table_main_21980965fbd997111d89f86c16e9e090.zip].
+I/SP.AiAi ( 1684): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 3 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}, kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090 @ {W:b:u:l, bg}, actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848 @ {W:b:u:l, bg}
+I/SP.AiAi ( 1684): Download stopped: kg_collections_table:collections_table_main_21980965fbd997111d89f86c16e9e090, succeeded, size: 613
+I/SP.AiAi ( 1684): Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+I/SP.AiAi ( 1684): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 2 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}, actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848 @ {W:b:u:l, bg}
+I/HttpGrpcBindableService( 2061): Downloading requested for URL 'https://gstatic.com/matchmaker/kg_actions_ranking_table/211005/table_5f787033cc44fc7a8804e0030b2bf848.zip'
+I/HttpGrpcBindableService( 2061): Responding with header information for URL 'https://gstatic.com/matchmaker/kg_actions_ranking_table/211005/table_5f787033cc44fc7a8804e0030b2bf848.zip'
+I/HttpGrpcBindableService( 2061): [pfd-write] DOWNLOAD COMPLETE: Downloaded 309 bytes from URL [https://gstatic.com/matchmaker/kg_actions_ranking_table/211005/table_5f787033cc44fc7a8804e0030b2bf848.zip].
+I/AstreaHttpConnection( 1684): Started download from url='https://gstatic.com/matchmaker/kg_actions_ranking_table/211005/table_5f787033cc44fc7a8804e0030b2bf848.zip'
+I/AstreaHttpConnection( 1684): Download completed for url [https://gstatic.com/matchmaker/kg_actions_ranking_table/211005/table_5f787033cc44fc7a8804e0030b2bf848.zip].
+I/SP.AiAi ( 1684): <==== Finishing job {W:b:u:l, bg}, 1611 ms. elapsed since start
+I/SP.AiAi ( 1684): Download stopped: actions-ranking-table:table_5f787033cc44fc7a8804e0030b2bf848, succeeded, size: 309
+D/AudioFlinger(  398): mixer(0x700980add930) throttle end: throttle time(5)
+I/SP.AiAi ( 1684): Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+I/SP.AiAi ( 1684): Scheduling: download stopped, 0 started, 0 paused, 1 scheduled, 1 pending: manifests:spelling_correction-22110320 * {W:b:I:l, bg}
+D/EGL_emulation( 4092): app_time_stats: avg=140.88ms min=112.17ms max=164.06ms count=8
+W/BpBinder( 4857): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+W/ProcessState( 4857): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+I/hwservicemanager(  135): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+I/Gralloc4( 4857): mapper 4.x is not supported
+D/AudioFlinger(  398): mixer(0x700980add930) throttle end: throttle time(6)
+I/.gms.persistent( 1418): Background young concurrent copying GC freed 119742(7385KB) AllocSpace objects, 0(0B) LOS objects, 18% free, 27MB/33MB, paused 25us,14us total 180.057ms
+I/logd    (    0): logdr: UID=2000 GID=2000 PID=4860 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
