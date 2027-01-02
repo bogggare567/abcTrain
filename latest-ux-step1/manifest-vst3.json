@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "sha": "6dde75c70548c6d32c84440ff9dbe7ccf8cd51ee",
-  "version": "v2.3.0-30-g6dde75c",
+  "sha": "3fcd25925880c6c115eddfb6a18c257d1d327e34",
+  "version": "v2.3.0-33-g3fcd259",
   "partVersions": {
     "app": "2.3.0",
     "learner-eq": "2.3.0",
@@ -15,8 +15,8 @@
     {
       "bundleName": "ABC Learner Comp.vst3",
       "file": "ABC-Learner-Comp.vst3.zip",
-      "size": 26780699,
-      "sha256": "09f1186c31d4f2c33b446173dac6ff074801c0361609df60a6c8bb36de6d81c7",
+      "size": 26780103,
+      "sha256": "9d44dedc9214d7f99ae8186078485ad4565cfd7fde68b0f0df10efa0de35efb6",
       "zipTestzipOk": true,
       "contentsMacOS": [
         "ABC Learner Comp.vst3/Contents/MacOS/ABC Learner Comp"
@@ -26,8 +26,8 @@
     {
       "bundleName": "ABC Learner EQ.vst3",
       "file": "ABC-Learner-EQ.vst3.zip",
-      "size": 26808785,
-      "sha256": "e283b80ef663a61bd876fd243889a1ad7ee18f4e3b7f9a6243e44fd311017e71",
+      "size": 26808313,
+      "sha256": "addcd71302c53c8eb61f6dd8936942e8f9945770ab06aad00333c1c6d3e577b0",
       "zipTestzipOk": true,
       "contentsMacOS": [
         "ABC Learner EQ.vst3/Contents/MacOS/ABC Learner EQ"
@@ -37,8 +37,8 @@
     {
       "bundleName": "ABC Learner Verb.vst3",
       "file": "ABC-Learner-Verb.vst3.zip",
-      "size": 26817612,
-      "sha256": "13e25fe50594096cccc36279ca8bbc04a43d9645416f27916c7cb1d3b7777ac2",
+      "size": 26817165,
+      "sha256": "aa81af7c91ffdca72efc2cbfc2068e319a7da58fa085e91ec9f31740bfe44d34",
       "zipTestzipOk": true,
       "contentsMacOS": [
         "ABC Learner Verb.vst3/Contents/MacOS/ABC Learner Verb"
