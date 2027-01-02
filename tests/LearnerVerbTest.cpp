@@ -414,6 +414,9 @@ public:
             juce::PropertiesFile props (options);
             ModuleProgress progress (props);
             LearnerVerbProcessor p;
+            // In a real DAW the host calls setRateAndBufferSizeDetails before prepareToPlay;
+            // that also updates AudioProcessor::getSampleRate() which liveSampleRate reads.
+            p.setRateAndBufferSizeDetails (48000.0, 512);
             p.prepareToPlay (48000.0, 512);   // host runs at 48 kHz even though card default fallback is 44.1 kHz
 
             struct RoundState
