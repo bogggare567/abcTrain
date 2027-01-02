@@ -438,7 +438,7 @@ void OwnPluginsPanel::run()
                 v.id = id;
                 v.identity = id;
 
-                auto vendor = vendorFromName (bundleName);
+                auto vendor = OwnPluginLogic::vendorFromName (bundleName);
                 auto category = toPanelCategory (pure);
                 if (fmt == "VST3")
                     readVst3Info (juce::File (id), vendor, category);
@@ -479,7 +479,7 @@ void OwnPluginsPanel::run()
                 v.hasDesc = true;
                 v.identity = desc->fileOrIdentifier.isNotEmpty() ? desc->fileOrIdentifier : desc->createIdentifierString();
 
-                auto vendor = vendorFromName (name, desc->manufacturerName);
+                auto vendor = OwnPluginLogic::vendorFromName (name, desc->manufacturerName);
                 auto category = toPanelCategory (pure);
                 if (fmt == "VST3")
                 {
@@ -895,10 +895,8 @@ void OwnPluginsPanel::load (const Entry& e, bool manual)
     {
         juce::MemoryBlock saved;
         const auto newFile = settingFile (e.vendor, e.name, currentFormat, currentVariantIdentity);
-        const bool loaded = newFile.loadFileAsData (saved) && saved.getSize() > 0;
-        if (! loaded)
-            if (settingFile (e.name, currentFormat).loadFileAsData (saved) && saved.getSize() > 0)
-                loadedFallback();
+        if (! (newFile.loadFileAsData (saved) && saved.getSize() > 0))
+            settingFile (e.name, currentFormat).loadFileAsData (saved);
         if (saved.getSize() > 0)
             for (auto* inst : { rig->a.get(), rig->b.get() })
                 inst->setStateInformation (saved.getData(), (int) saved.getSize());
