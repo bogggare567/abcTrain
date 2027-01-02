@@ -1,93 +1,18 @@
-APK installed in 10.8s
+APK installed in 9.6s
 launcher activity resolved: ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity
-first-capture-0: dismissing ImmersiveModeConfirmation (try 1)
-first-capture-0: dismissing ImmersiveModeConfirmation (try 2)
-first-capture-0: dismissing ImmersiveModeConfirmation (try 3)
-first-capture-0: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-first-capture-0: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-first capture attempt 0: pid='4299' inFocus=False size=1080x2400 lumaStd=33.56 elapsed=41.6s
-ACCEPTED 01-start.png (1080x2400, 895034 B) std=33.56 minDiff=1.0000 action=cold launch settle t=41.7s
-pre-1: dismissing ImmersiveModeConfirmation (try 1)
-pre-1: dismissing ImmersiveModeConfirmation (try 2)
-pre-1: dismissing ImmersiveModeConfirmation (try 3)
-pre-1: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-pre-1: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-post-1: dismissing ImmersiveModeConfirmation (try 1)
-post-1: dismissing ImmersiveModeConfirmation (try 2)
-post-1: dismissing ImmersiveModeConfirmation (try 3)
-post-1: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-post-1: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-skip (curated: tap (842,2160) fraction (0.78,0.90) (re-ensured app foreground)): std=34.34 minDiff=0.0021
-pre-2: dismissing ImmersiveModeConfirmation (try 1)
-pre-2: dismissing ImmersiveModeConfirmation (try 2)
-pre-2: dismissing ImmersiveModeConfirmation (try 3)
-pre-2: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-pre-2: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-post-2: dismissing ImmersiveModeConfirmation (try 1)
-post-2: dismissing ImmersiveModeConfirmation (try 2)
-post-2: dismissing ImmersiveModeConfirmation (try 3)
-post-2: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-post-2: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-skip (curated: tap (702,2160) fraction (0.65,0.90) (re-ensured app foreground)): std=34.21 minDiff=0.0020
-pre-3: dismissing ImmersiveModeConfirmation (try 1)
-pre-3: dismissing ImmersiveModeConfirmation (try 2)
-pre-3: dismissing ImmersiveModeConfirmation (try 3)
-pre-3: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-pre-3: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-post-3: dismissing ImmersiveModeConfirmation (try 1)
-post-3: dismissing ImmersiveModeConfirmation (try 2)
-post-3: dismissing ImmersiveModeConfirmation (try 3)
-post-3: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-post-3: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-skip (curated: tap (540,840) fraction (0.50,0.35) (re-ensured app foreground)): std=33.56 minDiff=0.0017
-pre-4: dismissing ImmersiveModeConfirmation (try 1)
-pre-4: dismissing ImmersiveModeConfirmation (try 2)
-pre-4: dismissing ImmersiveModeConfirmation (try 3)
-pre-4: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-pre-4: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-post-4: dismissing ImmersiveModeConfirmation (try 1)
-post-4: dismissing ImmersiveModeConfirmation (try 2)
-post-4: dismissing ImmersiveModeConfirmation (try 3)
-post-4: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-post-4: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-skip (curated: tap (324,1008) fraction (0.30,0.42) (re-ensured app foreground)): std=34.34 minDiff=0.0021
-pre-5: dismissing ImmersiveModeConfirmation (try 1)
-pre-5: dismissing ImmersiveModeConfirmation (try 2)
-pre-5: dismissing ImmersiveModeConfirmation (try 3)
-pre-5: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-pre-5: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-post-5: dismissing ImmersiveModeConfirmation (try 1)
-post-5: dismissing ImmersiveModeConfirmation (try 2)
-post-5: dismissing ImmersiveModeConfirmation (try 3)
-post-5: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-post-5: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-skip (curated: tap (756,1008) fraction (0.70,0.42) (re-ensured app foreground)): std=34.10 minDiff=0.0035
-pre-6: dismissing ImmersiveModeConfirmation (try 1)
-pre-6: dismissing ImmersiveModeConfirmation (try 2)
-pre-6: dismissing ImmersiveModeConfirmation (try 3)
-pre-6: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-pre-6: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-post-6: dismissing ImmersiveModeConfirmation (try 1)
-post-6: dismissing ImmersiveModeConfirmation (try 2)
-post-6: dismissing ImmersiveModeConfirmation (try 3)
-post-6: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-post-6: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-skip (curated: tap (540,1392) fraction (0.50,0.58) (re-ensured app foreground)): std=34.33 minDiff=0.0019
-pre-7: dismissing ImmersiveModeConfirmation (try 1)
-pre-7: dismissing ImmersiveModeConfirmation (try 2)
-pre-7: dismissing ImmersiveModeConfirmation (try 3)
-pre-7: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-pre-7: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-post-7: dismissing ImmersiveModeConfirmation (try 1)
-post-7: dismissing ImmersiveModeConfirmation (try 2)
-post-7: dismissing ImmersiveModeConfirmation (try 3)
-post-7: app not current focus (mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation}), bringing app to front
-post-7: after relaunch focus=mCurrentFocus=Window{b2ed739 u0 ImmersiveModeConfirmation} pid='4299'
-skip (curated: tap (302,1392) fraction (0.28,0.58) (re-ensured app foreground)): std=33.57 minDiff=0.0014
-Traceback (most recent call last):
-  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 505, in <module>
-    main()
-    ~~~~^^
-  File "/home/runner/work/abcTrain/abcTrain/tools/android/emu_smoke.py", line 469, in main
-    raise RuntimeError(f"need >=3 distinct screenshots, got count={len(saved)} distinctMd5={distinct_md5}")
-RuntimeError: need >=3 distinct screenshots, got count=1 distinctMd5=1
+first-capture-0: app not current focus (mCurrentFocus=Window{6219c37 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}), bringing app to front
+first-capture-0: after relaunch focus=mCurrentFocus=Window{6d11f4d u0 ImmersiveModeConfirmation} pid='4543'
+first capture attempt 0: pid='4543' inFocus=False size=1080x2400 lumaStd=11.52 elapsed=28.2s
+ACCEPTED 01-start.png (1080x2400, 100595 B) std=11.52 minDiff=1.0000 action=cold launch settle t=28.2s
+pre-1: tapping ImmersiveModeConfirmation OK button at (859, 655)
+ACCEPTED 02-after-tap.png (1080x2400, 1230827 B) std=27.68 minDiff=0.0706 action=curated: tap (842,2160) fraction (0.78,0.90) t=40.5s
+skip (curated: tap (702,2160) fraction (0.65,0.90)): std=27.69 minDiff=0.0019
+skip (curated: tap (540,840) fraction (0.50,0.35)): std=27.33 minDiff=0.0055
+skip (curated: tap (324,1008) fraction (0.30,0.42)): std=27.68 minDiff=0.0022
+skip (curated: tap (756,1008) fraction (0.70,0.42)): std=27.68 minDiff=0.0017
+ACCEPTED 03-round.png (1080x2400, 1403063 B) std=27.88 minDiff=0.0350 action=curated: tap (540,1392) fraction (0.50,0.58) t=66.6s
+skip (curated: tap (302,1392) fraction (0.28,0.58)): std=27.68 minDiff=0.0030
+skip (curated: tap (777,1392) fraction (0.72,0.58)): std=27.68 minDiff=0.0018
+skip (curated: tap (540,1728) fraction (0.50,0.72)): std=27.32 minDiff=0.0046
+skip (curated: tap (810,2064) fraction (0.75,0.86)): std=27.51 minDiff=0.0023
+ANDROID EMULATOR SMOKE OK in 87.6s: {"distinctMd5": 3, "count": 3, "activity": "ru.soundkorb.abctrain/com.rmsl.juce.JuceActivity"}
