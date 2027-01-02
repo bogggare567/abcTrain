@@ -1,7 +1,12 @@
-App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "ab71b537c0c1588ec1eb2f9a4b61af3f11c3da01"}
+App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "9eed196e7a4f2845074d474813b089eed395b8bc"}
 Chosen runtime/devices: {"name": "iOS 26.5", "version": "26.5", "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5"} iPhone 16 Pro iPad Air 11-inch (M2)
-iphone launchctl list retry 0: Command '['xcrun', 'simctl', 'spawn', '4B26876D-0546-4A9E-BDB0-B0CEE4644BEE', 'launchctl', 'list']' timed out after 60 seconds
-iphone launchctl list retry 1: Command '['xcrun', 'simctl', 'spawn', '4B26876D-0546-4A9E-BDB0-B0CEE4644BEE', 'launchctl', 'list']' timed out after 60 seconds
-iphone simulator FAILED: iphone screenshot looks black/empty: std=8.61, colors=172, bytes=109521
+iphone launchctl list retry 0: Command '['xcrun', 'simctl', 'spawn', '070AD238-1C0D-4ED8-86D5-B32ACBB49EEE', 'launchctl', 'list']' timed out after 35 seconds
+iphone start try 1: std=29.09 colors=1219 bytes=1765420 rich=True
+iphone after-pause try 1: std=28.81 colors=1269 bytes=1759598 rich=True
+iphone simulator SUCCEEDED
+ipad launchctl list retry 0: Command '['xcrun', 'simctl', 'spawn', '5C971C1A-3209-4AC9-92CA-C0AA8DA4622C', 'launchctl', 'list']' timed out after 35 seconds
+ipad launchctl list retry 1: Command '['xcrun', 'simctl', 'spawn', '5C971C1A-3209-4AC9-92CA-C0AA8DA4622C', 'launchctl', 'list']' timed out after 35 seconds
+ipad start try 1: std=14.10 colors=719 bytes=2595671 rich=True
+ipad after-pause try 1: std=13.88 colors=956 bytes=2802672 rich=True
 ipad simulator SUCCEEDED
-iOS SIM SUMMARY ok= False
+iOS SIM SUMMARY ok= True
