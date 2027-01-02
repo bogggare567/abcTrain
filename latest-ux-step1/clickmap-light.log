@@ -693,31 +693,23 @@ Studio - Verb  @ iPhone sideways 852x393
 Studio - Own (mock)  @ iPhone sideways 852x393
 ----------------------------------------------
   17 live  (of 17)
-  small   juce::TextEditor  276x32
-  small   juce::TextButton "Look for plugins"  276x32
-  small   juce::TextButton "0.1"  34x64
-  small   juce::TextButton "0.3"  34x64
-  small   juce::TextButton "1"  34x64
-  small   juce::TextButton "3"  34x64
-  small   juce::TextButton "10"  34x64
-  BROKEN  juce::TextButton "A - your setting"
-          too small to press: 8x44 (a finger needs 44)
-  BROKEN  juce::TextButton "B - hidden"
-          too small to press: 8x44 (a finger needs 44)
-  BROKEN  juce::TextButton "Dry"
-          too small to press: 4x44 (a finger needs 44)
-  BROKEN  text cut: "Brainworx  ·  VST3"  81 > 28
-  small   text squeezed: "11 plugins on this computer"  145 > 87
-  small   text squeezed: "Listen for: the front of each hit: slow attack lets the click through, fast attack dulls it"  385 > 206
-  small   text squeezed: "1 · LESSONS"  40 > 31
-  small   text squeezed: "2 · GET TO KNOW IT"  65 > 45
+  small   juce::TextEditor  168x32
+  small   juce::TextButton "Look for plugins"  168x32
+  small   juce::TextButton "A - your setting"  102x34
+  small   juce::TextButton "B - hidden"  102x34
+  small   juce::TextButton "Dry"  58x34
+  small   juce::TextButton "Next round"  70x34
+  small   juce::TextButton "0.1"  65x34
+  small   juce::TextButton "0.3"  65x34
+  small   juce::TextButton "1"  65x34
+  small   juce::TextButton "3"  65x34
+  small   juce::TextButton "10"  65x34
 
 Studio - Own (live scan)  @ iPhone sideways 852x393
 ---------------------------------------------------
   8 live  (of 8)
-  small   juce::TextEditor  276x32
-  small   juce::TextButton "Look for plugins"  276x32
-  BROKEN  text cut: "Pick a plugin on the left and set it the way you like on the practice loop: that setting is A."  469 > 206
+  small   juce::TextEditor  168x32
+  small   juce::TextButton "Look for plugins"  168x32
 
 Live - seminar  @ iPhone sideways 852x393
 -----------------------------------------
@@ -1162,4 +1154,4 @@ LearnerVerb en/light 820x600 feedback
   LearnerVerb: map/question/feedback round-trips, buttons and text audit -> 0 problem(s)
   Learner DAW project-safety A/B/C/D total -> 0 problem(s)
 
-5 problem(s)
+every screen behaves the way it says it does
