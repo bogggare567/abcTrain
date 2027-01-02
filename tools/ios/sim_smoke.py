@@ -173,17 +173,61 @@ def run_one_device(kind, runtime, device_type, app_path, bundle_id, out_dir, sta
             raise RuntimeError(f"simctl create returned unexpected UDID: {udid!r}")
         rec["udid"] = udid
 
-        run(["xcrun", "simctl", "boot", udid], timeout=60)
-        run(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=240)
-        rec["booted"] = True
+        b = subprocess.run(["xcrun", "simctl", "boot", udid], capture_output=True, text=True, timeout=60)
+        rec["bootRc"] = b.returncode
+
+        # Poll real device state + guest launchd liveness instead of relying only on
+        # blocking 'simctl bootstatus -b' whose XPC notification can hang on CI hosts.
+        deadline = time.time() + 300
+        booted_ok = False
+        last_state = ""
+        while time.time() < deadline:
+            try:
+                r = subprocess.run(["xcrun", "simctl", "list", "devices", "-j"],
+                                   capture_output=True, text=True, timeout=25)
+                doc = json.loads(r.stdout or "{}")
+                state_found = ""
+                for devs in (doc.get("devices") or {}).values():
+                    for d in devs:
+                        if d.get("udid") == udid:
+                            state_found = d.get("state", "")
+                if state_found:
+                    last_state = state_found
+                if last_state == "Booted":
+                    pr = subprocess.run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"],
+                                        capture_output=True, text=True, timeout=25)
+                    if pr.returncode == 0:
+                        booted_ok = True
+                        break
+            except subprocess.TimeoutExpired:
+                pass
+            time.sleep(5)
+
+        rec["bootStateObserved"] = last_state
+        rec["booted"] = booted_ok
+        if not booted_ok:
+            raise RuntimeError(f"simulator did not reach Booted + responsive launchd in 300s (boot rc={b.returncode}, last state={last_state})")
 
         cs = subprocess.run(["codesign", "--force", "--sign", "-", "--timestamp=none", "--deep", str(app_path)],
                             capture_output=True, text=True, timeout=60)
         rec["codesignAdhocRc"] = cs.returncode
-        run(["xcrun", "simctl", "install", udid, str(app_path)], timeout=180)
+        installed_ok = False
+        install_err = ""
+        for inst_try in range(2):
+            try:
+                ir = subprocess.run(["xcrun", "simctl", "install", udid, str(app_path)],
+                                    capture_output=True, text=True, timeout=180)
+                if ir.returncode == 0:
+                    installed_ok = True
+                    break
+                install_err = (ir.stderr or ir.stdout or "")[-400:]
+            except subprocess.TimeoutExpired:
+                install_err = f"install attempt {inst_try + 1} timed out after 180s"
+            time.sleep(10)
+        if not installed_ok:
+            raise RuntimeError("simctl install failed twice: " + install_err)
         rec["installed"] = True
         time.sleep(5)
-        run(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=120, check=False)
 
         pid = 0
         launch_attempts = []
@@ -290,8 +334,11 @@ def run_one_device(kind, runtime, device_type, app_path, bundle_id, out_dir, sta
         return rec
     finally:
         if udid:
-            run(["xcrun", "simctl", "shutdown", udid], timeout=45, check=False)
-            run(["xcrun", "simctl", "delete", udid], timeout=60, check=False)
+            for cmd in (["xcrun", "simctl", "shutdown", udid], ["xcrun", "simctl", "delete", udid]):
+                try:
+                    subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+                except Exception:
+                    pass
 
 
 def main():
