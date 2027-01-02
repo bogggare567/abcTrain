@@ -248,8 +248,26 @@ def main():
         in_app = (" u0 " in cur_txt or " u0a" in cur_txt) and "null" not in cur_txt and args.package in cur_txt
         return pid, in_app, cur_txt[:180]
 
+    def dismiss_immersive_dialog(tag):
+        # Android's ImmersiveModeConfirmation overlay window keeps window focus over
+        # the app and ignores 'am start'. Back or an outside tap dismisses it once per boot.
+        for attempt in range(3):
+            _, in_app_now, cur_txt = foreground_and_pid()
+            if in_app_now or "ImmersiveModeConfirmation" not in cur_txt:
+                return
+            print(f"{tag}: dismissing ImmersiveModeConfirmation (try {attempt + 1})", flush=True)
+            run_adb(args.serial, ["shell", "input", "keyevent", "KEYCODE_BACK"], timeout=20, check=False)
+            time.sleep(2)
+            _, in_app_now, cur_txt = foreground_and_pid()
+            if not in_app_now and "ImmersiveModeConfirmation" in cur_txt:
+                run_adb(args.serial, ["shell", "input", "tap", "80", "320"], timeout=20, check=False)
+                time.sleep(2)
+
     def ensure_foreground(tag):
         pid, in_app, cur_txt = foreground_and_pid()
+        if not in_app and "ImmersiveModeConfirmation" in cur_txt:
+            dismiss_immersive_dialog(tag)
+            pid, in_app, cur_txt = foreground_and_pid()
         if not in_app:
             print(f"{tag}: app not current focus ({cur_txt}), bringing app to front", flush=True)
             run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30, check=False)
@@ -409,12 +427,11 @@ def main():
             run_adb(args.serial, ["shell", "input", "keyevent", "KEYCODE_BACK"], timeout=20)
             desc = f"{desc}: KEYCODE_BACK"
         time.sleep(4)
-        _, in_app_now, _ = foreground_and_pid()
+        _, in_app_now, cur_txt_now = foreground_and_pid()
         if not in_app_now:
-            run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30, check=False)
-            time.sleep(5)
-            desc += " (returned app to foreground)"
-        body, ctype = capture_screen()
+            ensure_foreground(f"post-{actions_done}")
+            desc += " (re-ensured app foreground)"
+        _, _, _, body, ctype = capture_screen()
         return try_save(body, ctype, labels[min(len(saved), len(labels) - 1)], desc)
 
     budget_deadline = time.time() + 270
@@ -427,7 +444,7 @@ def main():
     extra = 0
     while len(saved) < 3 and extra < 14 and time.time() < budget_deadline:
         extra += 1
-        body, ctype = capture_screen()
+        _, _, _, body, ctype = capture_screen()
         spots = row_hotspots(body, w, h, 3 if ctype == 2 else 4)
         for fx, fy in spots:
             if len(saved) >= 4 or time.time() > budget_deadline:
@@ -443,7 +460,7 @@ def main():
             run_adb(args.serial, ["shell", "am", "start", "-n", activity], timeout=30)
             time.sleep(8)
             ensure_foreground(f"relaunch-{extra}")
-            body, ctype = capture_screen()
+            _, _, _, body, ctype = capture_screen()
             try_save(body, ctype, "relaunch", f"clean am start relaunch #{extra}")
 
     pid_final = assert_healthy("after all screenshots", full=True)
