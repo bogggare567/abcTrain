@@ -1,0 +1,18 @@
+{
+  "project" : {
+    "configurations" : [
+      "Debug"
+    ],
+    "name" : "juce-populate",
+    "schemes" : [
+      "ALL_BUILD",
+      "juce-populate",
+      "ZERO_CHECK"
+    ],
+    "targets" : [
+      "ALL_BUILD",
+      "juce-populate",
+      "ZERO_CHECK"
+    ]
+  }
+}

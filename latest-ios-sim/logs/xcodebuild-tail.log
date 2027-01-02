@@ -1,0 +1,12 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project build-ios-sim/_deps/juce-subbuild/juce-populate.xcodeproj -scheme "available schemes: ['ALL_BUILD', 'juce-populate', 'ZERO_CHECK']" -configuration Release -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build-ios-dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES SDKROOT=iphonesimulator CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    ONLY_ACTIVE_ARCH = YES
+    SDKROOT = iphonesimulator26.5
+
+2027-01-02 03:10:25.983 xcodebuild[3979:13908] Writing error result bundle to /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/ResultBundle_2027-02-01_03-10-0025.xcresult
+xcodebuild: error: The project named "juce-populate" does not contain a scheme named "available schemes: ['ALL_BUILD', 'juce-populate', 'ZERO_CHECK']". The "-list" option can be used to find the names of the schemes in the project.
