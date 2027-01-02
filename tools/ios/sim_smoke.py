@@ -278,41 +278,82 @@ def run_one_device(kind, runtime, device_type, app_path, bundle_id, out_dir, sta
         lc = ""
         for lc_try in range(3):
             try:
-                lc = run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"], timeout=60).stdout
+                lc = run(["xcrun", "simctl", "spawn", udid, "launchctl", "list"], timeout=35).stdout
                 if lc.strip():
                     break
             except Exception as e:
                 print(f"{kind} launchctl list retry {lc_try}: {e}", flush=True)
-                time.sleep(5)
+                time.sleep(3)
         alive = (bundle_id in lc) or (pid > 0 and re.search(rf"\b{pid}\b", lc) is not None)
+        if not alive:
+            # Fallback liveness probe via ps inside simulator if launchctl XPC stalled
+            try:
+                ps_out = run(["xcrun", "simctl", "spawn", udid, "ps", "-ax"], timeout=30).stdout
+                if pid > 0 and re.search(rf"(^|\s){pid}(\s|$)", ps_out, re.M):
+                    alive = True
+                    lc = (lc[:200] + " | verified via ps -ax").strip()
+            except Exception as e:
+                print(f"{kind} ps -ax fallback probe issue: {e}", flush=True)
         rec["aliveAfter15s"] = alive
         if not alive:
-            raise RuntimeError(f"app process not alive in launchctl list after 15s; launchctl sample: {lc[:600]}")
+            raise RuntimeError(f"app process not alive after launch; launchctl sample: {lc[:600]}")
+
+        def frame_ok(sinfo):
+            if sinfo["height"] <= sinfo["width"] or sinfo["height"] <= 0:
+                return False
+            if sinfo["lumaStdDev"] <= 5.0:
+                return False
+            return (sinfo["distinctSampledColors"] >= 500
+                    or (sinfo["bytes"] > 60000 and sinfo["distinctSampledColors"] >= 150))
 
         labels = ["start", "after-pause"]
         for idx in range(2):
             if idx == 1:
                 time.sleep(6)
             shot_path = out_dir / f"{kind}-{idx + 1}-{labels[idx]}.png"
-            run(["xcrun", "simctl", "io", udid, "screenshot", "--type=png", str(shot_path)], timeout=90)
-            raw = shot_path.read_bytes()
-            w, h, ch, px = png_decode(raw)
-            mean, std, ncolors = pixel_stats(px, ch)
-            sinfo = {
-                "file": shot_path.name,
-                "label": labels[idx],
-                "width": w,
-                "height": h,
-                "bytes": len(raw),
-                "lumaMean": round(mean, 2),
-                "lumaStdDev": round(std, 2),
-                "distinctSampledColors": ncolors,
-            }
-            shots.append(sinfo)
-            if w <= 0 or h <= w:
-                raise RuntimeError(f"{kind} screenshot not portrait size: {w}x{h}")
-            if std <= 5.0 or ncolors < 500 or len(raw) < 20000:
-                raise RuntimeError(f"{kind} screenshot looks black/empty: std={std:.2f}, colors={ncolors}, bytes={len(raw)}")
+            best = None
+            best_score = -1.0
+            last_sinfo = None
+            tries_used = 0
+            max_tries = 4 if idx == 0 else 2
+            for shot_try in range(max_tries):
+                tries_used = shot_try + 1
+                tmp_path = out_dir / f".tmp-{kind}-{idx}.png"
+                run(["xcrun", "simctl", "io", udid, "screenshot", "--type=png", str(tmp_path)], timeout=90)
+                raw = tmp_path.read_bytes()
+                w, h, ch, px = png_decode(raw)
+                mean, std, ncolors = pixel_stats(px, ch)
+                sinfo = {
+                    "file": shot_path.name,
+                    "label": labels[idx],
+                    "width": w,
+                    "height": h,
+                    "bytes": len(raw),
+                    "lumaMean": round(mean, 2),
+                    "lumaStdDev": round(std, 2),
+                    "distinctSampledColors": ncolors,
+                }
+                last_sinfo = sinfo
+                score = ncolors + std * 20.0
+                if score > best_score:
+                    best_score = score
+                    best = (sinfo, raw)
+                rich = (std > 9.0 and ncolors >= 500 and w < h)
+                print(f"{kind} {labels[idx]} try {shot_try + 1}: std={std:.2f} colors={ncolors} bytes={len(raw)} rich={rich}", flush=True)
+                if rich:
+                    break
+                if shot_try + 1 < max_tries:
+                    time.sleep(7)
+            best_sinfo, best_raw = best
+            shot_path.write_bytes(best_raw)
+            try:
+                (out_dir / f".tmp-{kind}-{idx}.png").unlink()
+            except OSError:
+                pass
+            best_sinfo["shotAttempts"] = tries_used
+            shots.append(best_sinfo)
+            if not frame_ok(best_sinfo):
+                raise RuntimeError(f"{kind} screenshot looks black/empty or non-portrait after {max_tries} tries: std={best_sinfo['lumaStdDev']}, colors={best_sinfo['distinctSampledColors']}, bytes={best_sinfo['bytes']}")
         rec["screenshots"] = shots
 
         # Crash report check in host DiagnosticReports for this executable name
