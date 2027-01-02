@@ -322,7 +322,7 @@ Live - rating  @ desktop, smallest 940x620
 Live - local room open  @ desktop, smallest 940x620
 ---------------------------------------------------
   5 live  (of 5)
-  small   text squeezed: "192.168.64.2:8930"  246 > 160
+  small   text squeezed: "192.168.64.9:8930"  246 > 160
 
 Live - online room open  @ desktop, smallest 940x620
 ----------------------------------------------------
@@ -709,7 +709,6 @@ Studio - Own (mock)  @ iPhone sideways 852x393
   BROKEN  text cut: "Brainworx  ·  VST3"  81 > 28
   small   text squeezed: "11 plugins on this computer"  145 > 87
   small   text squeezed: "Listen for: the front of each hit: slow attack lets the click through, fast attack dulls it"  385 > 206
-  BROKEN  text cut: "It was 3 - you chose 1"  107 > 6
   small   text squeezed: "1 · LESSONS"  40 > 31
   small   text squeezed: "2 · GET TO KNOW IT"  65 > 45
 
@@ -1163,4 +1162,4 @@ LearnerVerb en/light 820x600 feedback
   LearnerVerb: map/question/feedback round-trips, buttons and text audit -> 0 problem(s)
   Learner DAW project-safety A/B/C/D total -> 0 problem(s)
 
-6 problem(s)
+5 problem(s)

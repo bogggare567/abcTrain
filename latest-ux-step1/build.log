@@ -15,18 +15,18 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- abcTrain version: v2.3.0-33-g3fcd259 (git describe: v2.3.0-33-g3fcd259)
+-- abcTrain version: v2.3.0-34-gedae181 (git describe: v2.3.0-34-gedae181)
 -- abcTrain packaging version: 2.3.0
 -- abcTrain release name: ''
 -- abcTrain parts: app 2.3.0, EQ 2.3.0, Comp 2.3.0, Verb 2.3.0, lessons 1.0.0
--- Configuring done (15.5s)
--- Generating done (0.4s)
+-- Configuring done (12.0s)
+-- Generating done (0.3s)
 -- Build files have been written to: /Users/runner/work/abcTrain/abcTrain/build
 [  0%] Generating juce_binarydata_BrandData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_BrandData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_BrandData/JuceLibraryCode/BrandBinaryData.h
 [  4%] Generating juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData.h
 [  4%] Building CXX object CMakeFiles/BrandData.dir/juce_binarydata_BrandData/JuceLibraryCode/BinaryData1.cpp.o
-[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp.o
 [  4%] Building CXX object CMakeFiles/BrandData.dir/juce_binarydata_BrandData/JuceLibraryCode/BinaryData2.cpp.o
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp.o
 [  4%] Linking CXX static library libBrandData.a
 [  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData2.cpp.o
 [  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData3.cpp.o
@@ -36,8 +36,8 @@
 [  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData7.cpp.o
 [  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData8.cpp.o
 [  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData9.cpp.o
-[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp.o
 [  4%] Built target BrandData
+[  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp.o
 [  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData11.cpp.o
 [  4%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp.o
 [  4%] Generating juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData39.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData40.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData41.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData42.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData43.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData44.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData45.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData46.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData47.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData48.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData49.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData50.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData51.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData52.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData53.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData54.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData55.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData56.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData57.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData58.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData59.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData60.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData61.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData62.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData63.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData64.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData65.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData66.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData67.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData68.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData69.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData70.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData71.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData72.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData73.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData74.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData75.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData76.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData77.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData78.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData79.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData80.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData81.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData82.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData83.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData84.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData85.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData86.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData87.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData88.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData89.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData90.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData91.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData92.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData93.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData94.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData95.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData96.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData97.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData98.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData99.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData100.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData101.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData102.cpp, juce_binarydata_SampleData/JuceLibraryCode/SampleBinaryData.h
@@ -75,70 +75,70 @@
 [ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData29.cpp.o
 [ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData30.cpp.o
 [ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData31.cpp.o
-[ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData32.cpp.o
-[ 13%] Linking CXX static library libLessonData.a
 [ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp.o
-[ 13%] Built target LessonData
+[ 13%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData32.cpp.o
 [ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp.o
-[ 13%] Generating juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/UiSoundData.h
+[ 13%] Linking CXX static library libLessonData.a
 [ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp.o
+[ 13%] Built target LessonData
+[ 13%] Generating juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_UiSoundData/JuceLibraryCode/UiSoundData.h
 [ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp.o
 [ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp.o
 [ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp.o
 [ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData1.cpp.o
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp.o
 [ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData2.cpp.o
 [ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData3.cpp.o
-[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp.o
 [ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData4.cpp.o
 [ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData5.cpp.o
-[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData6.cpp.o
 [ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp.o
+[ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData6.cpp.o
 [ 13%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData7.cpp.o
+[ 13%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp.o
 [ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData8.cpp.o
-[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData9.cpp.o
-[ 17%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp.o
 [ 17%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp.o
+[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData9.cpp.o
 [ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData10.cpp.o
+[ 17%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp.o
 [ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData11.cpp.o
 [ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData12.cpp.o
-[ 17%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp.o
-[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData13.cpp.o
-[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData14.cpp.o
-[ 17%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp.o
 [ 21%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData13.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData14.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp.o
+[ 21%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp.o
 [ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp.o
 [ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp.o
-[ 21%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp.o
 [ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp.o
-[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp.o
 [ 21%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp.o
-[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp.o
 [ 21%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp.o
+[ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp.o
 [ 21%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp.o
 [ 26%] Linking CXX static library libUiSoundData.a
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp.o
 [ 26%] Built target UiSoundData
 [ 26%] Generating juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_FontData/JuceLibraryCode/FontBinaryData.h
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp.o
-[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp.o
 [ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp.o
+[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp.o
 [ 26%] Linking CXX static library libFontData.a
-[ 26%] Built target FontData
 [ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData22.cpp.o
+[ 26%] Built target FontData
 [ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData23.cpp.o
 [ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData24.cpp.o
 [ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData25.cpp.o
@@ -164,8 +164,8 @@
 [ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData45.cpp.o
 [ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData46.cpp.o
 [ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData47.cpp.o
-[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData49.cpp.o
 [ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData48.cpp.o
+[ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData49.cpp.o
 [ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData50.cpp.o
 [ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData51.cpp.o
 [ 34%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData52.cpp.o
@@ -221,8 +221,8 @@
 [ 52%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData102.cpp.o
 [ 52%] Linking CXX static library libSampleData.a
 [ 52%] Built target SampleData
+[ 52%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/EQGameTest.cpp.o
 [ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TestRunner.cpp.o
-[ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/EQGameTest.cpp.o
 [ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SeededRoundTest.cpp.o
 [ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OnlineBattleTest.cpp.o
 [ 56%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/BattleTest.cpp.o
@@ -609,7 +609,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/tests/../Source/Games
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/HearingCalibrationTest.cpp.o
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LessonFormatTest.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/BattleShareTest.cpp.o
-[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/UiSoundsTest.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/tests/LessonFormatTest.cpp:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:6:
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
@@ -630,6 +629,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:166:56: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
   166 |             && newDamping == dampingAmount && newWidth == widthAmount)
       |                                               ~~~~~~~~ ^  ~~~~~~~~~~~
+[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/UiSoundsTest.cpp.o
 5 warnings generated.
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LoudnessMatchTest.cpp.o
 /Users/runner/work/abcTrain/abcTrain/tests/UiSoundsTest.cpp:23:66: warning: 'createWriterFor' is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
@@ -862,8 +862,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/Games/ReverbGa
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~ ^  ~~~~~~~~~
-[ 82%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/DelayGame.cpp.o
 9 warnings generated.
+[ 82%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/DelayGame.cpp.o
 [ 82%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/DistortionGame.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/Games/DelayGame.cpp:145:42: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   145 |                                   5.0f * juce::roundToInt (normalisedToMs (random.nextFloat()) / 5.0f));
@@ -905,13 +905,13 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/audio/Referenc
   444 |                 builtInCategories.add ({ categoryName, {} });
       |                                                           ^
 [ 82%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/AudioSliceAnalyzer.cpp.o
+9 warnings generated.
 /Users/runner/work/abcTrain/abcTrain/shared/audio/AudioSliceAnalyzer.cpp:572:24: warning: declaration shadows a local variable [-Wshadow]
   572 |             const auto sliceSamples = clipSamples;
       |                        ^
 /Users/runner/work/abcTrain/abcTrain/shared/audio/AudioSliceAnalyzer.cpp:505:20: note: previous declaration is here
   505 |         const auto sliceSamples = (int) (options.sliceSeconds * sampleRate);
       |                    ^
-9 warnings generated.
 [ 82%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/InstrumentLabel.cpp.o
 1 warning generated.
 [ 82%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/LessonAudioBed.cpp.o
@@ -1438,15 +1438,15 @@ In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/Ec
 [100%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o
 [100%] Linking CXX executable EarTrainerTests_artefacts/Release/EarTrainerTests
 [100%] Built target EarTrainerTests
+[  0%] Built target BrandData
 [  4%] Built target I18nData
-[  4%] Built target BrandData
 [ 14%] Built target LessonData
-[ 23%] Built target UiSoundData
-[ 57%] Built target SampleData
+[ 47%] Built target SampleData
+[ 57%] Built target UiSoundData
 [ 57%] Built target FontData
 [ 57%] Generating EditorSnapshots_artefacts/JuceLibraryCode/JuceHeader.h
+[ 57%] Building CXX object CMakeFiles/EditorSnapshots.dir/tools/EditorSnapshots.cpp.o
 [ 61%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/PluginProcessor.cpp.o
-[ 61%] Building CXX object CMakeFiles/EditorSnapshots.dir/tools/EditorSnapshots.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:3:
 /Users/runner/work/abcTrain/abcTrain/Source/SplashOverlay.h:123:24: warning: declaration shadows a local variable [-Wshadow]
@@ -1530,6 +1530,14 @@ In file included from /Users/runner/work/abcTrain/abcTrain/tools/../LearnerComp/
 /Users/runner/work/abcTrain/abcTrain/tools/../LearnerComp/Source/TransferCurveView.h:157:31: note: previous declaration is here
   157 |     float threshold = -12.0f, ratio = 4.0f, knee = 0.0f, makeup = 0.0f, mix = 1.0f;
       |                               ^
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:22:
+/Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:37: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
+      |                                     ^~~~~~~~~~~ ~
+/Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:18: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
+      |                  ^~~~~~~~~~ ~
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/EditorSnapshots.cpp:36:
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/../LearnerVerb/Source/PluginProcessor.h:6:
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
@@ -1565,14 +1573,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/tools/../LearnerVerb/
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~ ^  ~~~~~~~~~
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:22:
-/Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:37: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
-   84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
-      |                                     ^~~~~~~~~~~ ~
-/Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:18: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
-   84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
-      |                  ^~~~~~~~~~ ~
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/EditorSnapshots.cpp:39:
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:3:
 /Users/runner/work/abcTrain/abcTrain/tools/../Source/SplashOverlay.h:123:24: warning: declaration shadows a local variable [-Wshadow]
@@ -1903,6 +1903,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreens
 /Users/runner/work/abcTrain/abcTrain/Source/TrainingSoundsComponent.h:144:13: note: previous declaration is here
   144 |     Strings text;
       |             ^
+1 warning generated.
+[ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LessonLibrary.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/StudioScreenComponent.cpp:2:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:14:
 /Users/runner/work/abcTrain/abcTrain/shared/learning/EarLessonMapComponent.h:238:90: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
@@ -1933,11 +1935,10 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/Source/StudioScreenComponent.cpp:236:73: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   236 |         auto centre = getLocalBounds().toFloat().withSizeKeepingCentre (getWidth() - 48.0f, 220.0f);
       |                                                                         ^~~~~~~~~~ ~
-1 warning generated.
-[ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LessonLibrary.cpp.o
 6 warnings generated.
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LessonRunner.cpp.o
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/BattleShare.cpp.o
+[ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LessonsPanel.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/LessonRunner.cpp:4:
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb/Source/PluginProcessor.h:6:
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
@@ -1958,7 +1959,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:166:56: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
   166 |             && newDamping == dampingAmount && newWidth == widthAmount)
       |                                               ~~~~~~~~ ^  ~~~~~~~~~~~
-[ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LessonsPanel.cpp.o
 5 warnings generated.
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LiveScreenComponent.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/LessonsPanel.cpp:7:
@@ -2038,6 +2038,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 3 warnings generated.
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LiveAccount.cpp.o
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/OnlineBattle.cpp.o
+[ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LocalRoom.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/LiveAccount.cpp:143:39: warning: declaration shadows a local variable [-Wshadow-uncaptured-local]
   143 |     pool.addJob ([this, flag = alive, job = std::move (job)]
       |                                       ^
@@ -2050,7 +2051,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 /Users/runner/work/abcTrain/abcTrain/Source/LiveAccount.cpp:198:119: note: previous declaration is here
   198 | void LiveAccount::battleCall (const juce::String& method, const juce::String& path, const juce::var& body, BattleDone done)
       |                                                                                                                       ^
-[ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/LocalRoom.cpp.o
 2 warnings generated.
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/SeminarHost.cpp.o
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/SeminarArchive.cpp.o
@@ -2065,6 +2065,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/InviteListComponent.cpp.o
 [ 66%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/OwnPlugins/OwnPluginPlayer.cpp.o
 [ 71%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/OwnPlugins/OwnPluginsPanel.cpp.o
+[ 71%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/OwnPlugins/OwnLesson.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:7:
 /Users/runner/work/abcTrain/abcTrain/shared/audio/BuiltInSynth.h:350:67: warning: implicit conversion from 'size_type' (aka 'unsigned long') to 'double' may lose precision [-Wimplicit-int-float-conversion]
   350 |                 b.setSample (0, i, f.process ((float) (v / voices.size()), 0) * (float) rise);
@@ -2098,28 +2099,27 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/Own
 /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:128:52: note: previous declaration is here
   128 | OwnPluginsPanel::OwnPluginsPanel (OwnPluginPlayer& p)
       |                                                    ^
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1007:23: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
- 1007 |                 if (x + pluginWindow->getWidth() > d->userBounds.getRight())
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1008:23: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+ 1008 |                 if (x + pluginWindow->getWidth() > d->userBounds.getRight())
       |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~ ~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1008:25: warning: implicit conversion turns floating-point number into integer: 'float' to 'int' [-Wfloat-conversion]
- 1008 |                     x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1009:25: warning: implicit conversion turns floating-point number into integer: 'float' to 'int' [-Wfloat-conversion]
+ 1009 |                     x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
       |                       ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1008:100: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
- 1008 |                     x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1009:100: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+ 1009 |                     x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
       |                                                                                    ~ ~~~~~~~~~~~~~~^~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1009:23: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
- 1009 |                 if (y + pluginWindow->getHeight() > d->userBounds.getBottom())
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1010:23: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+ 1010 |                 if (y + pluginWindow->getHeight() > d->userBounds.getBottom())
       |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~ ~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1010:25: warning: implicit conversion turns floating-point number into integer: 'float' to 'int' [-Wfloat-conversion]
- 1010 |                     y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1011:25: warning: implicit conversion turns floating-point number into integer: 'float' to 'int' [-Wfloat-conversion]
+ 1011 |                     y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
       |                       ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1010:101: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
- 1010 |                     y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1011:101: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+ 1011 |                     y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
       |                                                                                     ~ ~~~~~~~~~~~~~~^~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:2061:45: warning: missing field 'desc' initializer [-Wmissing-field-initializers]
- 2061 |             e.variants.push_back ({ f, name });
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:2169:45: warning: missing field 'desc' initializer [-Wmissing-field-initializers]
+ 2169 |             e.variants.push_back ({ f, name });
       |                                             ^
-[ 71%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/OwnPlugins/OwnLesson.cpp.o
 [ 71%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/Hotkeys.cpp.o
 13 warnings generated.
 [ 71%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/BattleRecords.cpp.o
@@ -2204,8 +2204,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/Games/ReverbGa
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~ ^  ~~~~~~~~~
-[ 76%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/Games/DelayGame.cpp.o
 9 warnings generated.
+[ 76%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/Games/DelayGame.cpp.o
 [ 76%] Building CXX object CMakeFiles/EditorSnapshots.dir/Source/Games/DistortionGame.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/Games/DelayGame.cpp:145:42: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   145 |                                   5.0f * juce::roundToInt (normalisedToMs (random.nextFloat()) / 5.0f));
@@ -2263,10 +2263,10 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/audio/Referenc
 [ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/i18n/LocalisationManager.cpp.o
 [ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/ui/AbcTrainTheme.cpp.o
 [ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/ui/AbcTrainLookAndFeel.cpp.o
+[ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/ui/AbcTrainFonts.cpp.o
 /Users/runner/work/abcTrain/abcTrain/shared/ui/AbcTrainLookAndFeel.cpp:34:10: warning: unused function 'glowPath' [-Wunused-function]
    34 |     void glowPath (juce::Graphics& g, const juce::Path& path, juce::Colour colour,
       |          ^~~~~~~~
-[ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/ui/AbcTrainFonts.cpp.o
 1 warning generated.
 [ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/ui/AppIcons.cpp.o
 [ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/ui/CompactSelector.cpp.o
@@ -2376,13 +2376,13 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreens
       |                                               ^ ~
 1 warning generated.
 [ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/ui/third_party/qrcodegen.cpp.o
-[ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/analysis/SpectrumAnalyzer.cpp.o
 /Users/runner/work/abcTrain/abcTrain/shared/ui/third_party/qrcodegen.cpp:44:27: warning: constructor parameter 'mode' shadows the field 'mode' of 'QrSegment' [-Wshadow-field-in-constructor]
    44 | QrSegment::Mode::Mode(int mode, int cc0, int cc1, int cc2) :
       |                           ^
 /Users/runner/work/abcTrain/abcTrain/shared/ui/third_party/qrcodegen.hpp:154:23: note: previous declaration is here
   154 |         private: const Mode *mode;
       |                              ^
+[ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/analysis/SpectrumAnalyzer.cpp.o
 1 warning generated.
 [ 80%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/analysis/WaveformDisplay.cpp.o
 [ 85%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/analysis/GainReductionMeter.cpp.o
@@ -2437,6 +2437,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:11: note: 'userArea' has been explicitly marked deprecated here
    74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
       |           ^
+3 warnings generated.
+[ 85%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/learning/CompanionPanel.cpp.o
 /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp:148:20: warning: declaration shadows a local variable [-Wshadow-uncaptured-local]
   148 |         const auto id = skillSelector.getSelectedId();
       |                    ^
@@ -2455,8 +2457,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.cpp:585:51: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   585 |     setResizeLimits (minimum.x, minimum.y, (int) (width * 1.6f), (int) (height * 1.5f));
       |                                                   ^~~~~ ~
-3 warnings generated.
-[ 85%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/learning/CompanionPanel.cpp.o
 [ 85%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/learning/PracticeSourceSelector.cpp.o
 9 warnings generated.
 [ 85%] Building CXX object CMakeFiles/EditorSnapshots.dir/shared/learning/LessonFile.cpp.o
@@ -2781,7 +2781,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/Ec
 [ 95%] Building CXX object CMakeFiles/EditorSnapshots.dir/_deps/juce-src/modules/juce_animation/juce_animation.cpp.o
 [100%] Linking CXX executable EditorSnapshots_artefacts/Release/EditorSnapshots
 [100%] Built target EditorSnapshots
-[  0%] Built target BrandData
+[  5%] Built target BrandData
 [  5%] Built target I18nData
 [ 15%] Built target LessonData
 [ 50%] Built target SampleData
@@ -2798,43 +2798,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h
 /Users/runner/work/abcTrain/abcTrain/Source/SplashOverlay.h:95:20: note: previous declaration is here
    95 |         const auto font = AbcTrainLookAndFeel::displayFont().withHeight (54.0f);
       |                    ^
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:6:
-In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/EchogramView.h:4:
-In file included from /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:3:
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
-   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
-      |                    ^
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:647:11: note: previous declaration is here
-  647 |     float plateScale = 1.0f, plateDecay = 0.5f;
-      |           ^
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:165:42: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
-  165 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
-      |                                  ~~~~~~~ ^  ~~~~
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:165:61: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
-  165 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
-      |                                                     ~~~~~~~ ^  ~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:166:27: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
-  166 |             && newDamping == dampingAmount && newWidth == widthAmount)
-      |                ~~~~~~~~~~ ^  ~~~~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:166:56: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
-  166 |             && newDamping == dampingAmount && newWidth == widthAmount)
-      |                                               ~~~~~~~~ ^  ~~~~~~~~~~~
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:6:
-In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/EchogramView.h:4:
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
-   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
-      |                                      ~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
-   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
-      |                                                                        ~~~~~~~~~~ ^  ~~~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
-   24 |                 && size == o.size && damping == o.damping;
-      |                    ~~~~ ^  ~~~~~~
-/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
-   24 |                 && size == o.size && damping == o.damping;
-      |                                      ~~~~~~~ ^  ~~~~~~~~~
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/ClickMap.cpp:25:
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:3:
 /Users/runner/work/abcTrain/abcTrain/tools/../Source/SplashOverlay.h:123:24: warning: declaration shadows a local variable [-Wshadow]
@@ -2843,8 +2806,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/Plugi
 /Users/runner/work/abcTrain/abcTrain/tools/../Source/SplashOverlay.h:95:20: note: previous declaration is here
    95 |         const auto font = AbcTrainLookAndFeel::displayFont().withHeight (54.0f);
       |                    ^
-In file included from /Users/runner/work/abcTrain/abcTrain/tools/ClickMap.cpp:25:
-In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:6:
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/EchogramView.h:4:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:3:
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
@@ -2868,6 +2831,28 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeas
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/ClickMap.cpp:25:
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:6:
 In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/EchogramView.h:4:
+In file included from /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:3:
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration shadows a field of 'ReverbEngine' [-Wshadow]
+   71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
+      |                    ^
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:647:11: note: previous declaration is here
+  647 |     float plateScale = 1.0f, plateDecay = 0.5f;
+      |           ^
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:165:42: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  165 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                  ~~~~~~~ ^  ~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:165:61: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  165 |         if (coefficientsValid && newRt60 == rt60 && newSize == sizeAmount
+      |                                                     ~~~~~~~ ^  ~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:166:27: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  166 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                ~~~~~~~~~~ ^  ~~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:166:56: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+  166 |             && newDamping == dampingAmount && newWidth == widthAmount)
+      |                                               ~~~~~~~~ ^  ~~~~~~~~~~~
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:6:
+In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/EchogramView.h:4:
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
    23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
       |                                      ~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~
@@ -2880,14 +2865,21 @@ In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/Ec
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~ ^  ~~~~~~~~~
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:22:
-/Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:37: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
-   84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
-      |                                     ^~~~~~~~~~~ ~
-/Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:18: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
-   84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
-      |                  ^~~~~~~~~~ ~
+In file included from /Users/runner/work/abcTrain/abcTrain/tools/ClickMap.cpp:25:
+In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:6:
+In file included from /Users/runner/work/abcTrain/abcTrain/LearnerVerb/Source/EchogramView.h:4:
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:51: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                      ~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:23:83: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   23 |             return type == o.type && decaySeconds == o.decaySeconds && preDelayMs == o.preDelayMs
+      |                                                                        ~~~~~~~~~~ ^  ~~~~~~~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:25: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                    ~~~~ ^  ~~~~~~
+/Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
+   24 |                 && size == o.size && damping == o.damping;
+      |                                      ~~~~~~~ ^  ~~~~~~~~~
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/ClickMap.cpp:25:
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:22:
 /Users/runner/work/abcTrain/abcTrain/tools/../Source/HintPlaceholder.h:84:37: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
@@ -2897,11 +2889,13 @@ In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/Plugi
    84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
       |                  ^~~~~~~~~~ ~
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
-In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:29:
-In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreensaver.h:4:
-/Users/runner/work/abcTrain/abcTrain/shared/audio/AmbientInstruments.h:164:47: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
-  164 |             const auto x = b.getX() + slot * (i + 0.5f);
-      |                                               ^ ~
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:22:
+/Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:37: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
+      |                                     ^~~~~~~~~~~ ~
+/Users/runner/work/abcTrain/abcTrain/Source/HintPlaceholder.h:84:18: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+   84 |         return { getWidth() * 0.5f, getHeight() * 0.5f - (withButton ? 18.0f : 0.0f) };
+      |                  ^~~~~~~~~~ ~
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/ClickMap.cpp:25:
 In file included from /Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:29:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreensaver.h:4:
@@ -2909,14 +2903,20 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreens
   164 |             const auto x = b.getX() + slot * (i + 0.5f);
       |                                               ^ ~
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
-/Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:1507:26: warning: non-static data member 'processor' of 'EarTrainerEditor' shadows member inherited from type 'AudioProcessorEditor' [-Wshadow-field]
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:29:
+In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreensaver.h:4:
+/Users/runner/work/abcTrain/abcTrain/shared/audio/AmbientInstruments.h:164:47: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  164 |             const auto x = b.getX() + slot * (i + 0.5f);
+      |                                               ^ ~
+In file included from /Users/runner/work/abcTrain/abcTrain/tools/ClickMap.cpp:25:
+/Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:1507:26: warning: non-static data member 'processor' of 'EarTrainerEditor' shadows member inherited from type 'AudioProcessorEditor' [-Wshadow-field]
  1507 |     EarTrainerProcessor& processor;
       |                          ^
 /Users/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.h:69:21: note: declared here
    69 |     AudioProcessor& processor;
       |                     ^
-In file included from /Users/runner/work/abcTrain/abcTrain/tools/ClickMap.cpp:25:
-/Users/runner/work/abcTrain/abcTrain/tools/../Source/PluginEditor.h:1507:26: warning: non-static data member 'processor' of 'EarTrainerEditor' shadows member inherited from type 'AudioProcessorEditor' [-Wshadow-field]
+In file included from /Users/runner/work/abcTrain/abcTrain/Source/PluginProcessor.cpp:4:
+/Users/runner/work/abcTrain/abcTrain/Source/PluginEditor.h:1507:26: warning: non-static data member 'processor' of 'EarTrainerEditor' shadows member inherited from type 'AudioProcessorEditor' [-Wshadow-field]
  1507 |     EarTrainerProcessor& processor;
       |                          ^
 /Users/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/processors/juce_AudioProcessorEditor.h:69:21: note: declared here
@@ -3288,10 +3288,10 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/ui/IdleScreens
 /Users/runner/work/abcTrain/abcTrain/Source/SettingsScreenComponent.cpp:1565:33: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
  1565 |         if (scroller.getLimit() != (float) compactScrollMax)
       |             ~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~~~
+38 warnings generated.
 /Users/runner/work/abcTrain/abcTrain/Source/HearingTestScreen.cpp:507:29: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
   507 |     if (scroller.getLimit() != (float) overflow)
       |         ~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~
-38 warnings generated.
 [ 65%] Building CXX object CMakeFiles/ClickMap.dir/Source/RunResultsComponent.cpp.o
 1 warning generated.
 [ 65%] Building CXX object CMakeFiles/ClickMap.dir/Source/StartSheetComponent.cpp.o
@@ -3322,6 +3322,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/shared/learning/EarLessonMapComponent.h:237:66: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   237 |         g.fillRoundedRectangle (juce::Rectangle<float> (heroRect.getX() + 1.0f, heroRect.getY() + 16.0f,
       |                                                         ~~~~~~~~~^~~~~~ ~
+1 warning generated.
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/StudioScreenComponent.cpp:2:
 In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/LearnerEditorBase.h:17:
 /Users/runner/work/abcTrain/abcTrain/shared/ui/WindowFit.h:24:40: warning: 'getDisplayForPoint' is deprecated: Prefer the Point<float> overload [-Wdeprecated-declarations]
@@ -3338,11 +3339,10 @@ In file included from /Users/runner/work/abcTrain/abcTrain/shared/learning/Learn
 /Users/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_gui_basics/desktop/juce_Displays.h:74:11: note: 'userArea' has been explicitly marked deprecated here
    74 |         [[deprecated ("Use userBounds")]] Rectangle<int> userArea;
       |           ^
+[ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/LessonLibrary.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/StudioScreenComponent.cpp:236:73: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   236 |         auto centre = getLocalBounds().toFloat().withSizeKeepingCentre (getWidth() - 48.0f, 220.0f);
       |                                                                         ^~~~~~~~~~ ~
-1 warning generated.
-[ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/LessonLibrary.cpp.o
 6 warnings generated.
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/LessonRunner.cpp.o
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/BattleShare.cpp.o
@@ -3446,6 +3446,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 3 warnings generated.
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/LiveAccount.cpp.o
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/OnlineBattle.cpp.o
+[ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/LocalRoom.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/LiveAccount.cpp:143:39: warning: declaration shadows a local variable [-Wshadow-uncaptured-local]
   143 |     pool.addJob ([this, flag = alive, job = std::move (job)]
       |                                       ^
@@ -3458,7 +3459,6 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 /Users/runner/work/abcTrain/abcTrain/Source/LiveAccount.cpp:198:119: note: previous declaration is here
   198 | void LiveAccount::battleCall (const juce::String& method, const juce::String& path, const juce::var& body, BattleDone done)
       |                                                                                                                       ^
-[ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/LocalRoom.cpp.o
 2 warnings generated.
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/SeminarHost.cpp.o
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/SeminarArchive.cpp.o
@@ -3473,6 +3473,7 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/../LearnerVerb
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/InviteListComponent.cpp.o
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/OwnPlugins/OwnPluginPlayer.cpp.o
 [ 70%] Building CXX object CMakeFiles/ClickMap.dir/Source/OwnPlugins/OwnPluginsPanel.cpp.o
+[ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/OwnPlugins/OwnLesson.cpp.o
 In file included from /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:7:
 /Users/runner/work/abcTrain/abcTrain/shared/audio/BuiltInSynth.h:350:67: warning: implicit conversion from 'size_type' (aka 'unsigned long') to 'double' may lose precision [-Wimplicit-int-float-conversion]
   350 |                 b.setSample (0, i, f.process ((float) (v / voices.size()), 0) * (float) rise);
@@ -3506,28 +3507,27 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/Own
 /Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:128:52: note: previous declaration is here
   128 | OwnPluginsPanel::OwnPluginsPanel (OwnPluginPlayer& p)
       |                                                    ^
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1007:23: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
- 1007 |                 if (x + pluginWindow->getWidth() > d->userBounds.getRight())
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1008:23: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+ 1008 |                 if (x + pluginWindow->getWidth() > d->userBounds.getRight())
       |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~ ~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1008:25: warning: implicit conversion turns floating-point number into integer: 'float' to 'int' [-Wfloat-conversion]
- 1008 |                     x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1009:25: warning: implicit conversion turns floating-point number into integer: 'float' to 'int' [-Wfloat-conversion]
+ 1009 |                     x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
       |                       ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1008:100: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
- 1008 |                     x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1009:100: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+ 1009 |                     x = juce::jmax (d->userBounds.getX(), d->userBounds.getRight() - pluginWindow->getWidth());
       |                                                                                    ~ ~~~~~~~~~~~~~~^~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1009:23: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
- 1009 |                 if (y + pluginWindow->getHeight() > d->userBounds.getBottom())
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1010:23: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+ 1010 |                 if (y + pluginWindow->getHeight() > d->userBounds.getBottom())
       |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~ ~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1010:25: warning: implicit conversion turns floating-point number into integer: 'float' to 'int' [-Wfloat-conversion]
- 1010 |                     y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1011:25: warning: implicit conversion turns floating-point number into integer: 'float' to 'int' [-Wfloat-conversion]
+ 1011 |                     y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
       |                       ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1010:101: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
- 1010 |                     y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:1011:101: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
+ 1011 |                     y = juce::jmax (d->userBounds.getY(), d->userBounds.getBottom() - pluginWindow->getHeight());
       |                                                                                     ~ ~~~~~~~~~~~~~~^~~~~~~~~~~
-/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:2061:45: warning: missing field 'desc' initializer [-Wmissing-field-initializers]
- 2061 |             e.variants.push_back ({ f, name });
+/Users/runner/work/abcTrain/abcTrain/Source/OwnPlugins/OwnPluginsPanel.cpp:2169:45: warning: missing field 'desc' initializer [-Wmissing-field-initializers]
+ 2169 |             e.variants.push_back ({ f, name });
       |                                             ^
-[ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/OwnPlugins/OwnLesson.cpp.o
 [ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/Hotkeys.cpp.o
 13 warnings generated.
 [ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/BattleRecords.cpp.o
@@ -3567,8 +3567,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/Games/ReverbGa
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~ ^  ~~~~~~~~~
-[ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/BotListener.cpp.o
 9 warnings generated.
+[ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/BotListener.cpp.o
 [ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/PerceptualModel.cpp.o
 [ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/ProgressManager.cpp.o
 [ 75%] Building CXX object CMakeFiles/ClickMap.dir/Source/Achievements.cpp.o
@@ -3612,8 +3612,8 @@ In file included from /Users/runner/work/abcTrain/abcTrain/Source/Games/ReverbGa
 /Users/runner/work/abcTrain/abcTrain/shared/dsp/ReverbMeasure.h:24:46: warning: comparing floating point with == or != is unsafe [-Wfloat-equal]
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~ ^  ~~~~~~~~~
-[ 80%] Building CXX object CMakeFiles/ClickMap.dir/Source/Games/DelayGame.cpp.o
 9 warnings generated.
+[ 80%] Building CXX object CMakeFiles/ClickMap.dir/Source/Games/DelayGame.cpp.o
 [ 80%] Building CXX object CMakeFiles/ClickMap.dir/Source/Games/DistortionGame.cpp.o
 /Users/runner/work/abcTrain/abcTrain/Source/Games/DelayGame.cpp:145:42: warning: implicit conversion from 'int' to 'float' may lose precision [-Wimplicit-int-float-conversion]
   145 |                                   5.0f * juce::roundToInt (normalisedToMs (random.nextFloat()) / 5.0f));
