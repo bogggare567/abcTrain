@@ -1,0 +1,12 @@
+ALL_BUILD
+BrandData
+EarTrainer
+EarTrainer_All
+EarTrainer_Standalone
+FontData
+I18nData
+install
+LessonData
+SampleData
+UiSoundData
+ZERO_CHECK

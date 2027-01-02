@@ -1,0 +1,39 @@
+{
+  "project" : {
+    "configurations" : [
+      "Debug",
+      "Release",
+      "MinSizeRel",
+      "RelWithDebInfo"
+    ],
+    "name" : "EarTrainer",
+    "schemes" : [
+      "ALL_BUILD",
+      "BrandData",
+      "EarTrainer",
+      "EarTrainer_All",
+      "EarTrainer_Standalone",
+      "FontData",
+      "I18nData",
+      "install",
+      "LessonData",
+      "SampleData",
+      "UiSoundData",
+      "ZERO_CHECK"
+    ],
+    "targets" : [
+      "ALL_BUILD",
+      "BrandData",
+      "EarTrainer",
+      "EarTrainer_All",
+      "EarTrainer_Standalone",
+      "FontData",
+      "I18nData",
+      "install",
+      "LessonData",
+      "SampleData",
+      "UiSoundData",
+      "ZERO_CHECK"
+    ]
+  }
+}
