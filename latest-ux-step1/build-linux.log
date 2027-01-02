@@ -28,12 +28,12 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- abcTrain version: v2.3.0-37-g4ad88d8 (git describe: v2.3.0-37-g4ad88d8)
+-- abcTrain version: v2.3.0-38-g3a53c12 (git describe: v2.3.0-38-g3a53c12)
 -- abcTrain packaging version: 2.3.0
 -- abcTrain release name: ''
 -- abcTrain parts: app 2.3.0, EQ 2.3.0, Comp 2.3.0, Verb 2.3.0, lessons 1.0.0
--- Configuring done (6.0s)
--- Generating done (0.3s)
+-- Configuring done (3.9s)
+-- Generating done (0.2s)
 -- Build files have been written to: /home/runner/work/abcTrain/abcTrain/build
 [  0%] Generating juce_binarydata_BrandData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_BrandData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_BrandData/JuceLibraryCode/BrandBinaryData.h
 [  0%] Generating juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData.h
@@ -109,51 +109,51 @@
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData15.cpp.o
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp.o
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp.o
-[ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp.o
-[ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp.o
-[ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp.o
-[ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp.o
-[ 19%] Linking CXX static library libUiSoundData.a
-[ 19%] Built target UiSoundData
-[ 19%] Generating juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_FontData/JuceLibraryCode/FontBinaryData.h
-[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp.o
-[ 19%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp.o
-[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp.o
-[ 19%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp.o
-[ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp.o
-[ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp.o
-[ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp.o
-[ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp.o
-[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp.o
-[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp.o
-[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp.o
-[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp.o
-[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp.o
-[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp.o
-[ 26%] Linking CXX static library libFontData.a
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp.o
-[ 26%] Built target FontData
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp.o
-[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp.o
-[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp.o
-[ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp.o
+[ 15%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp.o
+[ 15%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp.o
+[ 19%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp.o
+[ 19%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp.o
+[ 19%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp.o
+[ 19%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp.o
+[ 23%] Linking CXX static library libUiSoundData.a
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp.o
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp.o
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp.o
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp.o
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp.o
+[ 23%] Built target UiSoundData
+[ 23%] Generating juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_FontData/JuceLibraryCode/FontBinaryData.h
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp.o
+[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp.o
+[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp.o
+[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp.o
+[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp.o
+[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp.o
+[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp.o
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp.o
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp.o
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData22.cpp.o
+[ 30%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp.o
+[ 30%] Linking CXX static library libFontData.a
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData23.cpp.o
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData24.cpp.o
+[ 30%] Built target FontData
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData25.cpp.o
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData26.cpp.o
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData27.cpp.o
@@ -340,7 +340,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/
 /home/runner/work/abcTrain/abcTrain/tests/PracticeAudioSourceTest.cpp:32:29: note: shadowed declaration is here
    32 |         PracticeAudioSource source (library);
       |                             ^~~~~~
-[ 61%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TrainingModuleTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
                  from /home/runner/work/abcTrain/abcTrain/tests/RealtimeSafetyTest.cpp:1:
@@ -400,7 +399,13 @@ In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/S
 /home/runner/work/abcTrain/abcTrain/tests/RealtimeSafetyTest.cpp:167:13: note: shadowed declaration is here
   167 |         int latencyToModel;
       |             ^~~~~~~~~~~~~~
+[ 61%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TrainingModuleTest.cpp.o
 [ 61%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LessonAudioBedTest.cpp.o
+/home/runner/work/abcTrain/abcTrain/tests/LessonAudioBedTest.cpp: In member function ‘virtual void LessonAudioBedTest::runTest()’:
+/home/runner/work/abcTrain/abcTrain/tests/LessonAudioBedTest.cpp:122:86: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  122 |             expect (a.getNumSamples() != b.getNumSamples() || a.getSample (0, 22050) != b.getSample (0, 22050),
+      |                                                               ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+[ 61%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ContinuousScaleTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
                  from /home/runner/work/abcTrain/abcTrain/tests/TrainingModuleTest.cpp:3:
@@ -411,11 +416,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/tests/TrainingModuleTe
 /home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:29:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    29 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
-/home/runner/work/abcTrain/abcTrain/tests/LessonAudioBedTest.cpp: In member function ‘virtual void LessonAudioBedTest::runTest()’:
-/home/runner/work/abcTrain/abcTrain/tests/LessonAudioBedTest.cpp:122:86: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
-  122 |             expect (a.getNumSamples() != b.getNumSamples() || a.getSample (0, 22050) != b.getSample (0, 22050),
-      |                                                               ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
-[ 61%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ContinuousScaleTest.cpp.o
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
   292 |     virtual void processBlock (AudioBuffer<double>& buffer,
       |                  ^~~~~~~~~~~~
@@ -464,7 +464,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:29:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    29 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
-[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SidechainTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
                  from /home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:3,
@@ -475,6 +474,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:48:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    48 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
+[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SidechainTest.cpp.o
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LearnerVerbTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
@@ -487,7 +487,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
    29 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/MicroLessonTest.cpp.o
-[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/UpdateCheckerTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:6,
                  from /home/runner/work/abcTrain/abcTrain/tests/LearnerVerbTest.cpp:2:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
@@ -520,6 +519,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:27:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    27 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
+[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/UpdateCheckerTest.cpp.o
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ReferenceAudioLibraryTest.cpp.o
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/InstrumentLabelTest.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp: In function ‘juce::File {anonymous}::writeWav(const juce::File&, const juce::AudioBuffer<float>&)’:
@@ -623,7 +623,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/tests/ReverbCharacterT
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~~^~~~~~~~~~~~
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/CompressorCheckTest.cpp.o
-[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LiveLink.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
                  from /home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:3,
@@ -663,6 +662,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/S
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:166:56: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
   166 |             && newDamping == dampingAmount && newWidth == widthAmount)
       |                                               ~~~~~~~~~^~~~~~~~~~~~~~
+[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LiveLink.cpp.o
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
   292 |     virtual void processBlock (AudioBuffer<double>& buffer,
@@ -737,7 +737,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/HintTest.cpp.o
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SkillBucketTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6,
-                 from /home/runner/work/abcTrain/abcTrain/tests/SkillBucketTest.cpp:9:
+                 from /home/runner/work/abcTrain/abcTrain/tests/HintTest.cpp:8:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
    71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
@@ -773,7 +773,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~~^~~~~~~~~~~~
 In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6,
-                 from /home/runner/work/abcTrain/abcTrain/tests/HintTest.cpp:8:
+                 from /home/runner/work/abcTrain/abcTrain/tests/SkillBucketTest.cpp:9:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
    71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
@@ -897,6 +897,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
   367 |     const String name, category;
       |                  ^~~~
+[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OwnPluginLogicTest.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/OwnPluginRoundTest.cpp: In member function ‘virtual void OwnPluginRoundTest::runTest()’:
 /home/runner/work/abcTrain/abcTrain/tests/OwnPluginRoundTest.cpp:141:31: warning: declaration of ‘name’ shadows a member of ‘OwnPluginRoundTest’ [-Wshadow]
   141 |             for (const auto& [name, key] : cases)
@@ -907,7 +908,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
   367 |     const String name, category;
       |                  ^~~~
-[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OwnPluginLogicTest.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/AudioSafetyStage1Test.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/AudioSafetyStage1Test.cpp: In static member function ‘static juce::File AudioSafetyStage1Test::writeToneWav(const juce::File&, double, int, double, float)’:
 /home/runner/work/abcTrain/abcTrain/tests/AudioSafetyStage1Test.cpp:28:33: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
@@ -918,7 +918,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
   179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
       |                        ^~~~~~~~~~~~~~~
-[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/FontRegistrationTest.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/OwnPluginLogicTest.cpp: In member function ‘virtual void OwnPluginLogicTest::runTest()’:
 /home/runner/work/abcTrain/abcTrain/tests/OwnPluginLogicTest.cpp:56:31: warning: declaration of ‘name’ shadows a member of ‘OwnPluginLogicTest’ [-Wshadow]
    56 |             for (const auto& [name, expected] : cases)
@@ -928,10 +927,12 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
   367 |     const String name, category;
       |                  ^~~~
+[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/FontRegistrationTest.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/OwnPlugins/OwnPluginPlayer.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OwnLessonTest.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PluginStateTest.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/OwnPlugins/OwnLesson.cpp.o
+[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/RoundOracleTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
                  from /home/runner/work/abcTrain/abcTrain/tests/PluginStateTest.cpp:1:
@@ -971,7 +972,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/Plu
 /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/PluginProcessor.h:27:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    27 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
-[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/RoundOracleTest.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PackCatalogTest.cpp.o
 [ 76%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LiveMaterialTest.cpp.o
 [ 76%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LessonLibrary.cpp.o
@@ -1326,10 +1326,10 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/i18n/LocalisationManager.cpp.o
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AbcTrainTheme.cpp.o
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AbcTrainLookAndFeel.cpp.o
-[ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AbcTrainFonts.cpp.o
 /home/runner/work/abcTrain/abcTrain/shared/ui/AbcTrainLookAndFeel.cpp:34:10: warning: ‘void {anonymous}::glowPath(juce::Graphics&, const juce::Path&, juce::Colour, float, float)’ defined but not used [-Wunused-function]
    34 |     void glowPath (juce::Graphics& g, const juce::Path& path, juce::Colour colour,
       |          ^~~~~~~~
+[ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AbcTrainFonts.cpp.o
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/AppIcons.cpp.o
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/CompactSelector.cpp.o
 /home/runner/work/abcTrain/abcTrain/shared/ui/AppIcons.cpp: In function ‘float AppIcons::hoverSpinDegrees(Icon)’:
