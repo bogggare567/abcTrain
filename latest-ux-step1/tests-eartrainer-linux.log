@@ -1,4 +1,4 @@
-Random seed: 0x3453caf
+Random seed: 0x4cd2005
 -----------------------------------------------------------------
 Starting tests in: Learner plugin output simulation / EQ processBlock gain and cascade response match the drawn magnitude curve...
 Completed tests in Learner plugin output simulation / EQ processBlock gain and cascade response match the drawn magnitude curve
@@ -103,18 +103,18 @@ Starting tests in: AudioSafetyStage1 / limiter output never exceeds ceiling at +
 Completed tests in AudioSafetyStage1 / limiter output never exceeds ceiling at +6 dB output gain or +12 dB peaks
 -----------------------------------------------------------------
 Starting tests in: AudioSafetyStage1 / limiter release recovers monotonically to 1 without overshoot, pumping or clicks...
-!!! Test 567 failed: output click detected in quiet recovery: step=0.140642
-
-FAILED!!  1 test failed, out of a total of 567
-
+Completed tests in AudioSafetyStage1 / limiter release recovers monotonically to 1 without overshoot, pumping or clicks
 -----------------------------------------------------------------
 Starting tests in: AudioSafetyStage1 / active RMS norm levels quiet and loud clips, caps boost at +12 dB and peak <= 0.891...
 Completed tests in AudioSafetyStage1 / active RMS norm levels quiet and loud clips, caps boost at +12 dB and peak <= 0.891
 -----------------------------------------------------------------
-Starting tests in: AudioSafetyStage1 / ReferenceAudioLibrary: user clip normalises and keeps 440 Hz pitch at 48 kHz; built-in unchanged; LRU reuses buffer...
+Starting tests in: AudioSafetyStage1 / importAndSlice levels written user slices by active RMS with peak ceiling...
+Completed tests in AudioSafetyStage1 / importAndSlice levels written user slices by active RMS with peak ceiling
+-----------------------------------------------------------------
+Starting tests in: AudioSafetyStage1 / ReferenceAudioLibrary: selectFile keeps file levels, resamples 44.1->48 kHz pitch accurately, LRU reuses pointer...
 !!! Test 4 failed
 
-FAILED!!  1 test failed, out of a total of 14
+FAILED!!  1 test failed, out of a total of 12
 
 -----------------------------------------------------------------
 Starting tests in: OwnPluginLogicStage1 / categories use word boundaries across 35+ real plugin and brand names...
@@ -136,10 +136,7 @@ Starting tests in: OwnPluginLogicStage1 / selectPluginTypeIndex picks the reques
 Completed tests in OwnPluginLogicStage1 / selectPluginTypeIndex picks the requested inner type, not types[0]
 -----------------------------------------------------------------
 Starting tests in: OwnPluginLogicStage1 / rack knobs with same name in different groups get distinct keys and labels...
-!!! Test 4 failed: Expected value: 5, Actual value: 6
-
-FAILED!!  1 test failed, out of a total of 8
-
+Completed tests in OwnPluginLogicStage1 / rack knobs with same name in different groups get distinct keys and labels
 -----------------------------------------------------------------
 Starting tests in: OwnPluginLogicStage1 / toggle states survive list rebuilds by parameter index, not row position...
 Completed tests in OwnPluginLogicStage1 / toggle states survive list rebuilds by parameter index, not row position
@@ -247,19 +244,7 @@ Starting tests in: LessonFormat / the knobs glide to the step's values and end e
 Completed tests in LessonFormat / the knobs glide to the step's values and end exactly there
 -----------------------------------------------------------------
 Starting tests in: LessonFormat / all 32 lesson resources parse with non-empty RU/EN text and valid material...
-!!! Test 5 failed: own-comp-threshold-ratio: unknown material loop
-!!! Test 26 failed: own-comp-attack-release: unknown material loop
-!!! Test 47 failed: own-comp-parallel-mix: unknown material loop
-!!! Test 65 failed: own-eq-sweep-and-cut: unknown material loop
-!!! Test 86 failed: own-eq-wide-and-narrow: unknown material loop
-!!! Test 104 failed: own-verb-decay-mix: unknown material loop
-!!! Test 125 failed: own-verb-predelay: unknown material loop
-!!! Test 143 failed: own-sat-drive-mix: unknown material loop
-!!! Test 161 failed: own-delay-time-feedback: unknown material loop
-!!! Test 179 failed: own-mod-rate-depth: unknown material loop
-
-FAILED!!  10 tests failed, out of a total of 578
-
+Completed tests in LessonFormat / all 32 lesson resources parse with non-empty RU/EN text and valid material
 -----------------------------------------------------------------
 Starting tests in: LessonFormat / lessons.englishOnly exists in every one of the 12 locale JSONs and key sets match...
 Completed tests in LessonFormat / lessons.englishOnly exists in every one of the 12 locale JSONs and key sets match
@@ -417,7 +402,7 @@ Starting tests in: Shared engines (ADR 040) / boosts first: no cuts on the first
 Completed tests in Shared engines (ADR 040) / boosts first: no cuts on the first three steps
 -----------------------------------------------------------------
 Starting tests in: Shared engines (ADR 040) / a weak range is asked about more often...
-Low-mids share: uniform 0.126, weighted 0.477
+Low-mids share: uniform 0.137, weighted 0.485
 Completed tests in Shared engines (ADR 040) / a weak range is asked about more often
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Nothing measured excludes nothing...
@@ -436,7 +421,7 @@ Starting tests in: SpectralContent / The verdict does not depend on the sample r
 Completed tests in SpectralContent / The verdict does not depend on the sample rate
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / Analysing a long clip is cheap enough for the message thread...
-20 s at 48 kHz analysed in 13.9 ms
+20 s at 48 kHz analysed in 14.8 ms
 Completed tests in SpectralContent / Analysing a long clip is cheap enough for the message thread
 -----------------------------------------------------------------
 Starting tests in: SpectralContent / One sound, one profile...
@@ -467,16 +452,10 @@ Starting tests in: SpectralContent / A battle round is one round, on the app and
 Completed tests in SpectralContent / A battle round is one round, on the app and on the judge
 -----------------------------------------------------------------
 Starting tests in: TestSignalGenerator / a shorter clip after a longer one is still read in bounds...
-!!! Test 3 failed: read outside the selected clip - worst deviation from +1 was 0.874107
-
-FAILED!!  1 test failed, out of a total of 3
-
+Completed tests in TestSignalGenerator / a shorter clip after a longer one is still read in bounds
 -----------------------------------------------------------------
 Starting tests in: TestSignalGenerator / the position wraps rather than running off the end...
-!!! Test 2 failed: looping past the end left the buffer - worst deviation was 0.874107
-
-FAILED!!  1 test failed, out of a total of 2
-
+Completed tests in TestSignalGenerator / the position wraps rather than running off the end
 -----------------------------------------------------------------
 Starting tests in: TestSignalGenerator / with no library at all it still makes noise...
 Completed tests in TestSignalGenerator / with no library at all it still makes noise
@@ -536,7 +515,7 @@ Starting tests in: CompressorCheck / attack and release are the times on the kno
 Completed tests in CompressorCheck / attack and release are the times on the knobs (63 % of the step, in dB)
 -----------------------------------------------------------------
 Starting tests in: CompressorCheck / cost per sample (the review's question): report, and a generous ceiling...
-computeGain: 19.1 ns per sample = 0.091 % of one core at 48 kHz (sink 1.03902e+06)
+computeGain: 20.7 ns per sample = 0.099 % of one core at 48 kHz (sink 1.03902e+06)
 Completed tests in CompressorCheck / cost per sample (the review's question): report, and a generous ceiling
 -----------------------------------------------------------------
 Starting tests in: GoldenAudio / Learner EQ: a bell at 1 kHz +6 dB and a 24 dB/oct high-pass at 80 Hz, at 48 and 96 kHz...
@@ -1045,10 +1024,7 @@ Starting tests in: Realtime safety / silence and near-full-scale inputs at 44.1/
 Completed tests in Realtime safety / silence and near-full-scale inputs at 44.1/48/96 kHz, blocks 32..512: finite and no allocation
 -----------------------------------------------------------------
 Starting tests in: Realtime safety / OwnPluginPlayer: dry matches latency of A (256 samples), switches cleanly, zero heap alloc...
-!!! Test 7 failed: switching dry<->a produced a jump: 1
-
-FAILED!!  1 test failed, out of a total of 7
-
+Completed tests in Realtime safety / OwnPluginPlayer: dry matches latency of A (256 samples), switches cleanly, zero heap alloc
 -----------------------------------------------------------------
 Starting tests in: Realtime safety / OutputPeakLimiter: zero heap allocations/frees inside process on loud input...
 Completed tests in Realtime safety / OutputPeakLimiter: zero heap allocations/frees inside process on loud input
