@@ -184,6 +184,7 @@ public:
             auto bLoud = makeClip (0.85f, 24000, 24000);
             const float gainQ = ActiveRmsNorm::gainFor (bQuiet);
             const float gainL = ActiveRmsNorm::gainFor (bLoud);
+            expect (gainL < 1.0f);   // loud clip is attenuated towards the target level
 
             ActiveRmsNorm::apply (bQuiet);
             ActiveRmsNorm::apply (bLoud);

@@ -67,7 +67,7 @@ public:
 
         beginTest ("vendor comes from PluginDescription metadata first, prefixes only fallback");
         {
-            using OPL = OwnPluginLogic;
+            namespace OPL = OwnPluginLogic;
             expectEquals (OPL::vendorFromName ("Pro-C 3", "FabFilter"), juce::String ("FabFilter"));
             expectEquals (OPL::vendorFromName ("Anything", "ACME Audio Labs"), juce::String ("ACME Audio Labs"));
             expectEquals (OPL::vendorFromName ("WaveShell-VST3 14", "Waves Audio"), juce::String ("Waves"));
@@ -99,7 +99,7 @@ public:
 
         beginTest ("pluginGroupKey separates same names by vendor and falls back on empty vendor");
         {
-            using OPL = OwnPluginLogic;
+            namespace OPL = OwnPluginLogic;
             const auto k1 = OPL::pluginGroupKey ("FabFilter", "Clone");
             const auto k2 = OPL::pluginGroupKey ("Waves", "Clone");
             expect (k1 != k2);
@@ -342,13 +342,13 @@ public:
                 }
             }
             for (int k = 0; k < 3; ++k)
-                expect (picked[3] > picked[k] * 1.5,
-                        "weighted knob 3 did not appear more often: " + juce::String (picked[3]) + " vs " + juce::String (picked[k]));
+                expect (picked[3] > picked[(size_t) k] * 1.5,
+                        "weighted knob 3 did not appear more often: " + juce::String (picked[3]) + " vs " + juce::String (picked[(size_t) k]));
 
             // correct option still uniform on buttons regardless of knob weights
             for (int k = 0; k < 4; ++k)
-                if (picked[k] > 0)
-                    expect (std::abs ((double) correctHits[k][0] / (double) picked[k] - 0.5) < 0.12);
+                if (picked[(size_t) k] > 0)
+                    expect (std::abs ((double) correctHits[k][0] / (double) picked[(size_t) k] - 0.5) < 0.12);
         }
 
         beginTest ("miss delta formatting is clean in plugin units");
