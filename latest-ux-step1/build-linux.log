@@ -28,12 +28,12 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- abcTrain version: v2.3.0-36-g9bd7f90 (git describe: v2.3.0-36-g9bd7f90)
+-- abcTrain version: v2.3.0-37-g4ad88d8 (git describe: v2.3.0-37-g4ad88d8)
 -- abcTrain packaging version: 2.3.0
 -- abcTrain release name: ''
 -- abcTrain parts: app 2.3.0, EQ 2.3.0, Comp 2.3.0, Verb 2.3.0, lessons 1.0.0
--- Configuring done (4.9s)
--- Generating done (0.2s)
+-- Configuring done (6.0s)
+-- Generating done (0.3s)
 -- Build files have been written to: /home/runner/work/abcTrain/abcTrain/build
 [  0%] Generating juce_binarydata_BrandData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_BrandData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_BrandData/JuceLibraryCode/BrandBinaryData.h
 [  0%] Generating juce_binarydata_I18nData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_I18nData/JuceLibraryCode/BinaryData.h
@@ -54,8 +54,8 @@
 [  3%] Building CXX object CMakeFiles/I18nData.dir/juce_binarydata_I18nData/JuceLibraryCode/BinaryData12.cpp.o
 [  3%] Linking CXX static library libI18nData.a
 [  3%] Built target BrandData
-[  3%] Built target I18nData
 [  3%] Generating juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData39.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData40.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData41.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData42.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData43.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData44.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData45.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData46.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData47.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData48.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData49.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData50.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData51.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData52.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData53.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData54.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData55.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData56.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData57.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData58.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData59.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData60.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData61.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData62.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData63.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData64.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData65.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData66.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData67.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData68.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData69.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData70.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData71.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData72.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData73.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData74.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData75.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData76.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData77.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData78.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData79.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData80.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData81.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData82.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData83.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData84.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData85.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData86.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData87.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData88.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData89.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData90.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData91.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData92.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData93.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData94.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData95.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData96.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData97.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData98.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData99.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData100.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData101.cpp, juce_binarydata_SampleData/JuceLibraryCode/BinaryData102.cpp, juce_binarydata_SampleData/JuceLibraryCode/SampleBinaryData.h
+[  3%] Built target I18nData
 [  3%] Generating juce_binarydata_LessonData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_LessonData/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_LessonData/JuceLibraryCode/LessonData.h
 [  3%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData1.cpp.o
 [  3%] Building CXX object CMakeFiles/LessonData.dir/juce_binarydata_LessonData/JuceLibraryCode/BinaryData2.cpp.o
@@ -110,41 +110,41 @@
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData16.cpp.o
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData17.cpp.o
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData18.cpp.o
-[ 15%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp.o
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData19.cpp.o
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData20.cpp.o
-[ 15%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp.o
 [ 15%] Building CXX object CMakeFiles/UiSoundData.dir/juce_binarydata_UiSoundData/JuceLibraryCode/BinaryData21.cpp.o
-[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp.o
-[ 23%] Linking CXX static library libUiSoundData.a
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp.o
-[ 23%] Built target UiSoundData
-[ 23%] Generating juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_FontData/JuceLibraryCode/FontBinaryData.h
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp.o
-[ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp.o
-[ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp.o
+[ 19%] Linking CXX static library libUiSoundData.a
+[ 19%] Built target UiSoundData
+[ 19%] Generating juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_FontData/JuceLibraryCode/FontBinaryData.h
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData1.cpp.o
+[ 19%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData1.cpp.o
+[ 19%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData2.cpp.o
+[ 19%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData2.cpp.o
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData3.cpp.o
 [ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData3.cpp.o
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData4.cpp.o
 [ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData4.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp.o
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData5.cpp.o
 [ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData5.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp.o
+[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData6.cpp.o
 [ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData6.cpp.o
-[ 23%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp.o
-[ 23%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp.o
+[ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData7.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData8.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData7.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData9.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData10.cpp.o
-[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData11.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData8.cpp.o
 [ 26%] Building CXX object CMakeFiles/FontData.dir/juce_binarydata_FontData/JuceLibraryCode/BinaryData12.cpp.o
 [ 26%] Linking CXX static library libFontData.a
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData9.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData10.cpp.o
+[ 26%] Built target FontData
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData11.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData12.cpp.o
+[ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData13.cpp.o
 [ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData14.cpp.o
 [ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData15.cpp.o
-[ 26%] Built target FontData
 [ 26%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData16.cpp.o
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData17.cpp.o
 [ 30%] Building CXX object CMakeFiles/SampleData.dir/juce_binarydata_SampleData/JuceLibraryCode/BinaryData18.cpp.o
@@ -235,7 +235,7 @@
 [ 53%] Linking CXX static library libSampleData.a
 [ 53%] Built target SampleData
 [ 53%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/TestRunner.cpp.o
-[ 57%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/EQGameTest.cpp.o
+[ 53%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/EQGameTest.cpp.o
 [ 57%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SeededRoundTest.cpp.o
 [ 57%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OnlineBattleTest.cpp.o
 [ 57%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/BattleTest.cpp.o
@@ -464,6 +464,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/tests/../LearnerComp/Source/PluginProcessor.h:29:10: note:   by ‘virtual void LearnerCompProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    29 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
+[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SidechainTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
                  from /home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:3,
@@ -474,7 +475,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:48:10: note:   by ‘virtual void LearnerEQProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    48 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
-[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SidechainTest.cpp.o
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LearnerVerbTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
@@ -487,6 +487,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
    29 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/MicroLessonTest.cpp.o
+[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/UpdateCheckerTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:6,
                  from /home/runner/work/abcTrain/abcTrain/tests/LearnerVerbTest.cpp:2:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
@@ -519,7 +520,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/tests/../LearnerVerb/Source/PluginProcessor.h:27:10: note:   by ‘virtual void LearnerVerbProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    27 |     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
       |          ^~~~~~~~~~~~
-[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/UpdateCheckerTest.cpp.o
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/ReferenceAudioLibraryTest.cpp.o
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/InstrumentLabelTest.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/InstrumentLabelTest.cpp: In function ‘juce::File {anonymous}::writeWav(const juce::File&, const juce::AudioBuffer<float>&)’:
@@ -623,6 +623,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/tests/ReverbCharacterT
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~~^~~~~~~~~~~~
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/CompressorCheckTest.cpp.o
+[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LiveLink.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
                  from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
                  from /home/runner/work/abcTrain/abcTrain/tests/../LearnerEQ/Source/PluginProcessor.h:3,
@@ -687,9 +688,8 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
   179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
       |                        ^~~~~~~~~~~~~~~
-[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LiveLink.cpp.o
 [ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LiveAccount.cpp.o
-[ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/OnlineBattle.cpp.o
+[ 65%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/OnlineBattle.cpp.o
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LocalRoom.cpp.o
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/SeminarHost.cpp.o
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/SeminarArchive.cpp.o
@@ -737,7 +737,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/HintTest.cpp.o
 [ 69%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/SkillBucketTest.cpp.o
 In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6,
-                 from /home/runner/work/abcTrain/abcTrain/tests/HintTest.cpp:8:
+                 from /home/runner/work/abcTrain/abcTrain/tests/SkillBucketTest.cpp:9:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
    71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
@@ -773,7 +773,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/
    24 |                 && size == o.size && damping == o.damping;
       |                                      ~~~~~~~~^~~~~~~~~~~~
 In file included from /home/runner/work/abcTrain/abcTrain/tests/../Source/Games/ReverbGame.h:6,
-                 from /home/runner/work/abcTrain/abcTrain/tests/SkillBucketTest.cpp:9:
+                 from /home/runner/work/abcTrain/abcTrain/tests/HintTest.cpp:8:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h: In member function ‘void ReverbEngine::prepare(const juce::dsp::ProcessSpec&)’:
 /home/runner/work/abcTrain/abcTrain/shared/dsp/ReverbEngine.h:71:20: warning: declaration of ‘plateScale’ shadows a member of ‘ReverbEngine’ [-Wshadow]
    71 |         const auto plateScale = sampleRate / 29761.0 * 1.35;
@@ -897,7 +897,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
   367 |     const String name, category;
       |                  ^~~~
-[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OwnPluginLogicTest.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/OwnPluginRoundTest.cpp: In member function ‘virtual void OwnPluginRoundTest::runTest()’:
 /home/runner/work/abcTrain/abcTrain/tests/OwnPluginRoundTest.cpp:141:31: warning: declaration of ‘name’ shadows a member of ‘OwnPluginRoundTest’ [-Wshadow]
   141 |             for (const auto& [name, key] : cases)
@@ -908,6 +907,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_core/unit_tests/juce_UnitTest.h:367:18: note: shadowed declaration is here
   367 |     const String name, category;
       |                  ^~~~
+[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/OwnPluginLogicTest.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/AudioSafetyStage1Test.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/AudioSafetyStage1Test.cpp: In static member function ‘static juce::File AudioSafetyStage1Test::writeToneWav(const juce::File&, double, int, double, float)’:
 /home/runner/work/abcTrain/abcTrain/tests/AudioSafetyStage1Test.cpp:28:33: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
@@ -918,6 +918,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
   179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
       |                        ^~~~~~~~~~~~~~~
+[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/FontRegistrationTest.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/OwnPluginLogicTest.cpp: In member function ‘virtual void OwnPluginLogicTest::runTest()’:
 /home/runner/work/abcTrain/abcTrain/tests/OwnPluginLogicTest.cpp:56:31: warning: declaration of ‘name’ shadows a member of ‘OwnPluginLogicTest’ [-Wshadow]
    56 |             for (const auto& [name, expected] : cases)
@@ -972,7 +973,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/Plu
       |          ^~~~~~~~~~~~
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/RoundOracleTest.cpp.o
 [ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/PackCatalogTest.cpp.o
-[ 73%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LiveMaterialTest.cpp.o
+[ 76%] Building CXX object CMakeFiles/EarTrainerTests.dir/tests/LiveMaterialTest.cpp.o
 [ 76%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/LessonLibrary.cpp.o
 /home/runner/work/abcTrain/abcTrain/tests/LiveMaterialTest.cpp: In member function ‘virtual void LiveMaterialTest::runTest()’:
 /home/runner/work/abcTrain/abcTrain/tests/LiveMaterialTest.cpp:16:19: warning: declaration of ‘name’ shadows a member of ‘LiveMaterialTest’ [-Wshadow]
@@ -1218,7 +1219,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/Source/Games/ReverbGam
 [ 76%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Achievements.cpp.o
 [ 76%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/HearingGuard.cpp.o
 [ 76%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/AudiometryProcedure.cpp.o
-[ 76%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/EQGame.cpp.o
+[ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/EQGame.cpp.o
 [ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/CompressionGame.cpp.o
 [ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/ReverbGame.cpp.o
 [ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/PanGame.cpp.o
@@ -1264,7 +1265,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/Source/Games/ReverbGam
 [ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/DBGame.cpp.o
 [ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/Source/Games/FrequencyRangeGame.cpp.o
 [ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/ReferenceAudioLibrary.cpp.o
-[ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/AudioSliceAnalyzer.cpp.o
 /home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp: In function ‘bool {anonymous}::writeLoopFile(const juce::AudioBuffer<float>&, int, int, int, double, const juce::File&)’:
 /home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:89:33: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
    89 |             wav.createWriterFor (stream.get(), sampleRate,
@@ -1310,6 +1310,8 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:444:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleEn’ [-Wmissing-field-initializers]
 /home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:444:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::titleRu’ [-Wmissing-field-initializers]
 /home/runner/work/abcTrain/abcTrain/shared/audio/ReferenceAudioLibrary.cpp:444:39: warning: missing initializer for member ‘ReferenceAudioLibrary::Category::packPart’ [-Wmissing-field-initializers]
+[ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/AudioSliceAnalyzer.cpp.o
+[ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/InstrumentLabel.cpp.o
 /home/runner/work/abcTrain/abcTrain/shared/audio/AudioSliceAnalyzer.cpp: In function ‘std::vector<AudioSliceAnalyzer::Slice> AudioSliceAnalyzer::analyse(const juce::AudioBuffer<float>&, double, const Options&)’:
 /home/runner/work/abcTrain/abcTrain/shared/audio/AudioSliceAnalyzer.cpp:572:24: warning: declaration of ‘sliceSamples’ shadows a previous local [-Wshadow]
   572 |             const auto sliceSamples = clipSamples;
@@ -1317,7 +1319,6 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 /home/runner/work/abcTrain/abcTrain/shared/audio/AudioSliceAnalyzer.cpp:505:20: note: shadowed declaration is here
   505 |         const auto sliceSamples = (int) (options.sliceSeconds * sampleRate);
       |                    ^~~~~~~~~~~~
-[ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/InstrumentLabel.cpp.o
 [ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/LessonAudioBed.cpp.o
 [ 80%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/UiSounds.cpp.o
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/audio/PackCatalog.cpp.o
@@ -1361,7 +1362,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/TourOverlay.cpp.o
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/IdleScreensaver.cpp.o
 [ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/QrCode.cpp.o
-[ 84%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/third_party/qrcodegen.cpp.o
+[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/ui/third_party/qrcodegen.cpp.o
 [ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/analysis/SpectrumAnalyzer.cpp.o
 [ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/analysis/WaveformDisplay.cpp.o
 [ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/analysis/GainReductionMeter.cpp.o
@@ -1432,7 +1433,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/build/_deps/juce-src/m
       |                                                          ^~~~~~~~
 [ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/CompanionPanel.cpp.o
 [ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/PracticeSourceSelector.cpp.o
-[ 88%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/LessonFile.cpp.o
+[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/LessonFile.cpp.o
 [ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/shared/learning/KnobGlossary.cpp.o
 [ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerEQ/Source/PluginProcessor.cpp.o
 [ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/LearnerEQ/Source/PluginEditor.cpp.o
@@ -1833,7 +1834,7 @@ In file included from /home/runner/work/abcTrain/abcTrain/LearnerVerb/Source/Ech
 [ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
 [ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
 [ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
-[ 92%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
 [ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
 [ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
 [ 96%] Building CXX object CMakeFiles/EarTrainerTests.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
