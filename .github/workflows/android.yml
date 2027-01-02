@@ -132,10 +132,34 @@ jobs:
           # Discover the real Projucer bundle task name (Projucer renames
           # conflicting Gradle tasks with a trailing underscore, like
           # assembleRelease_). Ask Gradle rather than hardcoding blindly.
-          ./gradlew --no-daemon tasks --all > "$RUNNER_TEMP/aab-gradle-tasks.txt" 2>&1
+          LOGS="$GITHUB_WORKSPACE/aab/logs"
+          mkdir -p "$LOGS"
+
+          rc_t=1
+          for attempt in 1 2; do
+            set +e
+            ./gradlew --no-daemon tasks --all > "$LOGS/gradle-tasks.log" 2>&1
+            rc_t=$?
+            set -e
+            echo "gradle tasks --all attempt $attempt rc=$rc_t"
+            if [ "$rc_t" -eq 0 ]; then break; fi
+            sleep 10
+          done
+          if [ "$rc_t" -ne 0 ]; then
+            {
+              echo "gradle tasks --all failed twice (last rc=$rc_t)"
+              tail -n 40 "$LOGS/gradle-tasks.log"
+            } > "$GITHUB_WORKSPACE/aab/aab-failed.txt"
+            tail -n 25 "$LOGS/gradle-tasks.log" >&2 || true
+            exit 1
+          fi
+
+          BUNDLE_TASK=""
+          set +e
           BUNDLE_TASK=$(python3 - << 'PYTASK'
-          import os, re
-          txt = open(os.environ["RUNNER_TEMP"] + "/aab-gradle-tasks.txt", encoding="utf-8", errors="replace").read()
+          import os, sys
+          log_path = os.path.join(os.environ["GITHUB_WORKSPACE"], "aab", "logs", "gradle-tasks.log")
+          txt = open(log_path, encoding="utf-8", errors="replace").read()
           cands = set()
           for ln in txt.splitlines():
               head = ln.split(" - ")[0].strip()
@@ -143,18 +167,44 @@ jobs:
                   t = tok.split(":")[-1]
                   if t.startswith("bundle") and "release" in t.lower() and "test" not in t.lower():
                       cands.add(t)
-          print("bundle candidates:", sorted(cands), file=__import__("sys").stderr)
+          print("bundle candidates: " + repr(sorted(cands)), file=sys.stderr)
           for pref in ("bundleRelease_", "bundleRelease"):
               if pref in cands:
                   print(pref)
-                  break
-          else:
-              raise SystemExit("no release bundle task found in ./gradlew tasks --all: " + repr(sorted(cands)))
+                  sys.exit(0)
+          sys.exit(3)
           PYTASK
           )
+          rc_find=$?
+          set -e
+          if [ "$rc_find" -ne 0 ] || [ -z "$BUNDLE_TASK" ]; then
+            {
+              echo "no release bundle task found in ./gradlew tasks --all"
+              grep -i -E "bundle|error|warning" "$LOGS/gradle-tasks.log" | tail -n 40 || true
+            } > "$GITHUB_WORKSPACE/aab/aab-failed.txt"
+            exit 1
+          fi
+
           echo "Using Gradle bundle task: $BUNDLE_TASK"
           echo "bundle_task=$BUNDLE_TASK" > "$GITHUB_WORKSPACE/aab/gradle-bundle-task.txt"
-          ./gradlew --no-daemon "$BUNDLE_TASK"
+          rc_b=1
+          for attempt in 1 2; do
+            set +e
+            ./gradlew --no-daemon "$BUNDLE_TASK" > "$LOGS/bundle-build.log" 2>&1
+            rc_b=$?
+            set -e
+            echo "gradle $BUNDLE_TASK attempt $attempt rc=$rc_b"
+            if [ "$rc_b" -eq 0 ]; then break; fi
+            sleep 10
+          done
+          tail -n 40 "$LOGS/bundle-build.log" || true
+          if [ "$rc_b" -ne 0 ]; then
+            {
+              echo "gradle $BUNDLE_TASK failed twice (last rc=$rc_b)"
+              tail -n 40 "$LOGS/bundle-build.log"
+            } > "$GITHUB_WORKSPACE/aab/aab-failed.txt"
+            exit 1
+          fi
 
           v="$(python3 -c 'import json;print(json.load(open("'"$GITHUB_WORKSPACE"'/versions.json"))["app"])')"
           AAB_FOUND=$(find . -name '*.aab' | grep -i release | head -1 || true)
@@ -213,7 +263,10 @@ jobs:
           apk_glob = glob.glob("apk/*.apk")
           if has_fail or (not apk_glob) or not aab_facts:
               msg = ["apkCount=" + str(len(apk_glob)), "aabFacts=" + str(aab_facts)]
-              if os.path.exists(vp):
+              if os.path.exists("aab/aab-failed.txt"):
+                  lines = [l.strip() for l in open("aab/aab-failed.txt", encoding="utf-8", errors="replace").read().splitlines() if l.strip()]
+                  msg += lines[:1] + lines[-5:]
+              elif os.path.exists(vp):
                   msg += open(vp, encoding="utf-8", errors="replace").read().splitlines()[-6:]
               else:
                   msg.append("verify-package.log absent (Gradle task/build may have failed earlier; check task steps)")
