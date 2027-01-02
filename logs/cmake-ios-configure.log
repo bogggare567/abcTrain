@@ -15,11 +15,11 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- abcTrain version: 0.0.0-dev+sha9bd7f90 (git describe: 9bd7f90)
+-- abcTrain version: 0.0.0-dev+sha4ad88d8 (git describe: 4ad88d8)
 -- abcTrain packaging version: 0.0.0
 -- abcTrain release name: ''
 -- abcTrain parts: app 2.3.0, EQ 2.3.0, Comp 2.3.0, Verb 2.3.0, lessons 1.0.0
--- Configuring done (73.5s)
+-- Configuring done (84.4s)
 -- Generating done (0.1s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
