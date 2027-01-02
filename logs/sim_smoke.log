@@ -1,0 +1,5 @@
+App metadata: {"appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app", "bundleId": "com.soundkorb.EarTrainer", "minimumOSVersion": "18.0", "supportedPlatforms": ["iPhoneSimulator"], "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64", "sourceSha": "b059ac2f3f7404bcf4fa06a3fbcfb26ec918baa2"}
+Chosen runtime/devices: {"name": "iOS 26.5", "version": "26.5", "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5"} iPhone 16 Pro iPad Air 11-inch (M2)
+iphone simulator SUCCEEDED
+ipad simulator SUCCEEDED
+iOS SIM SUMMARY ok= True

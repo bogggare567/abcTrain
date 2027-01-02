@@ -1,0 +1,102 @@
+{
+  "appPath": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app",
+  "bundleId": "com.soundkorb.EarTrainer",
+  "minimumOSVersion": "18.0",
+  "supportedPlatforms": [
+    "iPhoneSimulator"
+  ],
+  "fileOutput": "/Users/runner/work/abcTrain/abcTrain/build-ios-sim/EarTrainer_artefacts/Release/Standalone/ABC Ear Trainer.app/ABC Ear Trainer: Mach-O 64-bit executable arm64",
+  "sourceSha": "b059ac2f3f7404bcf4fa06a3fbcfb26ec918baa2",
+  "chosenRuntime": {
+    "name": "iOS 26.5",
+    "version": "26.5",
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5"
+  },
+  "chosenDevices": [
+    "iPhone 16 Pro",
+    "iPad Air 11-inch (M2)"
+  ],
+  "devices": [
+    {
+      "kind": "iphone",
+      "deviceTypeName": "iPhone 16 Pro",
+      "deviceTypeId": "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro",
+      "runtimeName": "iOS 26.5",
+      "runtimeVersion": "26.5",
+      "runtimeIdentifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+      "bundleId": "com.soundkorb.EarTrainer",
+      "ok": true,
+      "udid": "8F62164C-2BFC-46C8-A942-D1B561DFC502",
+      "booted": true,
+      "codesignAdhocRc": 0,
+      "installed": true,
+      "launchOutput": "com.soundkorb.EarTrainer: 16943",
+      "pid": 16943,
+      "aliveAfter15s": true,
+      "screenshots": [
+        {
+          "file": "iphone-1-start.png",
+          "label": "start",
+          "width": 1206,
+          "height": 2622,
+          "bytes": 1769873,
+          "lumaMean": 44.62,
+          "lumaStdDev": 29.05,
+          "distinctSampledColors": 1294
+        },
+        {
+          "file": "iphone-2-after-pause.png",
+          "label": "after-pause",
+          "width": 1206,
+          "height": 2622,
+          "bytes": 1740988,
+          "lumaMean": 46.37,
+          "lumaStdDev": 28.83,
+          "distinctSampledColors": 1134
+        }
+      ],
+      "newCrashReports": []
+    },
+    {
+      "kind": "ipad",
+      "deviceTypeName": "iPad Air 11-inch (M2)",
+      "deviceTypeId": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M2",
+      "runtimeName": "iOS 26.5",
+      "runtimeVersion": "26.5",
+      "runtimeIdentifier": "com.apple.CoreSimulator.SimRuntime.iOS-26-5",
+      "bundleId": "com.soundkorb.EarTrainer",
+      "ok": true,
+      "udid": "F80878E2-7E62-49C4-9D78-EB54FEA4926D",
+      "booted": true,
+      "codesignAdhocRc": 0,
+      "installed": true,
+      "launchOutput": "com.soundkorb.EarTrainer: 23308",
+      "pid": 23308,
+      "aliveAfter15s": true,
+      "screenshots": [
+        {
+          "file": "ipad-1-start.png",
+          "label": "start",
+          "width": 1640,
+          "height": 2360,
+          "bytes": 2678153,
+          "lumaMean": 39.66,
+          "lumaStdDev": 14.62,
+          "distinctSampledColors": 939
+        },
+        {
+          "file": "ipad-2-after-pause.png",
+          "label": "after-pause",
+          "width": 1640,
+          "height": 2360,
+          "bytes": 2895599,
+          "lumaMean": 41.19,
+          "lumaStdDev": 15.19,
+          "distinctSampledColors": 895
+        }
+      ],
+      "newCrashReports": []
+    }
+  ],
+  "ok": true
+}
