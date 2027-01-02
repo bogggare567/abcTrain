@@ -613,7 +613,8 @@ void OwnPluginsPanel::paintListBoxItem (int row, juce::Graphics& g, int width, i
     g.fillRect (r.removeFromBottom (1));
 
     // The formats it has, small at the right: "VST3 AU".
-    auto badge = r.removeFromRight (78).reduced (6, 12);
+    const int badgeW = width < 220 ? juce::jmax (30, width / 4) : 78;
+    auto badge = r.removeFromRight (badgeW).reduced (6, 12);
     g.setColour (theme.textDim);
     g.setFont (LnF::microFont());
     LnF::fitText (g, e.formatsText(), badge, juce::Justification::centredRight, false);
@@ -1711,7 +1712,7 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
     LnF::paintPanelBackground (g, getLocalBounds().toFloat());
 
     // The list's rail.
-    auto rail = getLocalBounds().removeFromLeft (listWidth);
+    auto rail = getLocalBounds().removeFromLeft (railPaintWidth);
     g.setColour (theme.panelBackground.withAlpha (0.6f));
     g.fillRect (rail);
     g.setColour (theme.divider);
@@ -1720,13 +1721,13 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
     g.setColour (theme.textDim);
     g.setFont (LnF::microFont());
     LnF::fitText (g, all.empty() && ! scanned ? text.scanning : status.isNotEmpty() && current.name.isEmpty() ? status : juce::String(),
-                  juce::Rectangle<int> (12, getHeight() - 30, listWidth - 24, 24), juce::Justification::centredLeft, true);
+                  juce::Rectangle<int> (12, getHeight() - 30, juce::jmax (40, railPaintWidth - 24), 24), juce::Justification::centredLeft, true);
 
     // Header: the plugin's name, its vendor and format, and the page's state.
     if (! headerArea.isEmpty())
     {
         auto h = headerArea;
-        if (modeChoice.isVisible())
+        if (modeChoice.isVisible() && modeChoiceInHeader)
             h.removeFromRight (modeChoice.getWidth() + 16);
         auto top = h.removeFromTop (30);
         g.setColour (theme.textBright);
@@ -1748,7 +1749,13 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
                         : status.isNotEmpty() && status != text.pick ? status
                         : lessonMode() ? text.lessonIntro
                         : learning() ? text.learnIntro : text.guessIntro;
-        LnF::fitText (g, line, h, juce::Justification::centredLeft, true);
+        if (! h.isEmpty())
+        {
+            if (shortBandLayout)
+                LnF::fitLines (g, line, h, juce::Justification::centredLeft, 2, 0.85f);
+            else
+                LnF::fitText (g, line, h, juce::Justification::centredLeft, true);
+        }
     }
 
     // The editor's frame where the plugin draws nothing yet.
@@ -1900,15 +1907,16 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
             LnF::fitText (g, fill (text.question, "knob", round.knobName), top.removeFromLeft (top.getWidth() * 2 / 3),
                           juce::Justification::centredLeft, true);
 
-            // What this knob changes, under the question: the hint the
-            // familiarisation taught, so the ear knows where to go.
-            const auto key = KnobGlossary::keyFor (round.knobName);
-            if (key.isNotEmpty() && text.glossary != nullptr)
+            if (! shortBandLayout)
             {
-                g.setColour (theme.accent);
-                g.setFont (LnF::labelFont());
-                LnF::fitText (g, fill (text.listenFor, "what", text.glossary (key + ".listen")),
-                              roundArea.withTrimmedTop (28).withHeight (18), juce::Justification::centredLeft, true);
+                const auto key = KnobGlossary::keyFor (round.knobName);
+                if (key.isNotEmpty() && text.glossary != nullptr)
+                {
+                    g.setColour (theme.accent);
+                    g.setFont (LnF::labelFont());
+                    LnF::fitText (g, fill (text.listenFor, "what", text.glossary (key + ".listen")),
+                                  roundArea.withTrimmedTop (28).withHeight (18), juce::Justification::centredLeft, true);
+                }
             }
         }
         else if (knobViewport.isVisible())
@@ -1931,7 +1939,8 @@ void OwnPluginsPanel::paint (juce::Graphics& g)
         {
             g.setColour (answeredIndex == round.correct ? theme.positive : theme.negative);
             g.setFont (LnF::headingFont());
-            LnF::fitText (g, verdict, roundArea.withTrimmedTop (roundArea.getHeight() - 30).withTrimmedRight (200),
+            const int trimR = shortBandLayout ? 0 : juce::jmin (200, juce::jmax (0, roundArea.getWidth() - 200));
+            LnF::fitText (g, verdict, roundArea.withTrimmedTop (roundArea.getHeight() - 26).withTrimmedRight (trimR),
                           juce::Justification::centredLeft, true);
         }
     }
@@ -1941,6 +1950,105 @@ void OwnPluginsPanel::resized()
 {
     using namespace AbcTrainTheme;
     auto area = getLocalBounds();
+
+    shortBandLayout = false;
+    modeChoiceInHeader = true;
+    railPaintWidth = listWidth;
+
+    if (area.getHeight() < 340 && area.getWidth() > 0)
+    {
+        // Compact landscape strip (e.g. phone sideways inside Studio):
+        // same blocks and controls, rearranged so every control keeps a
+        // pressable size and every line fits without cutting.
+        shortBandLayout = true;
+        modeChoiceInHeader = false;
+        railPaintWidth = juce::jlimit (160, 220, area.getWidth() / 4);
+
+        auto railArea = area.removeFromLeft (railPaintWidth);
+        {
+            auto left = railArea.reduced (6, 4);
+            searchBox.setBounds (left.removeFromTop (26));
+            left.removeFromTop (4);
+            sortChoice.setBounds (left.removeFromTop (24));
+            left.removeFromBottom (22);   // painted status strip
+            scanButton.setBounds (left.removeFromBottom (28));
+            left.removeFromBottom (4);
+            list.setBounds (left);
+        }
+
+        auto rest = area.reduced (6, 4);
+        headerArea = rest.removeFromTop (24);
+        rest.removeFromTop (3);
+
+        const int edW = juce::jlimit (70, 150, rest.getWidth() / 5);
+        editorFrame = rest.removeFromLeft (edW);
+        lockCover.setBounds (editorFrame);
+        if (pluginEditor != nullptr && pluginWindow == nullptr && pluginEditor->getParentComponent() == this)
+            pluginEditor->setTopLeftPosition (editorFrame.getCentreX() - pluginEditor->getWidth() / 2, editorFrame.getY());
+
+        rest.removeFromLeft (6);
+        auto stepsCol = rest;
+
+        modeChoice.setBounds (stepsCol.removeFromTop (24));
+        stepsCol.removeFromTop (4);
+        roundArea = stepsCol;
+
+        // Non-guessing groups parked inside roundArea cleanly when hidden.
+        knobList.setBounds (roundArea);
+        lessonList.setBounds (roundArea);
+        cardArea = roundArea;
+
+        const int rbH = juce::jmin (34, roundArea.getHeight() / 3);
+        auto bottomRow = roundArea.withTrimmedTop (juce::jmax (0, roundArea.getHeight() - rbH)).withHeight (rbH);
+        const int qW = juce::jmax (1, bottomRow.getWidth() / 4);
+        for (auto* b : { &learnLow, &learnHigh, &learnSweep, &learnMine })
+            b->setBounds (bottomRow.removeFromLeft (qW));
+        learnNext.setBounds (bottomRow);
+
+        const int lW = juce::jmax (1, bottomRow.getWidth() / 3);
+        lessonNext.setBounds (bottomRow.removeFromLeft (lW));
+        lessonBack.setBounds (bottomRow.removeFromLeft (lW));
+        lessonDry.setBounds (bottomRow);
+
+        // Step 2 rows inside roundArea: question text strip (top 20),
+        // listen row, option row (or viewport), and bottom verdict strip.
+        const int verdictH = verdict.isNotEmpty() ? 24 : 0;
+        const int innerTop = roundArea.getY() + 20;
+        const int innerBottom = roundArea.getBottom() - verdictH - 2;
+        const int availH = juce::jmax (0, innerBottom - innerTop);
+        const int rowH = juce::jmax (28, juce::jmin (40, (availH - 6) / 2));
+
+        auto r1 = juce::Rectangle<int> (roundArea.getX(), innerTop, roundArea.getWidth(), rowH);
+        const int gap = 4;
+        const int w4 = juce::jmax (1, (r1.getWidth() - 3 * gap) / 4);
+        for (auto* b : { &listenA, &listenB, &listenDry, &startButton })
+        {
+            b->setBounds (r1.removeFromLeft (w4));
+            r1.removeFromLeft (gap);
+        }
+
+        const int optY = innerTop + rowH + gap;
+        const int optH = juce::jmax (28, juce::jmin (rowH, innerBottom - optY));
+        optionCount.setBounds (roundArea.getRight() - juce::jmin (140, roundArea.getWidth() / 2), optY,
+                               juce::jmin (140, roundArea.getWidth() / 2), juce::jmin (30, optH));
+        knobViewport.setBounds (juce::Rectangle<int> (roundArea.getX(), optY,
+                                                      juce::jmax (1, roundArea.getWidth() - optionCount.getWidth() - 4), optH));
+        // Recompute knobViewport size/holder cleanly with bounds
+        knobHolder.setSize (knobViewport.getWidth(), juce::jmax (knobViewport.getHeight(), 34));
+        for (int i = 0; i < knobToggles.size(); ++i)
+            knobToggles[i]->setBounds (0, 0, juce::jmax (40, knobViewport.getWidth() - 8), 28);
+
+        const int nOpt = juce::jmax (1, (int) round.options.size());
+        auto optRow = juce::Rectangle<int> (roundArea.getX(), optY, roundArea.getWidth(), optH);
+        const int ow = juce::jmax (1, (optRow.getWidth() - (nOpt - 1) * gap) / nOpt);
+        for (int i = 0; i < optionButtons.size(); ++i)
+        {
+            optionButtons[i]->setBounds (optRow.removeFromLeft (ow));
+            optRow.removeFromLeft (gap);
+        }
+
+        return;
+    }
 
     // Left: search, how to sort, the list, scan.
     {

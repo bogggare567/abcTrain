@@ -270,8 +270,8 @@ jobs:
           # the Learner plugin filter). Core scene lists run with TEXT_AUDIT=1
           # and gate via audit-cuts-*.exit (Summarize exits checks all .exit).
           # Full gallery renders every EarTrainer-* scene in both themes.
-          local_core='EarTrainer-Home;EarTrainer-Training;EarTrainer-Answered;EarTrainer-Zoned;EarTrainer-Delay;EarTrainer-Distortion;EarTrainer-Range;EarTrainer-Sounds;EarTrainer-Settings;EarTrainer-StudioEQ;EarTrainer-Lessons;EarTrainer-HearingSetup;EarTrainer-HearingTest;EarTrainer-HearingResult;EarTrainer-StudioOwnPlugin'
-          local_phone_core='EarTrainer-Home;EarTrainer-Training;EarTrainer-Answered;EarTrainer-Zoned;EarTrainer-Delay;EarTrainer-Distortion;EarTrainer-Range'
+          local_core='=EarTrainer-Home;=EarTrainer-Training;=EarTrainer-Answered;=EarTrainer-Zoned;=EarTrainer-ZonedAnswered;=EarTrainer-Delay;=EarTrainer-Distortion;=EarTrainer-Range;=EarTrainer-Sounds;=EarTrainer-Settings;=EarTrainer-StudioEQ;=EarTrainer-Lessons;=EarTrainer-LessonEQ;=EarTrainer-HearingSetup;=EarTrainer-HearingTest;=EarTrainer-HearingResult;=EarTrainer-StudioOwnPlugin'
+          local_phone_core='=EarTrainer-Home;=EarTrainer-Training;=EarTrainer-Answered;=EarTrainer-Zoned;=EarTrainer-ZonedAnswered;=EarTrainer-Delay;=EarTrainer-Distortion;=EarTrainer-Range'
           run_snap snap-trainer-en-dark    sim-out/snap-trainer-en-dark    en dark       ""            1 "$local_core" ""
           run_snap snap-trainer-en-light   sim-out/snap-trainer-en-light   en light-only ""            1 "$local_core" ""
           run_snap snap-trainer-ru         sim-out/snap-trainer-ru         ru dark       ""            1 "$local_core" ""

@@ -213,6 +213,8 @@ private:
     Entry current;
     juce::String currentFormat, currentVariantIdentity, currentVariantKey;
     bool userHidPluginWindow = false;
+    bool shortBandLayout = false, modeChoiceInHeader = true;
+    int railPaintWidth = 300;
     std::map<int, bool> knobToggleStates;   // parameter index -> ticked, survives list rebuilds
     void updateKnobsStatus();
     void restoreRoundBase();

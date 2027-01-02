@@ -179,7 +179,7 @@ jobs:
 
           python3 - << 'PYOUT'
           import json, os
-          facts = json.load(open("aab/manifest-facts.json", encoding="utf-8"))
+          facts = json.load(open(os.path.join(os.environ["GITHUB_WORKSPACE"], "aab", "manifest-facts.json"), encoding="utf-8"))
           abis = facts["abis"]
           if "arm64-v8a" in abis:
               runner, emu_abi = "macos-latest", "arm64-v8a"

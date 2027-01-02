@@ -224,15 +224,22 @@ namespace
         else if (std::getenv ("SNAP_LIGHT") != nullptr)
             modes = { AbcTrainTheme::Mode::light };
 
-        // SNAP_ONLY=substring (or ';'-separated list of substrings): render
-        // screens whose name contains any of the given substrings.
+        // SNAP_ONLY=substring (';'-separated list allowed; prefix '=' for exact
+        // scene name match): render screens matching any given entry.
         if (const auto* only = std::getenv ("SNAP_ONLY"))
         {
             const auto filters = juce::StringArray::fromTokens (only, ";", "");
             bool anyMatch = filters.isEmpty();
             for (const auto& f : filters)
-                if (f.isNotEmpty() && name.containsIgnoreCase (f))
+            {
+                if (f.startsWith ("="))
+                {
+                    if (name == f.substring (1))
+                        anyMatch = true;
+                }
+                else if (f.isNotEmpty() && name.containsIgnoreCase (f))
                     anyMatch = true;
+            }
             if (! anyMatch)
                 return 0;
         }

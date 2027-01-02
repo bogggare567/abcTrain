@@ -279,7 +279,7 @@ public:
             root.createDirectory();
 
             const auto userDir = root.getChildFile ("OwnLoops");
-            writeToneWav (userDir.getChildFile ("tone440.wav"), 44100.0, 88200, 440.0, 0.15f);
+            writeToneWav (userDir.getChildFile ("tone440.wav"), 44100.0, 44100, 440.0, 0.15f);
 
             {
                 auto opts = tempProps ("pitch");
